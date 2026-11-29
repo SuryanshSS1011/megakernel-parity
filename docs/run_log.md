@@ -40,3 +40,21 @@ Acceptance: log ends with `build ok`: pass. Worker and scheduler counts printed:
 Numbers: sm_cnt 84, num_workers 64, num_schedulers 80. mirage ed771bd, torch 2.7.1+cu128, nvcc 12.9, driver 580.178.04.
 Fixes: env_report stdout fix, committed separately. It does not affect the build.
 Next: T4 smoke (job 57827101, running on p-ic-4012). T6 HF baselines (job 57827102) is running on p-ic-4011.
+
+### 2026-11-29, T6 hf_baselines
+Jobs: 57827102. GPU: A40, node p-ic-4011. Wall time: 0:09 (9 min 23 s), started 16:32.
+Acceptance: all six results/hf_parity/A40/*.jsonl exist with 128 lines each: pass. Log ends without a traceback: pass.
+Numbers: verify(k+1) against decode(1) on stock Hugging Face kernels, 128 windows and 576 rows per setting, with 95% Wilson intervals.
+
+| Model | Setting | Bitwise rows | Argmax flips |
+|---|---|---|---|
+| Llama-3.2-1B-Instruct | bf16 SDPA | 0/576 [0, 0.66%] | 4/576 = 0.69% [0.27, 1.77] |
+| Llama-3.2-1B-Instruct | bf16 eager | 0/576 [0, 0.66%] | 6/576 = 1.04% [0.48, 2.25] |
+| Llama-3.2-1B-Instruct | fp32 SDPA | 0/576 [0, 0.66%] | 0/576 [0, 0.66%] |
+| Qwen3-1.7B | bf16 SDPA | 0/576 [0, 0.66%] | 8/576 = 1.39% [0.71, 2.72] |
+| Qwen3-1.7B | bf16 eager | 0/576 [0, 0.66%] | 6/576 = 1.04% [0.48, 2.25] |
+| Qwen3-1.7B | fp32 SDPA | 0/576 [0, 0.66%] | 0/576 [0, 0.66%] |
+
+No verify row was bit-identical to its decode row in any setting, fp32 included, so stock HF verify is not bitwise-faithful on the A40. In fp32 the differences never flipped the argmax, while bf16 flipped 0.7% to 1.4% of rows.
+Fixes: none.
+Next: T4 smoke is still running.
