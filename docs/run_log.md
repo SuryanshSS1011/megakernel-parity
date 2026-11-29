@@ -33,3 +33,10 @@ Next: T3 build, with T4 smoke queued behind it and T6 HF baselines submitted alo
 
 ### 2026-11-29, fix: env_report JSON
 mirage's get_configurations_from_gpu prints `sm_cnt:  N` to stdout, and build.sbatch redirects env_report's stdout into results/env/<gpu>.json, so the first line of results/env/A40.json is that print and the file is not valid JSON. Nothing in the repository reads these files. env_report now sends stdout to stderr around the mirage call, and tests/test_env_report.py checks it, failing before the fix and passing after it. The existing results/env/A40.json is kept unchanged, because results are never overwritten. A JSON reader would need to skip its first line.
+
+### 2026-11-29, T3 build
+Jobs: 57827100. GPU: A40, node p-ic-4012. Wall time: 0:04 (4 min 29 s), started 16:32 after about 10 minutes in the queue.
+Acceptance: log ends with `build ok`: pass. Worker and scheduler counts printed: pass. results/env/A40.json exists: pass, though its first line is a stray mirage print (see the fix entry above).
+Numbers: sm_cnt 84, num_workers 64, num_schedulers 80. mirage ed771bd, torch 2.7.1+cu128, nvcc 12.9, driver 580.178.04.
+Fixes: env_report stdout fix, committed separately. It does not affect the build.
+Next: T4 smoke (job 57827101, running on p-ic-4012). T6 HF baselines (job 57827102) is running on p-ic-4011.
