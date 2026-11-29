@@ -30,3 +30,6 @@ Acceptance: data/prompts/eval64.jsonl has 64 lines: pass. Model step prints ok f
 Numbers: torch 2.7.1+cu128 built against cuda/12.9.1 and python/3.11.2. CPU pytest suite: 53 passed. Storage after setup: work 100.4 GB (78%) and home unchanged at 16.2 GB, so nothing was written to home.
 Fixes: 2627ba4 makes MKP_CUDA_MODULE load even when the site's default cuda/12.6.2 is already loaded. See the fix entry above.
 Next: T3 build, with T4 smoke queued behind it and T6 HF baselines submitted alongside, since T6 only needs T2.
+
+### 2026-11-29, fix: env_report JSON
+mirage's get_configurations_from_gpu prints `sm_cnt:  N` to stdout, and build.sbatch redirects env_report's stdout into results/env/<gpu>.json, so the first line of results/env/A40.json is that print and the file is not valid JSON. Nothing in the repository reads these files. env_report now sends stdout to stderr around the mirage call, and tests/test_env_report.py checks it, failing before the fix and passing after it. The existing results/env/A40.json is kept unchanged, because results are never overwritten. A JSON reader would need to skip its first line.
