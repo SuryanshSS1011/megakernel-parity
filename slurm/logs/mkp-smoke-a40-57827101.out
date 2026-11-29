@@ -1,0 +1,47 @@
+=== 2026-11-29T16:37:29-05:00 host=p-ic-4012 job=57827101 gpu=A40
+repo=/storage/work/sss6371/megakernel-parity commit=2af72ac
+python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
+HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
+HF_TOKEN is set
+[ns p00_mt_bench r0] rc=0 106s compile
+[ns_nocache p00_mt_bench r0] rc=0 81s compile
+FAILED rc=1 spec_k3 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/spec_k3/p00_mt_bench__r0.log
+[spec_k3 p00_mt_bench r0] rc=1 27s 
+FAILED rc=1 ns_T16 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_T16/p00_mt_bench__r0.log
+[ns_T16 p00_mt_bench r0] rc=1 38s 
+FAILED rc=1 ns_splitkv p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_splitkv/p00_mt_bench__r0.log
+[ns_splitkv p00_mt_bench r0] rc=1 21s 
+FAILED rc=1 ns_B4 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_B4/p00_mt_bench__r0.log
+[ns_B4 p00_mt_bench r0] rc=1 67s 
+[torch p00_mt_bench r0] rc=0 31s None
+done=3 failed=4 skipped=0
+[ns p00_mt_bench r0] rc=0 75s compile
+[ns_nocache p00_mt_bench r0] rc=0 73s compile
+FAILED rc=1 spec_k3 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-0.6B/spec_k3/p00_mt_bench__r0.log
+[spec_k3 p00_mt_bench r0] rc=1 20s 
+FAILED rc=1 ns_T16 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-0.6B/ns_T16/p00_mt_bench__r0.log
+[ns_T16 p00_mt_bench r0] rc=1 32s 
+FAILED rc=1 ns_splitkv p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-0.6B/ns_splitkv/p00_mt_bench__r0.log
+[ns_splitkv p00_mt_bench r0] rc=1 11s 
+FAILED rc=1 ns_B4 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-0.6B/ns_B4/p00_mt_bench__r0.log
+[ns_B4 p00_mt_bench r0] rc=1 64s 
+[torch p00_mt_bench r0] rc=0 19s None
+done=3 failed=4 skipped=0
+# Parity summary
+
+14 run files loaded.
+
+| Comparison | Exact outputs | Median first divergence | Survival at 128 / 512 |
+|---|---|---|---|
+| mpk NVIDIA A40 Qwen/Qwen3-0.6B: ns_nocache vs ns | 1/1 (100.0%, CI 21 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-0.6B: torch vs ns | 0/1 (0.0%, CI 0 to 79%) | 16 | n/a / n/a |
+| mpk NVIDIA A40 Qwen/Qwen3-1.7B: ns_nocache vs ns | 1/1 (100.0%, CI 21 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-1.7B: torch vs ns | 0/1 (0.0%, CI 0 to 79%) | 14 | n/a / n/a |
+
+## Failed launches
+
+1. mpk ns_B4: 2
+1. mpk ns_T16: 2
+1. mpk ns_splitkv: 2
+1. mpk spec_k3: 2
+

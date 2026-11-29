@@ -58,3 +58,23 @@ Numbers: verify(k+1) against decode(1) on stock Hugging Face kernels, 128 window
 No verify row was bit-identical to its decode row in any setting, fp32 included, so stock HF verify is not bitwise-faithful on the A40. In fp32 the differences never flipped the argmax, while bf16 flipped 0.7% to 1.4% of rows.
 Fixes: none.
 Next: T4 smoke is still running.
+
+### 2026-11-29, T4 smoke
+Jobs: 57827101. GPU: A40, node p-ic-4012. Wall time: 0:11 (11 min 25 s), started 16:37. Slurm state FAILED, exit 1.
+Acceptance: all 14 launches return 0: fail, 6 of 14 pass. results/summary_smoke_A40.md lists every arm: pass, with the four broken arms under "Failed launches". Go/no-go gate (every MPK arm fails): not triggered, because ns and ns_nocache run on sm_86.
+
+| Arm | Qwen3-1.7B | Qwen3-0.6B | Failure |
+|---|---|---|---|
+| ns | rc 0, 106 s | rc 0, 75 s | |
+| ns_nocache | rc 0, 81 s | rc 0, 73 s | |
+| torch | rc 0, 31 s | rc 0, 19 s | |
+| spec_k3 | rc 1, 27 s | rc 1, 20 s | nvcc: namespace "kernel" has no member find_ngram_partial_kernel, find_ngram_global_kernel, target_verify_greedy_kernel, single_batch_extend_kernel |
+| ns_T16 | rc 1, 38 s | rc 1, 32 s | nvcc: static_assert(S_TOTAL_OFFSET <= MAX_DYNAMIC_SHARED_MEMORY_SIZE) in tasks/ampere/multitoken_paged_attention_32_64.cuh:208 |
+| ns_splitkv | rc 1, 21 s | rc 1, 11 s | paged_attention_split_kv_layer raises ValueError: Unsupported target CC: 86 |
+| ns_B4 | rc 1, 67 s | rc 1, 64 s | runtime: CUDA error, illegal memory access |
+
+Numbers: ns_nocache matches ns exactly on both models, 1/1 (95% CI 21 to 100%), so kernel reuse does not change the output. The torch arm diverges from MPK ns at token 14 on Qwen3-1.7B and token 16 on Qwen3-0.6B. Every failure is identical on both models, so none is flaky.
+Finding on spec_k3: at mirage ed771bd the prompt-lookup kernels exist in tasks/speculative_decoding/prompt_lookup.cuh and target_verify.cuh, and single_batch_extend.cuh exists in tasks/ampere, but tasks/ampere/task_header.cuh includes none of them, and neither does tasks/hopper/task_header.cuh. Only tasks/blackwell/task_header.cuh includes spec-decode headers, and those are the EAGLE-3 and MTP ones. MPK spec decode therefore cannot be built for sm_86 as pinned, which blocks E1 (verify vs decode) on the A40 and A100.
+Estimates: kernel compile plus a 64-token launch takes 73 to 106 s per arm for ns. The smoke run has no cached-kernel launch, so the per-launch time at 512 tokens for T7 and T8 cannot be revised yet. With 4 of the 9 full-sweep arms failing at build time, T7 would fail about 44% of launches, far above its 2% acceptance limit.
+Fixes: none. Making spec_k3 build needs a patch to mirage's headers, and dropping arms changes the experiment definition. Both are outside the RUNBOOK, so T5, T7 and T8 are not submitted until the user decides (CLAUDE.md stop condition 6).
+Next: waiting on the user.
