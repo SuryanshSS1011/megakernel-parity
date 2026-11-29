@@ -1,0 +1,16 @@
+diff --git a/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh b/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh
+index cf388261..20419882 100644
+--- a/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh
++++ b/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh
+@@ -13,6 +13,11 @@
+ #include "rmsnorm.cuh"
+ #include "rotary_embedding.cuh"
+ #include "silu_mul.cuh"
++// Prompt-lookup speculative decoding. At ed771bd no task header includes
++// these, so spec decode fails to compile on Ampere.
++#include "single_batch_extend.cuh"
++#include "tasks/speculative_decoding/prompt_lookup.cuh"
++#include "tasks/speculative_decoding/target_verify.cuh"
+ 
+ #ifdef USE_NVSHMEM
+ #include "allreduce.cuh"

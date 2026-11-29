@@ -46,6 +46,16 @@ do_mirage() {
   git -C "$MIRAGE_ROOT" fetch --quiet origin
   git -C "$MIRAGE_ROOT" checkout --quiet "$MIRAGE_COMMIT"
   git -C "$MIRAGE_ROOT" submodule update --init --recursive
+  # Local patches to the pinned commit, each logged in docs/run_log.md.
+  local patch
+  for patch in "$MKP_REPO"/experiments/mpk/patches/*.patch; do
+    if git -C "$MIRAGE_ROOT" apply --reverse --check "$patch" 2>/dev/null; then
+      echo "already applied: $(basename "$patch")"
+    else
+      git -C "$MIRAGE_ROOT" apply "$patch"
+      echo "applied: $(basename "$patch")"
+    fi
+  done
   # Everything mirage needs at build time, so the GPU-node build can run offline.
   # torch is already installed; cuda-python 13 targets CUDA 13, so cap it to the toolkit's major.
   local major; major="$(nvcc --version | sed -n 's/.*release \([0-9]*\)\..*/\1/p')"
