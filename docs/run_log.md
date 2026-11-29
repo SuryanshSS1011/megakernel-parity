@@ -20,3 +20,6 @@ Numbers: driver 580.178.04, CUDA 13.0, A40 46068 MiB, compute capability 8.6. CU
 Storage: quota_check on 2026-11-29 shows home at 16.2 GB (101%), work at 92.2 GB (72%) and scratch at 252.7 GB. On the user's instruction nothing uses home. .env redirects XDG_CACHE_HOME, Triton, torch extensions, inductor, CUDA_CACHE_PATH and matplotlib to /scratch/sss6371/cache, and XDG config, XDG data and PYTHONUSERBASE to /storage/work/sss6371.
 Fixes: none to code.
 Next: T2 setup on the login node.
+
+### 2026-11-29, fix: CUDA module selection
+ROAR loads cuda/12.6.2 by default, and slurm/common.sh loaded MKP_CUDA_MODULE only when no nvcc was on PATH, so the cuda/12.9.1 chosen in T1 was ignored. The first T2 attempt on submit04 started installing torch 2.7.1 cu126 and was stopped during that install. Its partial venv at /storage/work/sss6371/envs/mkparity was deleted before rerunning. common.sh now loads MKP_CUDA_MODULE whenever it is set, and Lmod swaps it in for the default. With the fix, nvcc reports release 12.9 and CUDA_HOME is /storage/icds/RISE/sw8/cuda/cuda-12.9.1. The setup log from the stopped attempt is kept as slurm/logs/setup-login-attempt1.out.

@@ -34,8 +34,11 @@ _mkp_module() {
   set +u; module load "$1" >/dev/null 2>&1; local rc=$?; return $rc
 }
 _mkp_module "${MKP_PYTHON_MODULE:-python/3.11.2}" || true
-if ! command -v nvcc >/dev/null 2>&1; then
-  _mkp_module "${MKP_CUDA_MODULE:-cuda}" || true
+# An explicit MKP_CUDA_MODULE wins over a CUDA module the site loads by default.
+if [[ -n "${MKP_CUDA_MODULE:-}" ]]; then
+  _mkp_module "$MKP_CUDA_MODULE" || true
+elif ! command -v nvcc >/dev/null 2>&1; then
+  _mkp_module cuda || true
 fi
 if command -v nvcc >/dev/null 2>&1; then
   export CUDA_HOME="${CUDA_HOME:-$(dirname "$(dirname "$(command -v nvcc)")")}"
