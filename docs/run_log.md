@@ -23,3 +23,10 @@ Next: T2 setup on the login node.
 
 ### 2026-11-29, fix: CUDA module selection
 ROAR loads cuda/12.6.2 by default, and slurm/common.sh loaded MKP_CUDA_MODULE only when no nvcc was on PATH, so the cuda/12.9.1 chosen in T1 was ignored. The first T2 attempt on submit04 started installing torch 2.7.1 cu126 and was stopped during that install. Its partial venv at /storage/work/sss6371/envs/mkparity was deleted before rerunning. common.sh now loads MKP_CUDA_MODULE whenever it is set, and Lmod swaps it in for the default. With the fix, nvcc reports release 12.9 and CUDA_HOME is /storage/icds/RISE/sw8/cuda/cuda-12.9.1. The setup log from the stopped attempt is kept as slurm/logs/setup-login-attempt1.out.
+
+### 2026-11-29, T2 setup
+Jobs: none, login node submit04. GPU: none. Wall time: 0:20 for the second attempt, from 15:59 to 16:19.
+Acceptance: data/prompts/eval64.jsonl has 64 lines: pass. Model step prints ok for Qwen/Qwen3-1.7B, Qwen/Qwen3-0.6B and meta-llama/Llama-3.2-1B-Instruct, so the token has gated-repo read access: pass.
+Numbers: torch 2.7.1+cu128 built against cuda/12.9.1 and python/3.11.2. CPU pytest suite: 53 passed. Storage after setup: work 100.4 GB (78%) and home unchanged at 16.2 GB, so nothing was written to home.
+Fixes: 2627ba4 makes MKP_CUDA_MODULE load even when the site's default cuda/12.6.2 is already loaded. See the fix entry above.
+Next: T3 build, with T4 smoke queued behind it and T6 HF baselines submitted alongside, since T6 only needs T2.
