@@ -12,3 +12,11 @@ Numbers: <exact-match rates with 95% intervals, failures, compile times>.
 Fixes: <commit and reason, or none>.
 Next: <task>.
 ```
+
+### 2026-11-27, T1 probe
+Jobs: 57733341. GPU: A40, node p-ic-4005. Wall time: 0:00 (17 s), after about 1.5 days in the queue.
+Acceptance: HF_TOKEN set in .env: pass. ROAR_ACCOUNT=szs339_cr_default and ROAR_PARTITION=standard, chosen by the user from `open` and `szs339_cr_default`: pass. Probe exit 0: pass.
+Numbers: driver 580.178.04, CUDA 13.0, A40 46068 MiB, compute capability 8.6. CUDA modules 11.5.0, 12.6.0, 12.6.2, 12.6.3, 12.9.1 and 13.0.0. Python modules 3.6.8, 3.11.2 and 3.12.12. Compute nodes reach PyPI (200) and Hugging Face (200). Partition `standard` has a 14-day limit, so T7 needs no --time override. Chose MKP_CUDA_MODULE=cuda/12.9.1, the newest 12.x not above CUDA 13.0, which setup pairs with torch 2.7.1 cu128, and MKP_PYTHON_MODULE=python/3.11.2.
+Storage: quota_check on 2026-11-29 shows home at 16.2 GB (101%), work at 92.2 GB (72%) and scratch at 252.7 GB. On the user's instruction nothing uses home. .env redirects XDG_CACHE_HOME, Triton, torch extensions, inductor, CUDA_CACHE_PATH and matplotlib to /scratch/sss6371/cache, and XDG config, XDG data and PYTHONUSERBASE to /storage/work/sss6371.
+Fixes: none to code.
+Next: T2 setup on the login node.
