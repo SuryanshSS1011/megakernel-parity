@@ -1,0 +1,112 @@
+=== 2026-11-29T21:06:57-05:00 host=p-ic-4012 job=57834820 gpu=A40
+repo=/storage/work/sss6371/megakernel-parity commit=23f0a95
+python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
+HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
+HF_TOKEN is set
+=== upstream test_rmsnorm_testmode.py
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+Saved compiled kernel to: /storage/work/sss6371/mirage/tests/runtime_python/test_mode/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+[MPK INIT] Total tasks: 18, Total events: 3
+Running test kernel...
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+Output:
+tensor([[-2.1875e+00, -9.6436e-03,  5.8203e-01,  3.7695e-01, -1.8066e-01,
+          3.7305e-01,  2.2266e-01, -2.0156e+00],
+        [-1.0312e+00,  1.3351e-03, -2.7148e-01,  4.7266e-01, -9.6680e-02,
+          2.3145e-01, -4.8828e-01, -7.2266e-01]], device='cuda:0',
+       dtype=torch.bfloat16)
+Reference:
+tensor([[-2.1875e+00, -9.6436e-03,  5.8203e-01,  3.7695e-01, -1.8066e-01,
+          3.7305e-01,  2.2266e-01, -2.0156e+00],
+        [-1.0312e+00,  1.3351e-03, -2.7148e-01,  4.7266e-01, -9.6680e-02,
+          2.3145e-01, -4.8828e-01, -7.2266e-01]], device='cuda:0',
+       dtype=torch.bfloat16)
+Max absolute difference: 0.03125
+PASSED: rmsnorm test_mode produces correct output
+Test completed successfully!
+=== rc=0 test_rmsnorm_testmode.py
+=== upstream test_grid_dim_sweep_testmode.py
+
+=== b=4 h=4096 ===
+sm_cnt:  84
+[b=4 h=4096] exception: KV page pool too small: 4 request(s) need 4 pages at once (per group: [1]) but max_num_pages is 1. Raise max_num_pages, raise the block size, or lower max_seq_length.
+
+=== b=8 h=4096 ===
+sm_cnt:  84
+[b=8 h=4096] exception: KV page pool too small: 8 request(s) need 8 pages at once (per group: [1]) but max_num_pages is 1. Raise max_num_pages, raise the block size, or lower max_seq_length.
+
+=== b=16 h=4096 ===
+sm_cnt:  84
+[b=16 h=4096] exception: KV page pool too small: 16 request(s) need 16 pages at once (per group: [1]) but max_num_pages is 1. Raise max_num_pages, raise the block size, or lower max_seq_length.
+
+=== b=8 h=2048 ===
+sm_cnt:  84
+[b=8 h=2048] exception: KV page pool too small: 8 request(s) need 8 pages at once (per group: [1]) but max_num_pages is 1. Raise max_num_pages, raise the block size, or lower max_seq_length.
+
+Summary:
+  b=4 h=4096: FAIL
+  b=8 h=4096: FAIL
+  b=16 h=4096: FAIL
+  b=8 h=2048: FAIL
+FAILED: at least one config failed
+=== rc=1 test_grid_dim_sweep_testmode.py
+=== upstream test_qwen3_mlp_testmode.py
+
+============================================================
+Test: Gate+Up linear only (dense Qwen3 MLP)
+  B=8, hidden=4096, intermediate=2048
+sm_cnt:  84
+Traceback (most recent call last):
+  File "/storage/work/sss6371/mirage/tests/runtime_python/test_mode/test_qwen3_mlp_testmode.py", line 344, in <module>
+    test_gateup_only()
+  File "/storage/work/sss6371/mirage/tests/runtime_python/test_mode/test_qwen3_mlp_testmode.py", line 74, in test_gateup_only
+    pk = PersistentKernel(**params)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/work/sss6371/mirage/python/mirage/mpk/persistent_kernel.py", line 559, in __init__
+    self._check_kv_capacity()
+  File "/storage/work/sss6371/mirage/python/mirage/mpk/persistent_kernel.py", line 607, in _check_kv_capacity
+    assert demand <= self.max_num_pages, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: KV page pool too small: 8 request(s) need 8 pages at once (per group: [1]) but max_num_pages is 1. Raise max_num_pages, raise the block size, or lower max_seq_length.
+=== rc=1 test_qwen3_mlp_testmode.py
+=== upstream test_windowed_attention_testmode.py
+sm_cnt:  84
+Traceback (most recent call last):
+  File "/storage/work/sss6371/mirage/tests/runtime_python/test_mode/test_windowed_attention_testmode.py", line 153, in <module>
+    main()
+  File "/storage/work/sss6371/mirage/tests/runtime_python/test_mode/test_windowed_attention_testmode.py", line 96, in main
+    pk.paged_attention_layer(
+  File "/storage/work/sss6371/mirage/python/mirage/mpk/persistent_kernel.py", line 1335, in paged_attention_layer
+    block_size = self._resolve_kv_block_size(group_id, cache_dt=k_cache,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/work/sss6371/mirage/python/mirage/mpk/persistent_kernel.py", line 1302, in _resolve_kv_block_size
+    assert layer_window == group_window, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: a layer with window_size 4 reads KV group 0, which declares 0
+=== rc=1 test_windowed_attention_testmode.py
+=== compute-sanitizer: kernel_parity --only linear
+========= COMPUTE-SANITIZER
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpg3gpmisr/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpg3gpmisr/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=4', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=512']
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(330): warning #177-D: variable "step_advance" was declared but never referenced
+        int step_advance = num_tokens;
+            ^
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+Saved compiled kernel to: /tmp/tmp2hjm8shy/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+[MPK INIT] Total tasks: 258, Total events: 3
+worker kernel & scheduler kernel
+smem size: 98304
+=== rc=124 sanitizer
