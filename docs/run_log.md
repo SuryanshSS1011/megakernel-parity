@@ -248,3 +248,9 @@ git mv moved every smoke-profile record (config.max_new_tokens = 64), with its l
 1. results/mpk to results/mpk_smoke: 14 records from T4 and its retries on ed771bd, A40, every arm for Qwen3-1.7B and Qwen3-0.6B, including the failed spec_k3, ns_T16, ns_splitkv and ns_B4 records.
 2. results/mpk_3b0132d to results/mpk_3b0132d_smoke: 12 records from the 3b0132d smokes (A100: ns, spec_k3 and spec_k5 on both models; A40: ns on both models, plus the failed spec_k3 and spec_k5 records).
 The existing results/summary_smoke_A40.* and results/summary_e1_smoke_*.* were written before the move. They still describe those runs, but their paths point to the old locations.
+
+### 2026-11-30, incident step 3: resume dry-run, 11 launches, then the resumes
+slurm/jobs/resume_plan.sbatch dry-runs each affected job with its exact resume arguments (--retry-failed --dry-run).
+1. A100 (job 57877501, p-gc-3010, 23 s): E1 plans ns, spec_k3 and spec_k5 p00 for each model, 3 + 3 launches with 229 skipped each. The T8 control plans 0, with 104 skipped.
+2. A40: the A40 job (57877500) waited behind a reservation, with an estimated start of 2026-12-02, so it was cancelled. Paths depend only on the GPU name, so the same dry-run ran on the login node with run_mpk.gpu_tag set to the A40 values in the existing records ("NVIDIA A40", 8.6, 84 SMs). T7 plans ns, ns_nocache and torch p00, 3 launches with 169 skipped. Legacy ns p00 is 1 launch for each model, with 103 skipped each.
+Total: 11 launches, all p00, which matches the 11 reused records exactly. The resumes were submitted with the normal --retry-failed resume.
