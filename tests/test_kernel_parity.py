@@ -21,14 +21,14 @@ def load():
     return kp
 
 
-def test_make_pk_gives_each_request_a_page(monkeypatch):
+def test_make_pk_uses_one_request_with_room_for_its_tokens(monkeypatch):
     kp = load()
     seen = {}
 
     class FakePK:
         @staticmethod
         def get_default_init_parameters():
-            return {"max_num_pages": 1}
+            return {"max_seq_length": 1, "max_num_pages": 1, "page_size": 1}
 
         def __init__(self, **params):
             seen.update(params)
@@ -41,17 +41,20 @@ def test_make_pk_gives_each_request_a_page(monkeypatch):
         "mirage.mpk.persistent_kernel",
         types.SimpleNamespace(PersistentKernel=FakePK),
     )
-    kp.make_pk(8, 8)
-    assert seen["max_num_pages"] == 8
-    kp.make_pk(4, 1, max_num_pages=4)
-    assert seen["max_num_pages"] == 4
+    kp.make_pk(8)
+    assert seen["max_num_batched_requests"] == 1
+    assert seen["max_num_batched_tokens"] == 8
+    assert seen["max_seq_length"] == kp.MAX_SEQ >= 8
+    assert seen["page_size"] % 128 == 0
+    kp.make_pk(4, max_num_pages=2)
+    assert seen["max_num_pages"] == 2
 
 
 def test_attention_falls_back_when_the_largest_size_fails(monkeypatch):
     kp = load()
     monkeypatch.setattr(kp.torch, "randn", lambda *a, **k: torch.zeros(16, 4))
 
-    def prefill(qkv, n, page, max_seq):
+    def prefill(qkv, n):
         if n == 16:
             raise RuntimeError("static assertion failed")
         return torch.ones(n, 4)
@@ -65,6 +68,34 @@ def test_attention_falls_back_when_the_largest_size_fails(monkeypatch):
         "prefill_4_vs_8",
     ]
     assert report["prefill_4_vs_8"]["all_equal"]
+
+
+def test_reference_with_one_key_returns_its_value():
+    kp = load()
+    qkv = torch.randn(1, (kp.QH + 2 * kp.KVH) * kp.HD)
+    cos, sin = kp.rope_tables(4)
+    w = torch.ones(kp.HD)
+    empty = torch.zeros(0, kp.KVH, kp.HD)
+    out = kp.attention_reference(qkv, 0, empty, empty, w, w, cos, sin)
+    _, _, v = kp.split_qkv(qkv)
+    expected = v.repeat_interleave(kp.QH // kp.KVH, 1).reshape(1, -1)
+    assert torch.allclose(out, expected)
+
+
+def test_reference_is_causal():
+    kp = load()
+    qkv = torch.randn(3, (kp.QH + 2 * kp.KVH) * kp.HD)
+    later = qkv.clone()
+    later[2] = torch.randn_like(later[2])
+    cos, sin = kp.rope_tables(16)
+    w = torch.ones(kp.HD)
+    hist = torch.randn(5, kp.KVH, kp.HD)
+    a = kp.attention_reference(qkv, 5, hist, hist, w, w, cos, sin)
+    b = kp.attention_reference(later, 5, hist, hist, w, w, cos, sin)
+    assert torch.equal(a[:2], b[:2])
+    assert not torch.equal(a[2], b[2])
+
+
 def test_isolated_check_reports_a_crashed_process(monkeypatch):
     kp = load()
     crashed = subprocess.CompletedProcess(
