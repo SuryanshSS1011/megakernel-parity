@@ -27,6 +27,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -92,6 +93,16 @@ def slug(s: str) -> str:
     return "".join(c if c.isalnum() or c in "-_." else "_" for c in s)
 
 
+def parse_arms(spec: str) -> list[str]:
+    """Arm names separated by commas or colons. Colons pass through sbatch --export,
+    which splits its list on commas."""
+    arms = [a for a in re.split(r"[,:]", spec) if a]
+    unknown = [a for a in arms if a not in ARMS]
+    if unknown:
+        raise SystemExit(f"unknown arms {unknown}; choose from {sorted(ARMS)}")
+    return arms
+
+
 def load_prompts(path: Path, limit: int | None) -> list[dict]:
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
     return rows[:limit] if limit else rows
@@ -116,7 +127,7 @@ def build_cmd(arm: Arm, prompt: str, demo: Path, save: Path, kdir: Path, args) -
 
 def run(args) -> int:
     prof = PROFILES[args.profile]
-    arms = args.arms.split(",") if args.arms else prof["arms"]
+    arms = parse_arms(args.arms) if args.arms else prof["arms"]
     args.new_tokens = args.new_tokens or prof["new_tokens"]
     limit = args.limit if args.limit is not None else prof["limit"]
     prompts = load_prompts(Path(args.prompts), limit)
@@ -208,7 +219,7 @@ def main(argv=None):
     ap.add_argument("--model", default="Qwen/Qwen3-1.7B")
     ap.add_argument("--prompts", default=str(REPO / "data" / "prompts" / "eval64.jsonl"))
     ap.add_argument("--profile", choices=list(PROFILES), default="smoke")
-    ap.add_argument("--arms", help="comma-separated arm names, overriding the profile")
+    ap.add_argument("--arms", help="arm names separated by commas or colons, overriding the profile")
     ap.add_argument("--limit", type=int, help="number of prompts, overriding the profile")
     ap.add_argument("--new-tokens", type=int, help="generated tokens, overriding the profile")
     ap.add_argument("--max-seq-length", type=int, default=2048)

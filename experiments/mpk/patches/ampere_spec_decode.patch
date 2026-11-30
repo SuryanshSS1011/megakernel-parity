@@ -1,0 +1,68 @@
+diff --git a/include/mirage/persistent_kernel/tasks/ampere/single_batch_extend.cuh b/include/mirage/persistent_kernel/tasks/ampere/single_batch_extend.cuh
+index 7fa6f985..6e2c6000 100644
+--- a/include/mirage/persistent_kernel/tasks/ampere/single_batch_extend.cuh
++++ b/include/mirage/persistent_kernel/tasks/ampere/single_batch_extend.cuh
+@@ -14,9 +14,8 @@
+  */
+ 
+ #pragma once
+-#include "common.h"
+-#include "copy_sm80.cuh"
+-#include "dmem_layout.cuh"
++#include "tasks/common/common_header.cuh"
++#include "tasks/common/worker_config.h"
+ #include "element_binary.cuh"
+ #include "element_unary.cuh"
+ #include "mma.cuh"
+@@ -24,7 +23,6 @@
+ #include "reduction.cuh"
+ #include "rotary_embedding.cuh"
+ #include "smem_layout.cuh"
+-#include "utils.cuh"
+ namespace kernel {
+ 
+ // kernel Input: 9X128, K_Cache: 4KX128, V_Cache:4KX128
+diff --git a/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh b/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh
+index cf388261..20419882 100644
+--- a/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh
++++ b/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh
+@@ -13,6 +13,11 @@
+ #include "rmsnorm.cuh"
+ #include "rotary_embedding.cuh"
+ #include "silu_mul.cuh"
++// Prompt-lookup speculative decoding. At ed771bd no task header includes
++// these, so spec decode fails to compile on Ampere.
++#include "single_batch_extend.cuh"
++#include "tasks/speculative_decoding/prompt_lookup.cuh"
++#include "tasks/speculative_decoding/target_verify.cuh"
+ 
+ #ifdef USE_NVSHMEM
+ #include "allreduce.cuh"
+diff --git a/include/mirage/persistent_kernel/tasks/speculative_decoding/prompt_lookup.cuh b/include/mirage/persistent_kernel/tasks/speculative_decoding/prompt_lookup.cuh
+index a30f052e..1ecd7a96 100644
+--- a/include/mirage/persistent_kernel/tasks/speculative_decoding/prompt_lookup.cuh
++++ b/include/mirage/persistent_kernel/tasks/speculative_decoding/prompt_lookup.cuh
+@@ -13,7 +13,8 @@
+  * limitations under the License.
+  */
+ #pragma once
+-#include "../common.h"
++#include "tasks/common/common_header.cuh"
++#include "tasks/common/worker_config.h"
+ #include <climits>
+ 
+ namespace kernel {
+diff --git a/include/mirage/persistent_kernel/tasks/speculative_decoding/target_verify.cuh b/include/mirage/persistent_kernel/tasks/speculative_decoding/target_verify.cuh
+index 944b52b7..1164291c 100644
+--- a/include/mirage/persistent_kernel/tasks/speculative_decoding/target_verify.cuh
++++ b/include/mirage/persistent_kernel/tasks/speculative_decoding/target_verify.cuh
+@@ -13,7 +13,8 @@
+  * limitations under the License.
+  */
+ #pragma once
+-#include "../common.h"
++#include "tasks/common/common_header.cuh"
++#include "tasks/common/worker_config.h"
+ namespace kernel {
+ 
+ // simply sequential greedy search

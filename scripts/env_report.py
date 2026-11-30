@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import platform
 import shutil
@@ -49,7 +50,9 @@ def report(mirage_root: str | None = None, hazy_root: str | None = None) -> dict
     mpk_workers = None
     try:
         import mirage
-        mpk_workers = [list(mirage.get_configurations_from_gpu(g["index"])) for g in gpu_info()]
+        # mirage prints "sm_cnt: N" to stdout, which would corrupt the JSON report.
+        with contextlib.redirect_stdout(sys.stderr):
+            mpk_workers = [list(mirage.get_configurations_from_gpu(g["index"])) for g in gpu_info()]
     except Exception:  # mirage absent or no GPU
         pass
     return dict(

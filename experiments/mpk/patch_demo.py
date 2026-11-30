@@ -1,4 +1,4 @@
-"""Runtime patch for MPK's demo/qwen3/demo.py.
+"""Runtime patch for MPK's demo/qwen3/demo.py, at mirage ed771bd or 3b0132d.
 
 The upstream demo saves only the first 100 tokens of request 0 and always
 recompiles the megakernel. The runner needs every generated token of every
@@ -52,12 +52,74 @@ EDITS = [
 ]
 
 
+# demo.py at mirage 3b0132d (MIRAGE_LEGACY_COMMIT), the E1 build. It has no runner
+# flags, and it ends a request at EOS or when step + 2 >= max_seq_length. The patch
+# adds the flags, passes eos_token_id = -1 under --ignore-eos, keeps max_seq_length
+# fixed so every prompt runs the same kernel, and saves the first max_new_tokens
+# generated tokens. Torch runs the prefill and the first token in every arm, as
+# upstream does, so arms differ only in MPK's decode or verify step.
+LEGACY_MARKER = "meta_tensors=[step, tokens, num_new_tokens],"
+LEGACY_EDITS = [
+    (
+        "    args = parser.parse_args()\n"
+        "    try:\n",
+        "    # Flags the megakernel-parity runner passes (experiments/mpk/run_mpk.py).\n"
+        '    parser.add_argument("--prompt", type=str, default=None)\n'
+        '    parser.add_argument("--save-tokens", type=str, default=None)\n'
+        '    parser.add_argument("--max-new-tokens", type=int, default=None)\n'
+        '    parser.add_argument("--ignore-eos", action="store_true")\n'
+        '    parser.add_argument("--max-num-batched-tokens", type=int, default=1)\n'
+        '    parser.add_argument("--max-num-batched-requests", type=int, default=1)\n'
+        "    args = parser.parse_args()\n"
+        '    assert args.max_num_batched_requests == 1, "this mirage build serves one request"\n'
+        "    try:\n",
+    ),
+    (
+        '    prompt = code_text + "\\n" + question\n',
+        '    prompt = args.prompt if args.prompt is not None else code_text + "\\n" + question\n',
+    ),
+    (
+        "            eos_token_id=model.config.eos_token_id,\n",
+        "            eos_token_id=-1 if args.ignore_eos else model.config.eos_token_id,\n",
+    ),
+    (
+        "        mpk.compile(output_dir=args.output_dir)\n",
+        "        import time as _mkp_time\n"
+        "        _mkp_t0 = _mkp_time.time()\n"
+        "        mpk.compile(output_dir=args.output_dir)\n"
+        "        _mkp_kernel_seconds = _mkp_time.time() - _mkp_t0\n",
+    ),
+    (
+        "    if world_size > 1:\n"
+        "        dist.destroy_process_group()\n",
+        "    if args.use_mirage and args.save_tokens and rank == 0:\n"
+        "        import json as _mkp_json\n"
+        "        _mkp_end = step[0].item() + 1\n"
+        "        if args.max_new_tokens is not None:\n"
+        "            _mkp_end = min(_mkp_end, prompt_len + args.max_new_tokens)\n"
+        "        _mkp_ids = tokens[0, prompt_len:_mkp_end].tolist()\n"
+        '        with open(args.save_tokens, "w") as f:\n'
+        "            _mkp_json.dump({\n"
+        '                "token_ids": _mkp_ids, "all_token_ids": [_mkp_ids],\n'
+        '                "prompt_length": prompt_len, "generate_length": len(_mkp_ids),\n'
+        '                "latency_ms_per_token": run_time / max(step[0].item() - prompt_len, 1),\n'
+        '                "num_workers": int(num_workers), "kernel_source": "compile",\n'
+        '                "kernel_seconds": float(_mkp_kernel_seconds), "run_time_ms": float(run_time),\n'
+        '                "mode": "mpk"}, f)\n'
+        "    if world_size > 1:\n"
+        "        dist.destroy_process_group()\n",
+    ),
+]
+
+
 class PatchError(RuntimeError):
     pass
 
 
 def patch_source(src: str) -> str:
-    for old, new in EDITS:
+    # The 3b0132d demo still passes meta tensors as a list; the current one uses a dict.
+    edits = LEGACY_EDITS if LEGACY_MARKER in src else EDITS
+    for old, new in edits:
         n = src.count(old)
         if n != 1:
             raise PatchError(
