@@ -79,6 +79,31 @@ do_hazy() {
   git -C "$HAZY_ROOT" submodule update --init --recursive
 }
 
+do_legacy() {
+  # A second mirage checkout and environment for E1 at MIRAGE_LEGACY_COMMIT. It pins
+  # transformers 4.53.0, so it cannot share the main environment.
+  if [[ ! -e "$MIRAGE_LEGACY_ROOT/.git" ]]; then
+    git -C "$MIRAGE_ROOT" worktree add --detach "$MIRAGE_LEGACY_ROOT" "$MIRAGE_LEGACY_COMMIT"
+  fi
+  git -C "$MIRAGE_LEGACY_ROOT" checkout --quiet "$MIRAGE_LEGACY_COMMIT"
+  git -C "$MIRAGE_LEGACY_ROOT" submodule update --init --recursive
+  if [[ ! -f "$MKP_LEGACY_ENV/bin/activate" ]]; then
+    python3 -m venv "$MKP_LEGACY_ENV"
+  fi
+  local py="$MKP_LEGACY_ENV/bin/python"
+  "$py" -m pip install -U pip setuptools wheel
+  read -r spec index <<<"${MKP_TORCH:-$(pick_torch)}"
+  "$py" -m pip install "$spec" --index-url "$index"
+  grep -v '^torch' "$MIRAGE_LEGACY_ROOT/requirements.txt" > "$MKP_SCRATCH/mirage-legacy-reqs.txt"
+  "$py" -m pip install -r "$MKP_SCRATCH/mirage-legacy-reqs.txt" ninja
+  if ! command -v cargo >/dev/null 2>&1; then
+    curl -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --profile minimal
+  fi
+  for crate in src/search/abstract_expr/abstract_subexpr src/search/verification/formal_verifier_equiv; do
+    (cd "$MIRAGE_LEGACY_ROOT/$crate" && cargo fetch)
+  done
+}
+
 do_models() {
   python - <<'EOF'
 import os
@@ -104,6 +129,7 @@ case "$step" in
   hazy) do_hazy ;;
   models) do_models ;;
   data) do_data ;;
-  *) echo "unknown step $step (all|env|mirage|hazy|models|data)" >&2; exit 2 ;;
+  legacy) do_legacy ;;
+  *) echo "unknown step $step (all|env|mirage|hazy|models|data|legacy)" >&2; exit 2 ;;
 esac
 echo "setup step '$step' finished"

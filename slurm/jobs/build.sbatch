@@ -18,5 +18,5 @@ print("gpu", torch.cuda.get_device_name(0), torch.cuda.get_device_capability(0))
 print("num_workers, num_schedulers =", mi.get_configurations_from_gpu(0))
 PY
 mkdir -p results/env
-python scripts/env_report.py --mirage-root "$MIRAGE_ROOT" > "results/env/${MKP_GPU_TAG}.json"
+python scripts/env_report.py --mirage-root "$MIRAGE_ROOT" > "results/env/${MKP_GPU_TAG}${MKP_BUILD_TAG:+-$MKP_BUILD_TAG}.json"
 echo "build ok"

@@ -17,6 +17,11 @@ export MKP_ENV="${MKP_ENV:-$MKP_WORK/envs/mkparity}"
 export MIRAGE_ROOT="${MIRAGE_ROOT:-$MKP_WORK/mirage}"
 export MIRAGE_HOME="$MIRAGE_ROOT"
 export MIRAGE_COMMIT="${MIRAGE_COMMIT:-ed771bda1b1143e660eb36d0f82e6e24e9df7b9c}"
+# E1 build: the last mirage commit before MODE_OFFLINE (#430), where prompt-lookup
+# spec decode still runs end to end. See docs/run_log.md, 2026-11-29.
+export MIRAGE_LEGACY_COMMIT="${MIRAGE_LEGACY_COMMIT:-3b0132d3831cbc1d8684892b1bd7b37a8a64a7d3}"
+export MIRAGE_LEGACY_ROOT="${MIRAGE_LEGACY_ROOT:-$MKP_WORK/mirage-3b0132d}"
+export MKP_LEGACY_ENV="${MKP_LEGACY_ENV:-$MKP_WORK/envs/mkparity-3b0132d}"
 export HAZY_ROOT="${HAZY_ROOT:-$MKP_WORK/Megakernels}"
 export HAZY_COMMIT="${HAZY_COMMIT:-7309cec801537b61fea3b50d7dfe454a6cde578e}"
 export HF_HOME="${HF_HOME:-$MKP_SCRATCH/hf}"
