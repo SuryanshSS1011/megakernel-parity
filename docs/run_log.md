@@ -200,3 +200,11 @@ Prompt-lookup spec decode runs only on mirage 3b0132d and only on the A100. On e
 4. T8 on ed771bd, A100: ns and ns_rep, 104 launches, plus the kernel checks as the job defines them. Dropped: spec_k3.
 T9 margins follow on the pairs that diverge.
 Code change: run_mpk.py --arms now accepts colons as separators, because submit.sh rejects commas, and it rejects unknown arm names. tests/test_run_mpk_arms.py covers both. CPU suite: 66 passed.
+
+### 2026-11-29, E2 on 3b0132d: standalone verify-vs-decode check
+Submitted jobs: E1 full on the A100 (57836524), legacy plain decode on the A40 (57836525), T7 on the A40 (57836526) and T8 on the A100 (57836534).
+Added experiments/mpk/kernel_parity_legacy.py and slurm/jobs/kernels_legacy.sbatch. At 3b0132d the plain-decode graph uses single_batch_decoding and the spec-decode graph uses single_batch_extend. Inside the persistent kernel both get the full RoPE table, seq_len = step + 1 and eps 1e-6 (src/kernel/task_register.cc), and each indexes the table at seq_len - 1 itself. The check calls both through MPK's own standalone bindings (tests/runtime_python/runtime_kernel_wrapper.cu), outside test mode:
+1. Decode steps through seq_len = s + 1, s + 2, ..., carrying the cache it writes. As MPK's test_decoding_w_norm.py does, it writes each new token's raw K and V to row seq_len - 1 first.
+2. Verify runs single_batch_extend once with valid_len = s + 1 and extend_num = K over the same positions and history.
+3. It reports verify token i against decode step i, bit for bit, the K/V cache rows each path wrote, and both against the fp32 reference from kernel_parity.py, which now takes qh and kvh.
+The wrappers fix 4 query heads per KV head, head_dim 128 and extend_num <= 5, so the check uses K = 1, 3 and 5 and s = 37 and 300. The extend wrapper requests 150000 bytes of shared memory, so it runs on the A100. The job builds the runtime_kernel extension into /scratch/sss6371/runtime_kernel_3b0132d once. CPU suite: 68 passed.

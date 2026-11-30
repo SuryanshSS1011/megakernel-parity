@@ -119,3 +119,14 @@ def test_isolated_check_returns_the_child_report(monkeypatch):
 
     monkeypatch.setattr(kp.subprocess, "run", child)
     assert kp.run_isolated("lm_head", 0) == {"tasks_64_vs_96": {"all_equal": True}}
+
+
+def test_reference_takes_other_head_counts():
+    kp = load()
+    qkv = torch.randn(1, (4 + 2) * kp.HD)
+    cos, sin = kp.rope_tables(4)
+    w = torch.ones(kp.HD)
+    empty = torch.zeros(0, 1, kp.HD)
+    out = kp.attention_reference(qkv, 0, empty, empty, w, w, cos, sin, qh=4, kvh=1)
+    _, _, v = kp.split_qkv(qkv, 4, 1)
+    assert torch.allclose(out, v.repeat_interleave(4, 1).reshape(1, -1))

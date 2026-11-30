@@ -224,10 +224,10 @@ def rotate(x, cos, sin):
     return x * cos.float()[:, None, :] + rot * sin.float()[:, None, :]
 
 
-def attention_reference(qkv, s, hist_k, hist_v, q_norm, k_norm, cos, sin):
+def attention_reference(qkv, s, hist_k, hist_v, q_norm, k_norm, cos, sin, qh=QH, kvh=KVH):
     """fp32 causal attention for rows at positions s, s + 1, ..., with history
     K/V for positions 0 .. s - 1 taken as already normed and rotated."""
-    q, k, v = split_qkv(qkv)
+    q, k, v = split_qkv(qkv, qh, kvh)
     pos = torch.arange(s, s + qkv.shape[0], device=qkv.device)
     q = rotate(rms_norm(q, q_norm), cos[pos], sin[pos])
     k = rotate(rms_norm(k, k_norm), cos[pos], sin[pos])
