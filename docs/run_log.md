@@ -191,3 +191,12 @@ Checks on Qwen3-1.7B: all three outputs are fluent and identical up to "Intense 
 Cross-GPU, legacy plain decode, A40 vs A100 (the same 64 tokens): Qwen3-1.7B is identical; Qwen3-0.6B first differs at token 26. This is an early E2b signal, one prompt each.
 Compile plus a 64-token launch took 36 to 93 s per arm. Each launch also decodes to the fixed 2048-token limit before truncating, which costs about 10 s per launch at these speeds.
 Next: the full-run plan, which needs the user's approval because it changes arm lists.
+
+### 2026-11-29, full-run plan, approved by the user ("split by build")
+Prompt-lookup spec decode runs only on mirage 3b0132d and only on the A100. On ed771bd only plain decode runs: spec_k3 and spec_k5 hang, and ns_T16, ns_splitkv and ns_B4 fail at compile or launch, all recorded under T4 above. The arm lists therefore change, by the user's decision:
+1. E1 on 3b0132d, A100: ns, ns_rep, spec_k3 and spec_k5, Qwen3-1.7B and Qwen3-0.6B, 64 prompts at 512 tokens (slurm/jobs/e1_legacy.sbatch, profile full).
+2. Legacy plain decode on the A40: ns and ns_rep, both models, as the A40 side of the cross-GPU comparison on 3b0132d.
+3. T7 on ed771bd, A40: ns, ns_nocache, ns_rep and torch, Qwen3-1.7B, 172 launches. Dropped: spec_k3, spec_k5, ns_T16, ns_splitkv and ns_B4.
+4. T8 on ed771bd, A100: ns and ns_rep, 104 launches, plus the kernel checks as the job defines them. Dropped: spec_k3.
+T9 margins follow on the pairs that diverge.
+Code change: run_mpk.py --arms now accepts colons as separators, because submit.sh rejects commas, and it rejects unknown arm names. tests/test_run_mpk_arms.py covers both. CPU suite: 66 passed.
