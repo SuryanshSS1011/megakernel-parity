@@ -163,3 +163,7 @@ Patch: experiments/mpk/patches-3b0132d/link_stdcxxfs.patch adds only that flag t
 ### 2026-11-29, E1 legacy smoke, second retry
 Job 57835822, A40, FAILED. With the link fix, legacy plain decode compiled, launched and decoded on both models: "Finished Launch Persistent Kernel", then coherent Qwen3 output for the smoke prompt. Qwen3-1.7B reported "Prompt length 101, generate length 1946, per-token latency 7.6875 ms", running to the fixed max_seq_length of 2048 as designed. Both launches then failed while saving tokens, with FileNotFoundError on results/mpk_3b0132d/.../p00_mt_bench__r0.demo.json. e1_legacy.sbatch passed --out as a relative path, and run_mpk.py starts the demo with cwd set to the output folder. The ed771bd runs use the absolute default.
 Fix: e1_legacy.sbatch passes "$MKP_REPO/results/mpk_3b0132d" to run_mpk.py and to analyze.py.
+
+### 2026-11-29, E1 legacy smoke, third retry: legacy plain decode passes
+Job 57835832, A40, COMPLETED. ns returned 0 on both models: Qwen3-1.7B in 44 s and Qwen3-0.6B in 36 s, kernel compile included. spec_k3 and spec_k5 did not run. submit.sh passes --env values through sbatch --export=ALL,KEY=VALUE, which splits on commas, so MKP_E1_ARMS=ns,spec_k3,spec_k5 reached the job as MKP_E1_ARMS=ns.
+Fixes: e1_legacy.sbatch takes MKP_E1_ARMS space-separated and joins it with commas for run_mpk.py, and submit.sh now rejects any --env value containing a comma, so the split cannot pass silently again. tests/test_slurm.py checks both cases and fails without the guard. CPU suite: 64 passed.

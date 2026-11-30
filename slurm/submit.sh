@@ -22,6 +22,7 @@ while [[ $# -gt 0 ]]; do
     --gpu) gpu="$2"; shift 2 ;;
     --after) after="$2"; shift 2 ;;
     --env) [[ "$2" == *=* ]] || { echo "--env needs KEY=VALUE" >&2; exit 2; }
+           [[ "${2#*=}" != *,* ]] || { echo "--env values cannot contain commas: sbatch --export splits on them" >&2; exit 2; }
            exports+=",$2"; shift 2 ;;
     --dry-run) dry=1; shift ;;
     --) shift; extra=("$@"); break ;;

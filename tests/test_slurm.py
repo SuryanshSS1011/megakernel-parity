@@ -45,6 +45,8 @@ def test_submit_refuses_bad_input(tmp_path):
     assert _submit(tmp_path, "nope", "--dry-run").returncode == 2
     assert _submit(tmp_path, "smoke", "--gpu", "h100", "--dry-run").returncode == 2
     assert _submit(tmp_path, "smoke", "--dry-run", "--", "--export=X").returncode == 2
+    assert _submit(tmp_path, "e1_legacy", "--env", "MKP_E1_ARMS=ns,spec_k3", "--dry-run").returncode == 2
+    assert _submit(tmp_path, "e1_legacy", "--env", "MKP_E1_ARMS=ns spec_k3", "--dry-run").returncode == 0
 
 
 def test_env_file_is_ignored():
