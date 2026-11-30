@@ -254,3 +254,6 @@ slurm/jobs/resume_plan.sbatch dry-runs each affected job with its exact resume a
 1. A100 (job 57877501, p-gc-3010, 23 s): E1 plans ns, spec_k3 and spec_k5 p00 for each model, 3 + 3 launches with 229 skipped each. The T8 control plans 0, with 104 skipped.
 2. A40: the A40 job (57877500) waited behind a reservation, with an estimated start of 2026-12-02, so it was cancelled. Paths depend only on the GPU name, so the same dry-run ran on the login node with run_mpk.gpu_tag set to the A40 values in the existing records ("NVIDIA A40", 8.6, 84 SMs). T7 plans ns, ns_nocache and torch p00, 3 launches with 169 skipped. Legacy ns p00 is 1 launch for each model, with 103 skipped each.
 Total: 11 launches, all p00, which matches the 11 reused records exactly. The resumes were submitted with the normal --retry-failed resume.
+
+### 2026-11-30, fix: E2 legacy build compiler
+kernels_legacy.sbatch loads gcc/12.2.0, because torch extensions need GCC 9 or newer and RHEL 8 ships 8. It sets CC and CXX, and passes -DMIRAGE_BACKEND_USE_CUDA through NVCC_APPEND_FLAGS, because 3b0132ds tests/runtime_python/setup.py does not define it. The module stays loaded while the check runs, so the extension loads GCC 12s libstdc++. The partial build directory in scratch was removed before rerunning.
