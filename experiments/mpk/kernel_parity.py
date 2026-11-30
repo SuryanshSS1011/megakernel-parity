@@ -15,7 +15,8 @@ Checks:
   lm_head      the vocab projection split into 64 tasks (A40 worker count) and
                96 tasks (A100 worker count) on the same GPU
   attention    paged_attention_layer causal prefill at n = 1, 2, 4, 8, 16 tokens;
-               row i of prefill(n) versus row i of prefill(16)
+               row i of prefill(n) versus row i of prefill(16), or of the
+               largest size that builds when 16 does not (Ampere at ed771bd)
 
 Not covered yet: single_batch_extend_attention, the spec-decode attention
 path. It reads a non-paged [batch, seq, kv_heads, head_dim] cache and takes its
@@ -48,6 +49,9 @@ def make_pk(tokens, requests, **extra):
     workers, scheds = mirage.get_configurations_from_gpu(0)
     params = PersistentKernel.get_default_init_parameters()
     meta = extra.pop("meta_tensors", None)
+    # MPK sizes its KV page pool even when a check never touches the cache, and
+    # it rejects a pool smaller than one page per request.
+    extra.setdefault("max_num_pages", requests)
     params.update(test_mode=True, num_workers=workers, num_local_schedulers=scheds, mpi_rank=0,
                   world_size=1, max_num_batched_tokens=tokens, max_num_batched_requests=requests, **extra)
     if meta is not None:
@@ -144,28 +148,40 @@ def check_lm_head(g):
 def check_attention(g):
     n_max, page, max_seq = 16, 64, 256
     qkv = torch.randn(n_max, (QH + 2 * KVH) * HD, dtype=DT, device="cuda", generator=g)
-    outs = {}
+    outs, report = {}, {}
     for n in (n_max, 1, 2, 4, 8):
-        pk = make_pk(n, 1, max_seq_length=max_seq, max_num_pages=4, page_size=page,
-                     meta_tensors={"prompt_lengths": torch.tensor([n], dtype=torch.int32, device="cuda")})
-        cos = torch.ones(max_seq, HD, dtype=DT, device="cuda")
-        sin = torch.zeros(max_seq, HD, dtype=DT, device="cuda")
-        norm = torch.ones(HD, dtype=DT, device="cuda")
-        kc = torch.zeros(4, page, KVH, HD, dtype=DT, device="cuda")
-        out = torch.zeros(n, QH * HD, dtype=DT, device="cuda")
-        nd = pk.attach_input(norm, name="norm")
-        pk.paged_attention_layer(
-            input=pk.attach_input(qkv[:n].clone(), name="qkv"),
-            k_cache=pk.attach_input(kc, name="k_cache"),
-            v_cache=pk.attach_input(torch.zeros_like(kc), name="v_cache"),
-            q_norm=nd, k_norm=nd,
-            cos_pos_embed=pk.attach_input(cos, name="cos"), sin_pos_embed=pk.attach_input(sin, name="sin"),
-            output=pk.attach_input(out, name="out"),
-            grid_dim=(1, KVH, 1), block_dim=block_dim(pk), enable_qk_norm=False)
-        run_pk(pk)
-        outs[n] = out.clone()
-    ref = outs[n_max]
-    return {f"prefill_{n}_vs_{n_max}": row_report(ref, outs[n], n) for n in (1, 2, 4, 8)}
+        try:
+            outs[n] = prefill(qkv, n, page, max_seq)
+        except Exception as e:  # e.g. a token count whose attention variant does not fit this GPU
+            report[f"prefill_{n}_error"] = f"{type(e).__name__}: {e}"[:500]
+    if not outs:
+        raise RuntimeError(f"no prefill size built: {report}")
+    # Compare against prefill(n_max) when it builds, else against the largest size that did.
+    ref_n = max(outs)
+    report.update({f"prefill_{n}_vs_{ref_n}": row_report(outs[ref_n], outs[n], n)
+                   for n in sorted(outs) if n < ref_n})
+    return report
+
+
+def prefill(qkv, n, page, max_seq):
+    pk = make_pk(n, 1, max_seq_length=max_seq, max_num_pages=4, page_size=page,
+                 meta_tensors={"prompt_lengths": torch.tensor([n], dtype=torch.int32, device="cuda")})
+    cos = torch.ones(max_seq, HD, dtype=DT, device="cuda")
+    sin = torch.zeros(max_seq, HD, dtype=DT, device="cuda")
+    norm = torch.ones(HD, dtype=DT, device="cuda")
+    kc = torch.zeros(4, page, KVH, HD, dtype=DT, device="cuda")
+    out = torch.zeros(n, QH * HD, dtype=DT, device="cuda")
+    nd = pk.attach_input(norm, name="norm")
+    pk.paged_attention_layer(
+        input=pk.attach_input(qkv[:n].clone(), name="qkv"),
+        k_cache=pk.attach_input(kc, name="k_cache"),
+        v_cache=pk.attach_input(torch.zeros_like(kc), name="v_cache"),
+        q_norm=nd, k_norm=nd,
+        cos_pos_embed=pk.attach_input(cos, name="cos"), sin_pos_embed=pk.attach_input(sin, name="sin"),
+        output=pk.attach_input(out, name="out"),
+        grid_dim=(1, KVH, 1), block_dim=block_dim(pk), enable_qk_norm=False)
+    run_pk(pk)
+    return out.clone()
 
 
 CHECKS = {"linear": check_linear, "lm_head": check_lm_head, "attention": check_attention}
