@@ -1,0 +1,296 @@
+=== 2026-11-29T20:27:20-05:00 host=p-ic-4011 job=57833893 gpu=A40
+repo=/storage/work/sss6371/megakernel-parity commit=8f181fc
+python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
+HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
+HF_TOKEN is set
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpofqzv2fz/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpofqzv2fz/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=8', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=8', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=1']
+Saved compiled kernel to: /tmp/tmpvebs4voo/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+linear {"error": "RuntimeError: CUDA error: an illegal memory access was encountered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+wrote /tmp/tmpko8v5nyr/check.json
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(330): warning #177-D: variable "step_advance" was declared but never referenced
+        int step_advance = num_tokens;
+            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+[MPK INIT] Total tasks: 258, Total events: 3
+linear {"error": "RuntimeError: CUDA error: an illegal memory access was encountered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpjdazocd7/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpjdazocd7/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=8', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=8', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=1']
+Saved compiled kernel to: /tmp/tmpvo41eqru/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+lm_head {"error": "RuntimeError: CUDA error: an illegal memory access was encountered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+wrote /tmp/tmpjb7wvfuq/check.json
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(330): warning #177-D: variable "step_advance" was declared but never referenced
+        int step_advance = num_tokens;
+            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+[MPK INIT] Total tasks: 162, Total events: 3
+lm_head {"error": "RuntimeError: CUDA error: an illegal memory access was encountered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpbshyv9f3/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpbshyv9f3/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=16', '-DMPK_MAX_TOKENS_PER_REQUEST=16', '-DMPK_MAX_NUM_PAGES=4', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=256']
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp66_6754e/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmp66_6754e/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=1', '-DMPK_MAX_TOKENS_PER_REQUEST=1', '-DMPK_MAX_NUM_PAGES=4', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=256']
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpom5sobzc/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpom5sobzc/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=2', '-DMPK_MAX_TOKENS_PER_REQUEST=2', '-DMPK_MAX_NUM_PAGES=4', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=256']
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp9tb2_8ce/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmp9tb2_8ce/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=4', '-DMPK_MAX_TOKENS_PER_REQUEST=4', '-DMPK_MAX_NUM_PAGES=4', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=256']
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpn7fmf1nd/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpn7fmf1nd/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=4', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=256']
+attention {"error": "RuntimeError: no prefill size built: {'prefill_16_error': \"CalledProcessError: Command '['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpbshyv9f3/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mira
+wrote /tmp/tmpq9l8zp3u/check.json
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(330): warning #177-D: variable "step_advance" was declared but never referenced
+        int step_advance = num_tokens;
+            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(224): warning #177-D: variable "s_m_buffer" was declared but never referenced
+    float *s_m_buffer = reinterpret_cast<float *>(smem + S_M_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpbshyv9f3/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(225): warning #177-D: variable "s_d_buffer" was declared but never referenced
+    float *s_d_buffer = reinterpret_cast<float *>(smem + S_D_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpbshyv9f3/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(226): warning #177-D: variable "s_o_buffer" was declared but never referenced
+    float *s_o_buffer = reinterpret_cast<float *>(smem + S_O_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpbshyv9f3/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(208): error: static assertion failed
+    static_assert(S_TOTAL_OFFSET <=
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpbshyv9f3/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(263): error: static assertion failed
+    static_assert(PAGE_SIZE % KV_TILE_SIZE == 0);
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpbshyv9f3/test.cu
+
+2 errors detected in the compilation of "/tmp/tmpbshyv9f3/test.cu".
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(330): warning #177-D: variable "step_advance" was declared but never referenced
+        int step_advance = num_tokens;
+            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(224): warning #177-D: variable "s_m_buffer" was declared but never referenced
+    float *s_m_buffer = reinterpret_cast<float *>(smem + S_M_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp66_6754e/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(225): warning #177-D: variable "s_d_buffer" was declared but never referenced
+    float *s_d_buffer = reinterpret_cast<float *>(smem + S_D_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp66_6754e/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(226): warning #177-D: variable "s_o_buffer" was declared but never referenced
+    float *s_o_buffer = reinterpret_cast<float *>(smem + S_O_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp66_6754e/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(208): error: static assertion failed
+    static_assert(S_TOTAL_OFFSET <=
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp66_6754e/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(263): error: static assertion failed
+    static_assert(PAGE_SIZE % KV_TILE_SIZE == 0);
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp66_6754e/test.cu
+
+2 errors detected in the compilation of "/tmp/tmp66_6754e/test.cu".
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(330): warning #177-D: variable "step_advance" was declared but never referenced
+        int step_advance = num_tokens;
+            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(224): warning #177-D: variable "s_m_buffer" was declared but never referenced
+    float *s_m_buffer = reinterpret_cast<float *>(smem + S_M_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpom5sobzc/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(225): warning #177-D: variable "s_d_buffer" was declared but never referenced
+    float *s_d_buffer = reinterpret_cast<float *>(smem + S_D_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpom5sobzc/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(226): warning #177-D: variable "s_o_buffer" was declared but never referenced
+    float *s_o_buffer = reinterpret_cast<float *>(smem + S_O_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpom5sobzc/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(208): error: static assertion failed
+    static_assert(S_TOTAL_OFFSET <=
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpom5sobzc/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(263): error: static assertion failed
+    static_assert(PAGE_SIZE % KV_TILE_SIZE == 0);
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpom5sobzc/test.cu
+
+2 errors detected in the compilation of "/tmp/tmpom5sobzc/test.cu".
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(330): warning #177-D: variable "step_advance" was declared but never referenced
+        int step_advance = num_tokens;
+            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(224): warning #177-D: variable "s_m_buffer" was declared but never referenced
+    float *s_m_buffer = reinterpret_cast<float *>(smem + S_M_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp9tb2_8ce/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(225): warning #177-D: variable "s_d_buffer" was declared but never referenced
+    float *s_d_buffer = reinterpret_cast<float *>(smem + S_D_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp9tb2_8ce/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(226): warning #177-D: variable "s_o_buffer" was declared but never referenced
+    float *s_o_buffer = reinterpret_cast<float *>(smem + S_O_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp9tb2_8ce/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(208): error: static assertion failed
+    static_assert(S_TOTAL_OFFSET <=
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp9tb2_8ce/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(263): error: static assertion failed
+    static_assert(PAGE_SIZE % KV_TILE_SIZE == 0);
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmp9tb2_8ce/test.cu
+
+2 errors detected in the compilation of "/tmp/tmp9tb2_8ce/test.cu".
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(330): warning #177-D: variable "step_advance" was declared but never referenced
+        int step_advance = num_tokens;
+            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(224): warning #177-D: variable "s_m_buffer" was declared but never referenced
+    float *s_m_buffer = reinterpret_cast<float *>(smem + S_M_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpn7fmf1nd/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(225): warning #177-D: variable "s_d_buffer" was declared but never referenced
+    float *s_d_buffer = reinterpret_cast<float *>(smem + S_D_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpn7fmf1nd/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(226): warning #177-D: variable "s_o_buffer" was declared but never referenced
+    float *s_o_buffer = reinterpret_cast<float *>(smem + S_O_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpn7fmf1nd/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(208): error: static assertion failed
+    static_assert(S_TOTAL_OFFSET <=
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpn7fmf1nd/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(263): error: static assertion failed
+    static_assert(PAGE_SIZE % KV_TILE_SIZE == 0);
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=2, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=4096, O_STRIDE=2048, HEAD_DIM=128, MAX_SEQ_LEN=256, PAGE_SIZE=64, MAX_TOKENS=16, PAGE_STRIDE_ROWS=8]" at line 149 of /tmp/tmpn7fmf1nd/test.cu
+
+2 errors detected in the compilation of "/tmp/tmpn7fmf1nd/test.cu".
+attention {"error": "RuntimeError: no prefill size built: {'prefill_16_error': \"CalledProcessError: Command '['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpbshyv9f3/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mira
+wrote results/mpk_kernels/A40-r3.json

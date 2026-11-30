@@ -100,3 +100,13 @@ Jobs: 57833857. GPU: A40, node p-ic-4011. Wall time: 0:00 (29 s), started 20:22.
 With the page pool fixed, linear reached MPK and failed with "CUDA error: an illegal memory access was encountered". This is the same error class as ns_B4 in T4. Both run more than one request (linear starts at M = 8 rows with 8 requests). A CUDA fault poisons the process's CUDA context, so the next check died at torch.Generator(device="cuda") before any result was saved, and lm_head and attention never ran. The fault itself is recorded as a finding and not debugged further.
 Fix: when kernel_parity.py runs more than one check, it now runs each check in its own Python process and merges the reports. A crashed check is recorded as "check process exited <rc>: <last line>". Checks, shapes and seeds are unchanged. tests/test_kernel_parity.py adds two tests for this, failing before the fix and passing after it. CPU suite: 58 passed.
 Next: a third T5 run to results/mpk_kernels/A40-r3.json.
+
+### 2026-11-29, T5 kernels, third run (stopped)
+Jobs: 57833893. GPU: A40, node p-ic-4011. Wall time: 0:01 (1 min 14 s), started 20:27. Slurm state COMPLETED, exit 0.
+Acceptance: results/mpk_kernels/A40-r3.json exists: pass, but every check errored again, so it holds no parity numbers. With the per-check processes, all three checks ran and the report was written.
+Numbers: none. linear and lm_head: "CUDA error: an illegal memory access was encountered", as in the second run. attention: all five prefill sizes (1, 2, 4, 8 and 16) failed to compile with the same two static asserts in tasks/ampere/multitoken_paged_attention_32_64.cuh as the first run.
+Stopped under CLAUDE.md stop condition 3: the job failed twice in a row for the same reason (linear in runs 2 and 3, attention in runs 1 and 3).
+Unconfirmed leads, both pointing at how the harness sets up test mode rather than at MPK:
+1. The linear and lm_head builds compile with MPK_MAX_SEQ_LENGTH=1 and 8 requests, because neither check sets max_seq_length. The illegal access may come from that default and not from the multi-request path, so it is not yet the same finding as ns_B4.
+2. Even at 1 token, attention selects the 32_64 variant. With MAX_TOKENS = 1 that needs MAX_TOKENS times NUM_QO_HEADS above 16, so the harness passes more query heads per task than the demo does. In the demo, 8 tokens times 2 query heads per KV group selects 4_16. The check therefore never exercises the variant that plain decode uses on the A40.
+Next: waiting on the user. T4 retry 57833856 is still running.
