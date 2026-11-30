@@ -12,3 +12,199 @@ Numbers: <exact-match rates with 95% intervals, failures, compile times>.
 Fixes: <commit and reason, or none>.
 Next: <task>.
 ```
+
+### 2026-11-27, T1 probe
+Jobs: 57733341. GPU: A40, node p-ic-4005. Wall time: 0:00 (17 s), after about 1.5 days in the queue.
+Acceptance: HF_TOKEN set in .env: pass. ROAR_ACCOUNT=szs339_cr_default and ROAR_PARTITION=standard, chosen by the user from `open` and `szs339_cr_default`: pass. Probe exit 0: pass.
+Numbers: driver 580.178.04, CUDA 13.0, A40 46068 MiB, compute capability 8.6. CUDA modules 11.5.0, 12.6.0, 12.6.2, 12.6.3, 12.9.1 and 13.0.0. Python modules 3.6.8, 3.11.2 and 3.12.12. Compute nodes reach PyPI (200) and Hugging Face (200). Partition `standard` has a 14-day limit, so T7 needs no --time override. Chose MKP_CUDA_MODULE=cuda/12.9.1, the newest 12.x not above CUDA 13.0, which setup pairs with torch 2.7.1 cu128, and MKP_PYTHON_MODULE=python/3.11.2.
+Storage: quota_check on 2026-11-29 shows home at 16.2 GB (101%), work at 92.2 GB (72%) and scratch at 252.7 GB. On the user's instruction nothing uses home. .env redirects XDG_CACHE_HOME, Triton, torch extensions, inductor, CUDA_CACHE_PATH and matplotlib to /scratch/sss6371/cache, and XDG config, XDG data and PYTHONUSERBASE to /storage/work/sss6371.
+Fixes: none to code.
+Next: T2 setup on the login node.
+
+### 2026-11-29, fix: CUDA module selection
+ROAR loads cuda/12.6.2 by default, and slurm/common.sh loaded MKP_CUDA_MODULE only when no nvcc was on PATH, so the cuda/12.9.1 chosen in T1 was ignored. The first T2 attempt on submit04 started installing torch 2.7.1 cu126 and was stopped during that install. Its partial venv at /storage/work/sss6371/envs/mkparity was deleted before rerunning. common.sh now loads MKP_CUDA_MODULE whenever it is set, and Lmod swaps it in for the default. With the fix, nvcc reports release 12.9 and CUDA_HOME is /storage/icds/RISE/sw8/cuda/cuda-12.9.1. The setup log from the stopped attempt is kept as slurm/logs/setup-login-attempt1.out.
+
+### 2026-11-29, T2 setup
+Jobs: none, login node submit04. GPU: none. Wall time: 0:20 for the second attempt, from 15:59 to 16:19.
+Acceptance: data/prompts/eval64.jsonl has 64 lines: pass. Model step prints ok for Qwen/Qwen3-1.7B, Qwen/Qwen3-0.6B and meta-llama/Llama-3.2-1B-Instruct, so the token has gated-repo read access: pass.
+Numbers: torch 2.7.1+cu128 built against cuda/12.9.1 and python/3.11.2. CPU pytest suite: 53 passed. Storage after setup: work 100.4 GB (78%) and home unchanged at 16.2 GB, so nothing was written to home.
+Fixes: 2627ba4 makes MKP_CUDA_MODULE load even when the site's default cuda/12.6.2 is already loaded. See the fix entry above.
+Next: T3 build, with T4 smoke queued behind it and T6 HF baselines submitted alongside, since T6 only needs T2.
+
+### 2026-11-29, fix: env_report JSON
+mirage's get_configurations_from_gpu prints `sm_cnt:  N` to stdout, and build.sbatch redirects env_report's stdout into results/env/<gpu>.json, so the first line of results/env/A40.json is that print and the file is not valid JSON. Nothing in the repository reads these files. env_report now sends stdout to stderr around the mirage call, and tests/test_env_report.py checks it, failing before the fix and passing after it. The existing results/env/A40.json is kept unchanged, because results are never overwritten. A JSON reader would need to skip its first line.
+
+### 2026-11-29, T3 build
+Jobs: 57827100. GPU: A40, node p-ic-4012. Wall time: 0:04 (4 min 29 s), started 16:32 after about 10 minutes in the queue.
+Acceptance: log ends with `build ok`: pass. Worker and scheduler counts printed: pass. results/env/A40.json exists: pass, though its first line is a stray mirage print (see the fix entry above).
+Numbers: sm_cnt 84, num_workers 64, num_schedulers 80. mirage ed771bd, torch 2.7.1+cu128, nvcc 12.9, driver 580.178.04.
+Fixes: env_report stdout fix, committed separately. It does not affect the build.
+Next: T4 smoke (job 57827101, running on p-ic-4012). T6 HF baselines (job 57827102) is running on p-ic-4011.
+
+### 2026-11-29, T6 hf_baselines
+Jobs: 57827102. GPU: A40, node p-ic-4011. Wall time: 0:09 (9 min 23 s), started 16:32.
+Acceptance: all six results/hf_parity/A40/*.jsonl exist with 128 lines each: pass. Log ends without a traceback: pass.
+Numbers: verify(k+1) against decode(1) on stock Hugging Face kernels, 128 windows and 576 rows per setting, with 95% Wilson intervals.
+
+| Model | Setting | Bitwise rows | Argmax flips |
+|---|---|---|---|
+| Llama-3.2-1B-Instruct | bf16 SDPA | 0/576 [0, 0.66%] | 4/576 = 0.69% [0.27, 1.77] |
+| Llama-3.2-1B-Instruct | bf16 eager | 0/576 [0, 0.66%] | 6/576 = 1.04% [0.48, 2.25] |
+| Llama-3.2-1B-Instruct | fp32 SDPA | 0/576 [0, 0.66%] | 0/576 [0, 0.66%] |
+| Qwen3-1.7B | bf16 SDPA | 0/576 [0, 0.66%] | 8/576 = 1.39% [0.71, 2.72] |
+| Qwen3-1.7B | bf16 eager | 0/576 [0, 0.66%] | 6/576 = 1.04% [0.48, 2.25] |
+| Qwen3-1.7B | fp32 SDPA | 0/576 [0, 0.66%] | 0/576 [0, 0.66%] |
+
+No verify row was bit-identical to its decode row in any setting, fp32 included, so stock HF verify is not bitwise-faithful on the A40. In fp32 the differences never flipped the argmax, while bf16 flipped 0.7% to 1.4% of rows.
+Fixes: none.
+Next: T4 smoke is still running.
+
+### 2026-11-29, T4 smoke
+Jobs: 57827101. GPU: A40, node p-ic-4012. Wall time: 0:11 (11 min 25 s), started 16:37. Slurm state FAILED, exit 1.
+Acceptance: all 14 launches return 0: fail, 6 of 14 pass. results/summary_smoke_A40.md lists every arm: pass, with the four broken arms under "Failed launches". Go/no-go gate (every MPK arm fails): not triggered, because ns and ns_nocache run on sm_86.
+
+| Arm | Qwen3-1.7B | Qwen3-0.6B | Failure |
+|---|---|---|---|
+| ns | rc 0, 106 s | rc 0, 75 s | |
+| ns_nocache | rc 0, 81 s | rc 0, 73 s | |
+| torch | rc 0, 31 s | rc 0, 19 s | |
+| spec_k3 | rc 1, 27 s | rc 1, 20 s | nvcc: namespace "kernel" has no member find_ngram_partial_kernel, find_ngram_global_kernel, target_verify_greedy_kernel, single_batch_extend_kernel |
+| ns_T16 | rc 1, 38 s | rc 1, 32 s | nvcc: static_assert(S_TOTAL_OFFSET <= MAX_DYNAMIC_SHARED_MEMORY_SIZE) in tasks/ampere/multitoken_paged_attention_32_64.cuh:208 |
+| ns_splitkv | rc 1, 21 s | rc 1, 11 s | paged_attention_split_kv_layer raises ValueError: Unsupported target CC: 86 |
+| ns_B4 | rc 1, 67 s | rc 1, 64 s | runtime: CUDA error, illegal memory access |
+
+Numbers: ns_nocache matches ns exactly on both models, 1/1 (95% CI 21 to 100%), so kernel reuse does not change the output. The torch arm diverges from MPK ns at token 14 on Qwen3-1.7B and token 16 on Qwen3-0.6B. Every failure is identical on both models, so none is flaky.
+Finding on spec_k3: at mirage ed771bd the prompt-lookup kernels exist in tasks/speculative_decoding/prompt_lookup.cuh and target_verify.cuh, and single_batch_extend.cuh exists in tasks/ampere, but tasks/ampere/task_header.cuh includes none of them, and neither does tasks/hopper/task_header.cuh. Only tasks/blackwell/task_header.cuh includes spec-decode headers, and those are the EAGLE-3 and MTP ones. MPK spec decode therefore cannot be built for sm_86 as pinned, which blocks E1 (verify vs decode) on the A40 and A100.
+Estimates: kernel compile plus a 64-token launch takes 73 to 106 s per arm for ns. The smoke run has no cached-kernel launch, so the per-launch time at 512 tokens for T7 and T8 cannot be revised yet. With 4 of the 9 full-sweep arms failing at build time, T7 would fail about 44% of launches, far above its 2% acceptance limit.
+Fixes: none. Making spec_k3 build needs a patch to mirage's headers, and dropping arms changes the experiment definition. Both are outside the RUNBOOK, so T5, T7 and T8 are not submitted until the user decides (CLAUDE.md stop condition 6).
+Next: waiting on the user.
+
+### 2026-11-29, patch: Ampere spec-decode includes
+The user approved patching mirage so spec_k3 can build on Ampere, and approved running T5 meanwhile. experiments/mpk/patches/ampere_spec_decode.patch adds three includes to tasks/ampere/task_header.cuh at ed771bd: single_batch_extend.cuh, speculative_decoding/prompt_lookup.cuh and speculative_decoding/target_verify.cuh. All three are plain CUDA or sm80 code with `#pragma once`, and no other header includes them. The patch adds no arithmetic and changes no other kernel. Headers are only instantiated when a task uses them, so ns, ns_nocache and torch compile to the same code as before. slurm/setup.sh (mirage step) now applies every experiments/mpk/patches/*.patch after checkout and skips any already applied. It was applied on submit04, and the log is slurm/logs/setup-mirage-patch.out. The mirage commit stays ed771bd, with task_header.cuh modified. ns_T16, ns_splitkv and ns_B4 are not patched. Their failures are recorded as Ampere limits.
+
+### 2026-11-29, T5 kernels, first run
+Jobs: 57827973. GPU: A40, node p-ic-4006. Wall time: 0:00 (32 s), from 17:09:36 to 17:10:08. It finished before the mirage patch first touched a header at 17:10:37, so it compiled against unmodified ed771bd.
+Acceptance: results/mpk_kernels/A40.json exists: pass, but every check errored.
+Numbers: none. linear and lm_head failed in the harness with "KV page pool too small: 8 request(s) need 8 pages at once but max_num_pages is 1". attention failed to compile at 16 tokens, with static_assert(S_TOTAL_OFFSET <= MAX_DYNAMIC_SHARED_MEMORY_SIZE) and static_assert(PAGE_SIZE % KV_TILE_SIZE == 0) in tasks/ampere/multitoken_paged_attention_32_64.cuh.
+Finding: Ampere picks the attention variant from MAX_TOKENS times query heads per KV group, which is 2 for Qwen3. 8 tokens gives 16 and the 4_16 variant (64-token KV tiles), which builds. 16 tokens gives 32 and the 32_64 variant (128-token KV tiles), which needs more than the roughly 99 KB of dynamic shared memory MPK allows on sm_86 and does not divide 64-token pages. This is also why ns_T16 fails in T4. sm_80 allows 160 KB, so the A100 may get past the first assert but not the page-size one.
+Next: harness fix, then a rerun to results/mpk_kernels/A40-r2.json, so this file is kept as it is.
+
+### 2026-11-29, fix: kernel_parity harness
+make_pk now sets max_num_pages to at least the request count, because MPK rejects a smaller pool even for checks that never touch the KV cache. check_attention now builds each prefill size separately and records a size that fails to build as prefill_<n>_error. It compares rows against prefill(16) when that builds, and otherwise against the largest size that did, with keys named prefill_<n>_vs_<ref>. The token counts and shapes are unchanged. tests/test_kernel_parity.py covers both changes, failing before the fix and passing after it. CPU suite: 56 passed.
+
+### 2026-11-29, patch: Ampere spec-decode includes, second version
+The first smoke retry (job 57828074, node p-ic-4006, 2 min 52 s) got spec_k3 past the missing kernels but stopped at "single_batch_extend.cuh: fatal error: common.h: No such file or directory". single_batch_extend.cuh, prompt_lookup.cuh and target_verify.cuh still use the include names from before mirage's tasks/common/ refactor (#523, 2025-10-12), which renamed tasks/common.h to tasks/common/worker_config.h. That version of the patch would also have broken every arm, because it puts the include in the shared Ampere task header. The patch now also points those three files at tasks/common/common_header.cuh and tasks/common/worker_config.h. A header compile on the login node (nvcc 12.9, sm_86, the runner's defines, -rdc=true) exits 0 both with and without the patch. Setup log: slurm/logs/setup-mirage-patch2.out. The same retry gave unchanged failures for ns_T16, ns_splitkv and ns_B4 (illegal memory access).
+
+### 2026-11-29, T5 kernels, second run, and fix: one process per check
+Jobs: 57833857. GPU: A40, node p-ic-4011. Wall time: 0:00 (29 s), started 20:22. Slurm state FAILED, exit 1. No results file was written, so results/mpk_kernels/A40-r2.json does not exist.
+With the page pool fixed, linear reached MPK and failed with "CUDA error: an illegal memory access was encountered". This is the same error class as ns_B4 in T4. Both run more than one request (linear starts at M = 8 rows with 8 requests). A CUDA fault poisons the process's CUDA context, so the next check died at torch.Generator(device="cuda") before any result was saved, and lm_head and attention never ran. The fault itself is recorded as a finding and not debugged further.
+Fix: when kernel_parity.py runs more than one check, it now runs each check in its own Python process and merges the reports. A crashed check is recorded as "check process exited <rc>: <last line>". Checks, shapes and seeds are unchanged. tests/test_kernel_parity.py adds two tests for this, failing before the fix and passing after it. CPU suite: 58 passed.
+Next: a third T5 run to results/mpk_kernels/A40-r3.json.
+
+### 2026-11-29, T5 kernels, third run (stopped)
+Jobs: 57833893. GPU: A40, node p-ic-4011. Wall time: 0:01 (1 min 14 s), started 20:27. Slurm state COMPLETED, exit 0.
+Acceptance: results/mpk_kernels/A40-r3.json exists: pass, but every check errored again, so it holds no parity numbers. With the per-check processes, all three checks ran and the report was written.
+Numbers: none. linear and lm_head: "CUDA error: an illegal memory access was encountered", as in the second run. attention: all five prefill sizes (1, 2, 4, 8 and 16) failed to compile with the same two static asserts in tasks/ampere/multitoken_paged_attention_32_64.cuh as the first run.
+Stopped under CLAUDE.md stop condition 3: the job failed twice in a row for the same reason (linear in runs 2 and 3, attention in runs 1 and 3).
+Unconfirmed leads, both pointing at how the harness sets up test mode rather than at MPK:
+1. The linear and lm_head builds compile with MPK_MAX_SEQ_LENGTH=1 and 8 requests, because neither check sets max_seq_length. The illegal access may come from that default and not from the multi-request path, so it is not yet the same finding as ns_B4.
+2. Even at 1 token, attention selects the 32_64 variant. With MAX_TOKENS = 1 that needs MAX_TOKENS times NUM_QO_HEADS above 16, so the harness passes more query heads per task than the demo does. In the demo, 8 tokens times 2 query heads per KV group selects 4_16. The check therefore never exercises the variant that plain decode uses on the A40.
+Next: waiting on the user. T4 retry 57833856 is still running.
+
+### 2026-11-29, T4 smoke, second retry (cancelled): spec_k3 hangs
+Jobs: 57833856. GPU: A40, node p-ic-4012. Wall time: 0:17, from 20:22:15 to the cancel at 20:39:21. Slurm state CANCELLED.
+With the second patch, spec_k3 on Qwen3-1.7B compiled and launched: "[MPK INIT] Total tasks: 8561, Total events: 1756", smem size 98304, "Finished Launching Persistent Kernel (Async)" at 20:24:06. It then printed nothing for 901 s with the GPU at 100% and 14383 MiB used. A full 64-token ns launch takes under 2 minutes, compile included. The job was cancelled with the user's approval, so the Qwen3-0.6B launches never ran. The cancelled launch wrote no result JSON, so results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/spec_k3/p00_mt_bench__r0.json still holds the first retry's compile error. Only the .log reflects this run.
+Root cause, from reading ed771bd: prompt-lookup spec decode is not connected to the MODE_OFFLINE runtime that demo.py uses. It is broken on every backend, not only Ampere.
+1. Multi-token decode in MODE_OFFLINE needs MPK_SPEC_DECODE (persistent_kernel.cuh, prepare_next_batch), but _spec_decode_enabled in python/mirage/mpk/persistent_kernel.py:243 sets it only for method "eagle3". Prompt lookup gets the 1-token-per-step runtime while its graph has spec_length + 1 rows.
+2. With MPK_SPEC_DECODE, the runtime feeds MPK_TOKEN_ROOM tokens per decode step and expects max_num_batched_tokens = K + 1, per its comment. The spec arms build with 8.
+3. In spec mode the embedding always reads spec_tokens, which is [tokens[step], drafts], so the graph has no prefill path. MODE_OFFLINE runs prefill through the same graph.
+4. find_ngram_global_kernel writes -1 for drafts it cannot find, and the embedding then indexes token -1.
+target_verify_greedy's codegen does write runtime_config.new_token_nums and tokens + step + 1, which matches the older MODE_ONLINE prepare_next_batch. The kernels look intact. What is missing is the connection to the current runtime.
+Decision (user, 2026-11-29): do not port prompt lookup into ed771bd, because E1 would then measure our own port. Instead (1) compare MPK's decode attention (paged_attention) with its verify attention (single_batch_extend) at kernel level on ed771bd, which is E2 in the plan, and (2) look for an older mirage commit where prompt lookup works on Ampere, then run E1 end to end on that separately pinned build if one exists. The include patch stays, because it is still needed to build single_batch_extend for the kernel-level comparison.
+
+### 2026-11-29, fix: kernel_parity test-mode setup, and the new verify_vs_decode check
+Cause of the T5 failures, from reading ed771bd:
+1. linear and lm_head: test mode builds one request's metadata, with a token buffer of [1, max_seq_length] and prompt_length = max_num_batched_tokens. The checks ran 8 rows as 8 requests with the default max_seq_length of 1, so the runtime's prefill bookkeeping wrote past a one-element token buffer. That is the illegal memory access. It is a harness bug and probably not the same fault as ns_B4.
+2. attention: in tasks/ampere/multitoken_paged_attention.cuh the first branch is `if constexpr` but the second is a plain `else if`, so the 32_64 template is instantiated in every build, and its static_assert(PAGE_SIZE % 128 == 0) must hold. The check used 64-token pages, which fail at every size. demo.py uses 4096. That also explains why ns_T16 in T4, with 4096-token pages, fails only the shared-memory assert.
+Fix: every check now uses one request with max_seq_length 512, page_size 4096 and 4 pages. Row counts, shapes and seeds are unchanged.
+New check verify_vs_decode, which is E2 for H2 and replaces end-to-end E1 on ed771bd as decided above. It feeds identical inputs to MPK's verify attention (single_batch_extend_attention, K + 1 rows at positions s .. s + K) and to its decode attention (paged_attention, one token per step at s, s + 1, ..., each step reading the K/V that the earlier steps wrote), then compares verify row i with decode step i bit for bit. It also compares the K/V cache rows each path wrote. It uses real Qwen3 RoPE (theta 1e6), QK-norm on, K = 1, 3, 5 and 7 (the evaluation's k values), history s = 37 and 300 (inside and across the 64-row KV chunks), and random bf16 history K/V shared by both paths. An fp32 PyTorch reference, with the QKV layout from shuffle_tensors(num_groups=kv_heads) and HF rotate_half RoPE, checks that both kernels compute the intended attention, so a setup error is not mistaken for a numerical difference. CPU suite: 60 passed, with two new tests for the reference.
+
+### 2026-11-29, T5 kernels, fourth run, and diagnostic job (T5 stopped)
+Jobs: 57834568 (kernels, p-ic-4012, 1 min 18 s, COMPLETED) and 57834820 (mpk_selftest, p-ic-4012, 25 min 26 s, COMPLETED).
+Fourth run, results/mpk_kernels/A40-r4.json: every check errored again. linear, lm_head and verify_vs_decode hit "CUDA error: an illegal memory access was encountered". attention no longer hits the page-size assert but still fails static_assert(S_TOTAL_OFFSET <= MAX_DYNAMIC_SHARED_MEMORY_SIZE) in multitoken_paged_attention_32_64.cuh:208, at every size from 1 to 16 tokens, even though the demo's 8-token ns build compiles that same template.
+Diagnostic (slurm/jobs/mpk_selftest.sbatch), running MPK's own test-mode tests on the A40:
+1. test_rmsnorm_testmode.py: passed.
+2. test_grid_dim_sweep_testmode.py, upstream's linear test: all four configs fail in Python with "KV page pool too small: N request(s) need N pages at once but max_num_pages is 1". That is the same assertion the first T5 run hit, before any GPU work.
+3. test_qwen3_mlp_testmode.py: the same assertion.
+4. test_windowed_attention_testmode.py: "a layer with window_size 4 reads KV group 0, which declares 0".
+These fail in Python before any kernel runs, so they are not specific to Ampere. At ed771bd, mirage's own test-mode tests were not updated after the unified KV cache pool change (#747), and test mode is not a reliable base for kernel checks on this commit. The earlier harness setup matched upstream's tests, so the T5 failures are this upstream regression plus whatever Ampere-specific faults lie beneath it. They are not separable with the tools available.
+compute-sanitizer memcheck on the harness's linear check compiled and launched the kernel ("Total tasks: 258, Total events: 3"), then made no progress until the 25-minute timeout. Persistent kernels that spin-wait do not finish under memcheck, so the illegal access remains unlocated.
+Decision: T5 on ed771bd stops here (stop condition 3; the linear fault repeated in runs 2, 3 and 4). The kernel-level verify-vs-decode comparison moves to the 3b0132d build, whose tests/runtime_python/runtime_kernel_wrapper.cu still binds single_batch_decoding, single_batch_extend, paged_attention, prompt_lookup and verify as standalone kernels, outside test mode. That keeps E2 on the same build as E1.
+
+### 2026-11-29, E1 build at mirage 3b0132d: setup
+mirage 3b0132d (2025-09-23, "Set rdc flag to false (#491)") is the last commit before #430 introduced MODE_OFFLINE. At that commit prompt lookup runs on the runtime it was written for: prepare_next_batch does step += new_token_nums[0], which target_verify_greedy writes. Torch runs the prefill, then step is set to prompt_len and a single mpk() call decodes. Non-Hopper GPUs build with -arch=native. Tasks live in one generic tasks/ directory built on the sm80 primitives.
+Added:
+1. slurm/setup.sh legacy: a git worktree at /storage/work/sss6371/mirage-3b0132d with its submodules (cutlass, z3, json), and its own environment at /storage/work/sss6371/envs/mkparity-3b0132d (torch 2.7.1 cu128, and the commit's requirements, which pin transformers 4.53.0 and z3-solver 4.15), plus the Rust crates. It ran on submit03 and finished; the log is slurm/logs/setup-legacy.out. The ampere_spec_decode patch is not applied to this checkout.
+2. slurm/common.sh: MIRAGE_LEGACY_COMMIT, MIRAGE_LEGACY_ROOT and MKP_LEGACY_ENV.
+3. slurm/jobs/build.sbatch: writes results/env/<gpu>-<MKP_BUILD_TAG>.json when MKP_BUILD_TAG is set, so the legacy build does not overwrite results/env/A40.json.
+4. experiments/mpk/patch_demo.py: a second edit set, LEGACY_EDITS, chosen when the demo still passes meta tensors as a list. It adds the runner's flags (--prompt, --save-tokens, --max-new-tokens, --ignore-eos, and --max-num-batched-tokens and --max-num-batched-requests, which are accepted and ignored, with requests asserted to be 1). It passes eos_token_id = -1 under --ignore-eos. It keeps max_seq_length at the runner's fixed 2048, so every prompt runs the same compiled kernel, and saves the first max_new_tokens generated tokens. Both arms share the torch prefill and the first token, as upstream does, so arms differ only in MPK's decode or verify step. Checked against the real 3b0132d and ed771bd demos. tests/test_patch_demo_legacy.py adds two tests.
+5. slurm/jobs/e1_legacy.sbatch: runs run_mpk.py on the legacy checkout and environment, with output to results/mpk_3b0132d and a per-launch timeout of 900 s, so a hang costs minutes rather than an hour.
+CPU suite: 63 passed.
+
+### 2026-11-29, E1 legacy build and first smoke
+Build: job 57835705, A40 on p-ic-4012, 3 min 29 s, COMPLETED. The log ends with `build ok`. mirage imports from /storage/work/sss6371/mirage-3b0132d, with 84 SMs, 64 workers and 80 schedulers. results/env/A40-3b0132d.json records mirage 3b0132d and torch 2.7.1+cu128, and results/env/A40.json is unchanged.
+Smoke: job 57835706, p-ic-4012, 1 min 10 s, FAILED. ns failed on both models with 61 nvcc errors (MPK_MAX_NUM_BATCHED_TOKENS undefined, RuntimeConfig has no prompt_length, ...), and the runner did not reach the spec arms. The legacy demo compiled against /storage/work/sss6371/mirage/include, the ed771bd headers. mirage 3b0132d takes its include root from the MIRAGE_ROOT environment variable (python/mirage/kernel.py, get_key_paths), and common.sh exports MIRAGE_ROOT as the ed771bd checkout. e1_legacy.sbatch set only MIRAGE_HOME.
+Fix: e1_legacy.sbatch now exports both MIRAGE_ROOT and MIRAGE_HOME as the legacy checkout. That is a job configuration error, not a failure of the build.
+
+### 2026-11-29, E1 legacy smoke retry, and patch: -lstdc++fs for 3b0132d
+Smoke retry: job 57835789, A40, FAILED in about 1 minute. With MIRAGE_ROOT fixed, the demo now compiles against /storage/work/sss6371/mirage-3b0132d/include and gets past nvcc. Loading the compiled kernel then failed with "ImportError: test.cpython-38-x86_64-linux-gnu.so: undefined symbol: _ZNKSt10filesystem7__cxx114path11parent_pathEv". RHEL 8's system GCC is 8.x, which keeps std::filesystem in libstdc++fs. mirage added -lstdc++fs to the MPK compile flags in #637 (2026-03-09), after 3b0132d, and ed771bd passes it.
+Patch: experiments/mpk/patches-3b0132d/link_stdcxxfs.patch adds only that flag to get_compile_command in python/mirage/persistent_kernel.py. It is a link fix and changes no generated code. slurm/setup.sh legacy now applies experiments/mpk/patches-3b0132d/*.patch to the legacy checkout and skips any already applied; it was applied on submit03 (slurm/logs/setup-legacy-linkfix.out). The legacy checkout is otherwise unmodified 3b0132d.
+
+### 2026-11-29, E1 legacy smoke, second retry
+Job 57835822, A40, FAILED. With the link fix, legacy plain decode compiled, launched and decoded on both models: "Finished Launch Persistent Kernel", then coherent Qwen3 output for the smoke prompt. Qwen3-1.7B reported "Prompt length 101, generate length 1946, per-token latency 7.6875 ms", running to the fixed max_seq_length of 2048 as designed. Both launches then failed while saving tokens, with FileNotFoundError on results/mpk_3b0132d/.../p00_mt_bench__r0.demo.json. e1_legacy.sbatch passed --out as a relative path, and run_mpk.py starts the demo with cwd set to the output folder. The ed771bd runs use the absolute default.
+Fix: e1_legacy.sbatch passes "$MKP_REPO/results/mpk_3b0132d" to run_mpk.py and to analyze.py.
+
+### 2026-11-29, E1 legacy smoke, third retry: legacy plain decode passes
+Job 57835832, A40, COMPLETED. ns returned 0 on both models: Qwen3-1.7B in 44 s and Qwen3-0.6B in 36 s, kernel compile included. spec_k3 and spec_k5 did not run. submit.sh passes --env values through sbatch --export=ALL,KEY=VALUE, which splits on commas, so MKP_E1_ARMS=ns,spec_k3,spec_k5 reached the job as MKP_E1_ARMS=ns.
+Fixes: e1_legacy.sbatch takes MKP_E1_ARMS space-separated and joins it with commas for run_mpk.py, and submit.sh now rejects any --env value containing a comma, so the split cannot pass silently again. tests/test_slurm.py checks both cases and fails without the guard. CPU suite: 64 passed.
+
+### 2026-11-29, E1 legacy smoke, fourth retry: spec decode does not fit the A40 at 3b0132d
+Job 57835885, A40 on p-ic-4012, FAILED. The two ns launches were already finished and were skipped. Both models fail the same way:
+1. spec_k3 (Qwen3-1.7B 32 s, Qwen3-0.6B 26 s): the kernel compiles, then "CUDA kernel launch error: an illegal memory access was encountered" at the first persistent-kernel launch, after the torch prefill.
+2. spec_k5 (14 s and 16 s): nvcc fails in tasks/norm_linear.cuh:55, 56 and 85 with "division by zero".
+Cause, from the 3b0132d source: runtime_header.h gives sm_86 MAX_SHARE_MEMORY_SIZE = 96 * 1024 = 98304 bytes, while sm_80 gets 160 * 1024.
+1. For Qwen3 (2 query heads per KV head, head_dim 128), single_batch_extend's shared-memory layout with EXTEND_NUM = 3 adds up to 102560 bytes, about 4 KB over the sm_86 budget. TOTAL_SHARED_MEM_SIZE is computed but never checked (nvcc warns that it is unused), so the overflow shows up as an illegal memory access at runtime.
+2. norm_linear sizes its output tile as max_power_of_two_le((MAX_SHARE_MEMORY_SIZE - 16 - 16898 * BATCH_SIZE) / (4 * (128 + BATCH_SIZE))). With spec_length + 1 = 6 rows on sm_86 the numerator is negative, the tile becomes 0, and the template divides by zero. With 4 rows (spec_k3) it is 32. On sm_80 with 6 rows it is 64.
+Plain decode runs 1 row, so it fits the A40. Prompt-lookup spec decode at 3b0132d therefore needs the A100, which is already the plan's second Ampere platform. The JIT compile targets the GPU it runs on, so the same build serves the A100. The A100 smoke is job 57835912.
+
+### 2026-11-29, E1 legacy smoke on the A100: spec decode runs
+Jobs: 57835912. GPU: A100-PCIE-40GB, node p-gc-3010. Wall time: 0:06 (6 min 19 s), started 22:16:58. COMPLETED.
+Acceptance: all 6 launches (ns, spec_k3 and spec_k5 on both models) returned 0, so prompt-lookup spec decode runs end to end on sm_80 at 3b0132d. results/summary_e1_smoke_A100-PCIE-40GB.md lists every arm.
+Numbers, one prompt (p00_mt_bench) and 64 tokens:
+
+| Model | spec_k3 vs ns, first differing token | spec_k5 vs ns | ms per token, ns / k3 / k5 |
+|---|---|---|---|
+| Qwen3-1.7B | 39 | 39 | 5.34 / 6.53 / 7.53 |
+| Qwen3-0.6B | 19 | 26 | 3.58 / 2.66 / 2.85 |
+
+Checks on Qwen3-1.7B: all three outputs are fluent and identical up to "Intense abdominal pain can be due to". There ns continues "many things", while both spec arms continue "various reasons like gastritis, appendicitis". spec_k3 and spec_k5 agree past that fork and split later, after "appendicitis,". That looks like small numerical differences flipping near-ties, not a broken code path. It is one prompt, so it is a first signal for H2, not a measurement. T9's fp32 margin analysis is the test that tells a near-tie from a logic error.
+Cross-GPU, legacy plain decode, A40 vs A100 (the same 64 tokens): Qwen3-1.7B is identical; Qwen3-0.6B first differs at token 26. This is an early E2b signal, one prompt each.
+Compile plus a 64-token launch took 36 to 93 s per arm. Each launch also decodes to the fixed 2048-token limit before truncating, which costs about 10 s per launch at these speeds.
+Next: the full-run plan, which needs the user's approval because it changes arm lists.
+
+### 2026-11-29, full-run plan, approved by the user ("split by build")
+Prompt-lookup spec decode runs only on mirage 3b0132d and only on the A100. On ed771bd only plain decode runs: spec_k3 and spec_k5 hang, and ns_T16, ns_splitkv and ns_B4 fail at compile or launch, all recorded under T4 above. The arm lists therefore change, by the user's decision:
+1. E1 on 3b0132d, A100: ns, ns_rep, spec_k3 and spec_k5, Qwen3-1.7B and Qwen3-0.6B, 64 prompts at 512 tokens (slurm/jobs/e1_legacy.sbatch, profile full).
+2. Legacy plain decode on the A40: ns and ns_rep, both models, as the A40 side of the cross-GPU comparison on 3b0132d.
+3. T7 on ed771bd, A40: ns, ns_nocache, ns_rep and torch, Qwen3-1.7B, 172 launches. Dropped: spec_k3, spec_k5, ns_T16, ns_splitkv and ns_B4.
+4. T8 on ed771bd, A100: ns and ns_rep, 104 launches, plus the kernel checks as the job defines them. Dropped: spec_k3.
+T9 margins follow on the pairs that diverge.
+Code change: run_mpk.py --arms now accepts colons as separators, because submit.sh rejects commas, and it rejects unknown arm names. tests/test_run_mpk_arms.py covers both. CPU suite: 66 passed.
+
+### 2026-11-29, E2 on 3b0132d: standalone verify-vs-decode check
+Submitted jobs: E1 full on the A100 (57836524), legacy plain decode on the A40 (57836525), T7 on the A40 (57836526) and T8 on the A100 (57836534).
+Added experiments/mpk/kernel_parity_legacy.py and slurm/jobs/kernels_legacy.sbatch. At 3b0132d the plain-decode graph uses single_batch_decoding and the spec-decode graph uses single_batch_extend. Inside the persistent kernel both get the full RoPE table, seq_len = step + 1 and eps 1e-6 (src/kernel/task_register.cc), and each indexes the table at seq_len - 1 itself. The check calls both through MPK's own standalone bindings (tests/runtime_python/runtime_kernel_wrapper.cu), outside test mode:
+1. Decode steps through seq_len = s + 1, s + 2, ..., carrying the cache it writes. As MPK's test_decoding_w_norm.py does, it writes each new token's raw K and V to row seq_len - 1 first.
+2. Verify runs single_batch_extend once with valid_len = s + 1 and extend_num = K over the same positions and history.
+3. It reports verify token i against decode step i, bit for bit, the K/V cache rows each path wrote, and both against the fp32 reference from kernel_parity.py, which now takes qh and kvh.
+The wrappers fix 4 query heads per KV head, head_dim 128 and extend_num <= 5, so the check uses K = 1, 3 and 5 and s = 37 and 300. The extend wrapper requests 150000 bytes of shared memory, so it runs on the A100. The job builds the runtime_kernel extension into /scratch/sss6371/runtime_kernel_3b0132d once. CPU suite: 68 passed.
