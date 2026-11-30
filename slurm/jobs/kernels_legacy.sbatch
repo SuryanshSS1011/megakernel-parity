@@ -12,7 +12,7 @@ py="$MKP_LEGACY_ENV/bin/python"
 # torch extensions need GCC 9 or newer (RHEL 8 ships 8), and this commit's setup.py does not
 # define the backend. The module stays loaded so the extension finds GCC 12's libstdc++.
 module load gcc/12.2.0 || exit 1
-export CC=gcc CXX=g++ NVCC_APPEND_FLAGS="-DMIRAGE_BACKEND_USE_CUDA"
+export CC=gcc CXX=g++ NVCC_APPEND_FLAGS="-DMIRAGE_BACKEND_USE_CUDA -DMPK_TARGET_CC=80"
 lib="$MKP_SCRATCH/runtime_kernel_3b0132d"
 if ! compgen -G "$lib/runtime_kernel*.so" >/dev/null; then
   export MAX_JOBS="${SLURM_CPUS_PER_TASK:-16}"

@@ -1,0 +1,1040 @@
+=== 2026-11-30T16:49:26-05:00 host=p-gc-3040 job=57881153 gpu=A100-PCIE-40GB
+repo=/storage/work/sss6371/megakernel-parity commit=121f7da
+python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
+HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
+HF_TOKEN is set
+['/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/argmax.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/copy_sm80.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/dmem_layout.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/element_binary.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/element_unary.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/embedding.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/linear.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/matmul_demo.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/mma.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/multitoken_paged_attention.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/paged_attention.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/reduction.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/rotary_embedding.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/silu_mul_linear.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/single_batch_decoding.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/single_batch_extend.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/single_batch_gqa.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/smem_layout.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/utils.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/speculative_decoding/prompt_lookup.cuh', '/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/speculative_decoding/target_verify.cuh']
+running build_ext
+/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/utils/cpp_extension.py:480: UserWarning: The detected CUDA version (12.9) has a minor version mismatch with the version that was used to compile PyTorch (12.8). Most likely this shouldn't be a problem.
+  warnings.warn(CUDA_MISMATCH_WARN.format(cuda_str_version, torch.version.cuda))
+/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/utils/cpp_extension.py:490: UserWarning: There are no g++ version bounds defined for CUDA version 12.9
+  warnings.warn(f'There are no {compiler_name} version bounds defined for CUDA version {cuda_str_version}')
+building 'runtime_kernel' extension
+Emitting ninja build file /scratch/sss6371/runtime_kernel_3b0132d/build/build.ninja...
+Compiling objects...
+Using envvar MAX_JOBS (16) as the number of workers...
+[1/1] /storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc --generate-dependencies-with-compile --dependency-output /scratch/sss6371/runtime_kernel_3b0132d/build/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.o.d -I/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks -I/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/speculative_decoding -I/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include -I/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/include -I/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/storage/icds/RISE/sw8/cuda/cuda-12.9.1/include -I/storage/work/sss6371/envs/mkparity-3b0132d/include -I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11 -c -c /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu -o /scratch/sss6371/runtime_kernel_3b0132d/build/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -gencode=arch=compute_80,code=sm_80 -gencode=arch=compute_90a,code=sm_90a -DMIRAGE_PROFILE_AMPERE -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1016"' -DTORCH_EXTENSION_NAME=runtime_kernel -D_GLIBCXX_USE_CXX11_ABI=1 -ccbin gcc -std=c++17
+FAILED: [code=1] /scratch/sss6371/runtime_kernel_3b0132d/build/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.o 
+/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc --generate-dependencies-with-compile --dependency-output /scratch/sss6371/runtime_kernel_3b0132d/build/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.o.d -I/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks -I/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/speculative_decoding -I/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include -I/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/include -I/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/storage/icds/RISE/sw8/cuda/cuda-12.9.1/include -I/storage/work/sss6371/envs/mkparity-3b0132d/include -I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11 -c -c /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu -o /scratch/sss6371/runtime_kernel_3b0132d/build/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -gencode=arch=compute_80,code=sm_80 -gencode=arch=compute_90a,code=sm_90a -DMIRAGE_PROFILE_AMPERE -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1016"' -DTORCH_EXTENSION_NAME=runtime_kernel -D_GLIBCXX_USE_CXX11_ABI=1 -ccbin gcc -std=c++17
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/single_batch_gqa.cuh(187): warning #68-D: integer conversion resulted in a change of sign
+                              : -1;
+                                ^
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu(1474): warning #177-D: variable "chunk_size" was declared but never referenced
+    long long chunk_size = vocab_size / TOTAL_TASKS;
+              ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/single_batch_gqa.cuh(187): warning #68-D: integer conversion resulted in a change of sign
+                              : -1;
+                                ^
+          detected during instantiation of "void single_batch_gqa_kernel_wrapper<T>(const void *, void *, void *, void *, size_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16]" at line 97 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/single_batch_gqa.cuh(48): warning #177-D: variable "chunk_size" was declared but never referenced
+    constexpr int chunk_size = 16 / sizeof(T);
+                  ^
+          detected during instantiation of "void single_batch_gqa_kernel_wrapper<T>(const void *, void *, void *, void *, size_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16]" at line 97 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/single_batch_gqa.cuh(52): warning #177-D: variable "NUM_V_HEADS" was declared but never referenced
+    constexpr int NUM_V_HEADS = 1;
+                  ^
+          detected during instantiation of "void single_batch_gqa_kernel_wrapper<T>(const void *, void *, void *, void *, size_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16]" at line 97 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+          detected during instantiation of "void single_batch_extend_wrapper<T,NUM_Q_HEADS,NUM_KV_HEADS,HEAD_DIM,WEIGHT_STRIDE,OUTPUT_STRIDE,EXTEND_NUM>(const void *, void *, void *, void *, size_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float, void *, void *) [with T=bfloat16, NUM_Q_HEADS=4, NUM_KV_HEADS=1, HEAD_DIM=128, WEIGHT_STRIDE=128, OUTPUT_STRIDE=128, EXTEND_NUM=0]" at line 330 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=1, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=1, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 885 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128, O_STRIDE=16, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=16, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128, O_STRIDE=32, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=32, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128, O_STRIDE=56, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=56, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128, O_STRIDE=64, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128, O_STRIDE=80, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=80, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128, O_STRIDE=96, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=96, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128, O_STRIDE=112, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=112, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=256]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128, O_STRIDE=160, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=160, REDUCTION_SIZE=128]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096, O_STRIDE=192, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096, O_STRIDE=192, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096, O_STRIDE=192, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/../../include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during:
+            instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096, O_STRIDE=192, K_PIPE_MAX=2]" at line 789 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void norm_linear_kernel_wrapper<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096]" at line 805 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+            instantiation of "void launch_norm_linear<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=192, REDUCTION_SIZE=4096]" at line 890 of /storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu
+
+Error limit reached.
+100 errors detected in the compilation of "/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/runtime_kernel_wrapper.cu".
+Compilation terminated.
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2506, in _run_ninja_build
+    subprocess.run(
+  File "/storage/icds/RISE/sw8/python/3.11.2/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '16']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/storage/work/sss6371/mirage-3b0132d/tests/runtime_python/setup.py", line 19, in <module>
+    setup(
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/__init__.py", line 117, in setup
+    return distutils.core.setup(**attrs)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 168, in setup
+    return run_commands(dist)
+           ^^^^^^^^^^^^^^^^^^
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 184, in run_commands
+    dist.run_commands()
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1028, in run_commands
+    self.run_command(cmd)
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+    super().run_command(command)
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+    cmd_obj.run()
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 108, in run
+    _build_ext.run(self)
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 382, in run
+    self.build_extensions()
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1010, in build_extensions
+    build_ext.build_extensions(self)
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 498, in build_extensions
+    self._build_extensions_serial()
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 524, in _build_extensions_serial
+    self.build_extension(ext)
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 273, in build_extension
+    _build_ext.build_extension(self, ext)
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/Cython/Distutils/build_ext.py", line 140, in build_extension
+    super().build_extension(ext)
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 585, in build_extension
+    objects = self.compiler.compile(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 815, in unix_wrap_ninja_compile
+    _write_ninja_file_and_compile_objects(
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2159, in _write_ninja_file_and_compile_objects
+    _run_ninja_build(
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2522, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error compiling objects for extension

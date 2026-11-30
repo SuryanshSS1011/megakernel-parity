@@ -257,3 +257,7 @@ Total: 11 launches, all p00, which matches the 11 reused records exactly. The re
 
 ### 2026-11-30, fix: E2 legacy build compiler
 kernels_legacy.sbatch loads gcc/12.2.0, because torch extensions need GCC 9 or newer and RHEL 8 ships 8. It sets CC and CXX, and passes -DMIRAGE_BACKEND_USE_CUDA through NVCC_APPEND_FLAGS, because 3b0132ds tests/runtime_python/setup.py does not define it. The module stays loaded while the check runs, so the extension loads GCC 12s libstdc++. The partial build directory in scratch was removed before rerunning.
+
+### 2026-11-30, E2 legacy build, second attempt
+Job 57881153, A100 on p-gc-3040, FAILED after 1 min 45 s. GCC 12 and the backend define cleared the first errors. nvcc then failed in tasks/norm_linear.cuh:55, 56 and 85 with "division by zero", the same template arithmetic as the A40 spec_k5 failure. The standalone build does not define MPK_TARGET_CC, so runtime_header.h falls through to its default 96 KB MAX_SHARE_MEMORY_SIZE. The persistent kernel compiles on the A100 with -DMPK_TARGET_CC=80, which gives 160 KB.
+Fix: kernels_legacy.sbatch adds -DMPK_TARGET_CC=80 to NVCC_APPEND_FLAGS, so the standalone kernels compile with the same budget E1 used on the A100. This failure has a different cause from the first (compiler version, then a missing define), so stop condition 3 does not apply.
