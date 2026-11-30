@@ -176,3 +176,18 @@ Cause, from the 3b0132d source: runtime_header.h gives sm_86 MAX_SHARE_MEMORY_SI
 1. For Qwen3 (2 query heads per KV head, head_dim 128), single_batch_extend's shared-memory layout with EXTEND_NUM = 3 adds up to 102560 bytes, about 4 KB over the sm_86 budget. TOTAL_SHARED_MEM_SIZE is computed but never checked (nvcc warns that it is unused), so the overflow shows up as an illegal memory access at runtime.
 2. norm_linear sizes its output tile as max_power_of_two_le((MAX_SHARE_MEMORY_SIZE - 16 - 16898 * BATCH_SIZE) / (4 * (128 + BATCH_SIZE))). With spec_length + 1 = 6 rows on sm_86 the numerator is negative, the tile becomes 0, and the template divides by zero. With 4 rows (spec_k3) it is 32. On sm_80 with 6 rows it is 64.
 Plain decode runs 1 row, so it fits the A40. Prompt-lookup spec decode at 3b0132d therefore needs the A100, which is already the plan's second Ampere platform. The JIT compile targets the GPU it runs on, so the same build serves the A100. The A100 smoke is job 57835912.
+
+### 2026-11-29, E1 legacy smoke on the A100: spec decode runs
+Jobs: 57835912. GPU: A100-PCIE-40GB, node p-gc-3010. Wall time: 0:06 (6 min 19 s), started 22:16:58. COMPLETED.
+Acceptance: all 6 launches (ns, spec_k3 and spec_k5 on both models) returned 0, so prompt-lookup spec decode runs end to end on sm_80 at 3b0132d. results/summary_e1_smoke_A100-PCIE-40GB.md lists every arm.
+Numbers, one prompt (p00_mt_bench) and 64 tokens:
+
+| Model | spec_k3 vs ns, first differing token | spec_k5 vs ns | ms per token, ns / k3 / k5 |
+|---|---|---|---|
+| Qwen3-1.7B | 39 | 39 | 5.34 / 6.53 / 7.53 |
+| Qwen3-0.6B | 19 | 26 | 3.58 / 2.66 / 2.85 |
+
+Checks on Qwen3-1.7B: all three outputs are fluent and identical up to "Intense abdominal pain can be due to". There ns continues "many things", while both spec arms continue "various reasons like gastritis, appendicitis". spec_k3 and spec_k5 agree past that fork and split later, after "appendicitis,". That looks like small numerical differences flipping near-ties, not a broken code path. It is one prompt, so it is a first signal for H2, not a measurement. T9's fp32 margin analysis is the test that tells a near-tie from a logic error.
+Cross-GPU, legacy plain decode, A40 vs A100 (the same 64 tokens): Qwen3-1.7B is identical; Qwen3-0.6B first differs at token 26. This is an early E2b signal, one prompt each.
+Compile plus a 64-token launch took 36 to 93 s per arm. Each launch also decodes to the fixed 2048-token limit before truncating, which costs about 10 s per launch at these speeds.
+Next: the full-run plan, which needs the user's approval because it changes arm lists.
