@@ -234,3 +234,11 @@ Caveats found while checking:
 2. ed771bd's demo decodes to max_seq_length (2048) whatever --max-new-tokens says, giving about 1200 to 2000 tokens per launch. Its "exact" columns cover that whole length. Its "survival at 512" column covers the protocol's 512 tokens.
 3. T8's kernel checks (results/mpk_kernels/A100-PCIE-40GB.json) ran without a CUDA fault on the A100, but their numbers are not plausible. linear at M = 1 differs from M = 8 by up to 5.0, while the M = 8 output matches fp32 to within 0.008. That is wrong output from test mode, not rounding. Treat them as invalid, consistent with the test-mode regression recorded above.
 4. E2 on 3b0132d (job 57836618, A100, 43 s) failed to build the runtime_kernel extension. nvcc's host compiler is RHEL 8's GCC 8, and torch's headers need GCC 9 or newer. The source also needs MIRAGE_BACKEND_USE_CUDA defined, which this commit's tests/runtime_python/setup.py does not pass. ROAR has gcc/12.2.0.
+
+### 2026-11-30, incident: smoke records reused as full-run records, step 1 (fix)
+What happened: the smoke profile (1 prompt, 64 tokens) and the full profile (64 prompts, 512 tokens) wrote to the same results tree, and run_mpk.py counted any launch with a returncode-0 record as done. The full runs therefore skipped every p00 launch the smoke had already run and kept its 64-token record. 11 launches were affected: T7 on ed771bd (A40, Qwen3-1.7B: ns, ns_nocache, torch), E1 on 3b0132d (A100: ns, spec_k3, spec_k5 for Qwen3-1.7B and Qwen3-0.6B) and legacy plain decode on the A40 (ns for both models). This follows the user's plan, which overwrites nothing.
+Fix:
+1. run_mpk.py counts a launch as done only if its record has returncode 0 and config.max_new_tokens equals the profile's token count. A successful record with another token count now stops the run and names the file, instead of being rerun over, so a shared tree cannot silently overwrite data.
+2. The smoke profile writes to results/mpk_smoke by default (--out still overrides), and smoke.sbatch analyzes results/mpk_smoke.
+3. e1_legacy.sbatch writes smoke runs to results/mpk_3b0132d_smoke and other profiles to results/mpk_3b0132d.
+tests/test_run_mpk_arms.py checks the done rule and the default roots. The fixture in test_analysis.py's retry test now carries a config, as real records do. CPU suite: 70 passed.

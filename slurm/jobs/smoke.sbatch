@@ -11,5 +11,5 @@ for model in Qwen/Qwen3-1.7B Qwen/Qwen3-0.6B; do
   python experiments/mpk/run_mpk.py --mirage-root "$MIRAGE_ROOT" --model "$model" \
     --profile smoke --retry-failed ${MKP_RUN_ARGS:-} || status=1
 done
-python scripts/analyze.py results/mpk --out "results/summary_smoke_${MKP_GPU_TAG}" || status=1
+python scripts/analyze.py results/mpk_smoke --out "results/summary_smoke_${MKP_GPU_TAG}" || status=1
 exit $status
