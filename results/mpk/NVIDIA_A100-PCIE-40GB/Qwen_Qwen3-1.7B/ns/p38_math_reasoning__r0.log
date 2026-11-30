@@ -1,0 +1,208 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p38_math_reasoning__r0.demo.json', prompt='A watermelon farm produced 120 baby watermelons. Ashlyn went to the farm after two months and found out that 30% of the watermelons were ready for harvest, so she took them home. When she came back two weeks later, 3/4 of the remaining melons were ready, so she harvested them. How many melons were not ready to be harvested after the two weeks?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.07it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.81it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8492, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+A watermelon farm produced 120 baby watermelons. Ashlyn went to the farm after two months and found out that 30% of the watermelons were ready for harvest, so she took them home. When she came back two weeks later, 3/4 of the remaining melons were ready, so she harvested them. How many melons were not ready to be harvested after the two weeks?
+assistant
+<think>
+Okay, let's try to figure out this watermelon problem. So, the farm produced 120 baby watermelons. Then Ashlyn went to the farm after two months and found out that 30% of them were ready for harvest. So, first, I need to calculate howmany were ready then. 
+
+30% of 120 is 0.3 times 120. Let me do that math: 0.3 * 120 = 36. So, 36 watermelons were ready for harvest. Therefore, the remaining ones would be 120 - 36 = 84. 
+
+Then, Ashlyn took those 36 home. Now, two weeks later, she came back and found out that 3/4 of the remaining melons were ready. Wait, the remaining melons after the first harvest. Wait, the problem says she took the 30% ready home. So the remaining melons are 84. But then, when she came back two weeks later, 3/4 of the remaining melons were ready. So, does that mean 3/4 of the 84 were ready now?
+
+So, 3/4 of 84 is (3/4) * 84. Let me calculate that. 84 divided by 4 is 21, times 3 is 63. So, 63 melons were ready now. Therefore, the remaining melons would be 84 - 63 = 21. 
+
+Wait, but the question is asking howmany melons were not ready to be harvested after the two weeks. So, the remaining melons after the second harvest. So, the answer would be 21. 
+
+But let me check again. Let me go step by step. 
+
+Original total: 120. 
+
+First harvest: 30% of 120 = 36. So, 36 are ready, 84 are left. 
+
+Then, Ashlyn takes the 36 home. So, the remaining is 84. 
+
+Then, two weeks later, 3/4 of the remaining melons are ready. So, 3/4 of 84 is 63. So, 63 are ready now. Therefore, the number not yet ready is 84 - 63 = 21. 
+
+So, the answer is 21. 
+
+Wait, but maybe I need to check if the 3/4 is of the remaining melons after the first harvest. Yes, the problem says "3/4 of the remaining melons were ready". So, the remaining melons are 84. So, 3/4 of that is 63. So, 84 - 63 = 21. 
+
+Therefore, the answer is 21. 
+
+But let me make sure I interpreted the problem correctly. The problem says "she took them home" when she found 30% ready. So, the 30% was ready, so she took them home. Then, when she came back two weeks later, 3/4 of the remaining melons were ready. So, the remaining melons are the ones not taken home yet. So, the 84 melons are still there. Then, 3/4 of those are ready, so 63 are ready, and 21 are not. So, the answer is 21. 
+
+Yes, that seems correct. So, the number of melons not ready after two weeks is 21.
+</think>
+
+After the first harvest, 30% of the 120 watermelons (36 melons) were ready, leaving 84 melons. When Ashlyn returned, 3/4 of the remaining 84 melons (63 melons) were ready, leaving 84 - 63 = **21** melons not yet ready for harvest. 
+
+**Answer:** 21 melons were not ready to be harvested after the two weeks.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of watermelons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+The number of
+Prompt length 116, generate length 1932, per-token latency: 4.557 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p38_math_reasoning__r0.demo.json

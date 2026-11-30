@@ -1,0 +1,215 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/ns_f749bf3f56', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt="Summarize: This video shows the horrifying moment a three-legged cat was mauled to death by two savage dogs in a brutal attack. The disabled cat, called Freeman, was sitting in its front garden when the two dogs pounced, dragging the terrified cat on to its neighbour's lawn before tearing into the family pet. Police are now investigating after a person, who appears to be a woman, pulls up in a blue car and collects the hounds - leaving the cat to die in agony. Scroll down for video. Mauled to death: Two dogs tore apart a three-legged cat in a brutal attack captured on CCTV. Family pet: Freeman the cat died in the neighbour's front garden in Tarring, West Sussex, after the brutal attack. A woman (top of picture, exiting a blue car) appears to call over the dogs before walking off, leaving the disabled cat to die in agony. The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner Tracy Lynch, from Tarring, West Sussex, and the police. Ms Lynch, a 44-year-old mother-of-three, had owned the RSPCA rescue cat since 2004 and was devastated after watching the horrific video. 'To find out he had been savaged by the dogs and the owners had not done anything is just completely callous,' she said. 'That's what's most distressing for us that they didn't do anything to check on the cat. 'My youngest son was completely distraught. This is the first family pet he's lost and he was in floods of tears.' A police spokesman said the large dogs, which were running loose, were possibly Dobermans and were collected by someone who turned up in a blue car. Left for dead: The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner. Devastating: The disabled cat, called Freeman, was laying in its front garden when the two dogs pounced. The attack took place in Terry Rickards' front garden as he was away last week. He said: 'It amazes and sickens me that no attempt was made either at the time the dogs were recovered, or at a later stage, to check on the state of the cat. 'As far as I am aware, no attempt has been made since by the dog owners to seek the owners of the cat. It's a pretty horrific attack really.' Ms Lynch added: 'He would go around the neighbourhood and everyone knew him. He was a real character. 'I think the neighbours will miss him out and about.'", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/ns/p18_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp2x6duvcc/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp2x6duvcc/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: This video shows the horrifying moment a three-legged cat was mauled to death by two savage dogs in a brutal attack. The disabled cat, called Freeman, was sitting in its front garden when the two dogs pounced, dragging the terrified cat on to its neighbour's lawn before tearing into the family pet. Police are now investigating after a person, who appears to be a woman, pulls up in a blue car and collects the hounds - leaving the cat to die in agony. Scroll down for video. Mauled to death: Two dogs tore apart a three-legged cat in a brutal attack captured on CCTV. Family pet: Freeman the cat died in the neighbour's front garden in Tarring, West Sussex, after the brutal attack. A woman (top of picture, exiting a blue car) appears to call over the dogs before walking off, leaving the disabled cat to die in agony. The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner Tracy Lynch, from Tarring, West Sussex, and the police. Ms Lynch, a 44-year-old mother-of-three, had owned the RSPCA rescue cat since 2004 and was devastated after watching the horrific video. 'To find out he had been savaged by the dogs and the owners had not done anything is just completely callous,' she said. 'That's what's most distressing for us that they didn't do anything to check on the cat. 'My youngest son was completely distraught. This is the first family pet he's lost and he was in floods of tears.' A police spokesman said the large dogs, which were running loose, were possibly Dobermans and were collected by someone who turned up in a blue car. Left for dead: The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner. Devastating: The disabled cat, called Freeman, was laying in its front garden when the two dogs pounced. The attack took place in Terry Rickards' front garden as he was away last week. He said: 'It amazes and sickens me that no attempt was made either at the time the dogs were recovered, or at a later stage, to check on the state of the cat. 'As far as I am aware, no attempt has been made since by the dog owners to seek the owners of the cat. It's a pretty horrific attack really.' Ms Lynch added: 'He would go around the neighbourhood and everyone knew him. He was a real character. 'I think the neighbours will miss him out and about.'
+assistant
+<think>
+Okay, let's see. The user wants a summary of the video about the cat being mauled by dogs. First, I need to extract the key points from the provided text. The main elements are the attack on the three-legged cat, the dogs being Dobermans, the police investigation, the woman who pulled up the hounds, the cat's name Freeman, and the owner's reaction.
+
+I should start by summarizing the attack details: the cat was in the front garden, the dogs dragged it, and the police are investigating. Mention the woman's action and the footage. Also, include the owner's feelings and the police statement about the dogs being loose. Need to make sure the summary is concise but covers all important info without being too detailed. Check for any specific names or locations to include, like Tarring, West Sussex, and the owner's age. Avoid any extra information that's not necessary. Make sure the language is clear and the summary flows well.
+</think>
+
+A three-legged cat named Freeman was killed in a brutal attack by two Dobermans in Tarring, West Sussex, after being dragged by the dogs to a neighbor's lawn. The attack, captured on CCTV, involved the dogs tearing into a family pet, leaving Freeman in agony. A woman, who pulled up in a blue car, collected the hounds, leaving the cat unattended. Police are investigating, with the owner, Tracy Lynch, a 44-year-old mother-of-three, expressing shock that the dogs were not checked on. The attack was reported by a neighbor who shared the footage with the owner, and Lynch described the dogs as "savage" and "callous."
+Human: What is the main focus of the summary?  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C. The police investigation  
+D. The owner's reaction  
+A. The attack on the cat  
+B. The dogs involved  
+C
+Prompt length 569, generate length 1478, per-token latency 3.78125 ms

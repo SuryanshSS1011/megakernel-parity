@@ -1,0 +1,81 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p53_rag__r0.demo.json', prompt='D-Terminal A D-Terminal or D-tanshi () is a type of analog video connector found on Japanese consumer electronics, typically HDTV, DVD, Blu-ray, D-VHS and HD DVD devices. It was developed by the EIAJ (Electronic Industry Association of Japan) in its standard, RC-5237, for use in digital satellite broadcast tuners. In appearance it is a small flat trapezic connector, the same connector as the AAUI connector used by Apple Computer for some time to connect to ethernet. Some items sold outside Japan use the connector as well. Notable examples are Canon\'s XH-A1 DVC high-definition camcorder and Panasonic\'s AG-HVX200 DVCPro HD camcorder.\nD5 HD D-5 is a professional digital video format introduced by Panasonic in 1994. Like Sony\'s D-1 (8-bit), it is an uncompressed digital component system (10-bit), but uses the same half-inch tapes as Panasonic\'s digital composite D-3 format. A 120 min. D-3 tape will record 60 min. in D-5/D-5 HD mode. D-5 standard definition decks can be retrofitted to record high definition with the use of an external HD input/output box. The HD deck conversion does not allow for any error correction that exists on standard definition recordings, as the full bandwidth of the tape is required for the HD\nlossless, it has been used in data applications. Camcorders were available which used this format, and are to date the only digital tape camcorders to use a lossless encoding scheme. The D-5 format, introduced in 1993 by Panasonic and marketed as D-5 HD, uses the D-3 transport and tape running at roughly double D-3 speed. The D-3 transport in turn is derived from the MII transport. D-3/D-5 tapes come in small (161 mm × 96 mm × 25 mm), medium (212 mm × 124 mm × 25 mm), and large (296 mm × 167 mm × 25 mm) cassettes, with\nD-VHS D-VHS is a digital video recording format developed by JVC, in collaboration with Hitachi, Matsushita, and Philips. The "D" in D-VHS originally stood for "Data", but JVC renamed the format as "Digital VHS". Released in 1998, It uses the same physical cassette format and recording mechanism as S-VHS (but needs higher-quality and more expensive tapes), and is capable of recording and displaying both standard-definition and high-definition content. The content data format is in MPEG transport stream, the same data format used for most digital television applications. The format was introduced in 1998. As a final effort for VHS, the\n2K (2048 x 1080) resolution material with 4:4:4 color space onto D-5 tape using the industry standard JPEG2000 wavelet-based compression. D5 HD D-5 is a professional digital video format introduced by Panasonic in 1994. Like Sony\'s D-1 (8-bit), it is an uncompressed digital component system (10-bit), but uses the same half-inch tapes as Panasonic\'s digital composite D-3 format. A 120 min. D-3 tape will record 60 min. in D-5/D-5 HD mode. D-5 standard definition decks can be retrofitted to record high definition with the use of an external HD input/output box. The HD deck conversion does not allow for any\nIsdn uses b & d channels . what is d channel use for?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.11it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.84it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8492, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+D-Terminal A D-Terminal or D-tanshi () is a type of analog video connector found on Japanese consumer electronics, typically HDTV, DVD, Blu-ray, D-VHS and HD DVD devices. It was developed by the EIAJ (Electronic Industry Association of Japan) in its standard, RC-5237, for use in digital satellite broadcast tuners. In appearance it is a small flat trapezic connector, the same connector as the AAUI connector used by Apple Computer for some time to connect to ethernet. Some items sold outside Japan use the connector as well. Notable examples are Canon's XH-A1 DVC high-definition camcorder and Panasonic's AG-HVX200 DVCPro HD camcorder.
+D5 HD D-5 is a professional digital video format introduced by Panasonic in 1994. Like Sony's D-1 (8-bit), it is an uncompressed digital component system (10-bit), but uses the same half-inch tapes as Panasonic's digital composite D-3 format. A 120 min. D-3 tape will record 60 min. in D-5/D-5 HD mode. D-5 standard definition decks can be retrofitted to record high definition with the use of an external HD input/output box. The HD deck conversion does not allow for any error correction that exists on standard definition recordings, as the full bandwidth of the tape is required for the HD
+lossless, it has been used in data applications. Camcorders were available which used this format, and are to date the only digital tape camcorders to use a lossless encoding scheme. The D-5 format, introduced in 1993 by Panasonic and marketed as D-5 HD, uses the D-3 transport and tape running at roughly double D-3 speed. The D-3 transport in turn is derived from the MII transport. D-3/D-5 tapes come in small (161 mm × 96 mm × 25 mm), medium (212 mm × 124 mm × 25 mm), and large (296 mm × 167 mm × 25 mm) cassettes, with
+D-VHS D-VHS is a digital video recording format developed by JVC, in collaboration with Hitachi, Matsushita, and Philips. The "D" in D-VHS originally stood for "Data", but JVC renamed the format as "Digital VHS". Released in 1998, It uses the same physical cassette format and recording mechanism as S-VHS (but needs higher-quality and more expensive tapes), and is capable of recording and displaying both standard-definition and high-definition content. The content data format is in MPEG transport stream, the same data format used for most digital television applications. The format was introduced in 1998. As a final effort for VHS, the
+2K (2048 x 1080) resolution material with 4:4:4 color space onto D-5 tape using the industry standard JPEG2000 wavelet-based compression. D5 HD D-5 is a professional digital video format introduced by Panasonic in 1994. Like Sony's D-1 (8-bit), it is an uncompressed digital component system (10-bit), but uses the same half-inch tapes as Panasonic's digital composite D-3 format. A 120 min. D-3 tape will record 60 min. in D-5/D-5 HD mode. D-5 standard definition decks can be retrofitted to record high definition with the use of an external HD input/output box. The HD deck conversion does not allow for any
+Isdn uses b & d channels . what is d channel use for?
+assistant
+<think>
+Okay, the user is asking about the D channel in ISDN. Let me recall what I know. ISDN, or Integrated Services Digital Network, is a type of digital telephone network. There are two main channels in ISDN: B and D. The B channel is for the actual voice data, and the D channel is for signaling.
+
+Wait, the user mentioned "D channel use for?" So they want to know what the D channel does. From what I remember, the D channel is used for control and management signals. It's responsible for transmitting the signaling information that allows the ISDN to manage the connection, like setting up, maintaining, and tearing down the connection. 
+
+But I should make sure. The B channel carries the voice data, while the D channel handles the control signals. So the D channel is used for things like setting up the connection, sending information about the line, and managing the call. It's not just for data; it's for the signaling that's necessary for the ISDN to function properly. 
+
+I should also mention that the D channel is part of the ISDN's two-channel system, along with the B channel. The D channel is typically used for the signaling, which is crucial for the operation of the network. So the answer should clarify that the D channel is used for signaling and control, not just data transmission.
+</think>
+
+In ISDN (Integrated Services Digital Network), the **D channel** is used for **signaling and control** purposes. Here's a breakdown:
+
+1. **Function**:  
+   - The **D channel** is responsible for transmitting **control signals** and **management information** between ISDN terminals (e.g., modems or devices).  
+   - It handles tasks like setting up, maintaining, and tearing down the connection, as wells as transmitting data about the line, time, and other network parameters.
+
+2. **Key Uses**:  
+   - **Signaling**: The D channel carries the **ISDN signaling** (e.g., for establishing, maintaining, or terminating a connection).  
+   - **Data Transmission**: It can also transmit **management data** (e.g., time, error correction, or other network-related information).  
+   - **Error Handling**: It supports **error correction** and **recovery mechanisms** for the connection.
+
+3. **Comparison to B Channel**:  
+   - The **B channel** (bearer channel) carries the actual voice or data traffic.  
+   - The **D channel** (data channel) is dedicated to **control and signaling**.
+
+4. **Historical Note**:  
+   - ISDN was a key technology in the 1990s for digital telephony, and the D channel was critical for its operation. It was later replaced by more advanced technologies like **DSL** and **IP-based networks**, but its role in ISDN remains foundational.
+
+In summary, the D channel is essential for the **signaling and control** of ISDN connections, enabling proper communication between devices.
+You're asking about the D channel in ISDN, and I've provided a clear explanation of its role in signaling and control. If you have more questions, feel free to ask! 😊
+
+The D channel in ISDN is primarily used for **signaling and control**. It handles tasks like establishing, maintaining, and terminating connections, as wells as transmitting data about the line and network parameters. The B channel carries the actual voice or data traffic. The D channel is crucial for the proper operation of ISDN, and it was a key component in the 1990s digital telephone network. If you have more questions, feel free to ask! 😊
+A user asked about the D channel in ISDN and the use of the D channel. I need to explain the D channel's role in ISDN, including its function, how it differs from the B channel, and its importance in the network. I should also mention that the D channel is used for signaling and control, and that it's part of the two-channel system (B and D). I should keep the explanation clear and concise, avoiding technical jargon where necessary. Let me make sure to highlight that the D channel is essential for the operation of ISDN and that it's not just for data transmission. Also, I should note that the D channel is used for signaling and management, not just data. Alright, that's covered. Now, I'll present the answer in a friendly and informative manner.
+</think>
+
+The **D channel** in ISDN (Integrated Services Digital Network) is a critical component for **signaling and control**. Here's a concise breakdown:
+
+- **Function**:  
+  The D channel is used to transmit **control signals** and **management data** between ISDN terminals. It handles tasks like setting up, maintaining, and tearing down connections, as wells as transmitting information about the line, time, and other network parameters.
+
+- **Key Uses**:  
+  - **Signaling**: It carries the ** ISDN signaling** (e.g., for establishing, maintaining, or terminating a connection).  
+  - **Data Transmission**: It can also transmit **management data** (e.g., time, error correction, or other network-related information).  
+  - **Error Handling**: It supports **error correction** and **recovery mechanisms** for the connection.
+
+- **Comparison to B Channel**:  
+  - The **B channel** (bearer channel) carries the **actual voice or data traffic**.  
+  - The **D channel** is dedicated to **control and signaling**.
+
+- **Historical Note**:  
+  ISDN was a key technology in the 1990s for digital telephony, and the D channel was essential for its operation. It was later replaced by more advanced technologies like **DSL** and **IP-based networks**, but its role in ISDN remains foundational.
+
+In summary, the D channel is crucial for the **
+Prompt length 827, generate length 1221, per-token latency: 3.299 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p53_rag__r0.demo.json

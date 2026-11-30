@@ -1,0 +1,120 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p33_qa__r0.demo.json', prompt='Where does the last name hidalgo come from?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.78it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8492, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Where does the last name hidalgo come from?
+assistant
+<think>
+Okay, the user is asking where the last name Hidalgo comes from. Let me think about this.
+
+First, I know that last names can have various origins. Hidalgo is a common surname in Spain, so maybe it's of Spanish origin. But I should verify that. 
+
+I recall that in Spain, surnames often come from places, occupations, or family lines. Hidalgo might be a place name. The name "Hidalgo" could be derived from the Spanish word "hidalgo," which means "hero" or "war hero." So, maybe it's a place name, like a town or region named Hidalgo. 
+
+Wait, there's also the possibility that it's a patronyme, meaning a name given to a person. For example, if a person was a hero or had a noble status, their name might be Hidalgo. 
+
+I should check if there are any historical events or figures associated with Hidalgo. The name is also common in other countries, like Mexico, where it's a prominent surname. In Mexico, Hidalgo is the name of a state and a city, so maybe the surname is linked to that region. 
+
+Also, the name could be a variation of "Hidalgo" from other languages. For example, in French, "Hidalgo" might be a variant. But the main origin is Spanish. 
+
+I should mention that the surname Hidalgo is most commonly of Spanish origin, possibly from a place name or a patronyme. It's also common in countries like Mexico and the United States. 
+
+I need to make sure I'm not missing any other possibilities. Maybe it's a nickname or a family name. But the key point is the origin in Spain and the related regions. 
+
+So, the answer should state that Hidalgo is a Spanish surname, often derived from the place name "Hidalgo" or from a patronyme meaning "hero." It's also common in Mexico and the U.S. 
+</think>
+
+The surname **Hidalgo** is of **Spanish origin** and is commonly associated with **Spain** and **Latin American countries** like Mexico and the United States. Here's a breakdown of its origin and significance:
+
+1. **Etymology**:  
+   - The name **"Hidalgo"** is derived from the Spanish word **"hidalgo"**, which historically referred to a **hero** or **war hero**. It is also a **place name**, often indicating a town or region named after a hero or a historical figure.
+
+2. **Historical Roots**:  
+   - In Spain, the surname **Hidalgo** is frequently linked to **regions like Hidalgo (province in Mexico)** or **Hidalgo (province in Spain)**. It is also common in **Mexican states** such as **Hidalgo**, **Guerrero**, and **Tamaulipas**, where it is a prominent surname.
+
+3. **Cultural and Regional Significance**:  
+   - The name is **patronymic**, meaning it is derived from the name of a father or ancestor. It may also be a **nickname** for someone who was a hero or had a noble status.
+   - In **Latin America**, the surname is deeply rooted in **local history**, often tied to **military figures**, **historical events**, or **territorial names**.
+
+4. **Modern Usage**:  
+   - The surname is **common in countries like Mexico, the U.S., and other Spanish-speaking nations**. It is also a **major surname in Spain** and is often found in **municipalities** named after the same name.
+
+In summary, **Hidalgo** is a Spanish surname with origins in **place names** or **patronyms** related to heroes, and it is widely distributed across **Spain and Latin America**.
+</think>
+
+The surname **Hidalgo** is of **Spanish origin** and is commonly associated with **Spain** and **Latin American countries** like Mexico and the United States. Here's a concise overview:
+
+### **Origin and Etymology**  
+- **"Hidalgo"** is derived from the Spanish word **"hidalgo"**, which historically meant **"hero"** or **"war hero"**. It can also refer to a **place name** (e.g., a town or region named after a hero or historical figure).
+
+### **Historical and Cultural Significance**  
+- In **Spain**, the surname is often linked to **regions like Hidalgo (province in Spain)** or **Hidalgo (state in Mexico)**. It is also common in **Mexican states** such as **Hidalgo**, **Guerrero**, and **Tamaulipas**.
+- The name is **patronomic**, meaning it is derived from the name of a father or ancestor. It may also be a **nickname** for someone who was a hero or had a noble status.
+
+### **Modern Usage**  
+- The surname is **widely distributed in Spain, Mexico, and the U.S.** It is also a **major surname in Spain** and is often found in **municipalities** named after the same name.
+
+### **Key Takeaway**  
+The surname **Hidalgo** reflects its Spanish roots, often tied to **heroes, places, or historical figures**, and is prevalent in **Latin American countries**.
+</think>
+
+The surname **Hidalgo** is of **Spanish origin** and is commonly associated with **Spain** and **Latin American countries** like Mexico and the United States. Here's a concise summary:
+
+### **Origin and Etymology**  
+- **"Hidalgo"** is derived from the Spanish word **"hidalgo"**, which historically referred to a **hero** or **war hero**. It can also refer to a **place name** (e.g., a town or region named after a hero or historical figure).
+
+### **Historical and Cultural Significance**  
+- In **Spain**, the surname is often linked to **regions like Hidalgo (province in Spain)** or **Hidalgo (state in Mexico)**. It is also common in **Mexican states** such as **Hidalgo**, **Guerrero**, and **Tamaulipas**.
+- The name is **patronomic**, meaning it is derived from the name of a father or ancestor. It may also be a **nickname** for someone who was a hero or had a noble status.
+
+### **Modern Usage**  
+- The surname is **widely distributed in Spain, Mexico, and the U.S.** It is also a **major surname in Spain** and is often found in **municipalities** named after the same name.
+
+### **Key Takeaway**  
+The surname **Hidalgo** reflects its Spanish roots, often tied to **heroes, places, or historical figures**, and is prevalent in **Latin American countries**.
+</think>
+
+The surname **Hidalgo** is of **Spanish origin** and is commonly associated with **Spain** and **Latin American countries** like Mexico and the United States. Here's a concise overview:
+
+### **Origin and Etymology**  
+- **"Hidalgo"** is derived from the Spanish word **"hidalgo"**, which historically referred to a **hero** or **war hero**. It can also refer to a **place name** (e.g., a town or region named after a hero or historical figure).
+
+### **Historical and Cultural Significance**  
+- In **Spain**, the surname is often linked to **regions like Hidalgo (province in Spain)** or **Hidalgo (state in Mexico)**. It is also common in **Mexican states** such as **Hidalgo**, **Guerrero**, and **Tamaulipas**.
+- The name is **patronomic**, meaning it is derived from the name of a father or ancestor. It may also be a **nickname** for someone who was a hero or had a noble status.
+
+### **Modern Usage**  
+- The surname is **widely distributed in Spain, Mexico, and the U.S.** It is also a **major surname in Spain** and is often found in **municipalities** named after the same name.
+
+### **Key Takeaway**  
+The surname **Hidalgo** reflects its Spanish roots, often tied to **heroes, places, or historical figures**, and is prevalent in **Latin American countries**.
+
+
+The surname **Hidalgo** is of **Spanish origin** and is commonly associated with **Spain** and **Latin American countries** like Mexico and the United States. Here's a concise summary:
+
+### **Origin and Etymology**  
+- **"Hidalgo"** is derived from the Spanish word **"hidalgo"**, which historically referred to a **hero** or **war hero**. It can also refer to a **place name** (e.g., a town or region named after a hero or historical figure).
+
+### **Historical and Cultural Significance**  
+- In **Spain**, the surname is often linked to **regions like Hidalgo (province in Spain)** or **Hidalgo (state in Mexico)**. It is also common in **Mexican states** such as **Hidalgo**, **Guerrero**, and **Tamaulipas**.
+- The name is **patronomic**, meaning it is derived from the name of a father or ancestor. It may also be a **nickname** for someone who was a hero or had a noble status.
+
+### **Modern Usage**  
+- The
+Prompt length 40, generate length 2008, per-token latency: 4.679 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p33_qa__r0.demo.json

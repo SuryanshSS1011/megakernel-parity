@@ -1,0 +1,884 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Je dunkler das Fleisch , desto höher der ph-Wert .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-1.7B/ns/p15_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.55it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.66it/s]
+sm_cnt:  84
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmphl33zib7/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmphl33zib7/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Je dunkler das Fleisch , desto höher der ph-Wert .
+assistant
+<think>
+
+
+
+
+
+
+
+
+
+ to
+
+ re.
+
+
+
+	  他
+
+ it  他
+		teams
+		adies
+		
+		please
+ 		с
+		(
+		(
+		(	
+
+
+
+
+		(		av
+
+ 		"		please
+
+
+		three
+		
+		
+
+
+
+		έ
+		(		
+
+
+
+
+
+
+
+
+
+
+
+
+
+		please		te
+		- 	he
+		.		please
+		. it
+
+
+
+
+		its
+			
+		.
+
+		atis
+		. 	. 	的		
+
+
+
+
+		și  他  一  他 	
+
+
+
+
+
+
+
+		
+		teams
+			atis
+		排
+
+
+
+
+		德国
+		表
+
+
+
+
+
+
+
+
+		 	its  1 	1 	2 	2 	( 		ç
+		(		techn
+		please
+		please
+ 	. 
+		他 
+		
+		和
+		maus
+		. us am
+
+		蔡 	. 	apes
+			and
+		. it
+		.  他
+		. 	he
+
+
+
+
+
+		
+
+
+
+
+
+
+
+		个  交  个
+
+		
+		primary
+
+
+
+
+
+		ités
+
+
+
+
+		
+		
+		在
+		 the
+		在
+
+
+
+
+
+
+
+
+
+
+
+		 陣
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+		. 	έ
+
+
+
+
+
+ 	.  」  2. 
+
+
+
+		
+
+
+
+
+
+		.  他
+弗
+		.  ...
+		.		在
+
+
+
+
+		.  2.  、
+
+
+
+		
+		. 	isse
+
+
+
+
+			-  他  ists
+
+
+		.  the
+		在
+ 		阿
+
+
+
+
+			一
+		.
+		.
+		艾
+		atis
+		它
+.  一  2
+
+
+		. 	atis
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 v
+		he
+
+
+
+		he
+		
+
+
+			-		1
+		. 	标
+		. 	. 	
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+		. 
+		 its
+
+
+
+
+
+		.  it 	he 	
+
+
+
+
+			帕
+ 		it
+
+
+
+
+
+
+
+			تج
+		ven
+
+
+
+
+
+		 it
+ 		branch 	
+
+			" it
+
+
+
+
+
+
+
+		ex
+ 		co
+				akt. 	. 	ample
+		
+
+
+
+
+
+
+
+			team
+		tras
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+ 	1
+ pl
+ 	1
+
+
+
+
+		排
+		 am
+		 am
+		 a
+			raised
+			排
+
+
+
+
+
+								" 	especially
+		
+
+		
+		
+
+
+
+
+			
+			pecially
+
+
+			teams
+			atis
+
+
+
+
+
+
+
+
+
+
+		 v
+		so
+		
+		
+		
+		.
+		its
+		- 	teams
+		 it
+
+
+
+
+
+
+
+
+		.			it
+		.		íst
+		atis
+			ayer
+
+
+
+
+
+		. 	" 	. 	íst
+
+
+
+
+		. 	ital. 	co. it. 	. 	
+
+
+
+			the
+
+
+
+			的
+
+		.
+
+		 the
+		τ
+		.
+		.
+		
+		排
+
+ the		we
+		 we
+		(
+
+
+
+
+
+
+
+
+		. 	its
+ 		. 		stein
+
+
+
+
+
+
+
+
+
+
+		 d
+		
+	
+
+
+
+
+
+		 ex
+			
+
+
+
+
+
+
+
+
+
+
+						
+
+
+
+
+
+		.
+		.
+		.
+		
+
+
+
+
+
+		 
+
+
+
+
+				"
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+			
+
+
+
+
+
+
+ 	.
+ 	. 	.
+
+ 	 and 	
+
+
+
+
+
+
+
+	 
+		 
+ 	 2
+ 	 re
+ 	
+	 1 	1 	2 	3 		,  2
+	. 	 the
+ 	 it. 	rot
+
+		its
+ 	.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 1
+
+
+
+
+
+
+		 1
+	 2
+	 3
+
+
+
+ 	1
+ 	2
+
+
+
+
+		1
+. 	( 	ayer
+ 	 1
+ 	 1
+
+
+
+
+
+
+
+		 1
+
+
+
+
+
+
+
+
+
+		 1
+
+		 	1
+
+		 it
+
+
+
+
+
+
+
+
+
+
+
+
+		 ex
+
+
+
+
+			team
+ 	他  ประ
+
+		. 	we
+
+		 it
+
+
+
+
+
+		 1
+
+
+
+
+		 the
+		怀  ight 	team
+ 		2
+		2.		
+
+		 他
+ 	. 	( 	安 	
+
+
+
+														
+
+		交
+
+
+
+
+
+
+
+
+
+
+
+
+		 it
+		.		tes
+		排
+		标
+
+
+							.
+
+
+
+		 2 it
+		. 		κ
+
+					.
+		排
+ 	排
+		 it
+		排
+		排
+			}
+
+
+
+										
+
+
+
+		 it
+		. 	. 	
+
+
+
+
+
+
+
+
+
+ 		- 	排
+		 it
+		在
+		tes
+		na
+交
+ 	Δ 	ma
+		 it
+ 	. 	 it
+
+
+
+
+
+
+
+
+		它
+						 it
+		 it
+			圣
+ it
+
+
+
+
+
+
+
+
+
+
+ 		ại
+		 it
+
+
+		 it
+		 the
+ 	个
+		so
+
+		 it
+			team
+			tes
+		 來
+
+
+
+					
+
+
+
+
+		 3	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 1
+
+
+
+
+
+		
+
+
+					that
+		 it
+			
+
+
+
+		
+
+
+
+	 	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 it
+			team
+	 	ite
+		 it
+
+
+
+		 it
+
+
+
+
+ 		it
+ 	teams
+		team
+		
+			.	 交	 们
+	
+
+
+			ass	
+
+			abs
+		
+
+
+
+
+		排
+		 the
+ 	.		. 	. 	排
+
+
+
+
+		排
+ 	related 	par 	ips 	ma
+
+
+
+Prompt length 49, generate length 1998, per-token latency 7.625 ms

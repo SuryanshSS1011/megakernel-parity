@@ -1,0 +1,667 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k5_ad2ddc3dcb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Es gab schon immer heimischen Widerstand gegen den Plan , ein föderalistisches Europa zu schaffen .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k5/p09_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.99it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpoyc_af7h/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpoyc_af7h/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Es gab schon immer heimischen Widerstand gegen den Plan , ein föderalistisches Europa zu schaffen .
+assistant
+<think>=======
+
+
+
+
+
+ 
+ b
+  is  the  inside
+  the  the  the  re  3
+ nas
+
+
+  the
+ $$
+
+  re
+    2
+  the
+  da
+  the  the
+
+  sh  the
+ di
+  b
+  the
+  es
+  the
+  the
+ di
+
+ the
+ the
+
+ he
+
+  g
+
+  the
+
+  b
+
+ pl  the
+
+  he
+ de
+ de
+
+ es
+ de
+
+ de
+ f
+  on
+ s
+  f  the
+  s
+  the
+ the
+ the  the
+  the
+ the
+ the
+  sh
+    the
+    1
+  the  sh  sh  the
+  the
+  sh  the
+  the
+  1  the  sh  1
+  the  the
+  the  the  1  1
+  is  the  the  the
+  sim
+ s
+  the  the
+
+  the
+  the
+  the  the
+  the
+  is
+  the
+  the
+  the
+ the
+  the
+  s
+  the
+ es
+  the
+ the
+ es
+  the
+  the
+  the
+  the
+  the
+  sh
+  the
+  3
+  the
+ es
+ es
+ in the  the  the  the  the  the  the  the  the  the  the  the  the  the  the  the  re  the  the  the  the  the  the  the  the  the  the  in the
+ the
+ the
+ the
+ the
+ the
+
+ the
+    t
+  the
+  is
+  the  the
+  the
+ es
+ the
+ the
+ the  the
+ the
+ the
+ the
+  the
+  the
+ the
+ the  the
+  the  the
+  the
+ son  the  the
+  the
+ ele
+ es
+ sh
+ es
+  the
+  is  do
+ do
+ the  the
+ re  the  the
+ da
+ sheet  the  s
+ the  set  the
+ 
+
+ it is the  the  in the
+
+ the  the  the  the  set  set  set
+ the
+ set
+ the
+ in the
+ es
+ the
+ set  the  s
+
+  sh
+ 
+ the
+ es
+  the
+
+ the
+ rule
+ to
+ the
+ the
+ the  the  the  is
+  the
+  the
+es
+ pl  the  the
+ rule
+ the
+ g
+ the
+ b
+
+ re  the  the  the
+ the
+  the  the  the  the  the  the
+ the
+ the
+ the
+ the
+
+ the
+ de
+ the
+ fruit
+ the
+ the
+ the
+ the
+ the  the  the  the  the
+ the
+ the
+  the
+ web
+  the
+
+ the
+
+ sh
+tion
+ b
+ the  the  the
+@ sh
+
+ the  the  the
+
+ on the
+ the  the  the  the  the
+  the
+ the  the
+  world
+```  in the  the  the  ex
+ the  the  the
+ sh
+ the
+ the
+  the
+ the
+ b
+ set
+ is
+ sh
+ the
+ i
+ es
+ is
+ the  the  the  the  the
+ the
+ the
+ the
+ the
+ the
+ the
+ the
+ re
+ the
+ the
+  the
+ the
+ the
+  the
+ the
+ es
+ es
+ the
+ es
+ the
+ in the
+
+ the
+ the
+ the
+  the
+ the
+  the
+ the
+ the
+ set
+  the  the
+ es
+  the  he
+ the
+ set
+ the
+
+ the
+ the  the  the  the  the  re  the  a  the  the  the  the
+ the
+  the  1
+ the  ** re  sh
+ es sh
+  s
+ g
+
+ the  the  the  the
+ the
+ the
+ the
+ the
+ the
+ the
+ the
+ the
+ the
+ the  the  g
+ is the  et
+  is the
+ sh  b
+  action
+
+  the
+ the
+ the
+ the
+ re
+
+ fruit
+  the  e  is the  the  the  tag  the  the  the  the
+
+ pl
+ rule  is the  the  the  the
+  pl  the  the
+ is the  is  the  page  the  the  the  the  the  the
+ the
+ in the  the  the  the  the  the  the  the  the  the  the
+ the
+
+ the
+  the
+ is
+ de
+ de
+ the
+ g
+
+ g
+ es
+ es
+ ag
+ is
+ the
+ the  the  e
+ g  the
+  is
+  is
+ the
+ in the
+ so
+  is
+ de
+ the
+  the  s  in
+ re
+ fruit
+
+ son
+ the
+ the
+ is the
+ e
+ is
+ the
+ the
+  the
+  the
+  the
+  is the
+ the
+ pl
+ the
+ the
+ the
+ the
+ the
+ the
+ the
+ the
+  a
+ the
+ the
+  the
+ the
+ the  the
+  the  the
+ the
+ the
+ the
+ the
+ the
+  is
+ fruit
+ the
+ the
+  the
+ the  the 
+ the
+ the
+ the
+ the
+ the
+  the
+ the
+ the
+  s
+ den
+ do
+ the
+  e
+ i
+ the
+ set
+ the
+ the
+ the
+ sh
+ in
+ the
+  he
+ the
+ the
+  the
+ the
+ the
+ the  the
+ the
+ it is  the  sh  the  the
+ the
+
+ the
+
+ the
+ the
+ de
+ the
+ the
+ b
+ fruit
+ in
+ the
+ de
+ the
+ $$
+ the
+ sh  the  the
+ the
+
+ in
+ the
+ the
+ the
+ the  the
+ is the
+ the
+ the
+ in the  the  the  the  the  the  the
+  the
+ the
+ a  the
+  the
+ de  the  the  the  the  the
+
+ the  the  on the
+ sp  the
+ pl
+ de  the  the
+ es
+ the
+ g
+  the  the  is a  it  it
+ sh
+ the
+. the
+ the
+ the
+ the
+ the
+ the
+. de
+ es
+. it
+ sp  pl  the  is  it
+ the  is  the  the  in the  the  the  the  the  he
+ es
+ es
+. es  the  de the  i
+  set  i  n the  t
+ the pl
+ the  the  is the  the
+
+ sp  the  plane
+
+ the  i
+  the  the  of the  the  is the  the  the
+ es
+ it
+ the
+ the
+ fruit
+  the
+  the
+ it
+  the  the  the  the  the
+  the
+ the
+  the
+  the
+  en
+  the
+ is
+ is
+ is
+ the  the  the
+  the  the
+  the  the
+  the
+  the  the
+  the
+ the  the
+ the
+ the  the  he  the  the  the  the  the  the  the
+
+,  in
+ the
+ the
+ is
+ the
+ the
+ the
+  the
+  the  at  the  a  the
+ ex  the
+  the
+  the
+  the
+  the
+  the
+  the
+  the
+  web
+ web
+  the
+  the
+ sp
+ web
+ is
+ 
+ sp
+ the
+ fruit
+ fruit
+ fruit
+ trans
+ 
+
+
+
+
+
+ son
+ son
+ son
+ the
+  is
+ fruit
+  is
+ the
+ the
+ the
+
+ pl
+. the
+ sh
+ the
+ the
+ 
+
+ the
+ the
+ the
+ the
+ the
+  the
+ the
+ the
+ the
+ the
+ go
+ is
+ the
+ the
+ the
+  the  the  the  the  the
+ i
+  the
+        sh
+ the
+  the
+  b
+  the
+ the
+ the
+  the
+  the  the  the  the
+.  g
+ the
+ the
+  the
+ the
+ the
+ the
+ th
+ the
+  g
+  in
+  on the  pl
+  pl
+  on
+  pl
+ the
+  in the
+  the
+  is
+  the
+  a
+  1  a  the  a  a
+  the  the  the  the  the  pl
+ ha  the
+ the
+ the
+ the  is
+ the  the  the  the  the  the  the  the  the  the
+  the  the  the  the  the  the  the  the  the  the
+  sheet
+
+ dot  the  the  the  the  the  the  the  the  the  the  the  he
+Prompt length 58, generate length 1993, per-token latency 6.3125 ms

@@ -1,0 +1,100 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Summarize: After a fire took a family's home of four years leaving them without anything, a Georgia mother of six is making a desperate plea for help. Kalimah Dixon said she was awakened by a neighbor yelling there was a fire early on Monday morning, and was lucky to get her children, aged one to 14, out of the Decatur condo safely. However, all that was left of her rented condo was a pile of rubble, and in her efforts to get her family back on their feet, she is asking for assistance. 'My children are homeless. They have nothing. They lost everything,' Dixon told Channel 2. Scroll down for video. A mother of six said her family has nothing after fire reduced their Georgia condo to a pile of rubble (above Kalimah Dixon with her five of her six children) The Dekalb County mother said the fire happened early on Monday and that she managed to get all of her children safely out (remains of the condo following the fire above) While Dixon was renting the Condo in the last four years, she had quit working to enroll full time in school to complete her degree in business management. But now she is finding it difficult to get a lease for a new permanent home  while being unemployed. As the mother of three sons and three daughters shuffles to give her kids stability, she is currently staying with a friend, far from her children's Decatur schools - where On Tuesday, Georgia students are required to take a standardized test. 'Yes, it starts Tuesday and I don't even know where I'm going to be on Monday,' said Dixon. In the last four years while Dixon rented the condo, she had\xa0quit working to enroll full time in school to complete her degree in business management. Now she said she is finding it difficult to get a lease while unemployed (pictured right and left with her children) Dixon said on Monday as the fire broke out before she knew it the whole roof had been engulfed in flames (above aftermath of the fire) Following the fire, the mother of six said: 'My children are homeless. They have nothing. They lost everything' She said in the past few days, the American Red Cross has assisted her as she searched for a place to live, but as she has looked to shelters for help, they turn her away. 'They'll take three of my children but they won't take the other three or my son is too old or they have any space at all,' Dixon told Channel 2. Dixon has since started a GoFundMe page which on Sunday had raised $4,619 in donations. Dixon has started a GoFundMe page which has raised $4,619 in donations so far. On the site she wrote: 'I'm humbly asking for assistance for me and my children we currently suffered a tremendous loss due to a fire early Monday morning. 'On top of losing everything we haven't been able to receive housing assistance rendering us homeless. 'If you could find it in you're hearts to assist it would be greatly appreciated every bit counts even prayers thank you.'", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p19_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.76it/s]
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpspd1hvxg/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpspd1hvxg/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: After a fire took a family's home of four years leaving them without anything, a Georgia mother of six is making a desperate plea for help. Kalimah Dixon said she was awakened by a neighbor yelling there was a fire early on Monday morning, and was lucky to get her children, aged one to 14, out of the Decatur condo safely. However, all that was left of her rented condo was a pile of rubble, and in her efforts to get her family back on their feet, she is asking for assistance. 'My children are homeless. They have nothing. They lost everything,' Dixon told Channel 2. Scroll down for video. A mother of six said her family has nothing after fire reduced their Georgia condo to a pile of rubble (above Kalimah Dixon with her five of her six children) The Dekalb County mother said the fire happened early on Monday and that she managed to get all of her children safely out (remains of the condo following the fire above) While Dixon was renting the Condo in the last four years, she had quit working to enroll full time in school to complete her degree in business management. But now she is finding it difficult to get a lease for a new permanent home  while being unemployed. As the mother of three sons and three daughters shuffles to give her kids stability, she is currently staying with a friend, far from her children's Decatur schools - where On Tuesday, Georgia students are required to take a standardized test. 'Yes, it starts Tuesday and I don't even know where I'm going to be on Monday,' said Dixon. In the last four years while Dixon rented the condo, she had quit working to enroll full time in school to complete her degree in business management. Now she said she is finding it difficult to get a lease while unemployed (pictured right and left with her children) Dixon said on Monday as the fire broke out before she knew it the whole roof had been engulfed in flames (above aftermath of the fire) Following the fire, the mother of six said: 'My children are homeless. They have nothing. They lost everything' She said in the past few days, the American Red Cross has assisted her as she searched for a place to live, but as she has looked to shelters for help, they turn her away. 'They'll take three of my children but they won't take the other three or my son is too old or they have any space at all,' Dixon told Channel 2. Dixon has since started a GoFundMe page which on Sunday had raised $4,619 in donations. Dixon has started a GoFundMe page which has raised $4,619 in donations so far. On the site she wrote: 'I'm humbly asking for assistance for me and my children we currently suffered a tremendous loss due to a fire early Monday morning. 'On top of losing everything we haven't been able to receive housing assistance rendering us homeless. 'If you could find it in you're hearts to assist it would be greatly appreciated every bit counts even prayers thank you.'
+assistant
+<think>
+Okay, let's see. The user wants a summary of the provided text. First, I need to read through the entire article to understand the main points.
+
+The story is about Kalimah Dixon, a mother of six in Georgia who lost her home to a fire four years ago. She and her children are now homeless, with no place to stay. The fire happened early Monday morning, and she managed to get her kids out safely, but the condo is completely destroyed. She's struggling to find a new place to live because she's unemployed and has been working on her business degree. She's staying with a friend and has a GoFundMe page that's raised $4,619. The article mentions the Red Cross helping her, but they won't take all her children. She's asking for help, and the GoFundMe is a way to raise funds for her and her kids.
+
+I need to make sure the summary includes all these key points: the fire, the loss of the home, the current situation with her children, her efforts to get a new home, the GoFundMe, and the specific details about the Red Cross not taking all the children. Also, the mention of the standardized test on Tuesday and her being far from the schools is important. I should keep it concise but cover all the essential information without getting too detailed. Let me check if I missed anything. The main elements are the fire, the loss, the homelessness, the GoFundMe, the Red Cross issue, and the current situation. Alright, that should be covered in a clear summary.
+</think>
+
+**Summary:**  
+Kalimah Dixon, a Georgia mother of six, lost her four-year-old rented condo to a fire, leaving her and her children homeless. She and her children (ages 1–14) were rescued safely but now face eviction due to unemployment and a lack of housing. Dixon, who quit her job to pursue a business degree, struggles to secure a new lease while unemployed. She is staying with a friend and faces challenges as Georgia students take standardized tests on Tuesday. The Red Cross helped her temporarily, but shelters reject all her children. Dixon launched a GoFundMe campaign, raising $4,619, to address her and her children’s urgent needs, emphasizing that even small contributions matter. She appeals for support to rebuild her life and provide stability for her family.
+
+**Key Points:**  
+- **Fire Loss:** 4-year-old condo destroyed by fire, leaving family homeless.  
+- **Homelessness:** Children lack shelter, with Red Cross assistance limited.  
+- **Economic Struggles:** Unemployed, unable to secure housing, staying with a friend.  
+- **GoFundMe:** Raised $4,619 for emergency funds.  
+- **Challenges:** Standardized tests on Tuesday, shelter rejection for all children.  
+- **Request:** Urgent need for support to rebuild life and provide stability.
+
+Let me know if you'd like a more concise version or specific details!
+
+**Concise Summary:**  
+Kalimah Dixon, a Georgia mother of six, lost her four-year-old rented condo to a fire, leaving her and her children homeless. Struggling to find housing due to unemployment and a lack of shelter, she relies on a friend and a GoFundMe campaign to raise $4,619. The Red Cross helped temporarily, but shelters reject all her children. She seeks support to rebuild her life and provide stability for her family.
+
+**Key Elements:**  
+- Fire destroyed home, leaving family homeless.  
+- Unemployment and lack of housing challenge her recovery.  
+- GoFundMe raises $4,619 for emergency needs.  
+- Shelter rejection for all children complicates her situation.  
+- Urgent need for support to stabilize her family.
+
+Let me know if you'd like this tailored to a specific audience or format!
+
+**Final Concise Version:**  
+Kalimah Dixon, a Georgia mother of six, lost her four-year-old rented condo to a fire, leaving her and her children homeless. Struggling to find housing due to unemployment, she relies on a friend and a GoFundMe campaign to raise $4,619. The Red Cross helped temporarily, but shelters reject all her children. She seeks support to rebuild her life and provide stability for her family.
+
+**Key Highlights:**  
+- **Fire Loss:** 4-year-old condo destroyed, family homeless.  
+- **Economic Struggles:** Unemployed, unable to secure housing.  
+- **GoFundMe:** $4,619 raised for emergency needs.  
+- **Shelter Rejection:** Shelters reject all children.  
+- **Urgent Need:** Support to stabilize family and rebuild life.
+
+Let me know if you'd like this in a different format or with additional details!
+
+**Final Summary (100 words):**  
+Kalimah Dixon, a Georgia mother of six, lost her four-year-old rented condo to a fire, leaving her and her children homeless. Struggling to find housing due to unemployment, she relies on a friend and a GoFundMe campaign to raise $4,619. The Red Cross helped temporarily, but shelters reject all her children. She seeks support to rebuild her life and provide stability for her family. The fire, which occurred early Monday, left her with no belongings, and she now faces challenges as Georgia students take standardized tests on Tuesday. Her plea for help highlights the urgent need for assistance to restore her family’s future.
+
+**Key Elements:**  
+- **Fire Damage:** 4-year-old condo destroyed, family homeless.  
+- **Economic Hardship:** Unemployment, no housing.  
+- **GoFundMe:** $4,619 raised for emergency needs.  
+- **Shelter Rejection:** Shelters reject all children.  
+- **Urgent Need:** Support to stabilize family and rebuild life.
+
+Let me know if you'd like this in a different tone or format!
+
+**Final Version (100 words):**  
+Kalimah Dixon, a Georgia mother of six, lost her four-year-old rented condo to a fire, leaving her and her children homeless. Struggling to find housing due to unemployment, she relies on a friend and a GoFundMe campaign to raise $4,619. The Red Cross helped temporarily, but shelters reject all her children. She seeks support to rebuild her life and provide stability for her family. The fire, which occurred early Monday, left her with no belongings, and she now faces challenges as Georgia students take standardized tests
+Prompt length 664, generate length 1383, per-token latency 5.53125 ms

@@ -1,0 +1,47 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p57_code__r0.demo.json', prompt='Complete the following Python function.\n\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    """ Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], \'a\')\n    []\n    >>> filter_by_substring([\'abc\', \'bacd\', \'cde\', \'array\'], \'a\')\n    [\'abc\', \'bacd\', \'array\']\n    """\n', split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.54it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.67it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """ Filter an input list of strings only for ones that contain given substring
+    >>> filter_by_substring([], 'a')
+    []
+    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')
+    ['abc', 'bacd', 'array']
+    """
+
+assistant
+<think>
+Okay, I need to complete this Python function called filter_by_substring. Let me see what the problem says. The function takes a list of strings and a substring, and returns a new list containing only the strings that have the substring. 
+
+First, I remember that in Python, you can check if a substring is in a string using the 'in' keyword. So for each string in the input list, I need to check if the substring is present. If it is, include that string in the result.
+
+Wait, the function is supposed to return a list. So I'll loop through each element in the input list. For each element, check if substring is in the element. If yes, add it to the result list.
+
+Let me think about the parameters. The first parameter is a list of strings, and the second is a string. The function is supposed to return a list of strings that contain the substring.
+
+Looking at the examples given. The first example is an empty list and a substring 'a'. The output is empty, which makes sense. The second example has the list ['abc', 'bacd', 'cde', 'array'] and substring 'a'. The output is the first three elements, but wait, 'cde' doesn't have 'a', so it's excluded. Wait, the example says the output is ['abc', 'bacd', 'array']. Oh right, 'array' has 'a' in it. So the function is correct.
+
+So the code structure would be:
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+
+Wait, but the function is supposed to return a list. So that's straightforward. The code would loop through each string, check if the substring is present, and add to the result.
+
+But wait, what if the substring is empty? Well, according to the problem statement, the function is supposed to handle that. But the examples don't include that. However, the function's parameters are given as List[str], so the substring is a string. But in Python, if the substring is empty, then 'in' would return True for any string. But maybe the test cases don't include that. But the function is supposed to handle it. However, the problem's examples don't have that case, so maybe the function is expected to handle it as per normal.
+
+But
+Prompt length 122, generate length 512, per-token latency 28.734 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p57_code__r0.demo.json

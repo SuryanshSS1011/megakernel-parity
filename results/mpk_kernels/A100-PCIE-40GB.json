@@ -1,0 +1,143 @@
+{
+ "gpu": {
+  "name": "NVIDIA A100-PCIE-40GB",
+  "capability": "8.0",
+  "sm_count": 108
+ },
+ "seed": 0,
+ "checks": {
+  "linear": {
+   "qkv": {
+    "kernel_vs_fp32_max_abs": 0.007805824279785156,
+    "by_M": {
+     "1": {
+      "rows": 1,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 5.0234375
+     },
+     "2": {
+      "rows": 2,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 4.25
+     },
+     "4": {
+      "rows": 4,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 4.72265625
+     },
+     "6": {
+      "rows": 6,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 4.5546875
+     }
+    }
+   },
+   "o_proj": {
+    "kernel_vs_fp32_max_abs": 0.007793426513671875,
+    "by_M": {
+     "1": {
+      "rows": 1,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 4.75
+     },
+     "2": {
+      "rows": 2,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 4.615234375
+     },
+     "4": {
+      "rows": 4,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 3.68359375
+     },
+     "6": {
+      "rows": 6,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 4.2119140625
+     }
+    }
+   },
+   "gate_up": {
+    "kernel_vs_fp32_max_abs": 2.8761379718780518,
+    "by_M": {
+     "1": {
+      "rows": 1,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 4.875
+     },
+     "2": {
+      "rows": 2,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 4.7109375
+     },
+     "4": {
+      "rows": 4,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 5.25
+     },
+     "6": {
+      "rows": 6,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 4.4765625
+     }
+    }
+   },
+   "down_res": {
+    "kernel_vs_fp32_max_abs": 0.029067516326904297,
+    "by_M": {
+     "1": {
+      "rows": 1,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 7.390625
+     },
+     "2": {
+      "rows": 2,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 7.9296875
+     },
+     "4": {
+      "rows": 4,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 6.703125
+     },
+     "6": {
+      "rows": 6,
+      "rows_bitwise_equal": 0,
+      "all_equal": false,
+      "max_abs_diff": 7.4765625
+     }
+    }
+   }
+  },
+  "lm_head": {
+   "tasks_64_vs_96": {
+    "rows": 8,
+    "rows_bitwise_equal": 0,
+    "all_equal": false,
+    "max_abs_diff": 2.46875,
+    "argmax_equal": true
+   }
+  },
+  "attention": {
+   "error": "RuntimeError: no prefill size built: {'prefill_16_error': 'RuntimeError: CUDA error: an illegal memory access was encountered\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n', 'prefill_1_error': 'RuntimeError: CUDA error: an illegal memory access was encountered\\nCUDA kernel errors might be asynchron"
+  },
+  "verify_vs_decode": {
+   "error": "RuntimeError: CUDA error: an illegal memory access was encountered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
+  }
+ }
+}

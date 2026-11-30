@@ -208,3 +208,29 @@ Added experiments/mpk/kernel_parity_legacy.py and slurm/jobs/kernels_legacy.sbat
 2. Verify runs single_batch_extend once with valid_len = s + 1 and extend_num = K over the same positions and history.
 3. It reports verify token i against decode step i, bit for bit, the K/V cache rows each path wrote, and both against the fp32 reference from kernel_parity.py, which now takes qh and kvh.
 The wrappers fix 4 query heads per KV head, head_dim 128 and extend_num <= 5, so the check uses K = 1, 3 and 5 and s = 37 and 300. The extend wrapper requests 150000 bytes of shared memory, so it runs on the A100. The job builds the runtime_kernel extension into /scratch/sss6371/runtime_kernel_3b0132d once. CPU suite: 68 passed.
+
+### 2026-11-30, full runs: E1 (3b0132d, A100), legacy cross-GPU (3b0132d, A40), T7 (ed771bd, A40), T8 (ed771bd, A100)
+Jobs, all COMPLETED with exit 0, no failed launches and no timeouts:
+1. 57836524, E1 on 3b0132d, A100 on p-gc-3029, 5 h 17 min, 458 launches.
+2. 57836525, legacy ns and ns_rep on 3b0132d, A40 on p-ic-4012, 2 h 24 min, 206 launches.
+3. 57836526, T7 on ed771bd, A40 on p-ic-4011, 1 h 34 min, 169 launches.
+4. 57836534, T8 on ed771bd, A100 on p-gc-3024, 40 min, 104 launches plus the kernel checks.
+Acceptance: every comparison against ns appears in results/summary.md (ed771bd) and results/summary_e1_full_A100-PCIE-40GB.md (3b0132d), and 0% of launches failed.
+
+Headline numbers, exact-output rate with 95% Wilson intervals:
+E1, verify vs decode, 3b0132d on the A100, 64 prompts:
+1. Qwen3-1.7B: spec_k3 vs ns 2/64 (3.1%, CI 1 to 11%), median first divergence at token 64. spec_k5 vs ns 1/64 (1.6%, CI 0 to 8%), median 88.
+2. Qwen3-0.6B: spec_k3 and spec_k5 vs ns 0/64 each (CI 0 to 6%), median 50.5.
+3. Noise floor, ns_rep, 5 launches of 8 prompts: 8/8 identical in every repetition, for both models on both GPUs. The spec divergences are therefore not run-to-run noise.
+Cross-GPU, legacy ns, A40 vs A100: Qwen3-0.6B 18/64 identical (28.1%, CI 19 to 40%), median divergence at token 39.5. Qwen3-1.7B 4/64 (6.2%, CI 2 to 15%), median 68.5.
+ed771bd:
+1. A40 ns_rep: 8/8 identical in all 4 repetitions. A40 ns_nocache vs ns: 4/4.
+2. torch vs ns: 0/64, median 69.5 (the fidelity axis).
+3. A100 ns_rep is not run-to-run deterministic: 2/8, 0/8, 1/8 and 1/8 identical to r0 (median first divergence 113 to 238.5 tokens; survival at 512 tokens 0 to 38%). The same build is deterministic on the A40, and 3b0132d is deterministic on the A100.
+4. Cross-GPU, ns on the A40 vs the A100: 0/64 identical (CI 0 to 6%), median divergence 43.5.
+
+Caveats found while checking:
+1. The runner treats a finished launch as done whatever its token count, so the full runs reused the smoke results for prompt p00: E1 on the A100 (ns, spec_k3 and spec_k5 on both models), legacy ns on the A40 (both models), and T7 ns, ns_nocache and torch. That is 11 launches, and the launch counts above are exactly the planned counts minus them. E1's p00 records hold 64 tokens instead of 512, and the analyzer compares the common prefix, so those pairs are judged on 64 tokens. p00 diverged within 64 tokens in every E1 pair in the smoke, so the E1 exact counts are unaffected. Still, the p00 records do not match the protocol.
+2. ed771bd's demo decodes to max_seq_length (2048) whatever --max-new-tokens says, giving about 1200 to 2000 tokens per launch. Its "exact" columns cover that whole length. Its "survival at 512" column covers the protocol's 512 tokens.
+3. T8's kernel checks (results/mpk_kernels/A100-PCIE-40GB.json) ran without a CUDA fault on the A100, but their numbers are not plausible. linear at M = 1 differs from M = 8 by up to 5.0, while the M = 8 output matches fp32 to within 0.008. That is wrong output from test mode, not rounding. Treat them as invalid, consistent with the test-mode regression recorded above.
+4. E2 on 3b0132d (job 57836618, A100, 43 s) failed to build the runtime_kernel extension. nvcc's host compiler is RHEL 8's GCC 8, and torch's headers need GCC 9 or newer. The source also needs MIRAGE_BACKEND_USE_CUDA defined, which this commit's tests/runtime_python/setup.py does not pass. ROAR has gcc/12.2.0.

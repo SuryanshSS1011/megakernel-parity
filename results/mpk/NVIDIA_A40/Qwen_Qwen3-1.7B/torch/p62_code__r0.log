@@ -1,0 +1,47 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p62_code__r0.demo.json', prompt="Complete the following Python function.\n\n\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) ➞ True\n    \n    any_int(3, 2, 2) ➞ False\n\n    any_int(3, -2, 1) ➞ True\n    \n    any_int(3.6, -2.2, 2) ➞ False\n  \n\n    \n    '''\n", split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.81it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def any_int(x, y, z):
+    '''
+    Create a function that takes 3 numbers.
+    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.
+    Returns false in any other cases.
+    
+    Examples
+    any_int(5, 2, 7) ➞ True
+    
+    any_int(3, 2, 2) ➞ False
+
+    any_int(3, -2, 1) ➞ True
+    
+    any_int(3.6, -2.2, 2) ➞ False
+  
+
+    
+    '''
+
+assistant
+<think>
+Okay, I need to complete this Python function called any_int. Let me read the problem statement again carefully.
+
+The function takes three numbers x, y, z. It should return True if one of the numbers is equal to the sum of the other two, and all numbers are integers. Otherwise, return False.
+
+Wait, but the parameters are x, y, z. But the examples include integers and floats. Like the third example has 3.6, -2.2, 2. So the function needs to handle both integers and floats. But the problem says that all numbers are integers. Wait, the problem says "all numbers are integers" — but the parameters can be floats. Wait, the function's description says that the numbers are integers. Wait, the problem says: "Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers." So, the parameters must be integers. But in the examples, there are floats. Wait, maybe the problem is that the function is supposed to check if the numbers are integers, but the examples have floats. Hmm, maybe there's a misunderstanding here.
+
+Wait, looking at the examples:
+
+any_int(5, 2, 7) ➞ True. All are integers.
+
+any_int(3, -2, 1) ➞ True. All are integers.
+
+any_int(3.6, -2.2, 2) ➞ False. Here, 3.6 and -2.2 are floats, but 2 is integer. So the function returns False. So the function is supposed to check if all numbers are integers. But in the example, the third parameter is 2, which is integer. But the first two are floats. So the function returns False. So the function must check that all three numbers are integers. But how?
+
+Wait, the problem says "all numbers are integers". So the function should check that all three parameters are integers. But in Python, if you pass a float, like 3.0, it's considered an integer. But maybe the problem expects that the parameters are integers. But the examples have 3.6, which is a float. So perhaps the problem is that the function is supposed to check if the numbers are integers, but the parameters can be floats. Wait, but the problem says "all numbers are integers". So the function should return True only if all three numbers are integers, and one of them is equal to
+Prompt length 164, generate length 512, per-token latency 27.296 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p62_code__r0.demo.json

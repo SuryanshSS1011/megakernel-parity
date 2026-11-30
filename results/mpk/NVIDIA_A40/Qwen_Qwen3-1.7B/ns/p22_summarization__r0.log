@@ -1,0 +1,85 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/ns/p22_summarization__r0.demo.json', prompt="Summarize: Yet another scientific study has found no link between autism and the vaccine against measles, mumps and rubella (MMR) - even among high risk children. The findings, in the Journal of the American Medical Association (JAMA), are based on a study of about 95,000 young people. All those in the study had older siblings. Some of the elder children had autism and some did not. Numerous studies over the last 15 years have ruled out a link between the MMR vaccine and autism. Since autism can run in families, researchers decided to look at whether vaccines could make autism even more likely in children who had siblings with autism. They found that vaccines had no effect on autism risk, whether or not a sibling in the family was diagnosed. 'Consistent with studies in other populations, we observed no association between MMR vaccination and increased ASD risk among privately insured children,' said the study, led by Anjali Jain, a doctor in Falls Church, Virginia. 'We also found no evidence that receipt of either one or two doses of MMR vaccination was associated with an increased risk of ASD among children who had older siblings with ASD.' Autism is on the rise, and affects as many as one in 68 children in the United States, but its causes remain poorly understood. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield. He was later stripped of his medical license. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield that purported to find a link between the MMR vaccine and autism in 12 children. It was later found to be fraudulent and was retracted by the journal that published it. As the author, Wakefield was stripped of his medical license. But concerns over vaccine safety, particularly in the Internet age, have proven difficult to quell. 'Although a substantial body of research over the last 15 years has found no link between the MMR vaccine and ASD, parents and others continue to associate the vaccine with ASD,' said the JAMA study. 'Surveys of parents who have children with ASD suggest that many believe the MMR vaccine was a contributing cause.' Children who have an older sibling with autism are less likely to get vaccinated, the study found. The MMR vaccination rate for the children with unaffected siblings was 92 percent by age five. In contrast, the MMR vaccination rates for children with older siblings with ASD was 86 percent by age five. An accompanying editorial by Bryan King, a doctor at the University of Washington and Seattle Children's Hospital, said the data is clear. 'The only conclusion that can be drawn from the study is that there is no signal to suggest a relationship between MMR and the development of autism in children with or without a sibling who has autism,' King wrote. 'Taken together, some dozen studies have now shown that the age of onset of ASD does not differ between vaccinated and unvaccinated children, the severity or course of ASD does not differ between vaccinated and unvaccinated children, and now the risk of ASD recurrence in families does not differ between vaccinated and unvaccinated children.'", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 44.16 GiB free of 44.42 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.56it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.09it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.70it/s]
+sm_cnt:  84
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8428, Total events: 1806
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: Yet another scientific study has found no link between autism and the vaccine against measles, mumps and rubella (MMR) - even among high risk children. The findings, in the Journal of the American Medical Association (JAMA), are based on a study of about 95,000 young people. All those in the study had older siblings. Some of the elder children had autism and some did not. Numerous studies over the last 15 years have ruled out a link between the MMR vaccine and autism. Since autism can run in families, researchers decided to look at whether vaccines could make autism even more likely in children who had siblings with autism. They found that vaccines had no effect on autism risk, whether or not a sibling in the family was diagnosed. 'Consistent with studies in other populations, we observed no association between MMR vaccination and increased ASD risk among privately insured children,' said the study, led by Anjali Jain, a doctor in Falls Church, Virginia. 'We also found no evidence that receipt of either one or two doses of MMR vaccination was associated with an increased risk of ASD among children who had older siblings with ASD.' Autism is on the rise, and affects as many as one in 68 children in the United States, but its causes remain poorly understood. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield. He was later stripped of his medical license. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield that purported to find a link between the MMR vaccine and autism in 12 children. It was later found to be fraudulent and was retracted by the journal that published it. As the author, Wakefield was stripped of his medical license. But concerns over vaccine safety, particularly in the Internet age, have proven difficult to quell. 'Although a substantial body of research over the last 15 years has found no link between the MMR vaccine and ASD, parents and others continue to associate the vaccine with ASD,' said the JAMA study. 'Surveys of parents who have children with ASD suggest that many believe the MMR vaccine was a contributing cause.' Children who have an older sibling with autism are less likely to get vaccinated, the study found. The MMR vaccination rate for the children with unaffected siblings was 92 percent by age five. In contrast, the MMR vaccination rates for children with older siblings with ASD was 86 percent by age five. An accompanying editorial by Bryan King, a doctor at the University of Washington and Seattle Children's Hospital, said the data is clear. 'The only conclusion that can be drawn from the study is that there is no signal to suggest a relationship between MMR and the development of autism in children with or without a sibling who has autism,' King wrote. 'Taken together, some dozen studies have now shown that the age of onset of ASD does not differ between vaccinated and unvaccinated children, the severity or course of ASD does not differ between vaccinated and unvaccinated children, and now the risk of ASD recurrence in families does not differ between vaccinated and unvaccinated children.'
+assistant
+<think>
+Okay, let's see. The user wants a summary of this article about the MMR vaccine and autism. First, I need to read through the provided text carefully to understand the key points.
+
+The study in JAMA found no link between MMR vaccines and autism, even in high-risk children. They looked at 95,000 kids with older siblings, some with autism. Previous studies have ruled out a connection. The researchers considered family history, but vaccines didn't affect risk. The study's lead author, Anjali Jain, says no association. 
+
+There's a mention of Andrew Wakefield's fraudulent 1998 study, which led to his license being stripped. The article notes that despite 15 years of research, some parents still fear vaccines. The study found that kids with siblings with autism were less likely to get vaccinated, but the vaccination rate was still 92% vs. 86% for those with siblings with autism. The editorial by Bryan King supports the conclusion that there's no link.
+
+I need to make sure the summary includes the study's findings, the context of previous research, the role of family history, the controversy around Wakefield, and the ongoing concerns despite the study. Also, mention the vaccination rates and the editorial's conclusion. Avoid any technical jargon but keep it concise. Check for any important details like the number of participants, the specific results, and the implications for public health and parental fears.
+</think>
+
+A recent study published in *JAMA* found no link between the MMR vaccine and autism, even among children with older siblings who have autism. The study analyzed 95,000 children, including those with and without siblings diagnosed with autism. Previous research over 15 years has consistently ruled out a connection between the MMR vaccine and autism. Researchers considered family history, but vaccines did not affect autism risk, regardless of whether a sibling had autism.  
+
+The study’s lead author, Anjali Jain, concluded that MMR vaccination does not increase autism risk. Despite this, concerns about vaccine safety persist, partly fueled by the 1998 fraudulent study by Andrew Wakefield, which was retracted. While the study found no association, parental fears remain, with some believing vaccines contribute to autism.  
+
+Key findings:  
+- Children with older siblings with autism were less likely to be vaccinated (86% vs. 92% for those with unaffected siblings by age 5).  
+- A editorial by Bryan King affirmed that no evidence supports a link between MMR vaccines and autism, noting that autism onset, severity, or recurrence rates are similar in vaccinated and unvaccinated children.  
+
+The study highlights the ongoing challenge of addressing vaccine hesitancy, even as scientific evidence overwhelmingly supports the safety of MMR vaccines.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+
+I'm Qwen, a large language model developed by Alibaba Cloud. I can help with various tasks, including answering questions, writing, coding, and more. If you have any questions or need assistance, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen,
+Prompt length 694, generate length 1354, per-token latency: 5.623 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/ns/p22_summarization__r0.demo.json

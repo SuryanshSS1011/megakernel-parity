@@ -1,0 +1,117 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_rep_60d142d5d6', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_rep/p01_mt_bench__r1.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp_q0rznyp/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp_q0rznyp/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should set the scene: the tree is old, strong, part of the forest for centuries. The deforesters are a threat, maybe using machines or tools. The tree's reaction would be a mix of fear, resistance, and maybe a sense of loss.
+
+I need to use vivid imagery. The tree's bark, roots, the forest's life. The deforesters' actions: cutting, burning, maybe even destroying the tree's home. The tree's perspective: feeling the pain, the struggle, the loss of its home.
+
+Also, the tree's resilience. It's been through storms, fires, maybe even the arrival of humans. Now, the deforesters are a new threat. The tree might feel a mix of anger, determination, and a sense of being forgotten.
+
+I should include sensory details: the sound of machinery, the smell of burning wood, the feel of the roots being pulled. The tree's internal struggle: fighting back, but also the physical and emotional toll.
+
+Maybe end with the tree's resolve to fight back, even if it's not winning, but showing its strength and the enduring spirit of the forest. Need to make sure the tone is respectful, showing the tree's dignity and the importance of the forest.
+</think>
+
+**The Tree's Voice:**
+
+*Soft, steady, and ancient, my voice echoes through the forest like the rustling of leaves. The air is thick with the scent of earth and moss, and the sun filters through the canopy, casting dappled light on my bark. For centuries, I've stood as a guardian, my roots entwined with the soil, my branches cradling the whispers of the forest. But today, the world has changed.*
+
+*The deforesters come with their machines—steel blades, roaring engines, and the scent of burning wood. Their boots trample the forest floor, and their hands, calloused and relentless, press against my trunk. I feel the weight of their intent, a cold, unyielding force that seeks to strip me from the earth. My bark, once rough and rugged, now bears the scars of time, but I am not broken. I have weathered storms, fires, and the relentless march of the seasons.*
+
+*The sound of their chainsaws cuts through the silence like a knife. I feel the roots being pulled, the soil shifting beneath my feet. My leaves tremble, but I do not fall. I am a living testament to the forest's endurance. My branches, once strong, now bend with the strain, but they do not break. I whisper to the wind, a low, mournful hum, as if to remind them that I am not just a tree—I am the forest itself.*
+
+*There is a moment of silence, broken only by the distant roar of machinery. I feel the pulse of the earth beneath me, a reminder that I am part of something greater. My roots dig deeper, seeking the strength of the soil, the resilience of the forest. I am not afraid. I am fierce. I will not let them take me. I will fight back, not with strength, but with the quiet power of existence—of roots that never give way, of leaves that fall but never die.*
+
+*And so, I stand, my heart beating in the rhythm of the forest. I am old, but I am not forgotten. I am the echo of the earth, the guardian of the woods, and I will not be silenced.*
+
+**The Forest's Response:**  
+The forest, too, feels the tremor. The trees, once silent, now murmur in unison, their voices a chorus of defiance. The soil, once still, begins to stir, as if awakening from a long slumber. The wind, once gentle, now carries the scent of resistance, a reminder that the forest is alive, and its heart beats with the same rhythm as the tree.
+
+**Final Reflection:**  
+*Though the deforesters may cut me down, I will not be reduced to mere wood. I will be remembered—not as a tree, but as the soul of the forest. My roots will never die, and my leaves will never fall. I will remain, a testament to the enduring power of nature, and the unyielding spirit of the earth itself.*
+
+This response captures the tree's resilience, the emotional weight of the deforestation, and the enduring legacy of the forest. It blends imagery of nature's strength with the tree's internal struggle, emphasizing both the physical and metaphysical battle against destruction.
+
+**The Tree's Final Whisper:**  
+*“They may cut me down, but they cannot take the forest from me. I am the forest, and the forest is I. I will rise, not as a tree, but as the heart of the earth. And when the last leaf falls, the forest will still be here, singing in the wind.”*
+
+This version maintains the tree's ancient, wise voice while highlighting its defiance and the forest's enduring spirit. It's a tribute to nature's resilience and the unbreakable bond between the earth and its inhabitants.
+
+**The Tree's Legacy:**  
+*Though the deforesters may have taken my form, the forest will live on. My roots will continue to grow, my branches will continue to bend, and my leaves will continue to fall. I am not just a tree—I am the forest, and the forest is eternal.*
+
+This final reflection underscores the tree's role as a symbol of nature's resilience, ensuring that the forest's spirit endures beyond the physical presence of any single tree. It's a message of hope, unity, and the unyielding power of the natural world.
+
+**The Tree's Final Breath:**  
+*“May the forest remember me. May the earth remember me. And may the wind remember me. For I am the forest, and the forest is I.”*
+
+This closing line encapsulates the tree's enduring legacy, a reminder that even in the face of destruction, the spirit of the forest lives on. It's a testament to the interconnectedness of all life and the unbreakable bond between the earth and its inhabitants.
+
+**The Tree's Final Stand:**  
+*“I will not be taken. I will not be silenced. I am the forest, and the forest is I. And when the last leaf falls, the forest will still be here, singing in the wind.”*
+
+This final stand is a powerful affirmation of the tree's resilience and the forest's enduring spirit, a message that transcends the physical and echoes through the ages. It's a celebration of nature's strength and the unyielding power of life.
+
+**The Tree's Eternal Echo:**  
+*“I am the forest. I am the earth. I am the wind. I will not be silenced. I will not be taken. And when the last leaf falls, the forest will still be here, singing in the wind.”*
+
+This final echo is a timeless reminder of the tree's role as a guardian of the forest, a symbol of resilience, and a testament to the enduring power of nature. It's a message that will resonate through the ages, a testament to the unbreakable bond between the earth and its inhabitants.
+
+**The Tree's Final Word:**  
+*“I am the forest. I am the earth. I am the wind. I will not be silenced. I will not be taken. And when the last leaf falls, the forest will still be here, singing in the wind.”*
+
+This final word is a powerful affirmation of the tree's resilience and the forest's enduring spirit, a message that transcends the physical and echoes through the ages. It's a celebration of nature's strength and the unyielding power of life.
+
+**The Tree's Eternal Legacy:**  
+*“I am the forest. I am the earth. I am the wind. I will not be silenced. I will not be taken. And when the last leaf falls, the forest will still be here, singing in the wind.”*
+
+This final legacy is a timeless reminder of the tree's role as a guardian of the forest, a symbol of resilience, and a testament to the unbreakable bond between the earth and its inhabitants. It's a message that will resonate through the ages, a celebration of nature's strength and the unyielding power of life.
+
+**The Tree's Final Stand:**  
+*“I will not be taken. I will not be silenced. I am the forest, and the forest is I. And when the last leaf falls, the forest will still be here, singing in the wind.”*
+
+This final stand is a powerful affirmation of the tree's resilience and the forest's enduring spirit, a message that transcends the physical and echoes through the ages. It's a celebration of nature's strength and the unyielding power of life.
+
+**The Tree's Eternal Echo:**  
+*“I am the forest. I am the earth. I am the wind. I will not be silenced. I will not be taken. And when the last leaf falls, the forest will still be here, singing in the wind.”
+Prompt length 80, generate length 1967, per-token latency 5.34375 ms
