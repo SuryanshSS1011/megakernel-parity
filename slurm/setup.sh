@@ -87,6 +87,15 @@ do_legacy() {
   fi
   git -C "$MIRAGE_LEGACY_ROOT" checkout --quiet "$MIRAGE_LEGACY_COMMIT"
   git -C "$MIRAGE_LEGACY_ROOT" submodule update --init --recursive
+  local patch
+  for patch in "$MKP_REPO"/experiments/mpk/patches-3b0132d/*.patch; do
+    if git -C "$MIRAGE_LEGACY_ROOT" apply --reverse --check "$patch" 2>/dev/null; then
+      echo "already applied: $(basename "$patch")"
+    else
+      git -C "$MIRAGE_LEGACY_ROOT" apply "$patch"
+      echo "applied: $(basename "$patch")"
+    fi
+  done
   if [[ ! -f "$MKP_LEGACY_ENV/bin/activate" ]]; then
     python3 -m venv "$MKP_LEGACY_ENV"
   fi
