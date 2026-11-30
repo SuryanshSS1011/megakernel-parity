@@ -242,3 +242,9 @@ Fix:
 2. The smoke profile writes to results/mpk_smoke by default (--out still overrides), and smoke.sbatch analyzes results/mpk_smoke.
 3. e1_legacy.sbatch writes smoke runs to results/mpk_3b0132d_smoke and other profiles to results/mpk_3b0132d.
 tests/test_run_mpk_arms.py checks the done rule and the default roots. The fixture in test_analysis.py's retry test now carries a config, as real records do. CPU suite: 70 passed.
+
+### 2026-11-30, incident step 2: smoke records moved to their own trees
+git mv moved every smoke-profile record (config.max_new_tokens = 64), with its log, to the same relative path in a smoke tree: 26 records and 52 files, all p00_mt_bench. Nothing was deleted or overwritten, and no destination existed.
+1. results/mpk to results/mpk_smoke: 14 records from T4 and its retries on ed771bd, A40, every arm for Qwen3-1.7B and Qwen3-0.6B, including the failed spec_k3, ns_T16, ns_splitkv and ns_B4 records.
+2. results/mpk_3b0132d to results/mpk_3b0132d_smoke: 12 records from the 3b0132d smokes (A100: ns, spec_k3 and spec_k5 on both models; A40: ns on both models, plus the failed spec_k3 and spec_k5 records).
+The existing results/summary_smoke_A40.* and results/summary_e1_smoke_*.* were written before the move. They still describe those runs, but their paths point to the old locations.
