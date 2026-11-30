@@ -1,0 +1,299 @@
+Input arguments: Namespace(use_mirage=True, output_dir='results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-0.6B/_kernels/ns_f749bf3f56', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt="Imagine yourself as a doctor tasked with devising innovative remedies for various ailments and maladies. Your expertise should encompass prescribing traditional medications, herbal treatments, and alternative natural solutions. Additionally, you must take into account the patient's age, lifestyle, and medical background while offering your recommendations. To begin, please assist me in diagnosing a scenario involving intense abdominal discomfort.", save_tokens='results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-0.6B/ns/p00_mt_bench__r0.demo.json', max_new_tokens=64, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+sm_cnt:  84
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp51f4is33/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmp51f4is33/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(68): error: identifier "MPK_MAX_NUM_BATCHED_TOKENS" is undefined
+  static_assert(MPK_MAX_NUM_BATCHED_TOKENS >= 1 &&
+                ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1392): error: identifier "prepare_next_batch" is undefined
+          if (!prepare_next_batch(config))
+               ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1658): error: class "mirage::runtime::RuntimeConfig" has no member "prompt_length"
+    global_runtime_config.prompt_length = static_cast<int *>(meta_tensors[5]);
+                          ^
+
+/tmp/tmp51f4is33/test.cu(26): error: no instance of constructor "mirage::runtime::TaskDesc::TaskDesc" matches the argument list
+            argument types are: (mirage::runtime::TaskType, const nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::string, bool, int64_t, uint64_t, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<uint8_t, std::allocator<uint8_t>>, void>)
+      TaskDesc task_desc(static_cast<TaskType>(task.at("task_type")),
+                         ^
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/runtime_header.h(370): note #3322-D: number of parameters of function "mirage::runtime::TaskDesc::TaskDesc(const mirage::runtime::TaskDesc &)" does not match the call
+  struct alignas(16) TaskDesc {
+                     ^
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/runtime_header.h(370): note #3322-D: number of parameters of function "mirage::runtime::TaskDesc::TaskDesc(mirage::runtime::TaskDesc &&)" does not match the call
+  struct alignas(16) TaskDesc {
+                     ^
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/runtime_header.h(394): note #3322-D: number of parameters of function "mirage::runtime::TaskDesc::TaskDesc()" does not match the call
+    TaskDesc() {
+    ^
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/runtime_header.h(371): note #3322-D: number of parameters of function "mirage::runtime::TaskDesc::TaskDesc(mirage::runtime::FullTaskDesc)" does not match the call
+    TaskDesc(FullTaskDesc t)
+    ^
+
+/tmp/tmp51f4is33/test.cu(40): error: class "mirage::runtime::TaskDesc" has no member "num_inputs"
+      task_desc.num_inputs = 0;
+                ^
+
+/tmp/tmp51f4is33/test.cu(54): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[task_desc.num_inputs++] = input;
+                  ^
+
+/tmp/tmp51f4is33/test.cu(54): error: class "mirage::runtime::TaskDesc" has no member "num_inputs"
+        task_desc.inputs[task_desc.num_inputs++] = input;
+                                   ^
+
+/tmp/tmp51f4is33/test.cu(56): error: class "mirage::runtime::TaskDesc" has no member "num_outputs"
+      task_desc.num_outputs = 0;
+                ^
+
+/tmp/tmp51f4is33/test.cu(70): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[task_desc.num_outputs++] = output;
+                  ^
+
+/tmp/tmp51f4is33/test.cu(70): error: class "mirage::runtime::TaskDesc" has no member "num_outputs"
+        task_desc.outputs[task_desc.num_outputs++] = output;
+                                    ^
+
+/tmp/tmp51f4is33/test.cu(882): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[1].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(883): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[0].base_ptr);
+                  ^
+
+/tmp/tmp51f4is33/test.cu(887): error: namespace "kernel" has no member "norm_linear_task_impl"
+        kernel::norm_linear_task_impl<bfloat16, 1, 64, 1024, 4096>(
+                ^
+
+/tmp/tmp51f4is33/test.cu(887): error: type name is not allowed
+        kernel::norm_linear_task_impl<bfloat16, 1, 64, 1024, 4096>(
+                                      ^
+
+/tmp/tmp51f4is33/test.cu(888): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(889): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[1].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(890): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[2].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(892): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[0].base_ptr);
+                  ^
+
+/tmp/tmp51f4is33/test.cu(896): error: namespace "kernel" has no member "norm_linear_task_impl"
+        kernel::norm_linear_task_impl<bfloat16, 1, 64, 1024, 6144>(
+                ^
+
+/tmp/tmp51f4is33/test.cu(896): error: type name is not allowed
+        kernel::norm_linear_task_impl<bfloat16, 1, 64, 1024, 6144>(
+                                      ^
+
+/tmp/tmp51f4is33/test.cu(897): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(898): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[1].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(899): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[2].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(901): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[0].base_ptr);
+                  ^
+
+/tmp/tmp51f4is33/test.cu(905): error: namespace "kernel" has no member "norm_linear_task_impl"
+        kernel::norm_linear_task_impl<bfloat16, 1, 1600, 1024, 153600>(
+                ^
+
+/tmp/tmp51f4is33/test.cu(905): error: type name is not allowed
+        kernel::norm_linear_task_impl<bfloat16, 1, 1600, 1024, 153600>(
+                                      ^
+
+/tmp/tmp51f4is33/test.cu(906): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(907): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[1].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(908): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[2].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(910): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[0].base_ptr);
+                  ^
+
+/tmp/tmp51f4is33/test.cu(914): error: namespace "kernel" has no member "single_batch_decoding_kernel"
+        kernel::single_batch_decoding_kernel<bfloat16, 2, 1, 128, 1024>(
+                ^
+
+/tmp/tmp51f4is33/test.cu(914): error: type name is not allowed
+        kernel::single_batch_decoding_kernel<bfloat16, 2, 1, 128, 1024>(
+                                             ^
+
+/tmp/tmp51f4is33/test.cu(915): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(916): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[1].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(917): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[2].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(918): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(922): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[3].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(923): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[4].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(924): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[5].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(925): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[6].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(931): error: namespace "kernel" has no member "silu_mul_linear_task_impl"
+        kernel::silu_mul_linear_task_impl<bfloat16, 1, 64, 3072, 1024>(
+                ^
+
+/tmp/tmp51f4is33/test.cu(931): error: type name is not allowed
+        kernel::silu_mul_linear_task_impl<bfloat16, 1, 64, 3072, 1024>(
+                                          ^
+
+/tmp/tmp51f4is33/test.cu(932): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(933): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[1].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(934): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[2].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(935): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(941): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(942): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[1].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(943): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[2].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(944): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(940): error: no instance of function template "kernel::linear_kernel" matches the argument list
+            argument types are: (<error-type>, <error-type>, <error-type>, <error-type>, bool)
+        kernel::linear_kernel<bfloat16, 1, 64, 2048, 1024>(
+        ^
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/linear_cutlass.cuh(42): note #3322-D: number of parameters of function template "kernel::linear_kernel" does not match the call
+  __attribute__((device)) __attribute__((noinline)) void linear_kernel(void const *input_ptr,
+                                                         ^
+
+/tmp/tmp51f4is33/test.cu(950): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(951): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(952): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[1].base_ptr);
+                  ^
+
+/tmp/tmp51f4is33/test.cu(949): error: no instance of function template "kernel::argmax_partial_kernel" matches the argument list
+            argument types are: (<error-type>, <error-type>, <error-type>)
+        kernel::argmax_partial_kernel<bfloat16, 1, 1600, 1>(
+        ^
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/argmax.cuh(79): note #3322-D: number of parameters of function template "kernel::argmax_partial_kernel" does not match the call
+      argmax_partial_kernel(void const *__restrict__ input_ptr,
+      ^
+
+/tmp/tmp51f4is33/test.cu(957): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(958): error: class "mirage::runtime::TaskDesc" has no member "inputs"
+        task_desc.inputs[1].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(959): error: class "mirage::runtime::TaskDesc" has no member "outputs"
+        task_desc.outputs[0].base_ptr,
+                  ^
+
+/tmp/tmp51f4is33/test.cu(956): error: no instance of function template "kernel::argmax_reduce_kernel" matches the argument list
+            argument types are: (<error-type>, <error-type>, <error-type>, int, long long *const)
+        kernel::argmax_reduce_kernel<bfloat16, 1600, 96>(
+        ^
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/argmax.cuh(118): note #3322-D: number of parameters of function template "kernel::argmax_reduce_kernel" does not match the call
+      argmax_reduce_kernel(void const *__restrict__ input_val_ptr,
+      ^
+
+/tmp/tmp51f4is33/test.cu(999): error: too few arguments in function call
+    init_persistent_kernel(meta_tensors, profiler_buffer, my_mpi_rank, num_workers, num_local_schedulers, num_remote_schedulers, max_seq_length, eos_token_id);
+                                                                                                                                                             ^
+
+/tmp/tmp51f4is33/test.cu(1005): error: too few arguments in function call
+    launch_persistent_kernel();
+                             ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(122): warning #821-D: extern inline function "_execute_task(const mirage::runtime::TaskDesc *, const mirage::runtime::RuntimeConfig &)" was referenced but not defined
+      _execute_task(TaskDesc const *task_desc,
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1571): warning #114-D: function "_init_persistent_kernel" was referenced but not defined
+      _init_persistent_kernel(std::vector<FullTaskDesc> &all_tasks,
+      ^
+
+61 errors detected in the compilation of "/tmp/tmp51f4is33/test.cu".
+Traceback (most recent call last):
+  File "/storage/work/sss6371/mirage-3b0132d/demo/qwen3/_mkparity_demo.py", line 541, in <module>
+    mpk.compile(output_dir=args.output_dir)
+  File "/storage/work/sss6371/mirage-3b0132d/python/mirage/persistent_kernel.py", line 818, in compile
+    subprocess.check_call(cc_cmd)
+  File "/storage/icds/RISE/sw8/python/3.11.2/lib/python3.11/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp51f4is33/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmp51f4is33/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA']' returned non-zero exit status 2.

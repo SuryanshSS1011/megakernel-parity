@@ -10,8 +10,9 @@
 #   MKP_E1_MODELS                     models, space-separated
 source "${MKP_REPO:-$SLURM_SUBMIT_DIR}/slurm/common.sh"
 mkp_banner
-# The demo JIT-compiles against MIRAGE_HOME, which common.sh points at the ed771bd checkout.
-export MIRAGE_HOME="$MIRAGE_LEGACY_ROOT"
+# The 3b0132d demo JIT-compiles against the headers under MIRAGE_ROOT and MIRAGE_HOME,
+# which common.sh points at the ed771bd checkout.
+export MIRAGE_ROOT="$MIRAGE_LEGACY_ROOT" MIRAGE_HOME="$MIRAGE_LEGACY_ROOT"
 profile="${MKP_E1_PROFILE:-smoke}"
 status=0
 for model in ${MKP_E1_MODELS:-Qwen/Qwen3-1.7B Qwen/Qwen3-0.6B}; do
