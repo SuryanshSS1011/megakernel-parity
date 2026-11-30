@@ -1,0 +1,120 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/spec_k5_ad2ddc3dcb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Imagine yourself as a doctor tasked with devising innovative remedies for various ailments and maladies. Your expertise should encompass prescribing traditional medications, herbal treatments, and alternative natural solutions. Additionally, you must take into account the patient's age, lifestyle, and medical background while offering your recommendations. To begin, please assist me in diagnosing a scenario involving intense abdominal discomfort.", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-1.7B/spec_k5/p00_mt_bench__r0.demo.json', max_new_tokens=64, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.53it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.64it/s]
+sm_cnt:  84
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpq8o72zdd/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpq8o72zdd/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=2048, O_STRIDE=4096, K_PIPE_MAX=2]" at line 898 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=2048, O_STRIDE=4096, K_PIPE_MAX=2]" at line 898 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=2048, O_STRIDE=4096, K_PIPE_MAX=2]" at line 898 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=64, REDUCTION_SIZE=2048, O_STRIDE=4096, K_PIPE_MAX=2]" at line 898 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=128, REDUCTION_SIZE=2048, O_STRIDE=12288, K_PIPE_MAX=2]" at line 907 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=128, REDUCTION_SIZE=2048, O_STRIDE=12288, K_PIPE_MAX=2]" at line 907 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=128, REDUCTION_SIZE=2048, O_STRIDE=12288, K_PIPE_MAX=2]" at line 907 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=128, REDUCTION_SIZE=2048, O_STRIDE=12288, K_PIPE_MAX=2]" at line 907 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(55): error: division by zero
+        OUTPUT_SIZE / OUTPUT_ATOM_SIZE;
+                    ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=1600, REDUCTION_SIZE=2048, O_STRIDE=153600, K_PIPE_MAX=2]" at line 916 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(56): error: right operand of "%" is zero
+    constexpr int LAST_OUTPUT_ATOM_SIZE = OUTPUT_SIZE % OUTPUT_ATOM_SIZE;
+                                                      ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=1600, REDUCTION_SIZE=2048, O_STRIDE=153600, K_PIPE_MAX=2]" at line 916 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(85): error: division by zero
+    constexpr int NUM_WARPS_K = 4 / NUM_WARPS_N;
+                                  ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=1600, REDUCTION_SIZE=2048, O_STRIDE=153600, K_PIPE_MAX=2]" at line 916 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(448): error: no instance of function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" matches the argument list
+            argument types are: (int, const bfloat16 *__restrict__, bfloat16 *__restrict__)
+            object type is: lambda [](int, const bfloat16 *, bfloat16 *)->auto
+          .template operator()<OUTPUT_ATOM_SIZE, NUM_WARPS_N, NUM_WARPS_K>(
+                    ^
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): note #3323-D: substituting explicit template arguments "<<expression>, <expression>, <expression>>" for function template "lambda [](int, const bfloat16 *, bfloat16 *)->auto" failed
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+          detected during instantiation of "void kernel::norm_linear_task_impl<T,BATCH_SIZE,OUTPUT_SIZE,REDUCTION_SIZE,O_STRIDE,K_PIPE_MAX>(const void *, const void *, const void *, float, void *) [with T=bfloat16, BATCH_SIZE=6, OUTPUT_SIZE=1600, REDUCTION_SIZE=2048, O_STRIDE=153600, K_PIPE_MAX=2]" at line 916 of /tmp/tmpq8o72zdd/test.cu
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+12 errors detected in the compilation of "/tmp/tmpq8o72zdd/test.cu".
+Traceback (most recent call last):
+  File "/storage/work/sss6371/mirage-3b0132d/demo/qwen3/_mkparity_demo.py", line 541, in <module>
+    mpk.compile(output_dir=args.output_dir)
+  File "/storage/work/sss6371/mirage-3b0132d/python/mirage/persistent_kernel.py", line 820, in compile
+    subprocess.check_call(cc_cmd)
+  File "/storage/icds/RISE/sw8/python/3.11.2/lib/python3.11/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpq8o72zdd/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpq8o72zdd/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA']' returned non-zero exit status 1.

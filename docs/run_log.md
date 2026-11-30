@@ -167,3 +167,12 @@ Fix: e1_legacy.sbatch passes "$MKP_REPO/results/mpk_3b0132d" to run_mpk.py and t
 ### 2026-11-29, E1 legacy smoke, third retry: legacy plain decode passes
 Job 57835832, A40, COMPLETED. ns returned 0 on both models: Qwen3-1.7B in 44 s and Qwen3-0.6B in 36 s, kernel compile included. spec_k3 and spec_k5 did not run. submit.sh passes --env values through sbatch --export=ALL,KEY=VALUE, which splits on commas, so MKP_E1_ARMS=ns,spec_k3,spec_k5 reached the job as MKP_E1_ARMS=ns.
 Fixes: e1_legacy.sbatch takes MKP_E1_ARMS space-separated and joins it with commas for run_mpk.py, and submit.sh now rejects any --env value containing a comma, so the split cannot pass silently again. tests/test_slurm.py checks both cases and fails without the guard. CPU suite: 64 passed.
+
+### 2026-11-29, E1 legacy smoke, fourth retry: spec decode does not fit the A40 at 3b0132d
+Job 57835885, A40 on p-ic-4012, FAILED. The two ns launches were already finished and were skipped. Both models fail the same way:
+1. spec_k3 (Qwen3-1.7B 32 s, Qwen3-0.6B 26 s): the kernel compiles, then "CUDA kernel launch error: an illegal memory access was encountered" at the first persistent-kernel launch, after the torch prefill.
+2. spec_k5 (14 s and 16 s): nvcc fails in tasks/norm_linear.cuh:55, 56 and 85 with "division by zero".
+Cause, from the 3b0132d source: runtime_header.h gives sm_86 MAX_SHARE_MEMORY_SIZE = 96 * 1024 = 98304 bytes, while sm_80 gets 160 * 1024.
+1. For Qwen3 (2 query heads per KV head, head_dim 128), single_batch_extend's shared-memory layout with EXTEND_NUM = 3 adds up to 102560 bytes, about 4 KB over the sm_86 budget. TOTAL_SHARED_MEM_SIZE is computed but never checked (nvcc warns that it is unused), so the overflow shows up as an illegal memory access at runtime.
+2. norm_linear sizes its output tile as max_power_of_two_le((MAX_SHARE_MEMORY_SIZE - 16 - 16898 * BATCH_SIZE) / (4 * (128 + BATCH_SIZE))). With spec_length + 1 = 6 rows on sm_86 the numerator is negative, the tile becomes 0, and the template divides by zero. With 4 rows (spec_k3) it is 32. On sm_80 with 6 rows it is 64.
+Plain decode runs 1 row, so it fits the A40. Prompt-lookup spec decode at 3b0132d therefore needs the A100, which is already the plan's second Ampere platform. The JIT compile targets the GPU it runs on, so the same build serves the A100. The A100 smoke is job 57835912.
