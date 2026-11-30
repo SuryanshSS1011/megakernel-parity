@@ -3,113 +3,17 @@ world_size(1) rank(0)
 KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
   group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
 KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 44.16 GiB free of 44.42 GiB)
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.57it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.71it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:08<00:08,  8.63s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  4.45s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  5.08s/it]
 sm_cnt:  84
 Compiling megakernel using the following command line:
-['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpq2j6xd64/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpq2j6xd64/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']
-/tmp/tmpq2j6xd64/test.cu(1008): error: namespace "kernel" has no member "find_ngram_partial_kernel"
-        kernel::find_ngram_partial_kernel<3, 1>(
-                ^
-
-/tmp/tmpq2j6xd64/test.cu(1009): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
-
-/tmp/tmpq2j6xd64/test.cu(1009): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1015): error: namespace "kernel" has no member "find_ngram_global_kernel"
-        kernel::find_ngram_global_kernel<3, 3, 96>(
-                ^
-
-/tmp/tmpq2j6xd64/test.cu(1016): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1016): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1016): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1023): error: namespace "kernel" has no member "target_verify_greedy_kernel"
-        kernel::target_verify_greedy_kernel<3>(
-                ^
-
-/tmp/tmpq2j6xd64/test.cu(1024): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1024): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1024): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1031): error: namespace "kernel" has no member "single_batch_extend_kernel"
-        kernel::single_batch_extend_kernel<bfloat16, 2, 1, 128, 1024, 2048, 7>(
-                ^
-
-/tmp/tmpq2j6xd64/test.cu(1031): error: type name is not allowed
-        kernel::single_batch_extend_kernel<bfloat16, 2, 1, 128, 1024, 2048, 7>(
-                                           ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-/tmp/tmpq2j6xd64/test.cu(1032): warning #174-D: expression has no effect
-        task_desc->input_ptrs[0],
-        ^
-
-5 errors detected in the compilation of "/tmp/tmpq2j6xd64/test.cu".
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp8ocybkao/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmp8ocybkao/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']
+In file included from /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh:18,
+                 from /storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh:52,
+                 from /tmp/tmp8ocybkao/test.cu:1:
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/single_batch_extend.cuh:17:10: fatal error: common.h: No such file or directory
+ #include "common.h"
+          ^~~~~~~~~~
+compilation terminated.
 Traceback (most recent call last):
   File "/storage/work/sss6371/mirage/demo/qwen3/_mkparity_demo.py", line 870, in <module>
     mpk.compile(output_dir=args.output_dir)
@@ -117,4 +21,4 @@ Traceback (most recent call last):
     subprocess.check_call(cc_cmd)
   File "/storage/icds/RISE/sw8/python/3.11.2/lib/python3.11/subprocess.py", line 413, in check_call
     raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command '['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpq2j6xd64/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpq2j6xd64/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']' returned non-zero exit status 2.
+subprocess.CalledProcessError: Command '['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp8ocybkao/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmp8ocybkao/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']' returned non-zero exit status 1.
