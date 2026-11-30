@@ -1,0 +1,40 @@
+=== 2026-11-29T20:22:20-05:00 host=p-ic-4011 job=57833857 gpu=A40
+repo=/storage/work/sss6371/megakernel-parity commit=93db8a2
+python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
+HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
+HF_TOKEN is set
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpa17n29bm/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpa17n29bm/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=8', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=8', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=1']
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(330): warning #177-D: variable "step_advance" was declared but never referenced
+        int step_advance = num_tokens;
+            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+Saved compiled kernel to: /tmp/tmplkf1io3e/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+[MPK INIT] Total tasks: 258, Total events: 3
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+linear {"error": "RuntimeError: CUDA error: an illegal memory access was encountered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+Traceback (most recent call last):
+  File "/storage/work/sss6371/megakernel-parity/experiments/mpk/kernel_parity.py", line 215, in <module>
+    main()
+  File "/storage/work/sss6371/megakernel-parity/experiments/mpk/kernel_parity.py", line 202, in main
+    g = torch.Generator(device="cuda").manual_seed(args.seed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: an illegal memory access was encountered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

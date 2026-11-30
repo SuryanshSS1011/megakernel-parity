@@ -1,6 +1,8 @@
 """CPU checks for the MPK kernel parity harness; the GPU work is faked."""
 
 import importlib.util
+import json
+import subprocess
 import sys
 import types
 from pathlib import Path
@@ -63,3 +65,26 @@ def test_attention_falls_back_when_the_largest_size_fails(monkeypatch):
         "prefill_4_vs_8",
     ]
     assert report["prefill_4_vs_8"]["all_equal"]
+def test_isolated_check_reports_a_crashed_process(monkeypatch):
+    kp = load()
+    crashed = subprocess.CompletedProcess(
+        [], 1, stdout="", stderr="RuntimeError: CUDA error: an illegal memory access\n"
+    )
+    monkeypatch.setattr(kp.subprocess, "run", lambda *a, **k: crashed)
+    assert kp.run_isolated("linear", 0) == {
+        "error": "check process exited 1: RuntimeError: CUDA error: an illegal memory access"
+    }
+
+
+def test_isolated_check_returns_the_child_report(monkeypatch):
+    kp = load()
+
+    def child(cmd, **kwargs):
+        out = Path(cmd[cmd.index("--out") + 1])
+        out.write_text(
+            json.dumps({"checks": {"lm_head": {"tasks_64_vs_96": {"all_equal": True}}}})
+        )
+        return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(kp.subprocess, "run", child)
+    assert kp.run_isolated("lm_head", 0) == {"tasks_64_vs_96": {"all_equal": True}}

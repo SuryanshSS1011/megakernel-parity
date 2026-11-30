@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -187,6 +188,22 @@ def prefill(qkv, n, page, max_seq):
 CHECKS = {"linear": check_linear, "lm_head": check_lm_head, "attention": check_attention}
 
 
+def run_isolated(name, seed):
+    """Run one check in a fresh process. A CUDA fault such as an illegal memory
+    access poisons the whole CUDA context, so it would otherwise abort every
+    later check and lose the report."""
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "check.json"
+        proc = subprocess.run([sys.executable, __file__, "--only", name, "--seed", str(seed), "--out", str(out)],
+                              capture_output=True, text=True)
+        sys.stdout.write(proc.stdout)
+        sys.stderr.write(proc.stderr)
+        if out.exists():
+            return json.loads(out.read_text())["checks"][name]
+        tail = (proc.stderr or proc.stdout).strip().splitlines()
+        return dict(error=f"check process exited {proc.returncode}: {tail[-1] if tail else 'no output'}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", choices=list(CHECKS), action="append")
@@ -198,12 +215,16 @@ def main(argv=None):
     p = torch.cuda.get_device_properties(0)
     report = dict(gpu=dict(name=p.name, capability=f"{p.major}.{p.minor}", sm_count=p.multi_processor_count),
                   seed=args.seed, checks={})
-    for name in args.only or list(CHECKS):
-        g = torch.Generator(device="cuda").manual_seed(args.seed)
-        try:
-            report["checks"][name] = CHECKS[name](g)
-        except Exception as e:  # keep going so one broken check does not hide the others
-            report["checks"][name] = dict(error=f"{type(e).__name__}: {e}")
+    names = args.only or list(CHECKS)
+    for name in names:
+        if len(names) > 1:
+            report["checks"][name] = run_isolated(name, args.seed)
+        else:
+            g = torch.Generator(device="cuda").manual_seed(args.seed)
+            try:
+                report["checks"][name] = CHECKS[name](g)
+            except Exception as e:  # record it, so the report still gets written
+                report["checks"][name] = dict(error=f"{type(e).__name__}: {e}")
         print(name, json.dumps(report["checks"][name])[:400], flush=True)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
