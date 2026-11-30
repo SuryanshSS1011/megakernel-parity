@@ -18,8 +18,8 @@ status=0
 for model in ${MKP_E1_MODELS:-Qwen/Qwen3-1.7B Qwen/Qwen3-0.6B}; do
   python experiments/mpk/run_mpk.py --mirage-root "$MIRAGE_LEGACY_ROOT" \
     --python "$MKP_LEGACY_ENV/bin/python" --model "$model" --profile "$profile" \
-    --arms "${MKP_E1_ARMS:-ns,spec_k3,spec_k5}" --out results/mpk_3b0132d \
+    --arms "${MKP_E1_ARMS:-ns,spec_k3,spec_k5}" --out "$MKP_REPO/results/mpk_3b0132d" \
     --timeout "${MKP_E1_TIMEOUT:-900}" --retry-failed ${MKP_RUN_ARGS:-} || status=1
 done
-python scripts/analyze.py results/mpk_3b0132d --out "results/summary_e1_${profile}_${MKP_GPU_TAG}" || status=1
+python scripts/analyze.py "$MKP_REPO/results/mpk_3b0132d" --out "results/summary_e1_${profile}_${MKP_GPU_TAG}" || status=1
 exit $status
