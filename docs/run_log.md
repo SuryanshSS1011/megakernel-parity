@@ -261,3 +261,10 @@ kernels_legacy.sbatch loads gcc/12.2.0, because torch extensions need GCC 9 or n
 ### 2026-11-30, E2 legacy build, second attempt
 Job 57881153, A100 on p-gc-3040, FAILED after 1 min 45 s. GCC 12 and the backend define cleared the first errors. nvcc then failed in tasks/norm_linear.cuh:55, 56 and 85 with "division by zero", the same template arithmetic as the A40 spec_k5 failure. The standalone build does not define MPK_TARGET_CC, so runtime_header.h falls through to its default 96 KB MAX_SHARE_MEMORY_SIZE. The persistent kernel compiles on the A100 with -DMPK_TARGET_CC=80, which gives 160 KB.
 Fix: kernels_legacy.sbatch adds -DMPK_TARGET_CC=80 to NVCC_APPEND_FLAGS, so the standalone kernels compile with the same budget E1 used on the A100. This failure has a different cause from the first (compiler version, then a missing define), so stop condition 3 does not apply.
+
+### 2026-11-30, E2 on 3b0132d, standalone kernels: ran, results invalid (E2 stopped)
+Job 57886461, A100 on p-gc-3001, 10 min 14 s, COMPLETED. The extension built with GCC 12, the backend define and MPK_TARGET_CC=80, and results/mpk_kernels/A100-PCIE-40GB-3b0132d.json exists. All six extend launches ran with no CUDA or launch error.
+The numbers are not valid measurements:
+1. single_batch_extend returned garbage: |verify - fp32| of 7.2e35 (s = 37, K = 1) and 2.0e34 (s = 300, K = 1), and NaN for K = 3 and 5. Only the first new K/V cache row matched decode.
+2. single_batch_decoding matched the fp32 reference to 0.0013 at s = 300 but only to 0.30 at s = 37, so even the decode side is not reliable in this setup.
+The standalone wrappers run, but they do not compute what the persistent-kernel tasks compute with the inputs as this harness feeds them. Finding the cause means debugging the old standalone wrapper code in mirage, which is outside the study, so E2 stops here. The kernel-level attribution of H2 remains open. The end-to-end E1 result and T9's margin analysis are the evidence for H2.
