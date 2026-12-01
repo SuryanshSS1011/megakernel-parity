@@ -43,7 +43,8 @@ MPK_SYSTEM = "You are Qwen, created by Alibaba Cloud. You are a helpful assistan
 def prompt_ids(tok, prompt: str, system: str | None):
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
     text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-    return tok([text], return_tensors="pt").input_ids[0].tolist()
+    # the chat template already holds any BOS token, and both runners tokenize without adding another
+    return tok([text], return_tensors="pt", add_special_tokens=False).input_ids[0].tolist()
 
 
 def pick(runs: list[dict], arm: str, rep: int) -> dict[str, dict]:

@@ -1,0 +1,124 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p30_qa__r0.demo.json', prompt='When do the walking dead comics come out?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.47it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.87it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.51it/s]
+[MPK INIT] Total tasks: 8556, Total events: 1870
+sm_cnt:  132
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+When do the walking dead comics come out?
+assistant
+<think>
+Okay, the user is asking when the Walking Dead comics come out. I need to check the current release schedule for the series. Let me recall the latest information.
+
+The Walking Dead is a popular comic series by Robert Kirkman. The main series has been ongoing since 2006, but there have been several spin-offs and special issues. The main series is published by Image Comics. 
+
+I should mention the main series and its current status. As of 2023, the main series is still in production, with new issues released regularly. The latest issue was number 200 in 2022. 
+
+There are also spin-offs like The Walking Dead: The New Dead, which started in 2019. The New Dead series has been ongoing, with the latest issue being number 10 in 2023. 
+
+Additionally, there are special issues and annuals. The annuals have been released every year since 2006, with the latest being 2022. 
+
+I should also note that the series has been adapted into a TV show, which has its own comic series, but the user might be asking about the main comic series. 
+
+I need to make sure the information is accurate and up-to-date. If there are any recent changes or new releases, I should include those. However, as of now, the main series is still in production, and the latest issues are from 2022 and 2023. 
+
+I should also mention that the comics are published monthly, with the latest issue being the 200th in 2022, and the New Dead series has been ongoing since 2019. 
+
+I need to present this information clearly, perhaps in a list format, and make sure the user knows that the series is still active and has ongoing releases. Also, note that the TV show's comic series is separate but has its own releases.
+</think>
+
+The *Walking Dead* comic series is published by **Image Comics** and has been ongoing since 2006. Here's a summary of its current status:
+
+### **Main Series (Original Series):**
+- **Publication:** Monthly, with new issues released every month.
+- **Latest Issue:** Issue #200 (2022) and Issue #201 (2023) were released in 2023.
+- **Status:** The main series continues to be published, with new chapters released regularly.
+
+### **Spin-Off Series (The New Dead):**
+- **Publication:** Started in 2019, with the latest issue being **Issue #10 (2023)**.
+- **Status:** The New Dead series is a standalone spin-off, focusing on the post-apocalyptic world of *Walking Dead*.
+
+### **Annuals and Special Issues:**
+- **Annuals:** Published annually since 2006, with the latest being **Issue #2022** (2022).
+- **Special Issues:** Occasionally released for holidays or events, such as the 2023 *Walking Dead* special issue.
+
+### **TV Show Adaptation:**
+- The *Walking Dead* TV show (2010–2023) has its own comic series, but the main comic series remains the original.
+
+### **Current Release Schedule:**
+- **Main Series:** Issues are released monthly, with the latest in 2023.
+- **New Dead Series:** Issues are released bi-monthly (e.g., April and June).
+
+For the most recent details, check **Image Comics' official website** or **ComiXology** for the latest issue numbers and release dates.
+</think>
+
+The *Walking Dead* comic series is published by **Image Comics** and has been ongoing since 2006. Here's a summary of its current status:
+
+### **Main Series (Original Series):**
+- **Publication:** Monthly, with new issues released every month.
+- **Latest Issue:** Issue #200 (2022) and Issue #201 (2023) were released in 2023.
+- **Status:** The main series continues to be published, with new chapters released regularly.
+
+### **Spin-Off Series (The New Dead):**
+- **Publication:** Started in 2019, with the latest issue being **Issue #10 (2023)**.
+- **Status:** The New Dead series is a standalone spin-off, focusing on the post-apocalyptic world of *Walking Dead*.
+
+### **Annuals and Special Issues:**
+- **Annuals:** Published annually since 2006, with the latest being **Issue #2022** (2022).
+- **Special Issues:** Occasionally released for holidays or events, such as the 2023 *Walking Dead* special issue.
+
+### **TV Show Adaptation:**
+- The *Walking Dead* TV show (2010–2023) has its own comic series, but the main comic series remains the original.
+
+### **Current Release Schedule:**
+- **Main Series:** Issues are released monthly, with the latest in 2023.
+- **New Dead Series:** Issues are released bi-monthly (e.g., April and June).
+
+For the most recent details, check **Image Comics' official website** or **ComiXology** for the latest issue numbers and release dates.
+</think>
+
+The *Walking Dead* comic series is published by **Image Comics** and has been ongoing since 2006. Here's a summary of its current status:
+
+### **Main Series (Original Series):**
+- **Publication:** Monthly, with new issues released every month.
+- **Latest Issue:** Issue #200 (2022) and Issue #201 (2023) were released in 2023.
+- **Status:** The main series continues to be published, with new chapters released regularly.
+
+### **Spin-Off Series (The New Dead):**
+- **Publication:** Started in 2019, with the latest issue being **Issue #10 (2023)**.
+- **Status:** The New Dead series is a standalone spin-off, focusing on the post-apocalyptic world of *Walking Dead*.
+
+### **Annuals and Special Issues:**
+- **Annuals:** Published annually since 2006, with the latest being **Issue #2022** (2022).
+- **Special Issues:** Occasionally released for holidays or events, such as the 2023 *Walking Dead* special issue.
+
+### **TV Show Adaptation:**
+- The *Walking Dead* TV show (2010–2023) has its own comic series, but the main comic series remains the original.
+
+### **Current Release Schedule:**
+- **Main Series:** Issues are released monthly, with the latest in 2023.
+- **New Dead Series:** Issues are released bi-monthly (e.g., April and June).
+
+For the most recent details, check **Image Comics' official website** or **ComiXology** for the latest issue numbers and release dates.
+You're asking about the release schedule of the *Walking Dead* comics. The main series is published monthly, with the latest issue being #200 in 2022 and #201 in 2023. The spin-off series, *The New Dead*, is published bi-monthly, with the latest issue being #10 in 2023. Annuals are released annually, and special issues are occasionally released for holidays or events. The TV show's comic series is separate but has its own releases. For the most up-to-date information, check the official sources.
+You're asking about the release schedule of the *Walking Dead* comics. The main series is published monthly, with the latest issue being #200 in 2022 and #201 in 2023. The spin-off series, *The New Dead*, is published bi-monthly, with the latest issue being #10 in 2023. Annuals are released annually, and special issues are occasionally released for holidays or events. The TV show's comic series is separate but has its own releases. For the most up-to-date information, check the official sources.
+You're asking about the release schedule of the *Walking Dead* comics. The main series is published monthly, with the latest issue being #200 in 2022 and #201 in 2023. The spin-off series, *The New Dead*, is published bi-monthly, with the latest issue being #10 in 2023. Annuals are released annually, and special issues are occasionally released for holidays or events. The TV show's comic series is separate but has its own releases. For the most up-to-date information, check the official sources.
+You're asking about the release schedule of the *Walking Dead* comics. The main series is published monthly, with the latest issue being #200 in 2022 and #201 in 2023. The spin-off series, *The New Dead*, is published bi-monthly, with the latest issue being #10 in 2023. Annuals are released annually, and special issues are occasionally released for holidays or events. The TV show's comic series is separate but has its own releases. For the
+Prompt length 38, generate length 2010, per-token latency: 2.947 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p30_qa__r0.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)

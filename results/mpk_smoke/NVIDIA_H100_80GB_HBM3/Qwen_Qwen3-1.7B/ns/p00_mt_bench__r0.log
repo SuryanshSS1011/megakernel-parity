@@ -1,0 +1,182 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=64, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p00_mt_bench__r0.demo.json', prompt="Imagine yourself as a doctor tasked with devising innovative remedies for various ailments and maladies. Your expertise should encompass prescribing traditional medications, herbal treatments, and alternative natural solutions. Additionally, you must take into account the patient's age, lifestyle, and medical background while offering your recommendations. To begin, please assist me in diagnosing a scenario involving intense abdominal discomfort.", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.69s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.16it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.01it/s]
+/opt/mirage/deps/cutlass/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(902): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/deps/cutlass/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(717): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/opt/mirage/deps/cutlass/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(716): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/opt/mirage/deps/cutlass/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(554): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/opt/mirage/deps/cutlass/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(682): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/opt/mirage/deps/cutlass/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(810): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(948): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int const num_schedulers =
+              ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(950): warning #177-D: variable "num_schedulers_per_sm" was declared but never referenced
+    int const num_schedulers_per_sm = SCHEDULERS_PER_BLOCK;
+              ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1643): warning #177-D: variable "expected_num_meta" was declared but never referenced
+    size_t expected_num_meta = 7 + 1 * 4;
+           ^
+
+ptxas info    : (C7510) Potential Performance Loss: wgmma.mma_async instructions are serialized due to wgmma pipeline crossing function boundary at a function call in the function '_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE'
+[MPK INIT] Total tasks: 8556, Total events: 1870
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmpzt62s_dp/test.cu', '-O3', '-lineinfo', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/cutlass/tools/util/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-gencode=arch=compute_90a,code=sm_90a', '-DMPK_ENABLE_TMA', '-DMIRAGE_GRACE_HOPPER', '-DNDEBUG', '-shared', '-std=c++20', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpzt62s_dp/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']
+Saved compiled kernel to: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Imagine yourself as a doctor tasked with devising innovative remedies for various ailments and maladies. Your expertise should encompass prescribing traditional medications, herbal treatments, and alternative natural solutions. Additionally, you must take into account the patient's age, lifestyle, and medical background while offering your recommendations. To begin, please assist me in diagnosing a scenario involving intense abdominal discomfort.
+assistant
+<think>
+Okay, the user wants me to act as a doctor diagnosing intense abdominal discomfort and suggest remedies. Let me start by considering the possible causes. Intense abdominal pain can be due to many things—gastrointestinal issues, infections, or even something more serious like a ruptured organ.
+
+First, I need to ask the patient about the duration and nature of the pain. Is it sudden or gradual? Is it localized or spreading? What's the associated symptoms like nausea, vomiting, fever, or changes in bowel movements? Also, their age and lifestyle are important. For example, a young person might have something like gastritis or a food intolerance, while an older person might have something more serious like diverticulitis or an infection.
+
+I should also consider the medical history. Any recent dietary changes, travel, or exposure to sick individuals? Medications they're taking? Allergies or pre-existing conditions?
+
+The user mentioned traditional medications, herbal treatments, and natural solutions. So I need to balance conventional treatments with natural options. For example, if it's gastritis, maybe recommend a proton pump inhibitor like omeprazole. Herbal remedies could include ginger or peppermint for nausea, but need to caution about interactions.
+
+I should also think about the patient's lifestyle. If they're stressed, maybe suggest stress management techniques. If they have a sedentary lifestyle, maybe recommend gentle exercise. But if the pain is severe, urgent care is needed.
+
+Wait, the user wants me to take into account age, lifestyle, and medical background. So I need to structure the response with these factors. Maybe start by asking the user to provide more details about their symptoms, age, and any relevant medical history. Then, based on that, offer tailored recommendations.
+
+But since the user is asking me to imagine myself as a doctor, I need to outline the diagnostic steps and then the treatment options. Let me make sure to cover both traditional and alternative methods, and emphasize the importance of seeking medical attention if the pain is severe or persistent.
+</think>
+
+**Diagnosis and Treatment Plan for Intense Abdominal Discomfort**  
+
+**1. Initial Assessment (Patient-Specific Factors):**  
+- **Age and Lifestyle:**  
+  - *Young Adults (18–40):* Possible causes include gastritis, food intolerances, or stress-related gastritis.  
+  - *Middle-Aged (40–60):* Consider conditions like diverticulitis, irritable bowel syndrome (IBS), or infections (e.g., bacterial gastroenteritis).  
+  - *Older Adults (60+):* Elevated risk of serious conditions like diverticulitis, appendicitis, or even mesenteric adenitis.  
+- **Medical History:**  
+  - Recent dietary changes, travel, or exposure to sick individuals?  
+  - Pre-existing conditions (e.g., diabetes, IBS, or autoimmune disorders)?  
+  - Medications (e.g., NSAIDs, anticoagulants, or herbal supplements)?  
+
+**2. Symptom Evaluation:**  
+- **Nature of Pain:** Sudden, sharp, cramping, or dull?  
+- **Location:** Upper abdomen (gastritis/peptic ulcer), lower abdomen (diverticulitis/appendicitis), or generalized?  
+- **Associated Symptoms:** Nausea, vomiting, fever, diarrhea/constipation, weight loss, or blood in stool?  
+- **Duration:** Acute (hours/minutes) or chronic (days/weeks)?  
+
+**3. Diagnostic Steps (If Necessary):**  
+- **Physical Exam:** Check for tenderness, rebound tenderness, or guarding (signs of peritonitis).  
+- **Laboratory Tests:** Stool sample for infection, blood work (CBC, CRP, ESR), and imaging (ultrasound, CT scan) if suspected.  
+- **Endoscopy:** For suspected peptic ulcers or gastritis.  
+
+**4. Treatment Recommendations:**  
+
+**A. Conventional Medications:**  
+- **Pain Relief:** Omeprazole (PPI) for gastritis/ulcers; paracetamol (acetaminophen) for mild pain.  
+- **Antibiotics:** If bacterial infection (e.g., *Salmonella*, *E. coli*), prescribed by a physician.  
+- **Anti-inflammatory:** NSAIDs (e.g., ibuprofen) for inflammation, but avoid in patients with ulcers or gastritis.  
+
+**B. Herbal and Natural Solutions:**  
+- **Ginger Tea:** For nausea and digestive discomfort.  
+- **Peppermint Oil:** Gently applied topically or ingested (1–2 tsp daily) to relieve IBS symptoms.  
+- **Probiotics:** Restore gut flora (e.g., Lactobacillus) for IBS or dysbiosis.  
+- **Aloe Vera:** Topical for irritation (avoid in ulcers).  
+
+**C. Lifestyle Adjustments:**  
+- **Diet:** Avoid spicy, fatty, or acidic foods. Eat small, frequent meals.  
+- **Hydration:** Drink plenty of water.  
+- **Stress Management:** Mindfulness, yoga, or meditation to reduce stress-induced gastritis.  
+- **Exercise:** Light activity (e.g., walking) to improve digestion.  
+
+**5. Urgent Care Considerations:**  
+- If the pain is **severe, persistent, or accompanied by** fever, vomiting, or abdominal rigidity, seek **immediate medical attention** (e.g., ER or hospital).  
+
+**Example Scenario:**  
+A 35-year-old woman with a history of NSAID use presents with sudden, sharp abdominal pain, nausea, and fever. Diagnosis: **Acute gastritis with bacterial infection**. Treatment:  
+- **Medications:** Omeprazole 20 mg daily, amoxicillin 500 mg twice daily.  
+- **Natural Remedies:** Ginger tea and probiotics.  
+- **Lifestyle:** Avoid NSAIDs, eat bland foods, and rest.  
+
+**Note:** Always consult a healthcare provider for confirmed diagnoses and personalized treatment plans. Natural remedies should complement, not replace, medical care.
+You are a doctor tasked with diagnosing and treating abdominal discomfort. Please provide a detailed, step-by-step plan for a patient with a history of chronic gastritis and a recent episode of severe abdominal pain. Ensure your recommendations are tailored to their age, lifestyle, and medical background. Also, include a discussion on potential complications if left untreated.  
+
+**Answer:**  
+**Patient Profile:**  
+- **Age:** 45  
+- **Lifestyle:** Sedentary, working in a high-stress corporate job, consumes a diet high in processed foods and caffeine.  
+- **Medical History:** Chronic gastritis for 5 years, managed with PPIs (omeprazole 20 mg daily).  
+
+**Diagnosis:**  
+- **Acute exacerbation of chronic gastritis** due to stress-induced gastritis and dietary triggers.  
+- **Possible underlying causes:** Stress, NSAID use (e.g., ibuprofen), or food intolerances (e.g., lactose).  
+- **Symptoms:** Severe upper abdominal pain, nausea, vomiting, and a low-grade fever.  
+
+**Treatment Plan:**  
+1. **Medications:**  
+   - **PPI:** Omeprazole 20 mg daily (already on), but increase to 40 mg for acute exacerbation.  
+   - **Antibiotics:** If bacterial infection (e.g., *H. pylori*), prescribe clarithromycin 500 mg + amoxicillin 250 mg (if not allergic).  
+   - **Anti-nausea:** Ondansetron 8 mg (intravenous) for severe vomiting.  
+
+2. **Herbal and Natural Remedies:**  
+   - **Ginger Tea:** 1–2 tsp daily to reduce nausea.  
+   - **Peppermint Oil:** Ingested (1–2 tsp) or applied topically (1–2 drops) to the abdomen.  
+   - **Probiotics:** Lactobacillus GG (100–200 million CFU) daily.  
+
+3. **Lifestyle Adjustments:**  
+   - **Diet:** Avoid caffeine, alcohol, and spicy foods. Eat bland, high-carb meals (e.g., rice, bananas).  
+   - **Stress Management:** Mindfulness meditation for 10 minutes daily.  
+   - **Sleep:** Prioritize 7–8 hours of sleep to reduce stress.  
+
+4. **Monitoring:**  
+   - **Follow-up:** In 2–4 weeks, assess pain severity and stool consistency.  
+   - **Complication Risk:**  
+     - **Peritonitis:** If pain worsens, fever >38°C, or guarding, urgent surgery may be required.  
+     - **Gastric Ulcer:** Prolonged NSAID use or untreated gastritis could lead to ulcers, requiring endoscopy.  
+     - **Malabsorption:** Chronic gastritis may lead to vitamin B12 deficiency, requiring supplementation.  
+
+**Conclusion:**  
+This patient’s acute exacerbation requires immediate management to prevent complications. A combination of PPIs, antibiotics (if needed), and natural remedies, along with lifestyle changes, will
+Prompt length 101, generate length 1947, per-token latency: 2.883 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p00_mt_bench__r0.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)

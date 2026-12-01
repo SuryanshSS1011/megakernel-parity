@@ -1,0 +1,19 @@
+--- a/src/kernel/task_register.cc	2026-12-01 16:13:22.523984315 -0500
++++ b/src/kernel/task_register.cc	2026-12-01 16:13:22.745990854 -0500
+@@ -4559,7 +4559,7 @@
+   code.inc_indent();
+   code.e("kernel::multitoken_paged_attention_hopper_impl<bfloat16, $, "
+          "$, $, $, $, $, "
+-         "$, $, $, $, $, $, $, $>(",
++         "$, $, $, $, $, $, $, $, $>(",
+          num_q_heads / num_kv_heads, /* NUM_QO_HEADS */
+          1,                          /* NUM_KV_HEADS */
+          num_kv_heads,               /* NUM_QO_GROUPS */
+@@ -4574,6 +4574,7 @@
+          max_tokens,        /* MAX_TOKENS */
+          "true",            /* PARTITION_KV */
+          num_kv_chunks,     /* NUM_KV_CHUNKS */
++         head_dim,          /* ROTARY_DIM: full-dim RoPE; this task has no rotary_dim param */
+          page_stride_rows /* PAGE_STRIDE_ROWS */);
+   code.e("    task_desc->input_ptrs[1],");
+   code.e("    task_desc->input_ptrs[2],");
