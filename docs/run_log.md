@@ -208,3 +208,71 @@ Added experiments/mpk/kernel_parity_legacy.py and slurm/jobs/kernels_legacy.sbat
 2. Verify runs single_batch_extend once with valid_len = s + 1 and extend_num = K over the same positions and history.
 3. It reports verify token i against decode step i, bit for bit, the K/V cache rows each path wrote, and both against the fp32 reference from kernel_parity.py, which now takes qh and kvh.
 The wrappers fix 4 query heads per KV head, head_dim 128 and extend_num <= 5, so the check uses K = 1, 3 and 5 and s = 37 and 300. The extend wrapper requests 150000 bytes of shared memory, so it runs on the A100. The job builds the runtime_kernel extension into /scratch/sss6371/runtime_kernel_3b0132d once. CPU suite: 68 passed.
+
+### 2026-11-30, full runs: E1 (3b0132d, A100), legacy cross-GPU (3b0132d, A40), T7 (ed771bd, A40), T8 (ed771bd, A100)
+Jobs, all COMPLETED with exit 0, no failed launches and no timeouts:
+1. 57836524, E1 on 3b0132d, A100 on p-gc-3029, 5 h 17 min, 458 launches.
+2. 57836525, legacy ns and ns_rep on 3b0132d, A40 on p-ic-4012, 2 h 24 min, 206 launches.
+3. 57836526, T7 on ed771bd, A40 on p-ic-4011, 1 h 34 min, 169 launches.
+4. 57836534, T8 on ed771bd, A100 on p-gc-3024, 40 min, 104 launches plus the kernel checks.
+Acceptance: every comparison against ns appears in results/summary.md (ed771bd) and results/summary_e1_full_A100-PCIE-40GB.md (3b0132d), and 0% of launches failed.
+
+Headline numbers, exact-output rate with 95% Wilson intervals:
+E1, verify vs decode, 3b0132d on the A100, 64 prompts:
+1. Qwen3-1.7B: spec_k3 vs ns 2/64 (3.1%, CI 1 to 11%), median first divergence at token 64. spec_k5 vs ns 1/64 (1.6%, CI 0 to 8%), median 88.
+2. Qwen3-0.6B: spec_k3 and spec_k5 vs ns 0/64 each (CI 0 to 6%), median 50.5.
+3. Noise floor, ns_rep, 5 launches of 8 prompts: 8/8 identical in every repetition, for both models on both GPUs. The spec divergences are therefore not run-to-run noise.
+Cross-GPU, legacy ns, A40 vs A100: Qwen3-0.6B 18/64 identical (28.1%, CI 19 to 40%), median divergence at token 39.5. Qwen3-1.7B 4/64 (6.2%, CI 2 to 15%), median 68.5.
+ed771bd:
+1. A40 ns_rep: 8/8 identical in all 4 repetitions. A40 ns_nocache vs ns: 4/4.
+2. torch vs ns: 0/64, median 69.5 (the fidelity axis).
+3. A100 ns_rep is not run-to-run deterministic: 2/8, 0/8, 1/8 and 1/8 identical to r0 (median first divergence 113 to 238.5 tokens; survival at 512 tokens 0 to 38%). The same build is deterministic on the A40, and 3b0132d is deterministic on the A100.
+4. Cross-GPU, ns on the A40 vs the A100: 0/64 identical (CI 0 to 6%), median divergence 43.5.
+
+Caveats found while checking:
+1. The runner treats a finished launch as done whatever its token count, so the full runs reused the smoke results for prompt p00: E1 on the A100 (ns, spec_k3 and spec_k5 on both models), legacy ns on the A40 (both models), and T7 ns, ns_nocache and torch. That is 11 launches, and the launch counts above are exactly the planned counts minus them. E1's p00 records hold 64 tokens instead of 512, and the analyzer compares the common prefix, so those pairs are judged on 64 tokens. p00 diverged within 64 tokens in every E1 pair in the smoke, so the E1 exact counts are unaffected. Still, the p00 records do not match the protocol.
+2. ed771bd's demo decodes to max_seq_length (2048) whatever --max-new-tokens says, giving about 1200 to 2000 tokens per launch. Its "exact" columns cover that whole length. Its "survival at 512" column covers the protocol's 512 tokens.
+3. T8's kernel checks (results/mpk_kernels/A100-PCIE-40GB.json) ran without a CUDA fault on the A100, but their numbers are not plausible. linear at M = 1 differs from M = 8 by up to 5.0, while the M = 8 output matches fp32 to within 0.008. That is wrong output from test mode, not rounding. Treat them as invalid, consistent with the test-mode regression recorded above.
+4. E2 on 3b0132d (job 57836618, A100, 43 s) failed to build the runtime_kernel extension. nvcc's host compiler is RHEL 8's GCC 8, and torch's headers need GCC 9 or newer. The source also needs MIRAGE_BACKEND_USE_CUDA defined, which this commit's tests/runtime_python/setup.py does not pass. ROAR has gcc/12.2.0.
+
+### 2026-11-30, incident: smoke records reused as full-run records, step 1 (fix)
+What happened: the smoke profile (1 prompt, 64 tokens) and the full profile (64 prompts, 512 tokens) wrote to the same results tree, and run_mpk.py counted any launch with a returncode-0 record as done. The full runs therefore skipped every p00 launch the smoke had already run and kept its 64-token record. 11 launches were affected: T7 on ed771bd (A40, Qwen3-1.7B: ns, ns_nocache, torch), E1 on 3b0132d (A100: ns, spec_k3, spec_k5 for Qwen3-1.7B and Qwen3-0.6B) and legacy plain decode on the A40 (ns for both models). This follows the user's plan, which overwrites nothing.
+Fix:
+1. run_mpk.py counts a launch as done only if its record has returncode 0 and config.max_new_tokens equals the profile's token count. A successful record with another token count now stops the run and names the file, instead of being rerun over, so a shared tree cannot silently overwrite data.
+2. The smoke profile writes to results/mpk_smoke by default (--out still overrides), and smoke.sbatch analyzes results/mpk_smoke.
+3. e1_legacy.sbatch writes smoke runs to results/mpk_3b0132d_smoke and other profiles to results/mpk_3b0132d.
+tests/test_run_mpk_arms.py checks the done rule and the default roots. The fixture in test_analysis.py's retry test now carries a config, as real records do. CPU suite: 70 passed.
+
+### 2026-11-30, incident step 2: smoke records moved to their own trees
+git mv moved every smoke-profile record (config.max_new_tokens = 64), with its log, to the same relative path in a smoke tree: 26 records and 52 files, all p00_mt_bench. Nothing was deleted or overwritten, and no destination existed.
+1. results/mpk to results/mpk_smoke: 14 records from T4 and its retries on ed771bd, A40, every arm for Qwen3-1.7B and Qwen3-0.6B, including the failed spec_k3, ns_T16, ns_splitkv and ns_B4 records.
+2. results/mpk_3b0132d to results/mpk_3b0132d_smoke: 12 records from the 3b0132d smokes (A100: ns, spec_k3 and spec_k5 on both models; A40: ns on both models, plus the failed spec_k3 and spec_k5 records).
+The existing results/summary_smoke_A40.* and results/summary_e1_smoke_*.* were written before the move. They still describe those runs, but their paths point to the old locations.
+
+### 2026-11-30, incident step 3: resume dry-run, 11 launches, then the resumes
+slurm/jobs/resume_plan.sbatch dry-runs each affected job with its exact resume arguments (--retry-failed --dry-run).
+1. A100 (job 57877501, p-gc-3010, 23 s): E1 plans ns, spec_k3 and spec_k5 p00 for each model, 3 + 3 launches with 229 skipped each. The T8 control plans 0, with 104 skipped.
+2. A40: the A40 job (57877500) waited behind a reservation, with an estimated start of 2026-12-02, so it was cancelled. Paths depend only on the GPU name, so the same dry-run ran on the login node with run_mpk.gpu_tag set to the A40 values in the existing records ("NVIDIA A40", 8.6, 84 SMs). T7 plans ns, ns_nocache and torch p00, 3 launches with 169 skipped. Legacy ns p00 is 1 launch for each model, with 103 skipped each.
+Total: 11 launches, all p00, which matches the 11 reused records exactly. The resumes were submitted with the normal --retry-failed resume.
+
+### 2026-11-30, fix: E2 legacy build compiler
+kernels_legacy.sbatch loads gcc/12.2.0, because torch extensions need GCC 9 or newer and RHEL 8 ships 8. It sets CC and CXX, and passes -DMIRAGE_BACKEND_USE_CUDA through NVCC_APPEND_FLAGS, because 3b0132ds tests/runtime_python/setup.py does not define it. The module stays loaded while the check runs, so the extension loads GCC 12s libstdc++. The partial build directory in scratch was removed before rerunning.
+
+### 2026-11-30, E2 legacy build, second attempt
+Job 57881153, A100 on p-gc-3040, FAILED after 1 min 45 s. GCC 12 and the backend define cleared the first errors. nvcc then failed in tasks/norm_linear.cuh:55, 56 and 85 with "division by zero", the same template arithmetic as the A40 spec_k5 failure. The standalone build does not define MPK_TARGET_CC, so runtime_header.h falls through to its default 96 KB MAX_SHARE_MEMORY_SIZE. The persistent kernel compiles on the A100 with -DMPK_TARGET_CC=80, which gives 160 KB.
+Fix: kernels_legacy.sbatch adds -DMPK_TARGET_CC=80 to NVCC_APPEND_FLAGS, so the standalone kernels compile with the same budget E1 used on the A100. This failure has a different cause from the first (compiler version, then a missing define), so stop condition 3 does not apply.
+
+### 2026-11-30, E2 on 3b0132d, standalone kernels: ran, results invalid (E2 stopped)
+Job 57886461, A100 on p-gc-3001, 10 min 14 s, COMPLETED. The extension built with GCC 12, the backend define and MPK_TARGET_CC=80, and results/mpk_kernels/A100-PCIE-40GB-3b0132d.json exists. All six extend launches ran with no CUDA or launch error.
+The numbers are not valid measurements:
+1. single_batch_extend returned garbage: |verify - fp32| of 7.2e35 (s = 37, K = 1) and 2.0e34 (s = 300, K = 1), and NaN for K = 3 and 5. Only the first new K/V cache row matched decode.
+2. single_batch_decoding matched the fp32 reference to 0.0013 at s = 300 but only to 0.30 at s = 37, so even the decode side is not reliable in this setup.
+The standalone wrappers run, but they do not compute what the persistent-kernel tasks compute with the inputs as this harness feeds them. Finding the cause means debugging the old standalone wrapper code in mirage, which is outside the study, so E2 stops here. The kernel-level attribution of H2 remains open. The end-to-end E1 result and T9's margin analysis are the evidence for H2.
+
+### 2026-11-30, Hopper on Modal: plan (approved by the user, capped at $15)
+The user chose MPK on an H100 (Hopper, sm_90a) through Modal; a teammate is running Blackwell. The new experiments/mpk/modal_mpk.py builds one image per mirage build (ed771bd and 3b0132d), each in its own environment as on ROAR, and runs the same run_mpk.py and patch_demo.py on the same prompt file. The Ampere-only patches are not applied: the include patch touches only the Ampere header, and the link fix is only for GCC 8, while the image uses GCC 13. Qwen3 is public, so no Hugging Face token goes to Modal. The job is launched from the Mac that is already logged in to Modal, so no Modal token is stored on ROAR.
+Plan:
+1. Smoke on 3b0132d: 1 prompt, with ns and the spec arms.
+2. E1 on 3b0132d: Qwen3-1.7B, 32 prompts at 512 tokens, with ns, ns_rep, spec_k3 and spec_k5.
+3. ed771bd: ns and ns_rep, for run-to-run on Hopper.
+Spend cap: function timeouts of 20 min for the smoke, 120 min for 3b0132d and 40 min for ed771bd. At about $3.95 per H100-hour, the worst case is about $12, under the $15 stop. Results go to the existing trees under the H100's GPU name.
