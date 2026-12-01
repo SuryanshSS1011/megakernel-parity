@@ -1,0 +1,42 @@
+=== 2026-12-01T06:10:49-05:00 host=p-gc-3026 job=57881149 gpu=A100-PCIE-40GB
+repo=/storage/work/sss6371/megakernel-parity commit=629467d
+python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
+HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
+HF_TOKEN is set
+[ns p00_mt_bench r0] rc=0 117s compile
+[spec_k3 p00_mt_bench r0] rc=0 51s compile
+[spec_k5 p00_mt_bench r0] rc=0 51s compile
+done=3 failed=0 skipped=229
+[ns p00_mt_bench r0] rc=0 50s compile
+[spec_k3 p00_mt_bench r0] rc=0 40s compile
+[spec_k5 p00_mt_bench r0] rc=0 39s compile
+done=3 failed=0 skipped=229
+# Parity summary
+
+670 run files loaded.
+
+| Comparison | Exact outputs | Median first divergence | Survival at 128 / 512 |
+|---|---|---|---|
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k3 vs ns | 0/64 (0.0%, CI 0 to 6%) | 50.5 | 12% / 0% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k5 vs ns | 0/64 (0.0%, CI 0 to 6%) | 50.5 | 23% / 0% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: ns_rep r1 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: ns_rep r2 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: ns_rep r3 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: ns_rep r4 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k3 vs ns | 2/64 (3.1%, CI 1 to 11%) | 64.0 | 28% / 3% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k5 vs ns | 1/64 (1.6%, CI 0 to 8%) | 88 | 33% / 2% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: ns_rep r1 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: ns_rep r2 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: ns_rep r3 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: ns_rep r4 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-0.6B: ns_rep r1 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-0.6B: ns_rep r2 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-0.6B: ns_rep r3 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-0.6B: ns_rep r4 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-1.7B: ns_rep r1 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-1.7B: ns_rep r2 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-1.7B: ns_rep r3 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-1.7B: ns_rep r4 vs r0 | 8/8 (100.0%, CI 68 to 100%) | none | 100% / 100% |
+| mpk Qwen/Qwen3-0.6B: ns on NVIDIA A40 vs NVIDIA A100-PCIE-40GB | 18/63 (28.6%, CI 19 to 41%) | 40 | 43% / 29% |
+| mpk Qwen/Qwen3-1.7B: ns on NVIDIA A40 vs NVIDIA A100-PCIE-40GB | 3/63 (4.8%, CI 2 to 13%) | 68.5 | 30% / 5% |
+

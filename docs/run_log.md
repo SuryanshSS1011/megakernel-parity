@@ -276,3 +276,18 @@ Plan:
 2. E1 on 3b0132d: Qwen3-1.7B, 32 prompts at 512 tokens, with ns, ns_rep, spec_k3 and spec_k5.
 3. ed771bd: ns and ns_rep, for run-to-run on Hopper.
 Spend cap: function timeouts of 20 min for the smoke, 120 min for 3b0132d and 40 min for ed771bd. At about $3.95 per H100-hour, the worst case is about $12, under the $15 stop. Results go to the existing trees under the H100's GPU name.
+
+### 2026-12-01, p00 incident: resumes done, step 4 (summaries and before and after)
+The three resumes ran: 57881149 (E1, A100, p-gc-3026, 6 min 36 s), 57881150 (legacy ns, A40, p-ic-4012, 1 min 45 s) and 57881151 (T7, A40, p-ic-4008, 4 min 15 s), all COMPLETED. They added exactly the 11 planned p00 records. Each has returncode 0, config.max_new_tokens 512 and 512 token_ids. No token appears in any job or run log.
+The summaries were regenerated: results/summary.md from results/mpk (276 records), and both summary_e1_full_*.md from results/mpk_3b0132d (672 records, now identical; the A100 copy had been written before the A40 legacy p00 records existed, so it showed 63 cross-GPU pairs). The "Failed launches" sections are gone from the full summaries because every failed launch in them was a smoke record, and those now sit in the smoke trees and their summaries.
+Before (64-token smoke record reused) and after (512-token record), p00 only:
+| pair | first divergence, 64 tokens | first divergence, 512 tokens |
+|---|---|---|
+| 3b0132d A100 1.7B spec_k3 / spec_k5 vs ns | 39 / 39 | 39 / 39 |
+| 3b0132d A100 0.6B spec_k3 / spec_k5 vs ns | 19 / 26 | 19 / 26 |
+| 3b0132d 0.6B ns A40 vs A100 | 26 | 26 |
+| 3b0132d 1.7B ns A40 vs A100 | none (identical) | 102 |
+| ed771bd A40 1.7B ns_nocache vs ns | none | none |
+| ed771bd A40 1.7B torch vs ns | 14 | 14 |
+| ed771bd 1.7B ns A40 vs A100 | no comparable record | 15 |
+Effect on the headline numbers: E1 is unchanged (1.7B spec_k3 2/64, spec_k5 1/64; 0.6B 0/64 for both), as are torch vs ns (0/64) and 0.6B cross-GPU on 3b0132d (18/64). The only change is 1.7B cross-GPU on 3b0132d, which goes from 4/64 to 3/64: p00 matched for the 64 smoke tokens and diverges at token 102. The first-divergence percentage columns now have values where they showed n/a, because every pair now has two full-length records.
