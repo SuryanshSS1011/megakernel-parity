@@ -103,6 +103,16 @@ def parse_arms(spec: str) -> list[str]:
     return arms
 
 
+def launch_state(final: Path, new_tokens: int) -> str:
+    """"done" only if the record succeeded with this profile's token count, "failed" if
+    it did not succeed, and "mismatch" if it succeeded with another token count, which
+    means two profiles share a results tree and the record must be moved, not rerun."""
+    rec = json.loads(final.read_text())
+    if rec.get("returncode") != 0:
+        return "failed"
+    return "done" if rec.get("config", {}).get("max_new_tokens") == new_tokens else "mismatch"
+
+
 def load_prompts(path: Path, limit: int | None) -> list[dict]:
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
     return rows[:limit] if limit else rows
@@ -152,8 +162,11 @@ def run(args) -> int:
             for rep in range(arm.reps):
                 final = base / an / f"{p['prompt_id']}__r{rep}.json"
                 if final.exists() and not args.force:
-                    prev_ok = json.loads(final.read_text()).get("returncode") == 0
-                    if prev_ok or not args.retry_failed:
+                    state = launch_state(final, args.new_tokens)
+                    if state == "mismatch":
+                        raise SystemExit(f"{final} succeeded with a different token count than "
+                                         f"--new-tokens {args.new_tokens}; move it out of this tree")
+                    if state == "done" or not args.retry_failed:
                         n_skip += 1
                         continue
                 final.parent.mkdir(parents=True, exist_ok=True)
@@ -223,7 +236,7 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, help="number of prompts, overriding the profile")
     ap.add_argument("--new-tokens", type=int, help="generated tokens, overriding the profile")
     ap.add_argument("--max-seq-length", type=int, default=2048)
-    ap.add_argument("--out", default=str(REPO / "results" / "mpk"))
+    ap.add_argument("--out", help="results root; results/mpk_smoke for the smoke profile, else results/mpk")
     ap.add_argument("--python", default=sys.executable)
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--force", action="store_true", help="rerun finished launches")
@@ -231,7 +244,9 @@ def main(argv=None):
                     help="rerun launches whose saved record has a nonzero return code")
     ap.add_argument("--stop-on-fail", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
-    return run(ap.parse_args(argv))
+    args = ap.parse_args(argv)
+    args.out = args.out or str(REPO / "results" / ("mpk_smoke" if args.profile == "smoke" else "mpk"))
+    return run(args)
 
 
 if __name__ == "__main__":
