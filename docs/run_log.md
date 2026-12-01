@@ -268,3 +268,11 @@ The numbers are not valid measurements:
 1. single_batch_extend returned garbage: |verify - fp32| of 7.2e35 (s = 37, K = 1) and 2.0e34 (s = 300, K = 1), and NaN for K = 3 and 5. Only the first new K/V cache row matched decode.
 2. single_batch_decoding matched the fp32 reference to 0.0013 at s = 300 but only to 0.30 at s = 37, so even the decode side is not reliable in this setup.
 The standalone wrappers run, but they do not compute what the persistent-kernel tasks compute with the inputs as this harness feeds them. Finding the cause means debugging the old standalone wrapper code in mirage, which is outside the study, so E2 stops here. The kernel-level attribution of H2 remains open. The end-to-end E1 result and T9's margin analysis are the evidence for H2.
+
+### 2026-11-30, Hopper on Modal: plan (approved by the user, capped at $15)
+The user chose MPK on an H100 (Hopper, sm_90a) through Modal; a teammate is running Blackwell. The new experiments/mpk/modal_mpk.py builds one image per mirage build (ed771bd and 3b0132d), each in its own environment as on ROAR, and runs the same run_mpk.py and patch_demo.py on the same prompt file. The Ampere-only patches are not applied: the include patch touches only the Ampere header, and the link fix is only for GCC 8, while the image uses GCC 13. Qwen3 is public, so no Hugging Face token goes to Modal. The job is launched from the Mac that is already logged in to Modal, so no Modal token is stored on ROAR.
+Plan:
+1. Smoke on 3b0132d: 1 prompt, with ns and the spec arms.
+2. E1 on 3b0132d: Qwen3-1.7B, 32 prompts at 512 tokens, with ns, ns_rep, spec_k3 and spec_k5.
+3. ed771bd: ns and ns_rep, for run-to-run on Hopper.
+Spend cap: function timeouts of 20 min for the smoke, 120 min for 3b0132d and 40 min for ed771bd. At about $3.95 per H100-hour, the worst case is about $12, under the $15 stop. Results go to the existing trees under the H100's GPU name.
