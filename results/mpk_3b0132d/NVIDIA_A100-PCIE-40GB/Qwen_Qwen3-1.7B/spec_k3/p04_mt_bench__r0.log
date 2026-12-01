@@ -1,0 +1,324 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k3_99511456fb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Suggest five award-winning documentary films with brief background descriptions for aspiring filmmakers to study.', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k3/p04_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.76it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmplaisbbrd/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmplaisbbrd/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Suggest five award-winning documentary films with brief background descriptions for aspiring filmmakers to study.
+assistant
+<think>ATER
+ 
+
+ of
+
+
+
+
+
+
+
+ ﻿ ex   nt       a  ex   ex   ex   �iginal   ex � ::  ********************  �  ex ex  �  �  ex   5   en  ex ex ex
+
+ c de  ex  ex  ex
+
+::  5  ial ex   
+
+
+
+
+
+  
+
+
+
+   ies  tes   ș   ต  �   á  �   �
+
+  tp  ș  ọn
+
+   1 
+
+exnt  axes  ș  ::  ș  ex  ex  ex ación  ********************   ọn   is  ș si  30  latex  axes  now  investigación  tales  6  inspections  axes  2
+
+    ex  2
+
+  ex  ex  ********************  istic  6
+
+"""
+
+lat  iginal  4  is  iginal  ****** (  4  ș
+
+  emails ex á   ﻿
+
+ 
+
+  ș
+
+ ::
+  1  ies  3  
+
+  ex   */
+
+  2  3  2  ex   ex  2   ax ex ex ex  t  5
+
+  ex
+
+  am  ệt
+
+  un  ș  ex  the  igned
+
+  ::
+
+  2 ::  ::
+
+  ex  3
+
+  
+
+  ac  ( ::  ex  in
+
+  mas     ｔ a ::  ș
+
+ the  � t   t  ex  t  ต   t  ::
+
+  ::  2  5  ax  今回は    #  the   datos  ::  2  2
+
+  2  es  a  5  3   a     ást   a  a   a   a  ********************  ax  a  ex  5
+
+  ต   st   papel  am  ex  "    ::
+   tr  iginal  ម  ::  2  6  ex  y
+
+   ex
+
+   	  â  ::  ::
+
+		::  ıs  2  2  2  complete
+
+   ...
+   2
+
+  2  ex
+
+  aciones  t  top  ș
+
+  t  ș  ș
+
+   0   ต  ex   ș  ar
+
+  ,  ș  3   t      
+
+  
+
+
+
+  ș   .ie   ệt   ს   ********************  ệt          ::  am    ắt    5  de    the        �   "
+
+, a    a        a  a  6  ș     
+
+
+
+
+
+
+
+
+  2  ar  3  2  2  ท  5  ệt  3  5  the  inox   ắt  个  0    the   ﻿   datos   de  
+
+   2
+
+  	 ș
+  iginal  *,  gratis
+
+"""
+
+
+  �  ắt
+
+  ต  *,  2  2  2 
+
+   de  its
+
+  izz   2   c tit   de  2
+
+   ax  �  un  ｔ
+
+   a
+
+   ""    "
+
+  
+
+
+
+   ท    iginal  แล   ,  gratis   larg    ｔ
+
+  ș
+
+  is    ex  t            log   tes    mas     3 :: �  mas   the   2   t         a  ax  3   3  1  ต   ex  ex   ::   ::  ă
+
+::   ar 
+
+  ::   2   */
+
+  istance   the  ម
+
+  the  1   de  ITES  inteligatin  2   si  mas
+
+  �  un  ă  5  6  6  ș
+
+  �  ********************  1  6  6  5  � ITES  ș  pecific  5
+
+  ********************   �  ș  ș  ****************************  今日  �     TEX  ||    0  ș  t  ﻿  �  ｔ
+
+  ::
+
+  
+
+
+
+
+
+
+
+
+   iginal  ág   t   اخ  2   t
+
+  tales    más
+
+ a  t ex  a t a tales ::
+
+  t am   now  ｐ  ar   t    a  2
+
+  5   t google  ex  t  t   a  t
+
+   耐  2  es  de   is  トップ   the   ệt  
+
+
+
+
+
+
+
+
+   &&  am   
+
+     un un  a     latex    dato,  今回は
+
+  ĩ   ex  	ex   is   t   ax  t
+
+     ت  un   ar  9  de σ  ș  de   a  de  de  de  de  2  2  icas  
+
+ 
+
+  
+
+   3    a    a  
+
+   2  2  �
+
+  ough  
+
+  ax  顶端  iginal   ex   inspections   is  ickers   �  â  2  บ   and   ș  2  2  de  ex ::  ș
+
+  de  2  the  ș   ickers   latex   is  ắt  
+
+
+
+
+
+
+
+
+  ș
+  2  ex  ﻿
+  �  ex   mas   is   ex  ex   un  de   de   the  t   de    de   is   a  is
+
+   ar          de      ::  t   ex  de   de  he
+
+   tales   ex a   it   ********************     t  t  ệt  ệt   un    a   de   log   de   de   ex   ex   lo     am
+
+    t  in  mas   ex   am   ệt   a  ar   irst    iginal  ا
+
+  ickers  is  ight  is  am  extern  am    2
+
+   ********************   2  2  3   is  مس   ệt   t
+
+     ș  t axes  int   ex  2
+
+   6  ex  ș
+
+  ar  3  ex  ex  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+  t  ar   the   ex  2  5   latex    ibix   inst   https   gratuit
+
+   5
+
+   aksi a  ș   
+
+   a  ********************  ệt  am  iginal   ex de   3  ș  st   am  ex  ax  ex   de   ex   am   de    ex    en         ex    am           ex  �        cast    3       5   5   his    gratis   a  is   ắt            a   de   ax       de  im   blasting    ex 
+
+    ::
+  
+
+   ს  ex  1  6  4  2  &&.  ex t
+
+ a ex
+Prompt length 46, generate length 2001, per-token latency 5.125 ms

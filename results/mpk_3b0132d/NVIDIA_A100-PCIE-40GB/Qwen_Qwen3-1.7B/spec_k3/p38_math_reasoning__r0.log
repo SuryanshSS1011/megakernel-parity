@@ -1,0 +1,358 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k3_99511456fb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='A watermelon farm produced 120 baby watermelons. Ashlyn went to the farm after two months and found out that 30% of the watermelons were ready for harvest, so she took them home. When she came back two weeks later, 3/4 of the remaining melons were ready, so she harvested them. How many melons were not ready to be harvested after the two weeks?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k3/p38_math_reasoning__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.09it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.82it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpofyuj4g7/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpofyuj4g7/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+A watermelon farm produced 120 baby watermelons. Ashlyn went to the farm after two months and found out that 30% of the watermelons were ready for harvest, so she took them home. When she came back two weeks later, 3/4 of the remaining melons were ready, so she harvested them. How many melons were not ready to be harvested after the two weeks?
+assistant
+<think>
+Okay, let's try to figure out this watermelon problem. So, the farm produced 120 baby watermelons. Then Ashlyn went to the farm after two months and found out that 30% of them were ready for harvest. So, first, I need to calculate how many watermelons were ready then. 
+
+30% of 120 is... let me do the math. 10% of 120 is 12, so 30% would be 3 times that, which is 36. So, 36 watermelons were ready. Therefore, the remaining watermelons would be 120 minus 36, which is 84. 
+
+Then, when Ashlyn came back two weeks later, 3/4 of the remaining melons were ready. So, the remaining melons after the first harvest were 84. Now, 3/4 of 84 is... let me calculate that. 3/4 of 84 is the same as 84 multiplied by 3 divided by 4. Let's see, 84 divided by 4 is 21, and 21 multiplied by 3 is 63. So, 63 melons were ready now. 
+
+Therefore, the number of melons not yet ready would be the remaining ones after the second harvest. Wait, but when she harvested 3/4 of the remaining, does that mean she took those 63 home, leaving the other 84 - 63 = 21? So, 21 melons were not ready. 
+
+Wait, but let me check again. The initial 120. 30% ready, so 36 taken. Then 84 left. Then 3/4 of 84 is 63, so she took those 63 home. So the remaining is 84 - 63 = 21. So, 21 melons were not ready. 
+
+But wait, the question says "how many melons were not ready to be harvested after the two weeks?" So, after the second harvest, the remaining 21. So the answer should be 21. 
+
+But let me make sure I didn't make any mistakes. Let's go step by step again. 
+
+Original total: 120. 
+
+First harvest: 30% of 120 = 36. So, 36 are harvested, leaving 120 - 36 = 84. 
+
+Then, two weeks later, 3/4 of the remaining 84 are ready. So 3/4 * 84 = 63. So, she takes 63 home, leaving 84 - 63 = 21. 
+
+Therefore, the answer is 21. 
+
+Hmm, that seems straightforward. But maybe I need to check if the 3/4 refers to the remaining after the first harvest. Yes, the problem says "3/4 of the remaining melons were ready," so the remaining after the first harvest is 84. So 3/4 of that is 63. So the remaining is 21. 
+
+Yes, that's correct. So the answer is 21.
+</think>
+
+After the first harvest, 30% of 120 baby watermelons (36 melons) were ready, leaving 84 melons. Two weeks later, 3/4 of the remaining 84 melons (63 melons) were ready, leaving 84 - 63 = **21 melons** not yet ready for harvest. 
+
+**Answer:** 21 melons.
+
+**Final Answer**
+The number of melons not ready to be harvested after the two weeks is \boxed{21}.
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\boxed{21}
+
+**Final Answer**
+\
+Prompt length 116, generate length 1933, per-token latency 3.703125 ms

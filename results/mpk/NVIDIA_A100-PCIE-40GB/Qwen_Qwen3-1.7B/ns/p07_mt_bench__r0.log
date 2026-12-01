@@ -1,0 +1,87 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p07_mt_bench__r0.demo.json', prompt='Some people got on a bus at the terminal. At the first bus stop, half of the people got down and 4 more people got in. Then at the second bus stop, 6 people got down and 8 more got in. If there were a total of 25 people heading to the third stop, how many people got on the bus at the terminal?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.17it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.90it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8492, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Some people got on a bus at the terminal. At the first bus stop, half of the people got down and 4 more people got in. Then at the second bus stop, 6 people got down and 8 more got in. If there were a total of 25 people heading to the third stop, how many people got on the bus at the terminal?
+assistant
+<think>
+Okay, let's try to figure out this bus problem. So, the question is about howmany people got on the bus at the terminal. Let me break it down step by step.
+
+First, the problem says that some people got on the bus at the terminal. Then, at the first bus stop, half of the people got down, and 4 more got in. Then at the second bus stop, 6 people got down and 8 more got in. Finally, there were a total of 25 people heading to the第三 stop. We need to find out how many people got on the terminal.
+
+Let me think. Let's denote the number of people who got on the bus at the terminal as 'x'. Then, we need to track the number of people on the bus after each stop and see how they change.
+
+Starting with the first stop: half of the people got down. So, if there were x people initially, then half of them got off. That would be x/2 people getting off. Then, 4 more people got in. So after the first stop, the number of people on the bus would be (x - x/2) + 4. Which simplifying is (x/2) + 4.
+
+Then, at the second bus stop, 6 people got down. So, subtract 6 from the current number. Then, 8 more got in. So the total after the second stop would be [(x/2 + 4) - 6] + 8. Let me compute that step by step.
+
+First, after first stop: x/2 + 4.
+
+Then, subtract 6: x/2 + 4 - 6 = x/2 - 2.
+
+Then add 8: x/2 - 2 + 8 = x/2 + 6.
+
+So after the second stop, there are x/2 + 6 people on the bus.
+
+But the problem says that there were a total of 25 people heading to the第三 stop. Wait, does that mean that after the second stop, the number of people on the bus is 25? Or is it that the total number of people who got on the bus at the terminal is 25? Wait, the question says "howmany people got on the bus at the terminal?" So the total number of people who got on the bus at the terminal is x, and after the second stop, there are 25 people heading to the第三 stop. Wait, maybe I need to clarify.
+
+Wait, the problem says "If there were a total of 25 people heading to the第三 stop, howmany people got on the bus at the terminal?" So maybe after the second stop, the number of people on the bus is 25? Or is it that the total number of people who are going to the next stop is 25? Hmm.
+
+Wait, the wording is a bit confusing. Let me re-examine the problem.
+
+Original problem: "Some people got on a bus at the terminal. At the first bus stop, half of the people got down and 4 more people got in. Then at the second bus stop, 6 people got down and 8 more got in. If there were a total of 25 people heading to the第三 stop, howmany people got on the bus at the terminal?"
+
+So, the key here is that after the second stop, the number of people heading to the第三 stop is 25. But how does that relate to the number of people on the bus?
+
+Wait, maybe the total number of people who are going to the next stop (third) is 25. So, after the second stop, the number of people on the bus is 25. Because when they get to the第三 stop, they get off. So, the number of people who get on the bus at the terminal is x, and after the second stop, the number of people on the bus is 25. Therefore, we can set up an equation.
+
+So, after the second stop, the number of people on the bus is x/2 + 6 = 25. Therefore, solving for x:
+
+x/2 + 6 = 25
+
+Subtract 6: x/2 = 19
+
+Multiply by 2: x = 38.
+
+So, the answer would be 38 people got on the bus at the terminal.
+
+Wait, but let me check again. Let me go through each step again.
+
+Start with x people on the bus at the terminal.
+
+First stop: half get off, so x/2 get off. Then 4 get in. So total after first stop: x/2 + 4.
+
+Second stop: 6 get off, so subtract 6: x/2 + 4 - 6 = x/2 - 2. Then 8 get in: x/2 - 2 + 8 = x/2 + 6.
+
+So, after the second stop, the number of people on the bus is x/2 + 6. And this is equal to 25. Therefore, x/2 + 6 = 25. Solving gives x = 38. So, 38 people got on the terminal.
+
+But let me check if there's another interpretation. Maybe the total number of people heading to the第三 stop is 25, which includes those who got on at the terminal and those who got on at the stops. But the problem says "howmany people got on the bus at the terminal?" So the answer is x, which we found as 38.
+
+Alternatively, maybe the total number of people who got on the bus at the terminal is 25. But that would be conflicting with the problem's wording. The problem says "If there were a total of 25 people heading to the第三 stop, howmany people got on the bus at the terminal?" So the 25 people are heading to the第三 stop, which would be the people who got on the bus at the terminal plus those who got on at the stops. But the problem says "some people got on a bus at the terminal," so the total number of people who got on the bus at the terminal is x, and then some more got on at the stops. But the problem says "there were a total of 25 people heading to the第三 stop." So maybe the total number of people who are going to the第三 stop is 25, which would be the people who got on the bus at the terminal plus those who got on at the stops. But the problem is a bit ambiguous.
+
+Wait, but the problem says "how many people got on the bus at the terminal?" So the answer is x, which we found as 38. But let me check again.
+
+Alternatively, maybe the total number of people who got on the bus at the terminal is 25. But that would be conflicting with the problem's statement. The problem says "some people got on a bus at the terminal," and then the rest got on at the stops. But the problem says "If there were a total of 25 people heading to the第三 stop," which would mean that the total number of people who are going to the第三 stop is 25. But the people who got on the bus at the terminal are part of that 25. So, if the total number of people heading to the第三 stop is 25, then the number of people who got on the bus at the terminal is x, and the rest got on at the stops. But the problem is not clear on that.
+
+But given the problem's wording, the most logical interpretation is that after the second stop, the number of people on the bus is 25. Therefore, solving x/2 + 6 = 25 gives x = 38. Therefore, the answer is 38.
+
+But let me check with another approach. Let's suppose that the total number of people heading to the第三 stop is 25. So, the people who got on the bus at the terminal are x, and then some more people got on at the stops. But the problem says "some people got on a bus at the terminal," so the total number of people who got on the bus at the terminal is x, and then at the first stop, x/2 got off and 4 got on. Then at the second stop, 6 got off and 8 got on. So, the total number of people who got on the bus at the terminal is x, and the total number of people who got on at the stops is 4 + 8 = 12. But the total number of people heading to the第三 stop is 25. So, the total number of people on the bus at the terminal is x, and then after the stops, the number of people on the bus is x - (x/2 + 6) + (4 + 8) = x/2 + 6. Wait, that's the same as before. So, if that number is 25, then x = 38.
+
+Alternatively, maybe the total number of people heading to the第三 stop is 25, which is the number of people who got on the bus at the terminal plus those who got on at
+Prompt length 105, generate length 1943, per-token latency: 4.573 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p07_mt_bench__r0.demo.json

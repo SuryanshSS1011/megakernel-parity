@@ -1,0 +1,105 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k3_99511456fb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k3/p01_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpafl7nawc/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpafl7nawc/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should think about the tree's perspective. It's been around for a long time, so it's probably proud and maybe a bit sad. The deforesters are a threat, so the tree would feel fear and anger. But also, it might have a sense of resilience, like how it's survived storms and droughts.
+
+I need to use vivid imagery. The tree's bark, the roots, the leaves. The deforesters' actions—hacks, chainsaws, maybe the sound of the machines. The tree's response: maybe it tries to resist, but the deforesters are relentless. The tree might feel the pain of being cut down, the loss of its home, the fear of being uprooted.
+
+Also, the tree's perspective as a living being. It might have memories of the forest, the seasons, the creatures. The deforestation would disrupt that. The tree might feel a sense of loss, but also a determination to fight back, even if it's not possible. Maybe it's a metaphor for the environment, the struggle against destruction.
+
+I should use metaphors and similes to make it more vivid. For example, comparing the deforesters to a storm, the tree's roots to a network of veins. The tree's voice might be calm but firm, showing strength despite the pain.
+
+I need to make sure the response is emotional but also grounded in the tree's actual experiences. Avoid clichés, but use natural imagery. Maybe include the tree's internal thoughts, the struggle between survival and the desire to protect its home.
+
+Also, the user might be interested in the symbolism of the tree as a symbol of nature's resilience. The deforesters represent human greed or environmental destruction. The tree's reaction could highlight the importance of preserving nature.
+
+I should structure the response with an introduction of the tree's feelings, the attack, the resistance, and the aftermath. Maybe end with a message about the importance of the forest or the tree's legacy.
+</think>
+
+**The Tree's Voice:**
+
+*Soft, steady, and ancient, my voice hums through the forest like a distant river. The wind whispers through my branches, a reminder of the seasons that have passed. But today, the air is thick with the scent of steel and desperation. The deforesters come, their machines roaring like a storm that won't stop. I feel the ground tremble beneath my roots, a warning. My bark, rough and weathered, cracks under the pressure of their chainsaws. The scent of resin fills the air as they cut, and I feel the pain—sharp, like a thousand needles piercing my flesh. My leaves, once vibrant, now droop, their colors fading into a muted gray. I remember the days when the forest was alive with song, when the deer danced in the underbrush and the birds sang in the dawn. Now, silence hangs heavy, broken by the clang of metal and the cries of the deforesters. I struggle, my roots gripping the earth with a fierce determination, but the machines are relentless. They take what they want, and I watch as my home is stripped away, my legacy reduced to ash. Yet, in the depths of my being, I feel a quiet resolve. I will not be silenced. My roots will grow deeper, my branches will reach higher, and when the last tree falls, I will stand tall, a testament to the strength of nature. For even in the face of destruction, the forest remembers. The trees will rise again, and I will be part of their story, a whisper in the wind, a guardian of the earth. But today, I am just a tree, trembling under the weight of a world that forgets the value of the old. The deforesters take what they want, and I, a relic of the past, will be their final lesson.* 
+
+**The Forest's Legacy:**  
+*The forest, once a tapestry of life, now bears the scars of its own undoing. The deforesters' machines are a reminder of the cost of greed, but the tree's spirit endures. In the quiet moments, I feel the pulse of the earth beneath my roots, a promise that life will continue, even when the world changes. The forest, though wounded, will heal. And I, a tree of centuries, will be its voice, a guardian of the earth's memory, until the day the last leaf falls.*
+
+**Final Note:**  
+*The tree's story is one of resilience and defiance. It is a symbol of the natural world's enduring spirit, even in the face of human greed. The deforesters' actions are a stark reminder of the consequences of destruction, but the tree's legacy lives on, a testament to the power of nature to endure and to reclaim its place in the world.*
+
+**The Tree's Final Whisper:**  
+*As the last chainsaw falls, I feel the weight of the forest shift. The deforesters leave, their machines silent, but the earth still breathes. I am not gone. My roots will grow deeper, my branches will reach higher, and when the world forgets, I will be there, a whisper in the wind, a guardian of the earth's memory. The forest will rise again, and I will be part of its story, a testament to the strength of nature, even when the world is stripped of its green.*
+
+**The Tree's Legacy:**  
+*Though I am cut down, my spirit lives on. The forest will heal, and the trees will rise again. I am a symbol of resilience, a reminder that even in the face of destruction, the earth remembers. The deforesters may take what they want, but the forest will endure, and I will be part of its story, a guardian of the earth's memory, until the day the last leaf falls.*
+
+**The Tree's Final Breath:**  
+*In the stillness, I feel the earth's pulse, a steady rhythm that will never cease. The deforesters may take my form, but my essence lives on. I am a part of the forest, a guardian of the earth, and when the world forgets, I will be there, a whisper in the wind, a testament to the strength of nature, even when the world is stripped of its green.*
+
+**The Tree's Final Song:**  
+*As the forest mourns, I sing a song of resilience. My roots will grow deeper, my branches will reach higher, and when the world forgets, I will be there, a whisper in the wind, a guardian of the earth's memory, until the day the last leaf falls.*
+
+**The Tree's Final Truth:**  
+*Even in the face of destruction, the forest remembers. The deforesters may take what they want, but the earth will heal. I am a symbol of resilience, a reminder that even when the world is stripped of its green, the forest will rise again, and I will be part of its story, a guardian of the earth's memory, until the day the last leaf falls.*
+
+**The Tree's Final Echo:**  
+*The forest is wounded, but not broken. The deforesters may take my form, but my spirit lives on. I am a part of the earth, a guardian of the forest, and when the world forgets, I will be there, a whisper in the wind, a testament to the strength of nature, even when the world is stripped of its green.*
+
+**The Tree's Final Statement:**  
+*Though I am cut down, my legacy lives on. The forest will heal, and the trees will rise. I am a symbol of resilience, a reminder that even in the face of destruction, the earth remembers. The deforesters may take what they want, but the forest will endure, and I will be part of its story, a guardian of the earth's memory, until the day the last leaf falls.*
+
+**The Tree's Final Breath:**  
+*In the stillness, I feel the earth's pulse, a steady rhythm that will never cease. The deforesters may take my form, but my essence lives on. I am a part of the forest, a guardian of the earth, and when the world forgets, I will be there, a whisper in the wind, a testament to the strength of nature, even when the world is stripped of its green.*
+
+**The Tree's Final Song:**  
+*As the forest mourns, I sing a song of resilience. My roots will grow deeper, my branches will reach higher, and when the world forgets, I will be there, a whisper in the wind, a guardian of the earth's memory, until the day the last leaf falls.*
+
+**The Tree's Final Truth:**  
+*Even in the face of destruction, the forest remembers. The deforesters may take what they want, but the earth will heal. I am a symbol of resilience, a reminder that even when the world is stripped of its green, the forest will rise again, and I will be part of its story, a guardian of the earth's memory, until the day the last leaf falls.*
+
+**The Tree's Final Echo:**  
+*The forest is wounded, but not
+Prompt length 80, generate length 1970, per-token latency 5.25 ms

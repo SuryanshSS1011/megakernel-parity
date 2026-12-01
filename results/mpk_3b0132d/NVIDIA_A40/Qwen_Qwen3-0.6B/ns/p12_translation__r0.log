@@ -1,0 +1,244 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-0.6B/_kernels/ns_f749bf3f56', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-0.6B/ns/p12_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+sm_cnt:  84
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpia_t_2wp/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpia_t_2wp/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .
+assistant
+<think>loat course course ** | 
+
+
+ . | . .
+
+
+
+ but to 
+
+ . 0 2 1000
+
+  # check 
+
+  . . . . .  2 2 2 
+
+  1 1  1  . .  . p . . . , .  . , . , . ,  . 0 . 2  . 0 , .  . . . . . . . . . . . . . . . 
+
+  error
+
+  . 3
+
+  5  10 
+
+  10
+
+ 
+
+  p , 10
+
+  1 .00 , . 0 , 1 .  . . . . . , . . . , 1 ,  p 10 p 10 .  , 
+
+    p , 
+
+ (  . 10 ? 10 ?
+
+  , 20
+
+  0
+
+ 
+
+  .  .  . 1 .  . , 
+
+ 
+
+  0 , 2 2 0 
+
+ 
+
+ (  . 0 . , 
+
+ 
+
+  0 , 0 
+
+ 
+
+ # 2 2
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ ( 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ ( 
+
+ p , 
+
+ part to 
+
+ 
+
+ 1 , 2 2 2 1 2 1 2 2 2 2 2  . . . . 0 ]   </ 2 ]  .  . .  . 1 .  .  .  .  .  .  .  .  .  .  .  . 4
+
+ 10
+
+ 1 . 1 1
+
+ p 
+
+ p 1 . 0 1 1 ... . . . . . . . . p  p  watch .  . 1 . 1 1 1 1, 1 “ 1 1  t . . . . . . . . . . ,  . . . , . 2 2 2 4, . . 2 1 2 2 0 0 0 l 
+
+ p l
+
+  0 . 0 1 5
+
+ part
+
+  0 0 0 5 0 1 0 0 1 . , . , . , . , . , . . , . . 1 0 1 1 1 1 1 1 4
+
+  0 . 1 . 0 1 1 1 1 1 0 1 . 0 1 1  . 10 10 2 . 1 4
+
+  2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 . 2 2 2 2 2 2 2 2 2 2 2 10 , 2 . p . 2 . . . , . . . , . 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+
+  1 1 1 , 1 1 
+
+  .  -  - 0 2 ... 
+
+ 
+
+  - , 15
+
+ 
+
+ 
+
+ 
+
+ 
+
+  10 10 1 , 1 1 1 1 1 1 1 1 1 1 1 2 , 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+
+
+ ( . . . . . . ; 
+
+ there . . . . . . . .  . . . . . .  1 1 1 1 1 , 1 , 1 ,  , , ; , . , . , . , . ,  0 , . ,  . , . ,  . , . , . ,  , . ,  ,  . . , . . ,  error ? , . ,  " ( error . , 45
+
+  ,  , . , . ,  . , 
+
+ a . . . (  . 1 0 1 1  4  four 4 4 4 4 4  . 1 0 1 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 1 . 2 2 2 2 2 2 
+
+  1 1 0 1 1 1 1 1 1 0 . 
+
+ 2 . . . .  ... ,
+
+
+  0 . 1 . 
+
+
+ 
+
+ 
+
+
+ 0 0 . . 0 . 0 . 
+
+ . 0 . 
+
+  1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 ,  . . . .  .  .  .  .  .  .  .  .  .  .  .  . . .  . . .  .  . . . . . . . ( . . .  .  (  (  ( 2 . 2 2 ? 2 ? , . . , | . . . , . , . , ( . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  ; 1 , 1   . . q , . . 
+
+ . . 0 , 0 . 1 2 
+
+  1 2 2 2 2 2 2 10 10 1 1 1 1 2 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1  p 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2  -  - , - , - , - , - , - , - , - , . , - , - , - , - , - , - , - , - , - , - , - , - , - , - , - , - , - , - , . , 
+ ; 
+
+ 10 . 
+
+ 11 11 11 
+
+ p 
+
+ 
+
+ 
+
+ 
+
+ # 
+
+ 
+
+ . , . , . , . , . , 
+
+ value at the . 
+
+ . . . , . . , . 
+
+ value ? . . , 
+
+     error - 10
+
+ 10
+
+ 
+ ( 
+
+ . . . .  . . . . . , . 11 11 11 
+
+ p . . . . . 12 . 10
+ 
+ 10
+ p 
+
+ 
+ 10 10 10 10 10 1 .  , . ,  , . , . , . , . , . , . , . , . , . , . , . , . 4 .  ,  1 . 2 2 2 2 2 . 2 2 2 2 2 2 2 2 2 2 2 2  . ,  .  .  ,  - ,  - , - , . , . , . , . . . . . . . . . .  .  .  .  .  , .  2 2 2 2 2 2 2 2 2 2 2  , . , . , . , . .  , - ,  - , - , - , - , - , - , - , - ,
+Prompt length 51, generate length 1996, per-token latency 3.984375 ms

@@ -1,0 +1,85 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k5_ad2ddc3dcb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Summarize: Chameleons are known for their ability to change colours and blend in, but these two had no trouble spotting each other’s ambitions in a fierce battle for a female mate. Footage of the brief contest was captured on a property near the Amber Mountain National Park on the northern edge of Madagascar. It shows the males sizing each other up before one is forced to retreat following a violent battle for the attention of a female chameleon that isn’t seen in the video. The more aggressive of the two (right) chases his rival out of the tree and along a concrete wall. One of the chameleons twists in pain as the aggressor takes a huge bite out of him during their clash. The one-minute clip begins with the video maker, who speaks French, one of the island’s two official languages, offering play-by-play commentary, declaring it ‘bataille du chameleons’, or battle of the chameleons. Shortly after he questions which one will make the first move, the more aggressive of the two reptiles launches himself at his foe. The chameleons snap at each other while struggling to keep their footing in the tree. But the aggressor soon gains the upper hand and takes a huge bite out of his rival, who squirms in pain. The video maker, who speaks French, declared it\xa0‘bataille du chameleons’, or battle of the chameleons. The chameleons sized each other up and snapped at each other before one of them gained the upper hand. The video ends as the chameleons clamber onto a tree branch and become obscured by leaves. The video maker, who has moved into a better position to record the fight, gasps in horror as the defeated chameleon struggles to escape. It wriggles free and then crawls across a concrete wall in a desperate bid to escape as the other chameleon slowly gives chase. The video ends as the chameleons clamber onto a tree branch and become obscured by leaves.', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k5/p25_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.98it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.73it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmphs2lg7ix/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmphs2lg7ix/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: Chameleons are known for their ability to change colours and blend in, but these two had no trouble spotting each other’s ambitions in a fierce battle for a female mate. Footage of the brief contest was captured on a property near the Amber Mountain National Park on the northern edge of Madagascar. It shows the males sizing each other up before one is forced to retreat following a violent battle for the attention of a female chameleon that isn’t seen in the video. The more aggressive of the two (right) chases his rival out of the tree and along a concrete wall. One of the chameleons twists in pain as the aggressor takes a huge bite out of him during their clash. The one-minute clip begins with the video maker, who speaks French, one of the island’s two official languages, offering play-by-play commentary, declaring it ‘bataille du chameleons’, or battle of the chameleons. Shortly after he questions which one will make the first move, the more aggressive of the two reptiles launches himself at his foe. The chameleons snap at each other while struggling to keep their footing in the tree. But the aggressor soon gains the upper hand and takes a huge bite out of his rival, who squirms in pain. The video maker, who speaks French, declared it ‘bataille du chameleons’, or battle of the chameleons. The chameleons sized each other up and snapped at each other before one of them gained the upper hand. The video ends as the chameleons clamber onto a tree branch and become obscured by leaves. The video maker, who has moved into a better position to record the fight, gasps in horror as the defeated chameleon struggles to escape. It wriggles free and then crawls across a concrete wall in a desperate bid to escape as the other chameleon slowly gives chase. The video ends as the chameleons clamber onto a tree branch and become obscured by leaves.
+assistant
+<think>
+Okay, let's see. The user wants a summary of the provided text about chameleons fighting for a female mate. First, I need to read through the text carefully to understand the key points.
+
+The main event is a fight between two male chameleons near Amber Mountain National Park in Madagascar. They're competing for a female mate. The text describes the fight in detail: they size each other up, there's a violent battle, one chameleon is bitten, and they end up on a tree branch. The video maker comments on it, calling it "bataille du chameleons" (battle of the chameleons). The summary should include the setting, the action, the outcome, and the video commentary.
+
+I need to make sure to mention the location (Madagascar, near Amber Mountain), the two males, the fight's intensity, the biting incident, the video's details, and the ending. Also, note the video maker's French commentary and the fact that the chameleons are trying to escape. Avoid any unnecessary details and keep it concise. Check for any specific terms or names to include, like the video maker's language and the specific name of the battle. Make sure the summary flows logically, starting with the event, the participants, the action, the outcome, and the video context.
+</think>
+
+A fierce battle between two male chameleons near Amber Mountain National Park in Madagascar captures a brief contest for a female mate. The males, sized each other up before a violent clash, with one chasing the other along a concrete wall. The more aggressive chameleon bites its rival, causing pain and struggle. The video, recorded in French, is titled “bataille du chameleons” (battle of the chameleons), with the video maker describing the fight’s intensity. The chameleons end the contest by climbing a tree branch, blending into leaves, while the defeated one escapes via a concrete wall as the other chases. The video highlights the chameleons’ agility and the dramatic, close-quarters combat.
+
+**Summary:**  
+A violent confrontation between two male chameleons near Madagascar’s Amber Mountain National Park showcases their fierce competition for a female mate. The males engage in a dramatic clash, with one chasing the other along a concrete wall, resulting in a bite that causes pain and struggle. The video, recorded in French, is titled “bataille du chameleons” (battle of the chameleons), with the video maker describing the fight’s intensity. The chameleons end the contest by climbing a tree branch, blending into foliage, while the defeated one escapes via a concrete wall as the other chases. The footage captures the chameleons’ agility and the dramatic, close-quarters combat.
+You're welcome! If you need any further assistance, feel free to ask. 😊
+
+**Summary:**  
+A fierce battle between two male chameleons near Madagascar’s Amber Mountain National Park highlights their competition for a female mate. The males engage in a violent clash, with one chasing the other along a concrete wall, resulting in a bite that causes pain and struggle. The video, recorded in French, is titled “bataille du chameleons” (battle of the chameleons), with the video maker describing the fight’s intensity. The chameleons end the contest by climbing a tree branch, blending into leaves, while the defeated one escapes via a concrete wall as the other chases. The footage captures the chameleons’ agility and the dramatic, close-quarters combat.
+</think>
+
+**Summary:**  
+A dramatic confrontation between two male chameleons near Madagascar’s Amber Mountain National Park showcases their fierce competition for a female mate. The males engage in a violent clash, with one chasing the other along a concrete wall, resulting in a bite that causes pain and struggle. The video, recorded in French, is titled “bataille du chameleons” (battle of the chameleons), with the video maker describing the fight’s intensity. The chameleons end the contest by climbing a tree branch, blending into foliage, while the defeated one escapes via a concrete wall as the other chases. The footage captures the chameleons’ agility and the dramatic, close-quarters combat.
+</think>
+
+**Summary:**  
+A fierce battle between two male chameleons near Madagascar’s Amber Mountain National Park highlights their competition for a female mate. The males engage in a violent clash, with one chasing the other along a concrete wall, resulting in a bite that causes pain and struggle. The video, recorded in French, is titled “bataille du chameleons” (battle of the chameleons), with the video maker describing the fight’s intensity. The chameleons end the contest by climbing a tree branch, blending into leaves, while the defeated one escapes via a concrete wall as the other chases. The footage captures the chameleons’ agility and the dramatic, close-quarters combat.
+You're welcome! If you need any further assistance, feel free to ask. 😊
+
+**Summary:**  
+A dramatic confrontation between two male chameleons near Madagascar’s Amber Mountain National Park showcases their fierce competition for a female mate. The males engage in a violent clash, with one chasing the other along a concrete wall, resulting in a bite that causes pain and struggle. The video, recorded in French, is titled “bataille du chameleons” (battle of the chameleons), with the video maker describing the fight’s intensity. The chameleons end the contest by climbing a tree branch, blending into foliage, while the defeated one escapes via a concrete wall as the other chases. The footage captures the chameleons’ agility and the dramatic, close-quarters combat.
+You're welcome! If you need any further assistance, feel free to ask. 😊
+
+**Summary:**  
+A fierce battle between two male chameleons near Madagascar’s Amber Mountain National Park highlights their competition for a female mate. The males engage in a violent clash, with one chasing the other along a concrete wall, resulting in a bite that causes pain and struggle. The video, recorded in French, is titled “bataille du chameleons” (battle of the chameleons), with the video maker describing the fight’s intensity. The chameleons end the contest by climbing a tree branch, blending into leaves, while the defeated one escapes via a concrete wall as the other chases. The footage captures the chameleons’ agility and the dramatic, close-quarters combat.
+You're welcome! If you need any further assistance, feel free to ask. 😊
+
+**Summary:**  
+A dramatic confrontation between two male chameleons near Madagascar’s Amber Mountain National Park showcases their fierce competition for a female mate. The males engage in a violent clash, with one chasing the other along a concrete wall, resulting in a bite that causes pain and struggle. The video, recorded in French, is titled “bataille du chameleons” (battle of the chameleons), with the video maker describing the fight’s intensity. The chameleons end the contest by climbing a tree branch, blending into leaves, while the defeated one escapes via a concrete wall as the other chases. The footage captures the chameleons’ agility and the dramatic, close-quarters combat.
+You're welcome! If you need any further assistance, feel free to ask. 😊
+
+**Summary:**  
+A fierce battle between two male chameleons near Madagascar’s Amber Mountain National Park highlights their competition for a female mate
+Prompt length 447, generate length 1607, per-token latency 3.75 ms

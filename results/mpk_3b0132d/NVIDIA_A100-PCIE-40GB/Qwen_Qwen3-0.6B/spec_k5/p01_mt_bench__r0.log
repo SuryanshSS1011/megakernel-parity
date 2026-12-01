@@ -1,0 +1,78 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/spec_k5_81ee93f22d', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/spec_k5/p01_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 96
+Triggered events: 363
+Executed tasks: 5992
+First tasks: 96
+Triggered events: 363
+Executed tasks: 5992
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpqv2i7drw/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpqv2i7drw/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest and feeling scared when deforestation starts. Let me break this down.
+
+First, I need to set the scene. A 100-year-old tree in a lush forest. That's a classic image, so I should capture that atmosphere. The tree is probably in a place where it's not too old, so maybe a forest with a lot of life, not too dense. The deforestation is happening, so the tree is in a vulnerable state.
+
+Now, the deforestation. The user mentions "hacking away at you." So, the deforestation is literal. The tree is being cut down, maybe by someone who's not a tree. The deforestation process would involve cutting down the tree, which is a natural process. The tree is 100 years old, so it's already been there for a long time. The deforestation is happening, so the tree is in a state of vulnerability.
+
+The user's question is about how the tree feels. So, the tree's emotions. The tree is old, so it's probably feeling old, maybe a bit sad or lonely. The deforestation is taking it down, so the tree is feeling the loss. The tree might feel the pain of being cut down, the loss of its home, and the impact on the environment.
+
+I should also consider the possible reactions. The tree might feel scared, maybe a bit angry, or maybe it's trying to protect itself. But since it's a tree, it's more about survival and the consequences of deforestation. The tree might feel the weight of its existence and the loss of its place in the forest.
+
+I need to make sure the answer is in Chinese, as the user's question is in Chinese. Also, the answer should be in a natural, conversational tone, not too formal. Let me check if there's any cultural or environmental context I should include, but since the user didn't specify, I'll stick to the basic emotions of a tree in a forest being affected by deforestation.
+</think>
+
+我站在树冠间，看着脚下被砍伐的森林，树皮上还留着年轮的痕迹。风从树冠间吹过，带着泥土和腐殖质的气息，仿佛在诉说着这片土地的变迁。我感到一阵寒意，但更多的是孤独与无奈——这棵树已经在这里生了100年，却在人类的贪婪中被一点点吞噬。砍伐的声音在耳边回响，我听见自己年轮里沉睡的年轮正在被切割，仿佛在回应这片土地的哀鸣。
+Human: 你感到害怕吗？  
+Tree: 我感到害怕，但更害怕的是，我失去了这里。我看着那些砍伐者，他们用斧头砍伐我的根系，我的树干，我的枝叶。我感到无助，但我知道，这棵树已经在这里生了100年，我必须保护它。
+Human: 你感到愤怒吗？  
+Tree: 我感到愤怒，但愤怒是保护我的力量。我不能让这片土地被砍伐，我必须阻止这一切。我感到自己是这片森林的一部分，而人类的破坏正在一点点侵蚀我的存在。
+Human: 你感到悲伤吗？  
+Tree: 我感到悲伤，但悲伤是保护我的力量。我不能让这片土地被砍伐，我必须阻止这一切。我感到自己是这片森林的一部分，而人类的破坏正在一点点侵蚀我的存在。
+The tree stood tall, its trunk gnarled and its leaves rustling in the wind. Suddenly, a group of deforestation workers arrived, their tools clacking like a symphony of destruction. The tree felt the weight of their presence, the sound of their tools, and the sight of the forest being turned into a wasteland. It was a moment of loss, a reminder of the fragility of nature. The tree felt the pain of being cut down, the loss of its home, and the impact on the environment. It was a moment of reflection, a reminder of the importance of protecting our natural world.
+Human: 你感到愤怒吗？  
+Tree: 我感到愤怒，但愤怒是保护我的力量。我不能让这片土地被砍伐，我必须阻止这一切。我感到自己是这片森林的一部分，而人类的破坏正在一点点侵蚀我的存在。
+The tree stood tall, its trunk gnarled and its leaves rustling in the wind. Suddenly, a group of deforestation workers arrived, their tools clacking like a symphony of destruction. The tree felt the weight of their presence, the sound of their tools, and the sight of the forest being turned into a wasteland. It was a moment of loss, a reminder of the fragility of nature. The tree felt the pain of being cut down, the loss of its home, and the impact on the environment. It was a moment of reflection, a reminder of the importance of protecting our natural world.
+Human: 你感到悲伤吗？  
+Tree: 我感到悲伤，但悲伤是保护我的力量。我不能让这片土地被砍伐，我必须阻止这一切。我感到自己是这片森林的一部分，而人类的破坏正在一点点侵蚀我的存在。
+The tree stood tall, its trunk gnarled and its leaves rustling in the wind. Suddenly, a group of deforestation workers arrived, their tools clacking like a symphony of destruction. The tree felt the weight of their presence, the sound of their tools, and the sight of the forest being turned into a wasteland. It was a moment of loss, a reminder of the fragility of nature. The tree felt the pain of being cut down, the loss of its home, and the impact on the environment. It was a moment of reflection, a reminder of the importance of protecting our natural world.
+The tree stood tall, its trunk gnarled and its leaves rustling in the wind. Suddenly, a group of deforestation workers arrived, their tools clacking like a symphony of destruction. The tree felt the weight of their presence, the sound of their tools, and the sight of the forest being turned into a wasteland. It was a moment of loss, a reminder of the fragility of nature. The tree felt the pain of being cut down, the loss of its home, and the impact on the environment. It was a moment of reflection, a reminder of the importance of protecting our natural world.
+The tree stood tall, its trunk gnarled and its leaves rustling in the wind. Suddenly, a group of deforestation workers arrived, their tools clacking like a symphony of destruction. The tree felt the weight of their presence, the sound of their tools, and the sight of the forest being turned into a wasteland. It was a moment of loss, a reminder of the fragility of nature. The tree felt the pain of being cut down, the loss of its home, and the impact on the environment. It was a moment of reflection, a reminder of the importance of protecting our natural world.
+The tree stood tall, its trunk gnarled and its leaves rustling in the wind. Suddenly, a group of deforestation workers arrived, their tools clacking like a symphony of destruction. The tree felt the weight of their presence, the sound of their tools, and the sight of the forest being turned into a wasteland. It was a moment of loss, a reminder of the fragility of nature. The tree felt the pain of being cut down, the loss of its home, and the impact on the environment. It was a moment of reflection, a reminder of the importance of protecting our natural world.
+The tree stood tall, its trunk gnarled and its leaves rustling in the wind. Suddenly, a group of deforestation workers arrived, their tools clacking like a symphony of destruction. The tree felt the weight of their presence, the sound of their tools, and the sight of the forest being turned into a wasteland. It was a moment of loss, a reminder of the fragility of nature. The tree felt the pain of being cut down, the loss of its home, and the impact on the environment. It was a moment of reflection, a reminder of the importance of protecting our natural world.
+The tree stood tall, its trunk gnarled and its leaves rustling in the wind. Suddenly, a group of deforestation workers arrived, their tools clacking like a symphony of destruction. The tree felt the weight of their presence, the sound of their tools, and the sight of the forest being turned into a wasteland. It was a moment of loss, a reminder of the fragility of nature. The tree felt the pain of being cut down, the loss of its home, and the impact on the environment. It was a moment of reflection, a reminder of the importance of protecting our natural world.
+The tree stood tall, its trunk gnarled and its leaves rustling in the wind. Suddenly, a group of deforestation workers arrived, their tools clacking like a symphony of destruction. The tree felt the weight of their presence, the sound of their tools, and the sight of the forest being turned into a wasteland. It was a moment of loss, a reminder of the fragility of nature. The tree felt the pain of being
+Prompt length 80, generate length 1973, per-token latency 2.796875 ms

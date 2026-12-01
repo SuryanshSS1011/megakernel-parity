@@ -1,0 +1,97 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/ns/p17_translation__r0.demo.json', prompt='Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 44.16 GiB free of 44.42 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.56it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.70it/s]
+sm_cnt:  84
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8428, Total events: 1806
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The sentence is: "In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert ."
+
+First, I need to parse the structure. The main clause is "In einigen Studien ist davon die Rede," which translates to "In some studies, this is discussed" or "Some studies discuss this." The second part is "das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert." 
+
+Breaking it down: "das bis zu ein Drittel der Passagiere" is "as much as a third of the passengers." "das Abschalten des Gerätes" is "the shutdown of the device" or "turning off the device." "vergisst" is "forgets" and "ignoriert" is "ignores." So the part after the comma is "as much as a third of the passengers forgets or ignores the shutdown of the device."
+
+Putting it all together: "In some studies, it is discussed that up to a third of the passengers forgets or ignores the shutdown of the device." Wait, but "vergisst" is the third person singular of "vergessen," so the correct form would be "vergisst" (they forget) or "vergessen" (they forget). However, in the original, it's "das Abschalten des Gerätes vergisst," which is "the shutdown of the device is forgotten." So maybe the correct translation is "the shutdown of the device is forgotten or ignored."
+
+So the full translation would be: "In some studies, it is discussed that up to a third of the passengers forgets or ignores the shutdown of the device." But "vergisst" is the third person singular, so the subject here is "das Abschalten des Gerätes," which is the thing being forgotten. So the correct structure would be "the shutdown of the device is forgotten or ignored."
+
+Therefore, the correct translation would be: "In some studies, it is discussed that up to a third of the passengers forgets or ignores the shutdown of the device." But I need to make sure the verb agrees with the subject. Since "das Abschalten des Gerätes" is the subject, the verb should be "is forgotten" or "is ignored." So the correct translation would be: "In some studies, it is discussed that up to a third of the passengers forgets or ignores the shutdown of the device."
+
+Wait, but "vergisst" is the third person singular of "vergessen," so if the subject is "das Abschalten des Gerätes," then the verb should be "vergisst" (third person singular). But in the original sentence, the structure is "das Abschalten des Gerätes vergisst," which is "the shutdown of the device is forgotten." So the correct translation would be "the shutdown of the device is forgotten or ignored."
+
+Therefore, the full translation would be: "In some studies, it is discussed that up to a third of the passengers forgets or ignores the shutdown of the device." But I need to check the verb agreement again. The subject here is "das Abschalten des Gerätes," which is a noun phrase, so the verb should be "is forgotten" or "is ignored." So the correct translation would be: "In some studies, it is discussed that up to a third of the passengers forgets or ignores the shutdown of the device."
+
+Alternatively, maybe "the shutdown of the device is forgotten or ignored." So the sentence structure would be: "In some studies, it is discussed that up to a third of the passengers forgets or ignores the shutdown of the device." But I need to make sure that the verb is correctly placed. The original sentence is "das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert." So "das bis zu ein Drittel der Passagiere" is the subject, and "das Abschalten des Gerätes" is the object. Wait, no. The structure is "das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert." So the subject is "das bis zu ein Drittel der Passagiere," and the verb is "vergisst" or "ignoriert" in the third person plural. Wait, no. The verb is "vergisst" or "ignoriert" in the third person plural. So the correct translation would be "up to a third of the passengers forget or ignore the shutdown of the device."
+
+So the full translation would be: "In some studies, it is discussed that up to a third of the passengers forget or ignore the shutdown of the device." But the original uses "vergisst" and "ignoriert" as the verbs. So the correct translation would be "it is discussed that up to a third of the passengers forget or ignore the shutdown of the device."
+
+Therefore, the final translation is: "In some studies, it is discussed that up to a third of the passengers forget or ignore the shutdown of the device."
+</think>
+
+In some studies, it is discussed that up to a third of the passengers forget or ignore the shutdown of the device.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</think>
+
+In some studies, it is discussed that up to a third of the passengers forget or ignore the shutdown of the device.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant
+Prompt length 71, generate length 1977, per-token latency: 7.542 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/ns/p17_translation__r0.demo.json

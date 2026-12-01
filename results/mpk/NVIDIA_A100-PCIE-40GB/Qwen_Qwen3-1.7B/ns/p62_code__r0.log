@@ -1,0 +1,152 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p62_code__r0.demo.json', prompt="Complete the following Python function.\n\n\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) ➞ True\n    \n    any_int(3, 2, 2) ➞ False\n\n    any_int(3, -2, 1) ➞ True\n    \n    any_int(3.6, -2.2, 2) ➞ False\n  \n\n    \n    '''\n", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.16it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.89it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8492, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def any_int(x, y, z):
+    '''
+    Create a function that takes 3 numbers.
+    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.
+    Returns false in any other cases.
+    
+    Examples
+    any_int(5, 2, 7) ➞ True
+    
+    any_int(3, 2, 2) ➞ False
+
+    any_int(3, -2, 1) ➞ True
+    
+    any_int(3.6, -2.2, 2) ➞ False
+  
+
+    
+    '''
+
+assistant
+<think>
+Okay, I need to complete this Python function called any_int. Let me read the problem statement again carefully.
+
+The function takes three numbers x, y, z. It should return True if one of the numbers is equal to the sum of the other two, and all numbers are integers. Otherwise, return False.
+
+Wait, but the parameters are x, y, z. But the examples include integers and floats. Like the example any_int(3.6, -2.2, 2) returns False. So, the function needs to check if all three numbers are integers. Wait, but how do I check that?
+
+Wait, the problem says "all numbers are integers." So, the function should return True only if all three numbers are integers and one of them is the sum of the other two.
+
+But wait, the parameters are passed as numbers. So, for example, if x is 3.6, then it's a float. But the problem says that the function should return False if any of the numbers is not an integer. So, the first step is to check if all three numbers are integers.
+
+But how do I check if a number is an integer in Python? Well, for a number, if it's an integer, then it's equal to its integer version. But if it's a float, like 3.0, then it's an integer. So, perhaps we can check if each of x, y, z is an integer. But how?
+
+Wait, the problem says that the function returns True if one of the numbers is equal to the sum of the other two, and all numbers are integers. So, the first condition is that all three numbers are integers. Then, check if one is the sum of the other two.
+
+So, the steps are:
+
+1. Check if all three numbers are integers. How to do that?
+
+In Python, for a number, if it's an integer, then it's equal to its integer version. But if it's a float, like 3.0, then it's an integer. So, perhaps we can check if each of x, y, z is an integer. But how?
+
+Wait, for example, if x is 5, then x is an integer. If x is 5.0, then it's a float, but it's an integer. So, perhaps the function should check if each of the numbers is an integer. But how to do that?
+
+Alternatively, maybe the problem expects that the numbers are integers. So, for example, if any of the numbers is not an integer, then return False. So, the first step is to check if all three numbers are integers.
+
+But how to check that? Let's think.
+
+In Python, for a number, we can check if it's an integer by using isinstance(n, int) or isinstance(n, float) and n.is_integer(). For example, 3.0.is_integer() returns True. So, for each of x, y, z, we can check if they are integers.
+
+So, the first step is to check if all three are integers. Then, check if one is the sum of the other two.
+
+But wait, the problem says that the function returns True if one of the numbers is equal to the sum of the other two. So, for example, if x is 5, y is 2, z is 7. Then 5 + 2 = 7, so return True.
+
+But in the example given, any_int(5, 2, 7) returns True. So, the function should check if any of the three numbers is the sum of the other two.
+
+So, the steps are:
+
+Check if all three numbers are integers. If not, return False.
+
+Else, check if any of the three numbers is equal to the sum of the other two. If yes, return True. Else, False.
+
+So, the function can be structured as:
+
+def any_int(x, y, z):
+    # check if all are integers
+    if not (is_integer(x) and is_integer(y) and is_integer(z)):
+        return False
+    # check if any one is sum of the other two
+    if (x == y + z) or (y == x + z) or (z == x + y):
+        return True
+    else:
+        return False
+
+But how to implement is_integer?
+
+Wait, in Python, for a number, we can check if it's an integer by checking if it's a float and its fractional part is zero. So, for example, 3.0 is an integer. So, for a number n, we can check if n is an integer by:
+
+def is_integer(n):
+    return isinstance(n, (int, float)) and (isfloat(n) and n.is_integer())
+
+Wait, but how to check if it's a float. Wait, the function is_integer can be written as:
+
+def is_integer(n):
+    return isinstance(n, (int, float)) and (n.is_integer() if isinstance(n, float) else True)
+
+Wait, but for integers, they are already integers. So, for example, if n is 5, then it's an integer. So, the function can be written as:
+
+def is_integer(n):
+    return isinstance(n, (int, float)) and (n.is_integer() if isinstance(n, float) else True)
+
+But perhaps a better approach is to check if the number is an integer. For example, for a number n, if it's an integer, then n == int(n). But for floats, like 3.0, then int(3.0) is 3, so 3.0 == 3 is True. So, perhaps:
+
+def is_integer(n):
+    return isinstance(n, (int, float)) and (n == int(n))
+
+But wait, for integers, n == int(n) is True. For floats, like 3.0, int(3.0) is 3, so 3.0 == 3 is True. So, this would work.
+
+So, the function can be written as:
+
+def any_int(x, y, z):
+    # Check if all are integers
+    if not (is_integer(x) and is_integer(y) and is_integer(z)):
+        return False
+    # Check if any one is sum of the other two
+    if (x == y + z) or (y == x + z) or (z == x + y):
+        return True
+    else:
+        return False
+
+But wait, the problem says that the function returns True if one of the numbers is equal to the sum of the other two. So, for example, in the case where x is 3, y is 2, z is 2. Then, 3 is not equal to 2+2=4. So, returns False. Which matches the example.
+
+Another example: any_int(3, -2, 1) returns True. Because 3 is equal to -2 + 1? No, -2 + 1 is -1. Wait, no. Wait, 3 is equal to -2 + 1? No. Wait, 3 is equal to 1 + (-2) = -1? No. Wait, maybe I'm misunderstanding the example.
+
+Wait, the example says any_int(3, -2, 1) returns True. Let me check. Let's see: 3 is equal to (-2) + 1? -2 + 1 is -1. No. So, maybe the example is different. Wait, maybe the example is 3 is equal to 1 + (-2) ? No. Wait, maybe the example is that one of the numbers is the sum of the other two. Let me check:
+
+In the example, 3, -2, 1. Let's see:
+
+Is 3 equal to (-2) + 1? -2 + 1 is -1. No. Is -2 equal to 3 + 1? 4. No. Is 1 equal to 3 + (-2) = 1? Yes! Oh right! So 1 is equal to 3 + (-2). So, the function returns True. So, the code would check if any of the three numbers is the sum of the other two. So, in this case, z is 1, which is equal to x + y (3 + (-2) = 1). So, returns True.
+
+So, the code would work.
+
+But then, what about the case where the numbers are not integers? For example, any_int(3.6, -2.2, 2) returns False. Because 3.6 is not an integer. So, the code would check if all are integers. Since 3.6 is a float, but not an integer, the function returns False.
+
+So, the code seems to handle that.
+
+But wait, how to check if a number is an integer. Let's think about the code.
+
+In Python, for example, 3.
+Prompt length 164, generate length 1884, per-token latency: 4.477 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p62_code__r0.demo.json

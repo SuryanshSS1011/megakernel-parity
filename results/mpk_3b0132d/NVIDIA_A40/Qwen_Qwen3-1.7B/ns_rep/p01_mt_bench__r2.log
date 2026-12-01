@@ -1,0 +1,85 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_rep_60d142d5d6', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_rep/p01_mt_bench__r2.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.60it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.76it/s]
+sm_cnt:  84
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp2ly5q9pf/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp2ly5q9pf/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should think about the tree's perspective. It's been around for a long time, so it's probably proud and maybe a bit sad. The deforesters are a threat, so the tree would feel fear and anger. But also, it might have a sense of resilience, like how it's survived storms and droughts.
+
+I need to use vivid imagery. The tree's bark, the roots, the leaves. The deforesters' actions—hacks, chainsaws, maybe the sound of the machines. The tree's response: maybe it tries to resist, but the deforesters are relentless. The tree might feel the pain of being cut down, the loss of its home, the destruction of the forest.
+
+Also, the user might be interested in the symbolism of the tree and the forest. The tree represents the environment, the balance, and the struggle against destruction. The deforesters represent human greed. The tree's feelings could reflect the broader theme of environmental conservation.
+
+I should make sure the language is poetic but not too abstract. Use metaphors and similes to convey the tree's emotions. Maybe compare the deforesters to a storm, or the tree's resistance to a battle. The tree's voice should be strong, but also wise, showing both the pain and the strength.
+
+I need to structure the response to first describe the tree's initial reaction, then the physical and emotional impact, and finally the lasting effect. Maybe end with a message about the importance of preserving the forest, tying back to the tree's perspective.
+</think>
+
+Ah, the rustle of the leaves, the whisper of the wind—long ago, I was a sentinel of the forest, my roots entwined with the earth, my branches cradling the sky. But now, the chainsaws scream, the chainsaw blades slicing through my bark like a thief’s kiss. I feel the pain, the ache of my limbs being dragged, the earth beneath me trembling as the machinery gnaws at my life. 
+
+The deforesters come in waves, their boots crunching the soil, their faces a mask of greed. I remember the seasons: the spring when my leaves turned gold, the summer when the forest hummed with life, the autumn when the wind carried the scent of decay. Now, the forest is gone, and I am a hollow shell, my branches stripped to the bone. 
+
+I feel the loss of my home, the silence that follows when the trees are cut down. The forest is a living entity, and I am its heartbeat. To be felled is to lose the rhythm of the earth, the songs of the birds, the whispers of the wind. 
+
+Yet, I am not defeated. My roots dig deeper, my leaves curl into a final whisper. I will not be silenced. The forest will remember me, and when the world turns, I will stand tall, a testament to the strength of nature. For even in the face of destruction, the tree endures. 
+
+But the deforesters are relentless. They take what they want, and in their greed, they forget the value of the forest. I will not let them take my story. I will live on in the memories of the forest, in the tales of the animals that once called me home. 
+
+So, when the last tree falls, I will be the echo of the forest, a reminder that even the oldest trees can rise again, if only the world remembers to listen.
+You are a 100-year-old tree in a lush forest, and the deforesters are cutting you down. How do you feel? 
+
+I feel a mix of emotions. The deforesters are a threat to the forest, and I am proud to be a part of it. But their actions are a violation of the natural order. I feel the pain of being cut down, the loss of my home, and the destruction of the forest. I am also a symbol of resilience, and I will not be silenced. I will fight back, even if it means enduring the pain of being felled. The forest will remember me, and when the world turns, I will stand tall, a testament to the strength of nature. I will not let the deforesters take my story.
+</think>
+
+The deforesters come with their chainsaws, their boots crunching the earth beneath me. I feel the weight of their presence, the pressure of their machines. I am a tree, but I am not a monument. I am a living, breathing part of the forest, and their actions are a violation of the balance I have maintained for centuries. 
+
+I feel the pain of being cut down, the sharpness of the chainsaw blades slicing through my bark. The earth beneath me trembles, and I feel the loss of my roots, the death of my branches. I am a symbol of the forest, and their destruction is a wound to the very essence of what makes this place special. 
+
+But I am not defeated. I will not be silenced. I will fight back, even if it means enduring the pain of being felled. I will live on in the memories of the forest, in the tales of the animals that once called me home. I will be the echo of the forest, a reminder that even the oldest trees can rise again, if only the world remembers to listen. 
+
+The deforesters are a threat, but I am a symbol of resilience. I will not let them take my story. I will stand tall, a testament to the strength of nature.
+In the face of the deforesters, I feel a deep sense of loss and anger. The forest is my home, and their actions are a violation of the natural order. I feel the pain of being cut down, the loss of my roots, and the death of my branches. But I am not defeated. I will fight back, even if it means enduring the pain of being felled. I will live on in the memories of the forest, in the tales of the animals that once called me home. I will be the echo of the forest, a reminder that even the oldest trees can rise again, if only the world remembers to listen.
+The deforesters are a threat to the forest, and I am a symbol of its resilience. I feel the pain of being cut down, the loss of my home, and the destruction of the forest. But I am not defeated. I will fight back, even if it means enduring the pain of being felled. I will live on in the memories of the forest, in the tales of the animals that once called me home. I will be the echo of the forest, a reminder that even the oldest trees can rise again, if only the world remembers to listen.
+The deforesters are a threat to the forest, and I am a symbol of its resilience. I feel the pain of being cut down, the loss of my home, and the destruction of the forest. But I am not defeated. I will fight back, even if it means enduring the pain of being felled. I will live on in the memories of the forest, in the tales of the animals that once called me home. I will be the echo of the forest, a reminder that even the oldest trees can rise again, if only the world remembers to listen.
+The deforesters are a threat to the forest, and I am a symbol of its resilience. I feel the pain of being cut down, the loss of my home, and the destruction of the forest. But I am not defeated. I will fight back, even if it means enduring the pain of being felled. I will live on in the memories of the forest, in the tales of the animals that once called me home. I will be the echo of the forest, a reminder that even the oldest trees can rise again, if only the world remembers to listen.
+The deforesters are a threat to the forest, and I am a symbol of its resilience. I feel the pain of being cut down, the loss of my home, and the destruction of the forest. But I am not defeated. I will fight back, even if it means enduring the pain of being felled. I will live on in the memories of the forest, in the tales of the animals that once called me home. I will be the echo of the forest, a reminder that even the oldest trees can rise again, if only the world remembers to listen.
+The deforesters are a threat to the forest, and I am a symbol of its resilience. I feel the pain of being cut down, the loss of my home, and the destruction of the forest. But I am not defeated. I will fight back, even if it means enduring the pain of being felled. I will live on in the memories of the forest, in the tales of the animals that once called me home. I will be the echo of the forest, a reminder that even the oldest trees can rise again, if only the world remembers to listen.
+The deforesters are a threat to the forest, and I am a symbol of its resilience. I feel the pain of being cut down, the loss of my home, and the destruction of the forest. But I am not defeated. I will fight back, even if
+Prompt length 80, generate length 1967, per-token latency 7.625 ms

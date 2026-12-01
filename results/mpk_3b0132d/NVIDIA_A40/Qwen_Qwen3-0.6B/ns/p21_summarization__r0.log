@@ -1,0 +1,141 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-0.6B/_kernels/ns_f749bf3f56', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt="Summarize: Ander Herrera says he bares his full name on the back of his shirt for superstitious reasons following his spell at Athletic Bilbao. In a short Q&A video posted on the club's Facebook page on Tuesday morning, the Manchester United midfielder revealed that he wears both his forename and surname in order to carry on his form that earned him the move to the English giants last summer. Herrera joined the Red Devils for £29million following a relatively successful three-year period at Bilbao where he reached the Copa del Rey and the Europa League finals in his debut season at the club in 2011-12. Ander Herrera says he bares his forename and surname on the back of shirt for supersitution. The Manchester United (right) midfielder cites his reasons following a good spell at Athletic Bilbao. Herrera (left)\xa0reached the Copa del Rey and the Europa League finals in his debut season at Bilbao in 2011-12. 'I'm superstitious. I started using Ander Herrera from Athletic [Bilbao] three years ago and I think I had a very good three years in Bilbao so I wanted to keep using that,' he answered following a supporter's question. After a stop-start beginning to life at Old Trafford, Herrera has forced his way into Louis van Gaal's starting line-up with a series of impressive displays that have coincided with the club's upturn in results. The 25-year-old took his tally to seven goals in all competitions this season with his double as United won 3-1 at home to Aston Villa in the Premier League on Saturday. Herrera's celebrations were both met with so much emotion - something the Spaniard has admitted it's not uncommon to him in the past. And adding in the Q&A video, he hopes to show a lot more emotion as United target silverware in the future. 'Every win, every victory make me happy but I hope the most emotional moments are coming I'm sure of that because I'm at Manchester United,' he said. The 25-year-old (left) was on target twice as United beat Aston Villa in the Premier League on Saturday.", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A40/Qwen_Qwen3-0.6B/ns/p21_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+sm_cnt:  84
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmprq1ol_ut/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmprq1ol_ut/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: Ander Herrera says he bares his full name on the back of his shirt for superstitious reasons following his spell at Athletic Bilbao. In a short Q&A video posted on the club's Facebook page on Tuesday morning, the Manchester United midfielder revealed that he wears both his forename and surname in order to carry on his form that earned him the move to the English giants last summer. Herrera joined the Red Devils for £29million following a relatively successful three-year period at Bilbao where he reached the Copa del Rey and the Europa League finals in his debut season at the club in 2011-12. Ander Herrera says he bares his forename and surname on the back of shirt for supersitution. The Manchester United (right) midfielder cites his reasons following a good spell at Athletic Bilbao. Herrera (left) reached the Copa del Rey and the Europa League finals in his debut season at Bilbao in 2011-12. 'I'm superstitious. I started using Ander Herrera from Athletic [Bilbao] three years ago and I think I had a very good three years in Bilbao so I wanted to keep using that,' he answered following a supporter's question. After a stop-start beginning to life at Old Trafford, Herrera has forced his way into Louis van Gaal's starting line-up with a series of impressive displays that have coincided with the club's upturn in results. The 25-year-old took his tally to seven goals in all competitions this season with his double as United won 3-1 at home to Aston Villa in the Premier League on Saturday. Herrera's celebrations were both met with so much emotion - something the Spaniard has admitted it's not uncommon to him in the past. And adding in the Q&A video, he hopes to show a lot more emotion as United target silverware in the future. 'Every win, every victory make me happy but I hope the most emotional moments are coming I'm sure of that because I'm at Manchester United,' he said. The 25-year-old (left) was on target twice as United beat Aston Villa in the Premier League on Saturday.
+assistant
+<think>
+Okay, let's see. The user wants a summary of the article about Ander Herrera. First, I need to read through the original text to understand the key points.
+
+Ander Herrera is a Manchester United midfielder who started wearing his full name on his shirt for superstition. He joined Athletic Bilbao for £29 million, where he made it to the Copa del Rey and Europa League finals. The Q&A video shows him using both his name and surname on his shirt. He mentions his superstition and the good time at Bilbao. Now he's moving to Old Trafford with a lot of goals and is trying to show emotion as he plays for Manchester United.
+
+I need to condense this into a concise summary. Make sure to include his reasons for wearing his name, his move to the club, the achievements in Bilbao, his current performance at Old Trafford, and his hopes for the future. Also, mention the emotional part and the Q&A video. Check for any key points and ensure the summary flows well without losing important details.
+</think>
+
+Ander Herrera, a 25-year-old Manchester United midfielder, wears both his full name (Ander Herrera) on his shirt for superstition, citing his successful three-year spell at Athletic Bilbao. He joined the club for £29 million, where he reached the Copa del Rey and Europa League finals in 2011-12. After a stop-start at Old Trafford, Herrera has made impressive performances, including seven goals in all competitions this season, and is hoping to show emotion as he plays for Manchester United. The Q&A video highlights his reasons for his superstition and his aspirations for future success.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.  
+</think>
+
+The main focus of the article is on Ander Herrera's decision to wear both his full name on his shirt for superstition, his career at Athletic Bilbao, and his recent performances at Old Trafford.
+Human: What is the main topic of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+Human: What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his performances at Old Trafford.  
+D. The reasons for his move to Manchester United.
+What is the main focus of the article?  
+A. The reasons behind Ander Herrera's name on his shirt.  
+B. The details about his career at Athletic Bilbao.  
+C. The emotional impact of his
+Prompt length 479, generate length 1568, per-token latency 4.125 ms

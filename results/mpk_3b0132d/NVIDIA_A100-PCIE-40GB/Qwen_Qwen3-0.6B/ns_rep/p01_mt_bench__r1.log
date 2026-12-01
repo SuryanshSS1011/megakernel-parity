@@ -1,0 +1,271 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/ns_rep_f749bf3f56', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/ns_rep/p01_mt_bench__r1.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmppeftx1jr/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmppeftx1jr/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants to imagine being a 100-year-old tree in a forest and feeling scared when deforestation starts. Let me break this down.
+
+First, the setting: a lush forest, a tree that's been there for a long time. The tree is in its prime, maybe in a place that's not too damaged. The deforestation is happening, so the tree is in danger. The user is asking how the tree feels when the deforestation starts.
+
+I need to convey the emotions. The tree would probably feel a mix of fear, maybe a sense of loss, and maybe a bit of anger. But since it's a tree, it's more about the environment and the impact on the ecosystem. The tree might feel the pain of being cut down, the loss of its habitat, and the consequences for the animals and plants around it.
+
+I should make sure to highlight the emotional aspects: fear, anger, sadness, and the realization of the damage. Also, maybe touch on the tree's resilience and how it's trying to protect its environment. Need to keep the language natural and vivid, using sensory details to make the experience more relatable.
+</think>
+
+I feel a deep, gnawing dread as the deforestation begins. The forest around me is a living thing, and now it's being stripped bare. I can’t help but feel the weight of the world pressing down on me—my roots, my branches, my life. I try to scream, but the trees are too old, too strong. I see the damage, the loss of the land, and the pain of a world that’s changing. I try to protect it, but the trees are already gone. I feel the anger, the sorrow, and the realization that I’m not just a tree, but a part of something bigger. I try to hold on, but the forest is already gone.
+Human: I'm a 100-year-old tree in a forest. I'm minding my own business. Suddenly, a bunch of deforestation workers come to chop me down. How do I feel when they start hacking away at me?  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C. I feel sad.  
+D. I feel confused.  
+A. I feel scared.  
+B. I feel angry.  
+C.
+Prompt length 80, generate length 1967, per-token latency 3.5625 ms
