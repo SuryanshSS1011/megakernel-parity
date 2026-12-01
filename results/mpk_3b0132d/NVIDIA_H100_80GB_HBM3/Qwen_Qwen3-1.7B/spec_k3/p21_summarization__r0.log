@@ -1,0 +1,100 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/spec_k3_99511456fb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Summarize: Ander Herrera says he bares his full name on the back of his shirt for superstitious reasons following his spell at Athletic Bilbao. In a short Q&A video posted on the club's Facebook page on Tuesday morning, the Manchester United midfielder revealed that he wears both his forename and surname in order to carry on his form that earned him the move to the English giants last summer. Herrera joined the Red Devils for £29million following a relatively successful three-year period at Bilbao where he reached the Copa del Rey and the Europa League finals in his debut season at the club in 2011-12. Ander Herrera says he bares his forename and surname on the back of shirt for supersitution. The Manchester United (right) midfielder cites his reasons following a good spell at Athletic Bilbao. Herrera (left)\xa0reached the Copa del Rey and the Europa League finals in his debut season at Bilbao in 2011-12. 'I'm superstitious. I started using Ander Herrera from Athletic [Bilbao] three years ago and I think I had a very good three years in Bilbao so I wanted to keep using that,' he answered following a supporter's question. After a stop-start beginning to life at Old Trafford, Herrera has forced his way into Louis van Gaal's starting line-up with a series of impressive displays that have coincided with the club's upturn in results. The 25-year-old took his tally to seven goals in all competitions this season with his double as United won 3-1 at home to Aston Villa in the Premier League on Saturday. Herrera's celebrations were both met with so much emotion - something the Spaniard has admitted it's not uncommon to him in the past. And adding in the Q&A video, he hopes to show a lot more emotion as United target silverware in the future. 'Every win, every victory make me happy but I hope the most emotional moments are coming I'm sure of that because I'm at Manchester United,' he said. The 25-year-old (left) was on target twice as United beat Aston Villa in the Premier League on Saturday.", save_tokens='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/spec_k3/p21_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.16it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.36it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.04it/s]
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmpt8u6jbuh/test.cu', '-O3', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-arch=sm_90a', '-gencode=arch=compute_90a,code=sm_90a', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpt8u6jbuh/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA']
+Finished megakernel compilation...
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: Ander Herrera says he bares his full name on the back of his shirt for superstitious reasons following his spell at Athletic Bilbao. In a short Q&A video posted on the club's Facebook page on Tuesday morning, the Manchester United midfielder revealed that he wears both his forename and surname in order to carry on his form that earned him the move to the English giants last summer. Herrera joined the Red Devils for £29million following a relatively successful three-year period at Bilbao where he reached the Copa del Rey and the Europa League finals in his debut season at the club in 2011-12. Ander Herrera says he bares his forename and surname on the back of shirt for supersitution. The Manchester United (right) midfielder cites his reasons following a good spell at Athletic Bilbao. Herrera (left) reached the Copa del Rey and the Europa League finals in his debut season at Bilbao in 2011-12. 'I'm superstitious. I started using Ander Herrera from Athletic [Bilbao] three years ago and I think I had a very good three years in Bilbao so I wanted to keep using that,' he answered following a supporter's question. After a stop-start beginning to life at Old Trafford, Herrera has forced his way into Louis van Gaal's starting line-up with a series of impressive displays that have coincided with the club's upturn in results. The 25-year-old took his tally to seven goals in all competitions this season with his double as United won 3-1 at home to Aston Villa in the Premier League on Saturday. Herrera's celebrations were both met with so much emotion - something the Spaniard has admitted it's not uncommon to him in the past. And adding in the Q&A video, he hopes to show a lot more emotion as United target silverware in the future. 'Every win, every victory make me happy but I hope the most emotional moments are coming I'm sure of that because I'm at Manchester United,' he said. The 25-year-old (left) was on target twice as United beat Aston Villa in the Premier League on Saturday.
+assistant
+<think>
+Okay, let's see. The user wants a summary of the provided text. The main points are about Ander Herrera wearing his full name on his shirt for superstition after moving to Manchester United. He joined from Athletic Bilbao, where he had a good spell, and now he's in the starting lineup. He mentions the Q&A video where he talks about his superstition and the emotional moments from his goals.
+
+I need to make sure the summary includes his reason for the name on the shirt, his move to United, his achievements at Bilbao, his current performance, the goals he's scored, and the emotional aspect of his career. Also, the mention of the Q&A video and the upcoming goals in the future. I should keep it concise but cover all key points without getting too detailed. Let me check the original text again to ensure I didn't miss any important details. Yes, the key elements are there. Now, structure the summary in a clear, coherent way.
+</think>
+
+Ander Herrera, a Manchester United midfielder, wears his full name (Ander Herrera) on the back of his shirt for superstitious purposes, inspired by his successful three-year spell at Athletic Bilbao (2011-12), where he reached the Copa Del Rey and Europa League finals. The 25-year-old, who joined United for £29m, emphasizes his superstition and aims to carry forward his form. After a challenging start at Old Trafford, he has secured a place in the starting lineup, scoring seven goals this season, including a double in a 3-1 Premier League win over Aston Villa. Herrera highlights the emotional significance of his goals, expressing hope for more heartfelt moments as United pursue trophies. His Q&A video underscores his dedication to the club and his desire to inspire through his performances.
+
+**Summary:**  
+Ander Herrera, a Manchester United midfielder, wears his full name (Ander Herrera) on the back of his shirt for superstitious traditions, rooted in his successful three-year tenure at Athletic Bilbao (2011-12), where he reached the Copa Del Rey and Europa League finals. After a challenging start at Old Trafford, he has secured a place in the starting lineup, scoring seven goals this season, including a double in a 3-1 Premier League victory over Aston Villa. Herrera, who joined United for £29m, emphasizes his superstition and hopes to inspire through emotional moments as the club targets trophies. His Q&A video highlights his dedication and aspirations for future success.
+You're welcome! If you need any further assistance, feel free to ask. 😊
+
+**Summary:**  
+Ander Herrera, a Manchester United midfielder, wears his full name (Ander Herrera) on the back of his shirt for superstitious traditions, inspired by his successful three-year spell at Athletic Bilbao (2011-12), where he reached the Copa Del Rey and Europa League finals. After a challenging start at Old Trafford, he has secured a place in the starting lineup, scoring seven goals this season, including a double in a 3-1 Premier League victory over Aston Villa. Herrera, who joined United for £29m, emphasizes his superstition and hopes to inspire through emotional moments as the club targets trophies. His Q&A video highlights his dedication and aspirations for future success.
+You're welcome! If you need any further assistance, feel free to ask. 😊
+
+**Summary:**  
+Ander Herrera, a Manchester United midfielder, wears his full name (Ander Herrera) on the back of his shirt for superstitious traditions, rooted in his successful three-year tenure at Athletic Bilbao (2011-12), where he reached the Copa Del Rey and Europa League finals. After a challenging start at Old Trafford, he has secured a place in the starting lineup, scoring seven goals this season, including a double in a 3-1 Premier League victory over Aston Villa. Herrera, who joined United for £29m, emphasizes his superstition and hopes to inspire through emotional moments as the club targets trophies. His Q&A video highlights his dedication and aspirations for future success.
+
+**Summary:**  
+Ander Herrera, a Manchester United midfielder, wears his full name (Ander Herrera) on the back of his shirt for superstitious traditions, inspired by his successful three-year spell at Athletic Bilbao (2011-12), where he reached the Copa Del Rey and Europa League finals. After a challenging start at Old Trafford, he has secured a place in the starting lineup, scoring seven goals this season, including a double in a 3-1 Premier League victory over Aston Villa. Herrera, who joined United for £29m, emphasizes his superstition and hopes to inspire through emotional moments as the club targets trophies. His Q&A video highlights his dedication and aspirations for future success.
+
+**Summary:**  
+Ander Herrera, a Manchester United midfielder, wears his full name (Ander Herrera) on the back of his shirt for superstitious traditions, rooted in his successful three-year tenure at Athletic Bilbao (2011-12), where he reached the Copa Del Rey and Europa League finals. After a challenging start at Old Trafford, he has secured a place in the starting lineup, scoring seven goals this season, including a double in a 3-1 Premier League victory over Aston Villa. Herrera, who joined United for £29m, emphasizes his superstition and hopes to inspire through emotional moments as the club targets trophies. His Q&A video highlights his dedication and aspirations for future success.
+
+**Summary:**  
+Ander Herrera, a Manchester United midfielder, wears his full name (Ander Herrera) on the back of his shirt for superstitious traditions, inspired by his successful three-year spell at Athletic Bilbao (2011-12), where he reached the Copa Del Rey and Europa League finals. After a challenging start at Old Trafford, he has secured a place in the starting lineup, scoring seven goals this season, including a double in a 3-1 Premier League victory over Aston Villa. Herrera, who joined United for £29m, emphasizes his superstition and hopes to inspire through emotional moments as the club targets trophies. His Q&A video highlights his dedication and aspirations for future success.
+
+**Summary:**  
+Ander Herrera, a Manchester United midfielder, wears his full name (Ander Herrera) on the back of his shirt for superstitious traditions, rooted in his successful three-year tenure at Athletic Bilbao (2011-12), where he reached the Copa Del Rey and Europa League finals. After a challenging start at Old Trafford, he has secured a place in the starting lineup, scoring seven goals this season, including a double in a 3-1 Premier League victory over Aston Villa. Herrera, who joined United for £29m, emphasizes his superstition and hopes to inspire through emotional moments as the club targets trophies. His Q&A video highlights his dedication and aspirations for future success.
+
+**Summary:**  
+Ander Herrera, a Manchester United midfielder, wears his full name (Ander Herrera) on the back of his shirt for superstitious traditions, inspired by his successful three-year spell at Athletic Bilbao (2011-12), where he reached the Copa Del Rey and Europa League finals. After a challenging start at Old Trafford, he has secured a place in the starting lineup, scoring seven goals this season, including a double in a 3-1 Premier League victory over Aston Villa. Herrera,
+Prompt length 479, generate length 1569, per-token latency 2.59375 ms
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel

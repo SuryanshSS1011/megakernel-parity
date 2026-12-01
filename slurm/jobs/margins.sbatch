@@ -1,21 +1,22 @@
 #!/usr/bin/env bash
-#SBATCH --time=04:00:00
-#SBATCH --cpus-per-task=8
+#SBATCH --time=08:00:00
+#SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
-#SBATCH --gres=gpu:a40:1
-# T9: fp32 top-2 margin at each first divergence. MKP_PAIRS lists "a:b" arm pairs
-# that results/summary.md shows diverging; every GPU directory holding both arms is used.
+# T9: fp32 top-2 margin at each first divergence, for every comparison listed in
+# MKP_PAIRS_FILE (default experiments/margins/t9_pairs.txt). The fp32 replay does not
+# depend on the GPU that produced the runs, so this also runs without one (--gpu none).
+# Comparisons whose output already exists are skipped.
 source "${MKP_REPO:-$SLURM_SUBMIT_DIR}/slurm/common.sh"
 mkp_banner
-model="${MKP_MODEL:-Qwen/Qwen3-1.7B}"; m="$(echo "$model" | tr '/' '_')"
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 status=0
-for pair in ${MKP_PAIRS:-ns:spec_k3 ns:spec_k5}; do
-  a="${pair%%:*}"; b="${pair##*:}"
-  for runs in results/mpk/*/"$m"; do
-    [[ -d "$runs/$a" && -d "$runs/$b" ]] || continue
-    gpu="$(basename "$(dirname "$runs")")"
-    python experiments/margins/margin_at_divergence.py --runs "$runs" --a "$a" --b "$b" \
-      --model "$model" --out "results/margins/${gpu}__${m}__${a}_vs_${b}.json" || status=1
-  done
-done
+while read -r name model ra aa pa rb ab pb; do
+  [[ -z "$name" || "$name" == \#* ]] && continue
+  out="results/margins/$name.json"
+  [[ -f "$out" ]] && { echo "=== $name: exists, skipped"; continue; }
+  [[ -d "$ra/$aa" && -d "$rb/$ab" ]] || { echo "=== $name: missing runs, skipped"; status=1; continue; }
+  echo "=== $name"
+  python experiments/margins/margin_at_divergence.py --model "$model" --runs "$ra" --a "$aa" --rep "$pa" \
+    --runs-b "$rb" --b "$ab" --rep-b "$pb" --out "$out" | tail -n 1 || status=1
+done < "${MKP_PAIRS_FILE:-experiments/margins/t9_pairs.txt}"
 exit $status

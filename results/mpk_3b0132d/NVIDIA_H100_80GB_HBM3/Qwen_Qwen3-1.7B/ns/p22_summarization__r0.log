@@ -1,0 +1,94 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Summarize: Yet another scientific study has found no link between autism and the vaccine against measles, mumps and rubella (MMR) - even among high risk children. The findings, in the Journal of the American Medical Association (JAMA), are based on a study of about 95,000 young people. All those in the study had older siblings. Some of the elder children had autism and some did not. Numerous studies over the last 15 years have ruled out a link between the MMR vaccine and autism. Since autism can run in families, researchers decided to look at whether vaccines could make autism even more likely in children who had siblings with autism. They found that vaccines had no effect on autism risk, whether or not a sibling in the family was diagnosed. 'Consistent with studies in other populations, we observed no association between MMR vaccination and increased ASD risk among privately insured children,' said the study, led by Anjali Jain, a doctor in Falls Church, Virginia. 'We also found no evidence that receipt of either one or two doses of MMR vaccination was associated with an increased risk of ASD among children who had older siblings with ASD.' Autism is on the rise, and affects as many as one in 68 children in the United States, but its causes remain poorly understood. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield. He was later stripped of his medical license. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield that purported to find a link between the MMR vaccine and autism in 12 children. It was later found to be fraudulent and was retracted by the journal that published it. As the author, Wakefield was stripped of his medical license. But concerns over vaccine safety, particularly in the Internet age, have proven difficult to quell. 'Although a substantial body of research over the last 15 years has found no link between the MMR vaccine and ASD, parents and others continue to associate the vaccine with ASD,' said the JAMA study. 'Surveys of parents who have children with ASD suggest that many believe the MMR vaccine was a contributing cause.' Children who have an older sibling with autism are less likely to get vaccinated, the study found. The MMR vaccination rate for the children with unaffected siblings was 92 percent by age five. In contrast, the MMR vaccination rates for children with older siblings with ASD was 86 percent by age five. An accompanying editorial by Bryan King, a doctor at the University of Washington and Seattle Children's Hospital, said the data is clear. 'The only conclusion that can be drawn from the study is that there is no signal to suggest a relationship between MMR and the development of autism in children with or without a sibling who has autism,' King wrote. 'Taken together, some dozen studies have now shown that the age of onset of ASD does not differ between vaccinated and unvaccinated children, the severity or course of ASD does not differ between vaccinated and unvaccinated children, and now the risk of ASD recurrence in families does not differ between vaccinated and unvaccinated children.'", save_tokens='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p22_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.58it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.11it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.71it/s]
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmpdepa_ex5/test.cu', '-O3', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-arch=sm_90a', '-gencode=arch=compute_90a,code=sm_90a', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpdepa_ex5/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA']
+Finished megakernel compilation...
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: Yet another scientific study has found no link between autism and the vaccine against measles, mumps and rubella (MMR) - even among high risk children. The findings, in the Journal of the American Medical Association (JAMA), are based on a study of about 95,000 young people. All those in the study had older siblings. Some of the elder children had autism and some did not. Numerous studies over the last 15 years have ruled out a link between the MMR vaccine and autism. Since autism can run in families, researchers decided to look at whether vaccines could make autism even more likely in children who had siblings with autism. They found that vaccines had no effect on autism risk, whether or not a sibling in the family was diagnosed. 'Consistent with studies in other populations, we observed no association between MMR vaccination and increased ASD risk among privately insured children,' said the study, led by Anjali Jain, a doctor in Falls Church, Virginia. 'We also found no evidence that receipt of either one or two doses of MMR vaccination was associated with an increased risk of ASD among children who had older siblings with ASD.' Autism is on the rise, and affects as many as one in 68 children in the United States, but its causes remain poorly understood. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield. He was later stripped of his medical license. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield that purported to find a link between the MMR vaccine and autism in 12 children. It was later found to be fraudulent and was retracted by the journal that published it. As the author, Wakefield was stripped of his medical license. But concerns over vaccine safety, particularly in the Internet age, have proven difficult to quell. 'Although a substantial body of research over the last 15 years has found no link between the MMR vaccine and ASD, parents and others continue to associate the vaccine with ASD,' said the JAMA study. 'Surveys of parents who have children with ASD suggest that many believe the MMR vaccine was a contributing cause.' Children who have an older sibling with autism are less likely to get vaccinated, the study found. The MMR vaccination rate for the children with unaffected siblings was 92 percent by age five. In contrast, the MMR vaccination rates for children with older siblings with ASD was 86 percent by age five. An accompanying editorial by Bryan King, a doctor at the University of Washington and Seattle Children's Hospital, said the data is clear. 'The only conclusion that can be drawn from the study is that there is no signal to suggest a relationship between MMR and the development of autism in children with or without a sibling who has autism,' King wrote. 'Taken together, some dozen studies have now shown that the age of onset of ASD does not differ between vaccinated and unvaccinated children, the severity or course of ASD does not differ between vaccinated and unvaccinated children, and now the risk of ASD recurrence in families does not differ between vaccinated and unvaccinated children.'
+assistant
+<think>
+Okay, let's see. The user wants a summary of this article about the MMR vaccine and autism. First, I need to read through the provided text carefully to understand the key points.
+
+The study in JAMA found no link between MMR vaccines and autism, even in high-risk children. They looked at 95,000 kids with older siblings, some with autism. Previous studies have ruled out a connection. The researchers considered family history, but vaccines didn't affect risk. The study's lead author, Anjali Jain, says no association. 
+
+There's a mention of Andrew Wakefield's fraudulent 1998 study, which led to his license being stripped. But the current study's results are consistent with other research. The article also notes that children with older siblings with autism are less likely to get vaccinated, but the vaccines didn't affect the risk. The editorial by Bryan King supports the conclusion that there's no link.
+
+I need to make sure the summary includes the study's findings, the methodology, the context of previous studies, the role of family history, the controversy around Wakefield, and the current consensus. Also, mention the survey results about parents' beliefs and the editorial's conclusion. Avoid any technical jargon but keep it clear. Check for any important details like the numbers (95,000 kids, 92% vs 86% vaccination rates) and the specific claims from the authors. Make sure the summary is concise but covers all the main points without getting too detailed.
+</think>
+
+A recent study published in *JAMA* found no link between the MMR vaccine and autism, even among children with older siblings who have autism. The study analyzed data from 95,000 children, including those with and without siblings diagnosed with autism. Previous research over 15 years has consistently ruled out a connection between the MMR vaccine and autism. Researchers considered family history, but vaccines did not affect autism risk, regardless of whether a sibling had autism.  
+
+The study noted that children with older siblings with autism were less likely to be vaccinated (86% vs. 92% vaccination rates by age 5). While concerns about vaccines and autism persist, especially after the 1998 fraudulent study by Andrew Wakefield (later retracted), the current findings align with other research showing no increased risk of autism in vaccinated or unvaccinated children. An editorial by Bryan King emphasized that no studies suggest a relationship between MMR vaccines and autism onset, severity, or recurrence.  
+
+The study highlights the ongoing debate around vaccine safety, despite strong evidence against a link, and underscores the need to address parental fears, particularly in the digital age.
+
+**Summary:**  
+A 2023 study in *JAMA* found no link between the MMR vaccine and autism, even in children with older siblings who have autism. The study, involving 95,000 children, concluded that vaccines do not increase autism risk, regardless of family history. Previous research has consistently ruled out a connection, and the study noted that children with autistic siblings were less likely to be vaccinated. While concerns about vaccines persist, the study and editorial emphasize that no evidence supports a link between MMR vaccines and autism. The findings contrast with the 1998 fraudulent Wakefield study, which was retracted, and highlight the importance of addressing parental fears in the digital age.
+You're welcome! If you need further assistance, feel free to ask. 😊
+
+**Summary:**  
+A 2023 study in *JAMA* found no link between the MMR vaccine and autism, even in children with older siblings who have autism. The study, involving 95,000 children, concluded that vaccines do not increase autism risk, regardless of family history. Previous research has consistently ruled out a connection, and the study noted that children with autistic siblings were less likely to be vaccinated. While concerns about vaccines persist, the study and editorial emphasize that no evidence supports a link between MMR vaccines and autism. The findings contrast with the 1998 fraudulent Wakefield study, which was retracted, and highlight the importance of addressing parental fears in the digital age.
+</think>
+
+**Summary:**  
+A 2023 study published in *JAMA* found no link between the MMR vaccine and autism, even in children with older siblings who have autism. The study, involving 95,000 children, concluded that vaccines do not increase autism risk, regardless of family history. Previous research has consistently ruled out a connection, and the study noted that children with autistic siblings were less likely to be vaccinated. While concerns about vaccines persist, the study and editorial emphasize that no evidence supports a link between MMR vaccines and autism. The findings contrast with the 1998 fraudulent Wakefield study, which was retracted, and highlight the importance of addressing parental fears in the digital age.
+</think>
+
+**Summary:**  
+A 2023 study in *JAMA* found no link between the MMR vaccine and autism, even in children with older siblings who have autism. The study, involving 95,000 children, concluded that vaccines do not increase autism risk, regardless of family history. Previous research has consistently ruled out a connection, and the study noted that children with autistic siblings were less likely to be vaccinated. While concerns about vaccines persist, the study and editorial emphasize that no evidence supports a link between MMR vaccines and autism. The findings contrast with the 1998 fraudulent Wakefield study, which was retracted, and highlight the importance of addressing parental fears in the digital age.
+You're welcome! If you need further assistance, feel free to ask. 😊
+
+**Summary:**  
+A 2023 study in *JAMA* found no link between the MMR vaccine and autism, even in children with older siblings who have autism. The study, involving 95,000 children, concluded that vaccines do not increase autism risk, regardless of family history. Previous research has consistently ruled out a connection, and the study noted that children with autistic siblings were less likely to be vaccinated. While concerns about vaccines persist, the study and editorial emphasize that no evidence supports a link between MMR vaccines and autism. The findings contrast with the 1998 fraudulent Wakefield study, which was retracted, and highlight the importance of addressing parental fears in the digital age.
+You're welcome! If you need further assistance, feel
+Prompt length 694, generate length 1353, per-token latency 4.0 ms
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel

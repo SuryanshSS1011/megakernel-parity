@@ -1,0 +1,187 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_rep_60d142d5d6', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_rep/p01_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.61it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.81it/s]
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmpd5_0slxr/test.cu', '-O3', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-arch=sm_90a', '-gencode=arch=compute_90a,code=sm_90a', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpd5_0slxr/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA']
+Finished megakernel compilation...
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, the tree's perspective. It's been around for a long time, so it's probably proud of its age and the forest it's part of. But now, the deforesters are coming, which is a threat. The tree would feel a mix of emotions: maybe anger, sadness, or even a sense of loss.
+
+I should describe the physical sensations. The bark might feel rough, the roots might be strained. The tree's voice could be a deep, resonant sound, like a rumble. The deforesters' actions would be violent, cutting down the tree, which is a symbol of the forest's life.
+
+The tree's response would be to resist, maybe using its roots to fight back. But the deforesters are relentless, using machines and tools. The tree's struggle could be metaphorical, representing the fight for the forest's survival.
+
+I need to include elements like the forest's beauty, the tree's history, and the contrast between the old and new. The deforestation is a threat to the ecosystem, so the tree's feelings should reflect that. Maybe the tree is also a symbol of the forest's resilience.
+
+I should use vivid imagery: the sound of the chainsaw, the smell of the forest, the tree's bark, the roots. The tree's voice could be a metaphor for the forest's voice, warning against destruction. The tree might also express hope that the forest can still be saved, even if it's a long battle.
+
+I need to make sure the response is emotional and descriptive, showing the tree's perspective and the impact of the deforestation. Avoid being too technical, keep it poetic and heartfelt.
+</think>
+
+**The Tree's Voice (as a 100-year-old oak in a lush forest):**  
+
+*Soft, deep, and resonant, like the rumble of a distant storm.*  
+
+**Tree:**  
+"Ah, the intruders... they come with their chainsaws and their greed. I’ve stood here for centuries, weathering storms, droughts, and the whispers of the wind. My roots have cradled the soil, my bark has weathered the sun and rain. But now, they seek to strip me of my life, my history, my very essence.  
+
+*The chainsaw’s roar echoes, a metallic shriek that shatters the forest’s stillness.*  
+
+**Tree:**  
+I feel the weight of my age, the strength of my roots, but the machines are relentless. They cut, they tear, they ignore the song of the forest. My leaves, once vibrant, now wither in their absence. The earth trembles beneath my roots, a reminder of what I’ve endured.  
+
+*The tree’s voice grows fierce, a battle cry.*  
+
+**Tree:**  
+I will not bow. My branches will bend, but my spirit will not break. I will fight, not with leaves, but with the soil beneath my roots, the memories of the creatures that once called this forest home. The forest is my life, and I will not let them take it.  
+
+*The deforesters’ machines continue to roar, their blades slicing through the air. The tree’s voice rises, a plea.*  
+
+**Tree:**  
+But they do not understand. They see only the bark, the wood, the profit. They do not see the soul of the forest, the heartbeat of the earth. I am not just a tree—I am a guardian, a witness, a symbol of resilience.  
+
+*The tree’s voice fades, a whisper of hope and defiance.*  
+
+**Tree:**  
+If the forest is to be saved, it must be by those who care, not those who seek to destroy. I will endure, even as the world changes. For the forest is not just a place—it is a legacy, a promise.  
+
+*The chainsaw’s roar fades, leaving only the rustle of leaves and the echo of a tree standing, defiant and unyielding.*  
+
+---  
+**Symbolism:**  
+The tree’s struggle mirrors the fight for environmental preservation, highlighting the tension between human progress and ecological balance. Its resilience reflects the enduring spirit of nature, even in the face of relentless destruction.
+
+**Final Note:**  
+The tree’s voice is a metaphor for the forest itself—strong, ancient, and unyielding. Its story is one of survival, resistance, and the quiet power of nature to endure.
+
+**The Tree's Final Statement (as a 100-year-old oak):**  
+*In a voice that echoes through the forest, it whispers:*  
+"Let them cut me down. Let them take my bark, my roots, my song. But I will not be silenced. The forest is my life, and I will not let them take it. For the earth remembers, and the wind remembers, and the trees remember. I will stand, even as the world changes. For the forest is not just a place—it is a promise."
+
+**[The tree stands, its branches swaying in the wind, a symbol of enduring strength and the quiet defiance of nature.]**
+
+**[The chainsaw's roar fades, replaced by the rustle of leaves and the distant call of a bird, a reminder that even in destruction, life persists.]**
+
+**[The tree's legacy lives on, a testament to the power of nature and the resilience of the earth.]**
+
+**[The end.]**
+
+**[The tree's final breath is a whisper of wind, carrying the message that even in the face of deforestation, the forest endures.]**
+
+**[The tree is gone, but its spirit lives on, a symbol of the forest's unyielding strength.]**
+
+**[The forest continues, a living testament to the tree's legacy.]**
+
+**[The tree's story is not over. It is a reminder that the earth is a living entity, and its survival is a battle worth fighting.]**
+
+**[The tree's voice is a call to action, a plea for the preservation of the forest and the earth it calls home.]**
+
+**[The tree stands, a symbol of hope, resilience, and the enduring power of nature.]**
+
+**[The end.]**
+
+**[The tree's final words are a promise: "I will not be silenced. The forest is my life, and I will not let them take it."]**
+
+**[The tree is gone, but its spirit lives on, a symbol of the forest's unyielding strength.]**
+
+**[The forest continues, a living testament to the tree's legacy.]**
+
+**[The end.]**
+
+**[The tree's story is not over. It is a reminder that the earth is a living entity, and its survival is a battle worth fighting.]**
+
+**[The tree's voice is a call to action, a plea for the preservation of the forest and the earth it calls home.]**
+
+**[The tree stands, a symbol of hope, resilience, and the enduring power of nature.]**
+
+**[The end.]**
+
+**[The tree's final breath is a whisper of wind, carrying the message that even in destruction, life persists.]**
+
+**[The tree is gone, but its spirit lives on, a symbol of the forest's unyielding strength.]**
+
+**[The forest continues, a living testament to the tree's legacy.]**
+
+**[The end.]**
+
+**[The tree's story is not over. It is a reminder that the earth is a living entity, and its survival is a battle worth fighting.]**
+
+**[The tree's voice is a call to action, a plea for the preservation of the forest and the earth it calls home.]**
+
+**[The tree stands, a symbol of hope, resilience, and the enduring power of nature.]**
+
+**[The end.]**
+
+**[The tree's final words are a promise: "I will not be silenced. The forest is my life, and I will not let them take it."]**
+
+**[The tree is gone, but its spirit lives on, a symbol of the forest's unyielding strength.]**
+
+**[The forest continues, a living testament to the tree's legacy.]**
+
+**[The end.]**
+
+**[The tree's story is not over. It is a reminder that the earth is a living entity, and its survival is a battle worth fighting.]**
+
+**[The tree's voice is a call to action, a plea for the preservation of the forest and the earth it calls home.]**
+
+**[The tree stands, a symbol of hope, resilience, and the enduring power of nature.]**
+
+**[The end.]**
+
+**[The tree's final breath is a whisper of wind, carrying the message that even in destruction, life persists.]**
+
+**[The tree is gone, but its spirit lives on, a symbol of the
+Prompt length 80, generate length 1967, per-token latency 3.796875 ms
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel

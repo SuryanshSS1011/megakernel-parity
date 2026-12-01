@@ -15,11 +15,16 @@ def test_bash_syntax(script):
     subprocess.run(["bash", "-n", str(script)], check=True)
 
 
+# Jobs that also run without a GPU; submit.sh adds --gres unless --gpu none.
+CPU_CAPABLE = {"margins.sbatch"}
+
+
 def test_jobs_have_time_and_gpu_and_no_account():
     for job in REPO.glob("slurm/jobs/*.sbatch"):
         text = job.read_text()
         assert "#SBATCH --time=" in text, job.name
-        assert "#SBATCH --gres=gpu:" in text, job.name
+        if job.name not in CPU_CAPABLE:
+            assert "#SBATCH --gres=gpu:" in text, job.name
         assert "--account" not in text, f"{job.name}: the account comes from slurm/submit.sh"
         assert "slurm/common.sh" in text, job.name
 
@@ -65,3 +70,10 @@ def test_no_tokens_in_tracked_text():
         if p.is_file() and p.stat().st_size < 2_000_000:
             assert not token.search(p.read_text(errors="ignore")), f"possible token in {f}"
     assert "HF_TOKEN=\n" in (REPO / "env.example").read_text()
+
+
+def test_submit_gpu_none_omits_gres(tmp_path):
+    r = _submit(tmp_path, "margins", "--gpu", "none", "--dry-run")
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "--gres" not in out and "mkp-margins-cpu" in out

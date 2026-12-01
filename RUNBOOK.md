@@ -120,7 +120,7 @@ X=$(slurm/submit.sh cross --gpu a100)
 Run this after T7 and T8. Pass the arm pairs that `results/summary.md` shows diverging.
 
 ```bash
-slurm/submit.sh margins --gpu a40 --env MKP_PAIRS="ns:spec_k3 ns:spec_k5"
+slurm/submit.sh margins --gpu none    # comparisons listed in experiments/margins/t9_pairs.txt
 ```
 
 **Purpose:** The analysis replays each shared prefix through an fp32 model and records the top-2 margin at the first divergence. A near-tie in fp32 would point to rounding, and a large gap would point to a logic bug.

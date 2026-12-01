@@ -6,7 +6,8 @@ Two images, one per mirage build, each in its own environment as on ROAR:
 
 The Ampere-only patches are not applied: experiments/mpk/patches touches only the
 Ampere task header, and patches-3b0132d only adds -lstdc++fs for GCC 8, while this
-image uses GCC 13. Qwen3 is public, so no Hugging Face token reaches Modal.
+image uses GCC 13. The ed771bd image applies experiments/mpk/patches-hopper, which
+fixes a template-marker count in the Hopper attention codegen that aborts every launch. Qwen3 is public, so no Hugging Face token reaches Modal.
 
   modal run experiments/mpk/modal_mpk.py --build 3b0132d --profile smoke --dest <dir>
   modal run experiments/mpk/modal_mpk.py --build 3b0132d --profile full --limit 32 \\
@@ -30,9 +31,11 @@ HERE = Path(__file__).resolve().parent
 # Only the local side reads repo files; in the container this module sits at /root.
 REPO = HERE.parents[1] if modal.is_local() else Path("/root/repo")
 BUILDS = {
-    "ed771bd": dict(commit="ed771bda1b1143e660eb36d0f82e6e24e9df7b9c", root="mpk"),
-    "3b0132d": dict(commit="3b0132d3831cbc1d8684892b1bd7b37a8a64a7d3", root="mpk_3b0132d"),
+    "ed771bd": dict(commit="ed771bda1b1143e660eb36d0f82e6e24e9df7b9c", root="mpk", patches="patches-hopper"),
+    "3b0132d": dict(commit="3b0132d3831cbc1d8684892b1bd7b37a8a64a7d3", root="mpk_3b0132d", patches=None),
 }
+# "!" stops Modal from upgrading the request to an H200, so every run is the same GPU.
+GPU = "H100!"
 TIMEOUT_MIN = {"smoke": 20, "ed771bd": 40, "3b0132d": 120}
 IMAGE_ENV = {
     "PATH": "/root/.cargo/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
@@ -40,8 +43,8 @@ IMAGE_ENV = {
 }
 
 
-def mirage_image(commit: str) -> modal.Image:
-    return (
+def mirage_image(commit: str, patches: str | None) -> modal.Image:
+    image = (
         modal.Image.from_registry("nvidia/cuda:12.8.1-devel-ubuntu24.04", add_python="3.11")
         .apt_install("git", "build-essential", "curl", "pkg-config", "libssl-dev")
         .run_commands("curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal")
@@ -51,6 +54,13 @@ def mirage_image(commit: str) -> modal.Image:
         .run_commands(
             "git clone https://github.com/mirage-project/mirage /opt/mirage",
             f"cd /opt/mirage && git checkout {commit} && git submodule update --init --recursive",
+        )
+    )
+    if patches:
+        image = image.add_local_dir(str(REPO / "experiments" / "mpk" / patches), "/opt/patches", copy=True) \
+            .run_commands("cd /opt/mirage && git apply /opt/patches/*.patch")
+    return (
+        image.run_commands(
             "cd /opt/mirage && grep -v '^torch' requirements.txt | sed 's/^cuda-python$/cuda-python<13/' "
             "> /tmp/reqs.txt && pip install -r /tmp/reqs.txt",
             "cd /opt/mirage && pip install -e . -v --no-build-isolation --no-deps",
@@ -66,7 +76,7 @@ app = modal.App("mkparity-mpk-hopper")
 hf_cache = modal.Volume.from_name("mkparity-hf-cache", create_if_missing=True)
 results_vol = modal.Volume.from_name("mkparity-mpk-results", create_if_missing=True)
 VOLUMES = {"/cache": hf_cache, "/results": results_vol}
-images = {name: mirage_image(b["commit"]) for name, b in BUILDS.items()}
+images = {name: mirage_image(b["commit"], b["patches"]) for name, b in BUILDS.items()}
 
 
 def _run(build: str, profile: str, arms: str, limit: int, model: str, tag: str) -> dict:
@@ -99,12 +109,12 @@ def _run(build: str, profile: str, arms: str, limit: int, model: str, tag: str) 
     return dict(returncode=rc, nvidia_smi=smi, files=files)
 
 
-@app.function(image=images["ed771bd"], gpu="H100", volumes=VOLUMES, timeout=TIMEOUT_MIN["ed771bd"] * 60)
+@app.function(image=images["ed771bd"], gpu=GPU, volumes=VOLUMES, timeout=TIMEOUT_MIN["ed771bd"] * 60)
 def run_ed771bd(profile: str, arms: str, limit: int, model: str, tag: str) -> dict:
     return _run("ed771bd", profile, arms, limit, model, tag)
 
 
-@app.function(image=images["3b0132d"], gpu="H100", volumes=VOLUMES, timeout=TIMEOUT_MIN["3b0132d"] * 60)
+@app.function(image=images["3b0132d"], gpu=GPU, volumes=VOLUMES, timeout=TIMEOUT_MIN["3b0132d"] * 60)
 def run_3b0132d(profile: str, arms: str, limit: int, model: str, tag: str) -> dict:
     return _run("3b0132d", profile, arms, limit, model, tag)
 
