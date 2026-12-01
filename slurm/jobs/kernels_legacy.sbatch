@@ -19,5 +19,14 @@ if ! compgen -G "$lib/runtime_kernel*.so" >/dev/null; then
   (cd "$MIRAGE_LEGACY_ROOT/tests/runtime_python" &&
      "$py" setup.py build_ext --build-lib "$lib" --build-temp "$lib/build") || exit 1
 fi
-PYTHONPATH="$lib" "$py" experiments/mpk/kernel_parity_legacy.py \
-  --out "results/mpk_kernels/${MKP_GPU_TAG}-3b0132d.json" ${MKP_RUN_ARGS:-}
+# Upstream's own standalone tests, for reference (they print pass or fail and never assert).
+for t in test_decoding_w_norm.py test_extend_w_norm.py; do
+  echo "=== upstream $t"
+  (cd "$MIRAGE_LEGACY_ROOT/tests/runtime_python" && PYTHONPATH="$lib" "$py" "$t" 2>&1 |
+     grep -E "Testing|Max diff|passed|failed|Error" | tail -n 40)
+done
+# MKP_SANITIZE=1 runs the check under compute-sanitizer memcheck; these are ordinary
+# kernel launches, not a persistent kernel, so memcheck finishes.
+pre=(); [[ "${MKP_SANITIZE:-0}" == 1 ]] && pre=(compute-sanitizer --tool memcheck --print-limit 20)
+PYTHONPATH="$lib" "${pre[@]}" "$py" experiments/mpk/kernel_parity_legacy.py \
+  --out "results/mpk_kernels/${MKP_GPU_TAG}-3b0132d${MKP_OUT_SUFFIX:-}.json" ${MKP_RUN_ARGS:-}

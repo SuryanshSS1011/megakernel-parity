@@ -1,0 +1,131 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_splitkv/p14_translation__r0.demo.json', prompt='Translate German to English: Heute ist Katie 29 und verheiratet ; sie arbeitet an der University of Pennsylvania als Mitarbeiterin in der Kinderpsychiatrie .', split_kv_cache=True)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.57it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.05it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.67it/s]
+[MPK INIT] Total tasks: 10348, Total events: 2094
+sm_cnt:  132
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Heute ist Katie 29 und verheiratet ; sie arbeitet an der University of Pennsylvania als Mitarbeiterin in der Kinderpsychiatrie .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The German sentence is: "Heute ist Katie 29 und verheiratet ; sie arbeitet an der University of Pennsylvania als Mitarbeiterin in der Kinderpsychiatrie ."
+
+First, I'll break it down into parts. The first part is "Heute ist Katie 29 und verheiratet." Translating that, "Heute ist" is "Today is," "Katie" remains the same, "29" is "29 years old," and "und verheiratet" is "and married." So the first part becomes "Today is Katie 29 and married."
+
+Next, the second part: "sie arbeitet an der University of Pennsylvania als Mitarbeiterin in der Kinderpsychiatrie ." Here, "sie" is "she," "arbeitet" is "works," "an der University of Pennsylvania" is "at the University of Pennsylvania," "als Mitarbeiterin" is "as a staff member," and "in der Kinderpsychiatrie" is "in child psychiatry." So putting that together: "she works at the University of Pennsylvania as a staff member in child psychiatry."
+
+Now, I need to check for any possible errors or improvements. The original uses a semicolon, which in English is appropriate to connect two related independent clauses. The structure "Today is Katie 29 and married; she works..." is correct. Also, "Mitarbeiterin" is a feminine form, which matches "Katie" here. The University of Pennsylvania is correctly capitalized. 
+
+I should make sure the translation is natural and flows well in English. The sentence structure is clear and concise. There's no need to change the order of the information. The key points are age, marital status, job title, and workplace. 
+
+Another thing to consider is the use of "as a staff member" versus "as a staff member in child psychiatry." The original uses "als Mitarbeiterin in der Kinderpsychiatrie," which is "as a staff member in child psychiatry." That's accurate. 
+
+I think that's all. The translation should be correct and natural.
+</think>
+
+Today is Katie 29 and married; she works at the University of Pennsylvania as a staff member in child psychiatry.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</think>
+
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+
+Prompt length 68, generate length 1980, per-token latency: 2.359 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_splitkv/p14_translation__r0.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)

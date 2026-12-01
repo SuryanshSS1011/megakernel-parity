@@ -11,6 +11,13 @@ single_batch_extend once with valid_len = s + 1 and extend_num = K over the same
 positions and history. Verify token i is compared with decode step i, bit for bit,
 and both with an fp32 reference.
 
+single_batch_extend reads token i of its qkv input at i * GLOBAL_QKVS_OFFSET, which is
+HEAD_DIM * (NUM_Q_HEADS + 2 * NUM_KV_HEADS) * 8: the row of a model with 8 KV-head
+groups, which is Qwen3's full qkv row inside the persistent kernel. A packed
+[K + 1, row] tensor (as upstream's test_extend_w_norm.py passes) makes it read past the
+buffer for every token after the first, so verify gets token i at row 8 * i of a
+padded buffer instead.
+
 The wrappers fix 4 query heads per KV head, head_dim 128 and extend_num <= 5, and the
 extend wrapper requests 150000 bytes of shared memory, so this runs on the A100.
 
@@ -32,6 +39,7 @@ from kernel_parity import attention_reference, bitwise_equal, rope_tables  # noq
 DT = torch.bfloat16
 QH, KVH, HD, MAX_SEQ = 4, 1, 128, 512
 EPS = 1e-6
+QKV_GROUPS = 8  # the token stride single_batch_extend assumes, in packed rows
 
 
 def decode_chain(rk, qkv, s, hist_k, hist_v, qn, kn, cos, sin):
@@ -51,13 +59,20 @@ def decode_chain(rk, qkv, s, hist_k, hist_v, qn, kn, cos, sin):
     return torch.stack(outs), kc, vc
 
 
+def strided(qkv: torch.Tensor, groups: int = QKV_GROUPS) -> torch.Tensor:
+    """Token i at row groups * i, the layout single_batch_extend reads."""
+    buf = torch.zeros(qkv.shape[0] * groups, qkv.shape[1], dtype=qkv.dtype, device=qkv.device)
+    buf[::groups] = qkv
+    return buf
+
+
 def verify(rk, qkv, s, hist_k, hist_v, qn, kn, cos, sin):
     kc = torch.zeros(MAX_SEQ, HD, dtype=DT, device="cuda")
     vc = torch.zeros_like(kc)
     kc[:s], vc[:s] = hist_k, hist_v
     k = qkv.shape[0] - 1
     out = torch.empty((k + 1) * QH, HD, dtype=DT, device="cuda")
-    rk.single_batch_extend(qkv.clone(), kc, vc, out, s + 1, k, True, True,
+    rk.single_batch_extend(strided(qkv), kc, vc, out, s + 1, k, True, True,
                            qn, kn, cos, sin, EPS, EPS)
     torch.cuda.synchronize()
     return out.view(k + 1, QH * HD), kc, vc
@@ -74,7 +89,7 @@ def compare(dec, ver, dk, dv, vk, vv, s, rows):
     )
 
 
-def run(seed=0, histories=(37, 300), ks=(1, 3, 5)):
+def run(seed=0, histories=(37, 64, 65, 100, 300), ks=(1, 3, 5)):
     import runtime_kernel as rk
 
     g = torch.Generator(device="cuda").manual_seed(seed)
@@ -91,6 +106,7 @@ def run(seed=0, histories=(37, 300), ks=(1, 3, 5)):
                                   qh=QH, kvh=KVH)
         dec, dk, dv = decode_chain(rk, qkv, s, hist_k, hist_v, qn, kn, cos, sin)
         report[f"s{s}_decode_vs_fp32_max_abs"] = (dec.float() - ref).abs().max().item()
+        report[f"s{s}_decode_vs_fp32_per_step"] = (dec.float() - ref).abs().amax(1).tolist()
         for k in ks:
             ver, vk, vv = verify(rk, qkv[:k + 1], s, hist_k, hist_v, qn, kn, cos, sin)
             entry = compare(dec, ver, dk, dv, vk, vv, s, k + 1)
@@ -104,6 +120,8 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args(argv)
+    if Path(args.out).exists():
+        raise SystemExit(f"{args.out} exists; results are never overwritten, pick a new --out")
     p = torch.cuda.get_device_properties(0)
     report = dict(gpu=dict(name=p.name, capability=f"{p.major}.{p.minor}", sm_count=p.multi_processor_count),
                   mirage="3b0132d", seed=args.seed, checks={})

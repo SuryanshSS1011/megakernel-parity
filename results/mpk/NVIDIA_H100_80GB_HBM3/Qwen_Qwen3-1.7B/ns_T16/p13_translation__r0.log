@@ -1,0 +1,127 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=16, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_T16/p13_translation__r0.demo.json', prompt='Translate German to English: Bei der Siegerehrung konnte Carmen Müller den Wanderpokal schließlich an Andre Maier / Matthias Bronner überreichen , die auf der Zielgerade den längsten Atem hatten .', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.29it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.45it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.15it/s]
+[MPK INIT] Total tasks: 9012, Total events: 1870
+sm_cnt:  132
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Bei der Siegerehrung konnte Carmen Müller den Wanderpokal schließlich an Andre Maier / Matthias Bronner überreichen , die auf der Zielgerade den längsten Atem hatten .
+assistant
+<think>
+Okay, let's tackle this translation. The user wants to translate a German sentence into English. First, I need to understand the original text.
+
+The sentence is: "Bei der Siegerehrung konnte Carmen Müller den Wanderpokal schließlich an Andre Maier / Matthias Bronner überreichen , die auf der Zielgerade den längsten Atem hatten ."
+
+Breaking it down:
+
+- "Bei der Siegerehrung" translates to "At the ceremony of victory" or "At the victory ceremony".
+- "konnte Carmen Müller den Wanderpokal schließlich an Andre Maier / Matthias Bronner überreichen" – "Carmen Müller was able to present the Wanderpokal finally to Andre Maier / Matthias Bronner".
+- "die auf der Zielgerade den längsten Atem hatten" – "who had the longest breath on the finish line".
+
+Now, putting it all together. The structure in German is a bit different. The verb "überreichen" is in the past tense, so in English, it should be "presented". Also, the phrase "die auf der Zielgerade den längsten Atem hatten" is a bit tricky. "Hatten" is the plural form of "haben", so it's "who had the longest breath on the finish line". 
+
+Wait, "Atem" here is "breath", but in the context of a race, "Atem" might be more like "breath" or "respiration". But the original says "den längsten Atem", which literally is "the longest breath". So, "had the longest breath" makes sense.
+
+So the translation would be: "At the victory ceremony, Carmen Müller was able to present the Wanderpokal finally to Andre Maier / Matthias Bronner, who had the longest breath on the finish line."
+
+Wait, "schließlich" is "finally" in the original. So "schließlich an" would be "finally to". But in English, "finally" is more naturally placed after the verb. So maybe "was able to present the Wanderpokal finally to..." or "was able to present the Wanderpokal to Andre Maier / Matthias Bronner finally".
+
+Alternatively, "was able to present the Wanderpokal to Andre Maier / Matthias Bronner finally".
+
+But "schließlich" is more like "finally" in the sense of "at the end" or "at last". So "finally" is appropriate here.
+
+Another thing: "Wanderpokal" is a specific term. In German, "Wanderpokal" is a "wander trophy" or "travel trophy". So in English, it's "Wander trophy" or "travel trophy". But maybe it's better to keep it as "Wanderpokal" if it's a specific name. However, in English, it's common to use the English term. So "Wander trophy" or "Wanderpokal" might be acceptable. But I should check if "Wanderpokal" is a known term. Maybe it's a specific trophy, so it's better to keep it as is. However, in English, it's often translated as "Wander trophy". Hmm.
+
+Also, the structure: "die auf der Zielgerade den längsten Atem hatten" – "who had the longest breath on the finish line". So "on the finish line" is correct.
+
+Putting it all together: "At the victory ceremony, Carmen Müller was able to present the Wanderpokal finally to Andre Maier / Matthias Bronner, who had the longest breath on the finish line."
+
+Alternatively, "At the victory ceremony, Carmen Müller was able to present the Wanderpokal to Andre Maier / Matthias Bronner finally, who had the longest breath on the finish line."
+
+But "finally" is more naturally placed after the verb. So the first version is better.
+
+I think that's the translation. Let me double-check the grammar and flow. Yes, that seems correct.
+</think>
+
+At the victory ceremony, Carmen Müller was able to present the Wanderpokal finally to Andre Maier / Matthias Bronner, who had the longest breath on the finish line.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</think>
+
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud
+Prompt length 75, generate length 1973, per-token latency: 2.950 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_T16/p13_translation__r0.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)

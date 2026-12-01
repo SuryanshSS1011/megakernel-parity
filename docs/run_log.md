@@ -339,3 +339,21 @@ margins.sbatch now accepts an optional ninth column "none" for no system prompt 
 | ed771bd 1.7B ns H100 vs A40 | 32/32 | 0.12 | 0.9% | 6 |
 | Hazy H100 Llama-1B mk r0 vs r1 / r2 | 24/32, 26/32 | 0.055, 0.068 | 0.9%, 0.8% | 0, 0 |
 Reading: ed771bd's run-to-run divergences on the H100 are near-ties, unlike its A100 divergences (margins 3 to 8, 30 to 49th percentile). So ed771bd is nondeterministic on both the A100 and the H100, but only the A100 shows divergences that rounding cannot explain. Hazy's run-to-run divergences are near-ties, consistent with H1's bf16 store_add arrival order.
+
+### 2026-12-01, T4 variant arms on the H100: full run
+ed771bd with both Hopper patches (tag 20261201-164341-ed771bd-full): ns_T16 and ns_splitkv on 32 prompts, ns_B4 on 16 (its arm limit), 80 launches, all rc 0, NVIDIA H100 80GB HBM3. Records in results/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/{ns_T16,ns_splitkv,ns_B4}.
+| comparison | exact | median first div. |
+|---|---|---|
+| ns_T16 vs ns | 10/32 (CI 18 to 49%) | 435.5 |
+| ns_splitkv vs ns | 2/32 (CI 2 to 20%) | 218 |
+| ns_B4 rows 0..3 vs ns | 1, 0, 0, 1 of 16 | 197 to 265 |
+| ns_B4 rows 1..3 vs row 0 (same batch, identical requests) | 1, 0, 1 of 16 | 193 to 306 |
+Caveat: ed771bd is not run-to-run deterministic on the H100 (ns_rep vs r0: 1 to 2 of 8, median first divergence 240 to 485), so on this GPU a variant-vs-ns difference cannot be separated from run-to-run noise; ns_T16 vs ns (31%, median 435) sits inside that noise band. ns_B4's rows differing from each other inside one batch is consistent with the same nondeterminism. The clean test of the variants is the A40, where ed771bd is deterministic, which is why they are being fixed for Ampere next.
+
+### 2026-12-01, T4 and T5 on Ampere: fixes in progress
+The user asked for T4's variant arms and T5 to run on the Amperes too.
+1. ns_splitkv: at ed771bd the Ampere split-KV kernels exist (tasks/ampere/multitoken_paged_attention_split_kv.cuh, merge_splitkv.cuh, and the "sm100" split-KV task emits exactly these), but python routes split-KV only for CC 90 and 100 and the Ampere task header does not include them. Their Hopper-only instructions sit behind MIRAGE_GRACE_HOPPER, and the norm and RoPE helpers they use are plain CUDA. experiments/mpk/patches/ampere_splitkv_routing.patch routes CC 80 and 86 to the existing tasks and adds the two includes; it adds templates only, so ns compiles the same code. Applied to the ROAR checkout.
+2. ns_T16: the 32_64 attention variant needs more than the A40's 99 KB dynamic shared memory; the A100 allows 160 KB and T4 never tried it there. Smoke jobs 57949165 (A100) and 57949168 (A40) run ns, ns_T16, ns_splitkv and ns_B4.
+3. ns_B4: illegal memory access on Ampere only (it runs on Hopper). compute-sanitizer cannot finish a persistent kernel, so slurm/jobs/b4_coredump.sbatch compiles with -lineinfo, enables GPU core dumps on exception and reads the faulting kernel, PC and line with cuda-gdb (job 57949630, A40, output in scratch only). Also noted in runtime.cc at ed771bd: the request_id condition has a bare `(TASK_PAGED_ATTENTION_SPLIT_KV_MERGE_SM100) ||`, which is always true, so every task gets request_id = bid.x; a candidate for multi-request faults.
+4. T5 (E2 on 3b0132d): cause of the invalid numbers found. single_batch_extend reads token i at i * GLOBAL_QKVS_OFFSET = HEAD_DIM * (NUM_Q_HEADS + 2 * NUM_KV_HEADS) * 8, the full qkv row of a model with 8 KV heads (Qwen3's layout inside the persistent kernel). The harness, like upstream's test_extend_w_norm.py (which prints but never asserts), passed a packed [K + 1, row] tensor, so the kernel read past it for every token after the first: hence one matching K/V row and outputs of 1e35 and NaN. kernel_parity_legacy.py now places token i at row 8 * i, adds histories 64, 65 and 100 to locate decode's 0.30 error at s = 37, records decode error per step and refuses to overwrite a results file. kernels_legacy.sbatch also runs upstream's two tests for reference, can run the check under compute-sanitizer memcheck (MKP_SANITIZE=1), and takes MKP_OUT_SUFFIX. Jobs 57950041 (-r2) and 57950042 (-r2-memcheck), A100. Tests: 76 passed.
+The ROAR GPU queue is behind a reservation; Slurm estimates the A40 jobs at 2026-12-02 about 08:00 and the A100 jobs later that day.
