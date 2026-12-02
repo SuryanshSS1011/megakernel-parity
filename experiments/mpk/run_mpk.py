@@ -65,12 +65,16 @@ ARMS = {a.name: a for a in [
     Arm("ns_rep", reps=5, limit=8),
     Arm("spec_k3", extra=["--spec-decode", "promptlookup", "--spec-length", "3"]),
     Arm("spec_k5", extra=["--spec-decode", "promptlookup", "--spec-length", "5"]),
+    Arm("spec_k1", extra=["--spec-decode", "promptlookup", "--spec-length", "1"]),
+    Arm("spec_k7", extra=["--spec-decode", "promptlookup", "--spec-length", "7"]),
     Arm("ns_T16", tokens=16),
     Arm("ns_splitkv", extra=["--split-kv-cache"]),
     Arm("ns_B4", requests=4, limit=16),
     Arm("ns_ext", extra=["--decode-via-extend"]),
     Arm("spec_k3_nacc", extra=["--spec-decode", "promptlookup", "--spec-length", "3", "--spec-never-accept"]),
     Arm("spec_k5_nacc", extra=["--spec-decode", "promptlookup", "--spec-length", "5", "--spec-never-accept"]),
+    Arm("spec_k1_nacc", extra=["--spec-decode", "promptlookup", "--spec-length", "1", "--spec-never-accept"]),
+    Arm("spec_k7_nacc", extra=["--spec-decode", "promptlookup", "--spec-length", "7", "--spec-never-accept"]),
     Arm("torch", mirage=False, reuse=False),
 ]}
 

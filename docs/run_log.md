@@ -428,3 +428,19 @@ Rerun: all ed771bd Ampere arms into a new tree, results/mpk_lmfix, so the pre-fi
 ### 2026-12-02, T5 (E2 on 3b0132d) rerun: standalone extend still invalid, closed
 Jobs 57970251 (-r2) and 57970252 (-r2-memcheck), A100, results/mpk_kernels/A100-PCIE-40GB-3b0132d-r2*.json. With tokens placed at the kernel's 8-row stride, single_batch_extend still returns 1.7e38 or NaN for K = 3 and 5 and differs from decode by 0.64 to 1.39 for K = 1; decode alone matches fp32 to 0.005 at s = 64 but only 0.30 at s = 37. compute-sanitizer memcheck: 0 errors. Upstream's own tests/runtime_python/test_extend_w_norm.py fails at this commit too (max diff 2.7e36 in two of its cases), and test_decoding_w_norm.py prints no result line. So the standalone extend wrapper at 3b0132d computes wrong values without any out-of-bounds access, in upstream's harness as in ours. E2 is closed: the kernel-level question it was meant to answer (is the verify attention kernel what makes spec differ?) is answered end to end by the H3 ablations instead (ns_ext and never-accept).
 H3 margins (job 57973572): ns vs ns_ext median fp32 margin 0.26 (1.5th percentile), ns vs spec_k3_nacc 0.22, ns vs spec_k5_nacc 0.26, matching ns vs spec_k3 0.23 and spec_k5 0.28. The never-accept divergences are near-ties like the spec ones.
+
+### 2026-12-02, correction: the A100 fault is the same lm_head overrun
+The clobber-range check in the lm_head entry above used the A40 band (token ids 2400k to 2400k + 31) for the A100 too, and found 0/23. On the A100 the lm_head runs as linear_kernel<bf16, B, 1600, ., 153600> (96 tasks), so each task overruns into token ids 1600k to 1600k + 63. Rechecked from the existing T9 files, counting a divergence when either branch token is in the GPU's band (k >= 1):
+| comparison | margin > 1 in band | margin <= 1 in band |
+|---|---|---|
+| ed771bd A100 ns_rep r0 vs r1..r4, 1600 band | 23/23 | 5/5 |
+| ed771bd ns A40 vs A100, either GPU's band | 43/43 | 10/21 |
+| all 3b0132d comparisons, 1600 band | 3/143 | 9/409 |
+Reading: every A100 run-to-run first divergence of ed771bd, large margin or not, has a branch token in the A100 overrun band, against about 2% for 3b0132d. The A100 nondeterminism is the lm_head race, not a separate fault. On the A40 the race usually resolves the same way, which is why the A40 looked deterministic but wrong. The per-repeat median margins are 3.4 to 7.9; individual margins range from below 1 to 19.8. The rerun 57973650 (A100, results/mpk_lmfix) tests this directly: with the fix, A100 ns_rep should be deterministic.
+
+### 2026-12-02, E1 extension on the A100 (3b0132d): H3 ablations on Ampere and the full k grid
+Two gaps that ROAR can close at no cost:
+1. The H3 ablations (ns_ext and never-accept) ran only on the H100, on 32 prompts and one model. On the A100 they run on the same 64 prompts and both models as E1, so they can be read against the existing A100 ns and spec records directly.
+2. The evaluation's k grid is 1, 3, 5 and 7, and only 3 and 5 ran. run_mpk.py gains spec_k1, spec_k7, spec_k1_nacc and spec_k7_nacc. spec_k1_nacc is the sharpest H3 test: if a two-row verify graph already changes the kept row, row-count dependence starts at the first extra row.
+The ROAR 3b0132d checkout already carries the never-accept patch, which changes nothing unless -DMKP_SPEC_NEVER_ACCEPT is set. At k = 7, norm_linear's tile on sm_80 is 32 (nonzero), but single_batch_extend's shared memory at EXTEND_NUM = 7 is unchecked at this commit, so the smoke decides whether k = 7 fits the A100.
+Jobs: smoke 57981546 (A100, one prompt, ns ns_ext spec_k1 spec_k7 spec_k1_nacc spec_k3_nacc spec_k5_nacc spec_k7_nacc, both models), then full 57981547 (Qwen3-1.7B) and 57981548 (Qwen3-0.6B), afterok on the smoke, into results/mpk_3b0132d. Tests: 79 passed.
