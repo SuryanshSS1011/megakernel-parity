@@ -276,3 +276,155 @@ Plan:
 2. E1 on 3b0132d: Qwen3-1.7B, 32 prompts at 512 tokens, with ns, ns_rep, spec_k3 and spec_k5.
 3. ed771bd: ns and ns_rep, for run-to-run on Hopper.
 Spend cap: function timeouts of 20 min for the smoke, 120 min for 3b0132d and 40 min for ed771bd. At about $3.95 per H100-hour, the worst case is about $12, under the $15 stop. Results go to the existing trees under the H100's GPU name.
+
+### 2026-12-01, p00 incident: resumes done, step 4 (summaries and before and after)
+The three resumes ran: 57881149 (E1, A100, p-gc-3026, 6 min 36 s), 57881150 (legacy ns, A40, p-ic-4012, 1 min 45 s) and 57881151 (T7, A40, p-ic-4008, 4 min 15 s), all COMPLETED. They added exactly the 11 planned p00 records. Each has returncode 0, config.max_new_tokens 512 and 512 token_ids. No token appears in any job or run log.
+The summaries were regenerated: results/summary.md from results/mpk (276 records), and both summary_e1_full_*.md from results/mpk_3b0132d (672 records, now identical; the A100 copy had been written before the A40 legacy p00 records existed, so it showed 63 cross-GPU pairs). The "Failed launches" sections are gone from the full summaries because every failed launch in them was a smoke record, and those now sit in the smoke trees and their summaries.
+Before (64-token smoke record reused) and after (512-token record), p00 only:
+| pair | first divergence, 64 tokens | first divergence, 512 tokens |
+|---|---|---|
+| 3b0132d A100 1.7B spec_k3 / spec_k5 vs ns | 39 / 39 | 39 / 39 |
+| 3b0132d A100 0.6B spec_k3 / spec_k5 vs ns | 19 / 26 | 19 / 26 |
+| 3b0132d 0.6B ns A40 vs A100 | 26 | 26 |
+| 3b0132d 1.7B ns A40 vs A100 | none (identical) | 102 |
+| ed771bd A40 1.7B ns_nocache vs ns | none | none |
+| ed771bd A40 1.7B torch vs ns | 14 | 14 |
+| ed771bd 1.7B ns A40 vs A100 | no comparable record | 15 |
+Effect on the headline numbers: E1 is unchanged (1.7B spec_k3 2/64, spec_k5 1/64; 0.6B 0/64 for both), as are torch vs ns (0/64) and 0.6B cross-GPU on 3b0132d (18/64). The only change is 1.7B cross-GPU on 3b0132d, which goes from 4/64 to 3/64: p00 matched for the 64 smoke tokens and diverges at token 102. The first-divergence percentage columns now have values where they showed n/a, because every pair now has two full-length records.
+
+### 2026-12-01, Hopper on Modal: launched from ROAR, smoke passed
+The Mac's local modal client kept being killed for low memory, so Modal now runs from the ROAR login node. The user supplied a short-lived token, which was written to /storage/work/sss6371/.modal.toml (chmod 600) through standard input, never as a command-line argument. .env sets MODAL_CONFIG_PATH to that file, because home is full. modal_mpk.py now also saves each run's filtered results to the mkparity-mpk-results volume under a run tag, and runs start with `modal run --detach`, so a lost client no longer loses the results. The earlier fixes (wheel in the build tools, and REPO resolved only on the local side) are included.
+Smoke on 3b0132d (app ap-nY4cZNhdkWZHUzMFnUkWLM, tag 20261201-113412-3b0132d-smoke): NVIDIA H100 80GB HBM3, driver 620.70.06, cc 9.0, 128 workers. ns, spec_k3 and spec_k5 on p00 all return rc 0 with 64 tokens, at 3.83, 4.93 and 5.62 ms per token. spec_k3 first diverges from ns at token 39, as on the A100; spec_k5 is identical for all 64 tokens (on the A100 it diverged at 39). One prompt only, so this is a smoke result. Records are in results/mpk_3b0132d_smoke/NVIDIA_H100_80GB_HBM3. The full E1 (3b0132d) and ed771bd runs were then launched together, detached.
+
+### 2026-12-01, T9 margins: script extended, run on CPU (job 57939809)
+margin_at_divergence.py now takes --runs-b and --rep-b, so the two sides can be different GPUs or repetitions, and one fp32 forward pass gives the top-2 margin at every agreed position: each divergence margin is also reported as a percentile of its own prefix's margins. The comparisons are listed in experiments/margins/t9_pairs.txt, and margins.sbatch reads that file and skips outputs that exist. The fp32 replay does not depend on the run's GPU, so submit.sh gained --gpu none (no --gres) and T9 ran on a CPU node (p-sc-2337, 17 min 28 s) while the GPU queue sat behind a reservation. 12 comparisons, 12 files in results/margins, no prompt-length mismatches. Tests: 74 passed.
+| comparison | divergences | median first div. | median fp32 margin | median prefix pct. | A / B is fp32 top-1 | margin > 1 |
+|---|---|---|---|---|---|---|
+| 3b0132d A100 1.7B ns vs spec_k3 | 62/64 | 64 | 0.25 | 1.0% | 30 / 18 | 16 |
+| 3b0132d A100 1.7B ns vs spec_k5 | 63/64 | 88 | 0.22 | 0.9% | 30 / 17 | 11 |
+| 3b0132d A100 0.6B ns vs spec_k3 | 64/64 | 50.5 | 0.15 | 2.5% | 31 / 17 | 13 |
+| 3b0132d A100 0.6B ns vs spec_k5 | 64/64 | 50.5 | 0.13 | 1.2% | 23 / 25 | 8 |
+| 3b0132d 1.7B ns A40 vs A100 | 61/64 | 69 | 0.17 | 0.5% | 27 / 19 | 14 |
+| 3b0132d 0.6B ns A40 vs A100 | 46/64 | 39.5 | 0.15 | 0.8% | 20 / 11 | 13 |
+| ed771bd A40 1.7B ns vs torch | 64/64 | 69.5 | 0.16 | 0.7% | 24 / 39 | 11 |
+| ed771bd 1.7B ns A40 vs A100 | 64/64 | 43.5 | 5.96 | 30% | 50 / 14 | 43 |
+| ed771bd A100 1.7B ns_rep r0 vs r1..r4 | 6, 8, 7, 7 of 8 | 113 to 238 | 3.4 to 7.9 | 30 to 49% | 13 / 13 total | 23 of 28 |
+Reading: every 3b0132d divergence (E1 spec vs ns, and cross-GPU) and ed771bd ns vs torch sits on a near-tie, at about the 1st percentile of its prefix's margins, which is the rounding signature. ed771bd on the A100 does not: its divergences from the A40 and from its own repeats land on ordinary positions with fp32 margins of several logits, and the A40 side holds the fp32 top-1 50 times out of 64. Together with its run-to-run nondeterminism, this points to a fault in ed771bd on the A100 (likely a race), not rounding. The same code path on the A40 is deterministic, and 3b0132d on the A100 is not affected.
+
+### 2026-12-01, Hopper: E1 on 3b0132d (H100), ed771bd patch, H200 note
+E1 on 3b0132d (app ap-rMRZZttU0yIoQZbvOPAglE, about $5.40): 136 launches on an NVIDIA H100 80GB HBM3, all rc 0, 512 tokens. Records in results/mpk_3b0132d/NVIDIA_H100_80GB_HBM3. spec_k3 vs ns 0/32 (CI 0 to 11%), spec_k5 vs ns 0/32, median first divergence 31 for both. ns_rep r1..r4 vs r0: 8/8 each, so plain decode is deterministic on Hopper. ns H100 vs A100 0/32 (median 22), H100 vs A40 0/32 (median 40).
+ed771bd on the H100 (app ap-7OtVNEnoU3cxKoci6zRqir, about $0.52) failed all 145 launches in about 6 s with rc -6: the transpiler aborts with "The number of arguments does not match the number of markers" for multitoken_paged_attention_hopper_impl. In src/kernel/task_register.cc the non-split Hopper attention call passes 15 template arguments (PAGE_STRIDE_ROWS is the 15th) to a format string with 14 markers. experiments/mpk/patches-hopper/hopper_attention_markers.patch adds the marker, and the ed771bd Modal image applies it before the build. The split-KV site at line 4560 also passes page_stride_rows into the ROTARY_DIM slot; our arms do not use split KV, so it is left alone and noted here. The failed output was moved, not deleted, to /storage/work/sss6371/modal_out/failed_ed771bd_h100_markers.
+The patched smoke (ns, p00) returned rc 0, but Modal had upgraded the "H100" request to an NVIDIA H200; that record is kept in results/mpk_smoke/NVIDIA_H200 as a smoke result only. Both Modal apps now request "H100!", which disables the upgrade. The full ed771bd run (ns, ns_rep, 32 prompts, 40 min cap) was then launched on the H100.
+
+### 2026-12-01, T10 Hazy: fixes, check run, full run launched
+modal_app.py had the same container-side REPO bug as the MPK app, and a single 3 h timeout that alone could cost about $12; it now resolves REPO only locally, caps the function at 20 min for runs of up to 2 prompts and 50 min otherwise, saves files to the mkparity-hazy-results volume, and requests "H100!". python-dotenv was installed into the mkparity environment because `modal secret create --from-dotenv` needs it; scripts/modal_hf_secret.sh then set the Modal secret through a private temp file, and no token appears in any log.
+Check run (2 prompts, 3 repetitions, 64 tokens; H100 80GB HBM3, Hazy 7309cec): mk r1 vs r0 1/2 identical, r2 vs r0 0/2, median first divergence about 28, so the Hazy megakernel is not run-to-run deterministic on the H100 even at this size. mk vs torch diverges at a median of token 2, which is early enough that a prompt or template mismatch has to be ruled out before reading it as numerical. Records in results/hazy/NVIDIA_H100_80GB_HBM3/e3_l2_r3_n64. The full run (32 prompts, 20 repetitions, 256 tokens) was launched. Modal spend before these two full runs: about $7.50; with both at their caps the worst case is about $13.40, under the $15 stop.
+
+### 2026-12-01, Hopper: ed771bd full (ns, ns_rep) and T10 Hazy full
+ed771bd on the H100 with the marker patch (app ap-... tag 20261201-155413-ed771bd-full): 72 launches, all rc 0, NVIDIA H100 80GB HBM3. Records in results/mpk/NVIDIA_H100_80GB_HBM3. ns_rep r1..r4 vs r0: 1/8, 2/8, 1/8, 1/8 identical (median first divergence 240 to 485), so ed771bd is not run-to-run deterministic on Hopper either. ns H100 vs A100 0/32 (median 39.5), H100 vs A40 0/32 (median 61).
+Hazy full (tag 20261201-155427-e3_l32_r20_n256): 32 prompts x 20 repetitions x 256 tokens on the H100, 672 records in results/hazy/NVIDIA_H100_80GB_HBM3/e3_l32_r20_n256. Every prompt gave 20 distinct logit-hash streams out of 20. Token-level, mk rK vs r0 is identical on 3 to 10 of 32 prompts (for example r1 8/32, r16 3/32, r15 10/32), median first divergence about 52 to 85. H1's first part holds: the Hazy latency megakernel is not run-to-run deterministic.
+Hazy torch arm: not usable. In the check run it matches mk at alternate positions (p00: equal at 0, 1, 2, 4, 6, different at 3, 5, 7), which points to PyTorchGenerator reusing KV-cache state left by the megakernel repetitions in hazy_repeat.py, not to a numerical difference. mk vs torch numbers are therefore not reported. The run-to-run result compares mk repetitions only and is unaffected; T9 replaces torch as the reference.
+
+### 2026-12-01, T4 variant arms on Hopper: split-KV patch and smoke
+On the A40 the variant arms fail for Ampere-only reasons (ns_T16: Ampere shared-memory static_assert; ns_splitkv: "Unsupported target CC: 86"; ns_B4: illegal memory access on the Ampere path). They test batch invariance (ns_B4) and the attention-tile mechanism behind H2 and H3 (ns_T16, ns_splitkv), so they were retried on the H100. The Hopper split-KV codegen (task_register.cc, line 4560) passes PAGE_STRIDE_ROWS into the ROTARY_DIM slot; experiments/mpk/patches-hopper/hopper_splitkv_rotary.patch inserts head_dim (full-dim RoPE, which Qwen3 uses) and the missing marker. The look-alike site at line 4002 is the non-Hopper split-KV task and is not touched. Smoke on the H100 (ns, ns_T16, ns_splitkv, ns_B4 on p00): all rc 0, records in results/mpk_smoke/NVIDIA_H100_80GB_HBM3. The full variant run (32 prompts, ns_B4 limited to 16 by its arm definition, 40 min cap) was launched.
+
+### 2026-12-01, T9 margins, second batch (job 57945908) and Hazy support
+margins.sbatch now accepts an optional ninth column "none" for no system prompt (Hazy) and only checks that the results directories exist, since Hazy keeps all arms in one directory. margin_at_divergence.py tokenizes the templated prompt without adding special tokens, as both runners do; this changes nothing for Qwen and gives the right length for Llama (0 prompt-length mismatches in every file).
+| comparison | divergences | median fp32 margin | median prefix pct. | margin > 1 |
+|---|---|---|---|---|
+| 3b0132d H100 1.7B ns vs spec_k3 | 32/32 | 0.23 | 1.2% | |
+| 3b0132d H100 1.7B ns vs spec_k5 | 32/32 | 0.28 | 1.4% | |
+| 3b0132d 1.7B ns H100 vs A100 | 32/32 | 0.22 | 1.4% | |
+| ed771bd H100 1.7B ns_rep r0 vs r1 / r2 | 7/8, 6/8 | 0.10, 0.10 | 0.7%, 1.5% | 0, 0 |
+| ed771bd 1.7B ns H100 vs A40 | 32/32 | 0.12 | 0.9% | 6 |
+| Hazy H100 Llama-1B mk r0 vs r1 / r2 | 24/32, 26/32 | 0.055, 0.068 | 0.9%, 0.8% | 0, 0 |
+Reading: ed771bd's run-to-run divergences on the H100 are near-ties, unlike its A100 divergences (margins 3 to 8, 30 to 49th percentile). So ed771bd is nondeterministic on both the A100 and the H100, but only the A100 shows divergences that rounding cannot explain. Hazy's run-to-run divergences are near-ties, consistent with H1's bf16 store_add arrival order.
+
+### 2026-12-01, T4 variant arms on the H100: full run
+ed771bd with both Hopper patches (tag 20261201-164341-ed771bd-full): ns_T16 and ns_splitkv on 32 prompts, ns_B4 on 16 (its arm limit), 80 launches, all rc 0, NVIDIA H100 80GB HBM3. Records in results/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/{ns_T16,ns_splitkv,ns_B4}.
+| comparison | exact | median first div. |
+|---|---|---|
+| ns_T16 vs ns | 10/32 (CI 18 to 49%) | 435.5 |
+| ns_splitkv vs ns | 2/32 (CI 2 to 20%) | 218 |
+| ns_B4 rows 0..3 vs ns | 1, 0, 0, 1 of 16 | 197 to 265 |
+| ns_B4 rows 1..3 vs row 0 (same batch, identical requests) | 1, 0, 1 of 16 | 193 to 306 |
+Caveat: ed771bd is not run-to-run deterministic on the H100 (ns_rep vs r0: 1 to 2 of 8, median first divergence 240 to 485), so on this GPU a variant-vs-ns difference cannot be separated from run-to-run noise; ns_T16 vs ns (31%, median 435) sits inside that noise band. ns_B4's rows differing from each other inside one batch is consistent with the same nondeterminism. The clean test of the variants is the A40, where ed771bd is deterministic, which is why they are being fixed for Ampere next.
+
+### 2026-12-01, T4 and T5 on Ampere: fixes in progress
+The user asked for T4's variant arms and T5 to run on the Amperes too.
+1. ns_splitkv: at ed771bd the Ampere split-KV kernels exist (tasks/ampere/multitoken_paged_attention_split_kv.cuh, merge_splitkv.cuh, and the "sm100" split-KV task emits exactly these), but python routes split-KV only for CC 90 and 100 and the Ampere task header does not include them. Their Hopper-only instructions sit behind MIRAGE_GRACE_HOPPER, and the norm and RoPE helpers they use are plain CUDA. experiments/mpk/patches/ampere_splitkv_routing.patch routes CC 80 and 86 to the existing tasks and adds the two includes; it adds templates only, so ns compiles the same code. Applied to the ROAR checkout.
+2. ns_T16: the 32_64 attention variant needs more than the A40's 99 KB dynamic shared memory; the A100 allows 160 KB and T4 never tried it there. Smoke jobs 57949165 (A100) and 57949168 (A40) run ns, ns_T16, ns_splitkv and ns_B4.
+3. ns_B4: illegal memory access on Ampere only (it runs on Hopper). compute-sanitizer cannot finish a persistent kernel, so slurm/jobs/b4_coredump.sbatch compiles with -lineinfo, enables GPU core dumps on exception and reads the faulting kernel, PC and line with cuda-gdb (job 57949630, A40, output in scratch only). Also noted in runtime.cc at ed771bd: the request_id condition has a bare `(TASK_PAGED_ATTENTION_SPLIT_KV_MERGE_SM100) ||`, which is always true, so every task gets request_id = bid.x; a candidate for multi-request faults.
+4. T5 (E2 on 3b0132d): cause of the invalid numbers found. single_batch_extend reads token i at i * GLOBAL_QKVS_OFFSET = HEAD_DIM * (NUM_Q_HEADS + 2 * NUM_KV_HEADS) * 8, the full qkv row of a model with 8 KV heads (Qwen3's layout inside the persistent kernel). The harness, like upstream's test_extend_w_norm.py (which prints but never asserts), passed a packed [K + 1, row] tensor, so the kernel read past it for every token after the first: hence one matching K/V row and outputs of 1e35 and NaN. kernel_parity_legacy.py now places token i at row 8 * i, adds histories 64, 65 and 100 to locate decode's 0.30 error at s = 37, records decode error per step and refuses to overwrite a results file. kernels_legacy.sbatch also runs upstream's two tests for reference, can run the check under compute-sanitizer memcheck (MKP_SANITIZE=1), and takes MKP_OUT_SUFFIX. Jobs 57950041 (-r2) and 57950042 (-r2-memcheck), A100. Tests: 76 passed.
+The ROAR GPU queue is behind a reservation; Slurm estimates the A40 jobs at 2026-12-02 about 08:00 and the A100 jobs later that day.
+
+### 2026-12-01, H3 on the H100 (3b0132d): does spec decode diverge because of the attention kernel or the k+1-row graph?
+Two ablations, both in experiments/mpk/patch_demo.py for the 3b0132d build, run on Modal H100s:
+1. ns_ext (`--decode-via-extend`): plain decode routed through single_batch_extend, the attention kernel spec decode uses to verify, so ns and spec share an attention kernel.
+2. spec_k3_nacc / spec_k5_nacc (`--spec-never-accept`): spec decode with the prompt-lookup match forced to fail (experiments/mpk/patches-3b0132d-ablation/spec_never_accept.patch, behind -DMKP_SPEC_NEVER_ACCEPT). Every step still runs the k+1-row verify graph, but only row 0 is ever kept, so any divergence from ns comes from computing row 0 inside the k+1-row graph, not from accepting drafts.
+Smoke (p00, 64 tokens; results/h3_smoke/): ns_ext == ns. spec_k3 and spec_k3_nacc both diverge from ns at token 39 and are identical to each other; spec_k5 and spec_k5_nacc both match ns over the 64 tokens. Latency confirms the ablation is active: spec_k3 4.92 ms/token, spec_k3_nacc 5.51 (nothing accepted), ns 3.82, ns_ext 4.16.
+Full ns_ext (Qwen3-1.7B, 32 prompts at 512 tokens, tag 20261201-173459-3b0132d-full, results/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_ext):
+| comparison | exact | median first div. |
+|---|---|---|
+| ns_rep vs ns | 8/8 | none |
+| ns_ext vs ns | 0/32 | 49 |
+| spec_k3 vs ns | 0/32 | 31 |
+| spec_k5 vs ns | 0/32 | 31 |
+| spec_k3 vs ns_ext | 0/32 | 37 |
+| spec_k5 vs ns_ext | 0/32 | 39 |
+Reading: 3b0132d is run-to-run deterministic on the H100 (8/8), so every row above is a real numerical difference. Switching decode to the verify attention kernel changes the output by itself (ns_ext vs ns, 0/32), and spec is no closer to ns_ext than to ns. Sharing the attention kernel is therefore not enough for spec to match plain decode: the k+1-row graph (the linear layers and norms run on k+1 rows) changes row 0's numerics too. ns_ext costs about 8% (4.15 vs 3.82 ms/token). The full never-accept run is below.
+The smoke trees for these runs went to results/h3_smoke/{m2_decode_via_extend,spec_never_accept}/ because their ns and spec files would otherwise have replaced the original Hopper smoke files in results/mpk_3b0132d_smoke.
+
+### 2026-12-01, H3 on Hazy: M1 (fixed-order fp32 down-proj combine) and a relaunch diagnostic
+experiments/hazy/patches/m1_fixed_order_combine.patch (opt-in, -DMK_FIXED_ORDER_COMBINE): down-proj partials go to an fp32 [4, 2048] buffer and the last of the four reduction blocks to arrive adds residual + p0..p3 in index order. modal_app.py builds it as --variant m1.
+M1 check (2 prompts, 3 reps, 64 tokens, results/hazy/NVIDIA_H100_80GB_HBM3/e3_m1_l2_r3_n64): repeats still differ, with logit hashes differing from step 0, like base.
+New experiments/hazy/hazy_diag.py (modal_app.py::diag) relaunches the very same decode step (same token, position and KV cache) 10 times and hashes the logits, hidden_states and every layer's new K/V row, so state left by an earlier repeat cannot be the cause. Results in results/hazy/NVIDIA_H100_80GB_HBM3/diag_<variant>_p0.json.
+| variant | FIXED_ORDER_COMBINE active | distinct logits / 10 | first layer whose K/V row differs |
+|---|---|---|---|
+| base | no | 10 | 1 |
+| m1 | yes | 8 | 2 |
+| cg (base, -Xptxas -dlcm=cg) | no | 10 | 1 |
+| m1cg (m1, -Xptxas -dlcm=cg) | yes | 7 | 1 |
+Reading:
+1. A single decode step of base Hazy is nondeterministic from layer 0 on, which H1's down-proj store_add order predicts.
+2. M1 is active and reduces it, but does not remove it. The same hash (c09f1c523799) recurs in 3 to 4 of 10 relaunches in both M1 builds, and the others differ, which looks like a remaining race rather than a second order-dependent sum. The source audit found no other cross-SM floating-point accumulation in the latency schedule.
+3. The cg variants test one race candidate: the ops read hidden_states with plain ld.global (L1-cached on Hopper) after spinning on a volatile barrier, with no acquire fence. Keeping global loads out of L1 changes nothing, so stale L1 lines are not the cause.
+So H1 holds for base Hazy, but fixing the down-proj order alone does not make Hazy deterministic. Finding the remaining race needs kernel-level work (candidates: the M1 combine's publication of the fp32 partials, and the read/write ordering of hidden_states between o-proj, upgate and the combine). The full M1 E3 run was not launched, because a nondeterministic M1 would not answer whether a fixed-order combine restores determinism.
+
+### 2026-12-02, T4 variants on Ampere: ns_B4 and ns_splitkv fixed
+experiments/mpk/patches/ampere_b4_splitkv_fix.patch (applied to the ROAR ed771bd checkout, mirage rebuilt incrementally by job 57970795) fixes three bugs:
+1. ns_B4 illegal memory access. The core dump's real fault is the KV-cache write at tasks/ampere/multitoken_paged_attention_4_16.cuh:439. Every Ampere kernel_0.cu was instantiated with PAGE_STRIDE_ROWS = 897988541 = 0x358637BD, the float bits of 1e-6: python sends a variable-length parameter list (rotary_dim [8], eps bits [9], group_id [12], page stride [13]), but the Ampere TaskRegister::register_paged_attention_task still read a fixed 10-entry layout (group_id [8], stride [9]); the Release build skips its size assert. With one request only page 0 is used, so 0 x garbage = 0; with four, requests 1 to 3 write about 1.8 TB away. The register now reads the same layout as Hopper and uses the eps python sends (1e-6, the value it hard-coded before). The always-true `(TASK_PAGED_ATTENTION_SPLIT_KV_MERGE_SM100) ||` in runtime.cc is not the cause and is left alone: eagle3/mtp tasks rely on it.
+2. ns_splitkv unspecified launch failure: the Ampere split-KV kernels call wg_sync<128>() from tasks/hopper/utils.cuh, which compiles to `brkpt` below Hopper. It now emits `bar.sync id, N` on every architecture.
+3. ns_splitkv wrong output after position 256 (found once 2 was fixed): multitoken_paged_attention_4_16_split_kv.cuh splits KV columns over 4 warps and combines their max and denominator for the output, but each warp stored the chunk's log-sum-exp from its own partial values, racing on one slot. The merge weights chunks by that value, so output was right only with one chunk. One thread per row now stores the combined value. The sm100 split-KV task emits the same kernel, so Blackwell may share this bug (not tested).
+ns_T16 on the A40 stays a hardware limit: the 32_64 kernel's K/V double buffers need 128 KB of shared memory, over the A40's ~96 KB. It runs on the A100.
+Checks (A40, p00 smoke prompt, outputs in /scratch/sss6371/ampere_fix/): ns_B4 rc 0 on both models, and row 0 is identical to the unpatched Nov 30 A40 ns smoke over all 1947 tokens, so the patch does not change single-request decode and the committed Ampere ns results stand. ns_splitkv rc 0 on both models; first mismatch with ns at token 206 (1.7B) and 256 (0.6B), after the first KV chunk boundary, with fluent text.
+Open: ns_B4 rows 1 to 3 diverge from row 0 at token 3 on both models (1.7B switches to Chinese right after "Okay"). Margin check job 57972066 (CPU, results/margins/ampfix__*) decides between a near-tie and a cross-request fault.
+Full runs: 57972101 (A40, ns_splitkv and ns_B4) and 57972102 (A100, ns_T16, ns_splitkv and ns_B4), Qwen3-1.7B. T5 kernels resubmitted after a pipefail fix as 57970251 (-r2) and 57970252 (-r2-memcheck).
+
+### 2026-12-02, H3: full never-accept run (H100, 3b0132d) and the Ampere B4 margin check
+spec_k3_nacc and spec_k5_nacc, Qwen3-1.7B, 32 prompts at 512 tokens, 64 launches, all rc 0 (results/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/spec_k{3,5}_nacc). Median ms/token: ns 3.82, spec_k3 3.02, spec_k5 3.37, spec_k3_nacc 5.47, spec_k5_nacc 6.32 (no draft is ever accepted, so the larger graph runs once per token).
+| comparison | exact | median first div. |
+|---|---|---|
+| spec_k3_nacc vs ns | 0/32 | 31 |
+| spec_k5_nacc vs ns | 0/32 | 31 |
+| spec_k3_nacc vs spec_k3 | 9/32 | 181 |
+| spec_k5_nacc vs spec_k5 | 6/32 | 141.5 |
+In 28/32 prompts (k = 3) and 25/32 (k = 5), spec decode first leaves plain decode at exactly the position, and with exactly the token, that the never-accept run does. So spec decode's first divergence from plain decode does not depend on accepting drafts: it comes from computing the kept row inside the k+1-row verify graph. Together with ns_ext (sharing the verify attention kernel does not bring spec closer to plain decode), this places H3's divergence in the multi-row graph as a whole (row count changes the numerics of the linear layers, norms and attention), not in draft acceptance and not in the attention kernel alone. Accepted drafts add differences only later (nacc vs spec median 141 to 181). T9 margins for ns vs spec_k{3,5}_nacc and ns vs ns_ext: job 57973572.
+Ampere ns_B4 rows 1 to 3 (margin check job 57972066, results/margins/ampfix__A40__*): at the first divergence (token 3) fp32 prefers row 0's token by 12.2 (0.6B) and 13.8 (1.7B) logits, where the near-ties in this study sit around 0.2. That is a cross-request fault on Ampere, not rounding. ns_B4 was taken out of the full Ampere runs (57972101 and 57972102 cancelled; now 57972214 A40 ns_splitkv and 57972215 A100 ns_T16 and ns_splitkv) until it is fixed.
+
+### 2026-12-02, ed771bd on Ampere: lm_head out-of-bounds store found; Ampere ed771bd results rerun
+Found while fixing ns_B4 rows 1 to 3. The Ampere CUTLASS linear kernel (tasks/ampere/linear_cutlass.cuh, the one compiled with MIRAGE_USE_CUTLASS_KERNEL=1) builds its output predicate from the first 8-wide vector only, and CuTe's copy_if indexes it per copied vector, so the second vector of a partial N tile is never masked. The lm_head runs as linear_kernel<bf16, B, 2400, ., 153600> with kTileN = 128, so each task's last tile writes columns 2400 to 2431, computed from B tiles whose loads were predicated off. For the last vocab task those are columns 0 to 31 of the next logits row (B >= 2: rows 1 to 7 lose ',' and '.', hence the Chinese full-width comma); for every other task they race with the next task's columns 0 to 31 in the same row, so even B = 1 can get a garbage logit at token ids 2400k to 2400k + 31, depending on timing. Fix: experiments/mpk/patches/ampere_linear_cutlass_store_pred.patch (one predicate per copied vector, reused by the epilogue; header only, no rebuild). With it, ns_B4 rows 1 to 3 match row 0 for 85 to 133 tokens instead of 3 (A40 jobs 57973478 and 57973479); the remaining splits read as word-choice near-ties (margins not yet checked).
+Check against the existing T9 margin files (counting a divergence when either branch token is in 2400k..2400k+31, k >= 1, where chance is about 3%):
+| comparison | margin > 1 in clobber range | margin <= 1 in range |
+|---|---|---|
+| ed771bd A40 ns vs torch | 11/11 | 4/53 |
+| ed771bd ns H100 vs A40 | 6/6 | 0/26 |
+| ed771bd ns A40 vs A100 | 4/43 | 0/21 |
+| ed771bd A100 ns_rep r0 vs r1..r4 | 0/23 | 0/5 |
+| all 3b0132d comparisons (no linear_cutlass.cuh) | 0/111 | 3/366 |
+Reading: every large-margin divergence of ed771bd on the A40 is this bug, so the earlier "A40 is deterministic but disagrees with torch by large margins" reading is replaced: those large-margin disagreements are the lm_head overrun. The A100's large-margin run-to-run divergences are not in the clobber range, so the A100 fault is something else and stays open. 3b0132d is unaffected, so E1 and every 3b0132d result stand. Hopper and Blackwell use different linear kernels.
+Rerun: all ed771bd Ampere arms into a new tree, results/mpk_lmfix, so the pre-fix trees stay as evidence: 57973649 (A40: ns, ns_rep, ns_nocache, torch, ns_splitkv, ns_B4) and 57973650 (A100: ns, ns_rep, ns_T16, ns_splitkv, ns_B4), Qwen3-1.7B. Jobs 57972214 and 57972215 were cancelled because the header changed while 57972214 was running; its ns_splitkv records in results/mpk/NVIDIA_A40 are of mixed provenance, are not committed and must not be used.
+
+### 2026-12-02, T5 (E2 on 3b0132d) rerun: standalone extend still invalid, closed
+Jobs 57970251 (-r2) and 57970252 (-r2-memcheck), A100, results/mpk_kernels/A100-PCIE-40GB-3b0132d-r2*.json. With tokens placed at the kernel's 8-row stride, single_batch_extend still returns 1.7e38 or NaN for K = 3 and 5 and differs from decode by 0.64 to 1.39 for K = 1; decode alone matches fp32 to 0.005 at s = 64 but only 0.30 at s = 37. compute-sanitizer memcheck: 0 errors. Upstream's own tests/runtime_python/test_extend_w_norm.py fails at this commit too (max diff 2.7e36 in two of its cases), and test_decoding_w_norm.py prints no result line. So the standalone extend wrapper at 3b0132d computes wrong values without any out-of-bounds access, in upstream's harness as in ours. E2 is closed: the kernel-level question it was meant to answer (is the verify attention kernel what makes spec differ?) is answered end to end by the H3 ablations instead (ns_ext and never-accept).
+H3 margins (job 57973572): ns vs ns_ext median fp32 margin 0.26 (1.5th percentile), ns vs spec_k3_nacc 0.22, ns vs spec_k5_nacc 0.26, matching ns vs spec_k3 0.23 and spec_k5 0.28. The never-accept divergences are near-ties like the spec ones.
