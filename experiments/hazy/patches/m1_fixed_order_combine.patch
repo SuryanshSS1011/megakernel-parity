@@ -1,0 +1,255 @@
+diff --git a/demos/low-latency-llama/Makefile b/demos/low-latency-llama/Makefile
+index 286cb49..7279768 100644
+--- a/demos/low-latency-llama/Makefile
++++ b/demos/low-latency-llama/Makefile
+@@ -27,6 +27,11 @@ else
+ NVCCFLAGS+= -DKITTENS_HOPPER -DKITTENS_BLACKWELL -arch=sm_100a
+ endif
+ 
++# Opt-in deterministic down-proj residual combine (fp32, fixed order)
++ifdef FIXED_ORDER_COMBINE
++NVCCFLAGS+= -DMK_FIXED_ORDER_COMBINE
++endif
++
+ # Default target
+ all: $(TARGET)
+ 
+diff --git a/demos/low-latency-llama/llama.cu b/demos/low-latency-llama/llama.cu
+index 294fe0a..77b8cb9 100644
+--- a/demos/low-latency-llama/llama.cu
++++ b/demos/low-latency-llama/llama.cu
+@@ -49,5 +49,13 @@ PYBIND11_MODULE(mk_llama, m) {
+ 
+         &llama_1b_globals::pos_id, &llama_1b_globals::attn_scale,
+         &llama_1b_globals::rms_norm_eps,
+-        &llama_1b_globals::skip_attn_reduction);
++        &llama_1b_globals::skip_attn_reduction
++#ifdef MK_FIXED_ORDER_COMBINE
++        ,
++        &llama_1b_globals::down_partials
++#endif
++    );
++#ifdef MK_FIXED_ORDER_COMBINE
++    m.attr("FIXED_ORDER_COMBINE") = true;
++#endif
+ }
+\ No newline at end of file
+diff --git a/demos/low-latency-llama/llama.cuh b/demos/low-latency-llama/llama.cuh
+index fbd0b1f..fec7404 100644
+--- a/demos/low-latency-llama/llama.cuh
++++ b/demos/low-latency-llama/llama.cuh
+@@ -25,6 +25,18 @@
+ #define H100_SM_COUNT 132
+ #define B200_SM_COUNT 148
+ 
++#ifdef MK_FIXED_ORDER_COMBINE
++// Per-layer down-proj combine counters (one per output block) live in the
++// barrier rows no opcode uses: [OPCODE_RMS_LM_Head, 10). The python side
++// allocates 10 rows of num_attention_heads + 2 * num_kv_heads, so they are
++// reset by the same fill_ as the barriers before every launch.
++constexpr int COMBINE_COUNTER_BAR_ROW = OPCODE_RMS_LM_Head;
++static_assert(LLAMA_1B_HIDDEN_DIM / LLAMA_1B_MATVEC_BLOCK_SIZE <=
++                  (10 - COMBINE_COUNTER_BAR_ROW) *
++                      (LLAMA_1B_NUM_ATTENTION_HEADS + 2 * LLAMA_1B_NUM_KV_HEADS),
++              "down-proj combine counters do not fit in the spare barriers");
++#endif
++
+ constexpr int ATOMIC_ADD_START = megakernel::FREE_SLOTS_START;
+ constexpr int ATOMIC_ADD_END = ATOMIC_ADD_START + 1;
+ constexpr int EPILOGUE_START = ATOMIC_ADD_END + 1;
+@@ -141,6 +153,12 @@ struct globals_t {
+     float rms_norm_eps;
+     bool skip_attn_reduction;
+ 
++#ifdef MK_FIXED_ORDER_COMBINE
++    // fp32 down-proj partials, one row per reduction block.
++    using partials_t = kittens::gl<float, 1, 1, -1, hidden_dim>;
++    partials_t down_partials;
++#endif
++
+     dim3 grid() { return dim3(sm_count); }
+     dim3 block() { return dim3(config::NUM_THREADS); }
+     int dynamic_shared_memory() { return config::DYNAMIC_SHARED_MEMORY; }
+diff --git a/demos/low-latency-llama/matvec_adds.cu b/demos/low-latency-llama/matvec_adds.cu
+index 4246a79..100d03b 100644
+--- a/demos/low-latency-llama/matvec_adds.cu
++++ b/demos/low-latency-llama/matvec_adds.cu
+@@ -18,6 +18,63 @@ struct MatVecAddOp {
+     static constexpr int prev_opcode = _prev_opcode;
+     static constexpr int EXPECTED_ARRIVAL_COUNT = _EXPECTED_ARRIVAL_COUNT;
+ 
++#ifdef MK_FIXED_ORDER_COMBINE
++    // Down-proj has intermediate_dim / hidden_dim reduction blocks adding into
++    // each residual element. bf16 store_adds from those blocks round in arrival
++    // order, so instead each block writes an fp32 partial and the last block to
++    // arrive for an output block sums residual + partials in index order.
++    static constexpr bool FIXED_ORDER_COMBINE =
++        opcode == OPCODE_DownProjResidual;
++    static constexpr int NUM_PARTIALS =
++        Globals::intermediate_dim / Globals::hidden_dim;
++
++    // Whole storer warp. Returns the number of output blocks this instruction
++    // combined into hidden_states.
++    static __device__ inline int combine(const Globals &g,
++                                         int layer, int start_block_idx,
++                                         int iters) {
++        int laneid = kittens::warp::laneid();
++        uint *counters = &g.Bar[{layer, COMBINE_COUNTER_BAR_ROW, 0}];
++        int num_combined = 0;
++
++        // Publish this lane's partial stores before any lane bumps a counter.
++        __threadfence();
++        kittens::warp::sync();
++
++        for (int base = 0; base < iters; base += kittens::WARP_THREADS) {
++            bool is_last = false;
++            if (base + laneid < iters) {
++                is_last = atomicAdd(&counters[start_block_idx + base + laneid],
++                                    1u) == NUM_PARTIALS - 1u;
++            }
++            uint32_t last_mask = __ballot_sync(kittens::MASK_ALL, is_last);
++            num_combined += __popc(last_mask);
++            __threadfence();
++
++            while (last_mask) {
++                int i = __ffs(last_mask) - 1;
++                last_mask &= last_mask - 1;
++                if (laneid < Globals::matvec_block_size) {
++                    int col = (start_block_idx + base + i) *
++                                  Globals::matvec_block_size +
++                              laneid;
++                    float acc =
++                        __bfloat162float(__ldcg(&g.hidden_states[{col}]));
++#pragma unroll
++                    for (int p = 0; p < NUM_PARTIALS; p++) {
++                        acc += __ldcg(&g.down_partials[{p, col}]);
++                    }
++                    g.hidden_states[{col}] = __float2bfloat16(acc);
++                }
++            }
++        }
++
++        __threadfence();
++        kittens::warp::sync();
++        return num_combined;
++    }
++#endif
++
+     struct parsed_instruction {
+         int layer, start_block_idx, end_block_idx, reduction_block_idx,
+             start_reduction_col, iters;
+@@ -68,6 +125,19 @@ struct MatVecAddOp {
+                           pipeline::SCRATCH_BYTES_PER_WARP>(
+                 output_scratch_start, output_rv);
+ 
++#ifdef MK_FIXED_ORDER_COMBINE
++            if constexpr (FIXED_ORDER_COMBINE) {
++                if (kittens::warp::laneid() < Globals::matvec_block_size) {
++                    g.down_partials[{inst.reduction_block_idx,
++                                     block_idx * Globals::matvec_block_size +
++                                         kittens::warp::laneid()}] =
++                        output_rv[0][0];
++                }
++                kittens::warp::sync();
++                return;
++            }
++#endif
++
+             kittens::warp::sync();
+             kittens::warp::store(output_smem_bf, output_rv);
+             kittens::warp::sync();
+@@ -162,6 +232,27 @@ struct MatVecAddOp {
+             pipeline::storer_loop(s, g);
+             kittens::warp::sync();
+ 
++#ifdef MK_FIXED_ORDER_COMBINE
++            if constexpr (FIXED_ORDER_COMBINE) {
++                parsed_instruction inst{s};
++                if (kittens::laneid() == 0) {
++                    s.record(megakernel::TEVENT_AT_GMEM_STORE);
++                }
++                int num_combined = combine(g, inst.layer, inst.start_block_idx,
++                                           inst.iters);
++                if (kittens::laneid() == 0) {
++                    // Arrive on behalf of all NUM_PARTIALS reduction blocks so
++                    // the consumers' EXPECTED_ARRIVAL_COUNT is unchanged.
++                    if (num_combined > 0) {
++                        atomicAdd(&g.Bar[{inst.layer, opcode - 1, 0}],
++                                  num_combined * NUM_PARTIALS);
++                    }
++                    s.record(megakernel::TEVENT_DONE_GMEM_STORE);
++                }
++                return;
++            }
++#endif
++
+             if (kittens::laneid() == 0) {
+                 s.record(megakernel::TEVENT_AT_GMEM_STORE);
+                 parsed_instruction inst{s};
+diff --git a/megakernels/demos/latency/instructions.py b/megakernels/demos/latency/instructions.py
+index ccd3910..1101274 100644
+--- a/megakernels/demos/latency/instructions.py
++++ b/megakernels/demos/latency/instructions.py
+@@ -28,6 +28,10 @@ class Globals(BaseGlobals):
+     attn_kv_block_size: int
+     attn_reduction_size: int
+ 
++    # fp32 down-proj partials, only read by mk_llama built with
++    # FIXED_ORDER_COMBINE=1
++    down_proj_partials: Optional[Tensor] = None
++
+ 
+ @dataclass
+ class LayerNorm_QKV_MatVecRopeAppend(Instruction):
+diff --git a/megakernels/demos/latency/mk.py b/megakernels/demos/latency/mk.py
+index be4cd63..d67538c 100644
+--- a/megakernels/demos/latency/mk.py
++++ b/megakernels/demos/latency/mk.py
+@@ -1,3 +1,5 @@
++import sys
++
+ import torch
+ from einops import rearrange
+ 
+@@ -8,6 +10,7 @@ from megakernels.mk import MK_Interpreter
+ def interpret_with_mk(
+     globs: Globals,
+     mk_func,
++    fixed_order_combine: bool = False,
+ ):
+     fourD_k_cache = rearrange(globs.k_cache, "l b t h d -> (l b) t h d")
+     fourD_v_cache = rearrange(globs.v_cache, "l b t h d -> (l b) t h d")
+@@ -45,10 +48,17 @@ def interpret_with_mk(
+         globs.attn_scale,
+         globs.rms_norm_eps,
+         globs.skip_attn_reduction,
++        *([globs.down_proj_partials] if fixed_order_combine else []),
+         stream=torch.cuda.current_stream(),
+     )
+ 
+ 
+ class LatencyMK_Interpreter(MK_Interpreter):
++    def __init__(self, mk_dir):
++        super().__init__(mk_dir)
++        self.fixed_order_combine = getattr(
++            sys.modules["mk_llama"], "FIXED_ORDER_COMBINE", False
++        )
++
+     def interpret(self, globs: Globals):
+-        interpret_with_mk(globs, self.mk_func)
++        interpret_with_mk(globs, self.mk_func, self.fixed_order_combine)
+diff --git a/megakernels/demos/latency/scheduler.py b/megakernels/demos/latency/scheduler.py
+index 1954abe..336580e 100644
+--- a/megakernels/demos/latency/scheduler.py
++++ b/megakernels/demos/latency/scheduler.py
+@@ -89,6 +89,10 @@ def make_globals(
+         ),
+         silu_out=make_buffer(config.intermediate_size),
+         logits=make_buffer(config.vocab_size),
++        down_proj_partials=make_buffer(
++            [config.intermediate_size // config.hidden_size, config.hidden_size],
++            buffer_dtype=torch.float32,
++        ),
+         # scalars
+         pos_id=0,
+         attn_scale=1 / math.sqrt(config.head_dim),
