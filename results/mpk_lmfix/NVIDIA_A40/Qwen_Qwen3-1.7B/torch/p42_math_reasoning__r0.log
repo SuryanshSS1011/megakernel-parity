@@ -1,0 +1,28 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p42_math_reasoning__r0.demo.json', prompt='Rozanne is making eggnog for her family. She uses 4 dozen eggs that were in cases and another 2 eggs that were loose in the cupboard. She puts out trays that each hold 5 glasses of eggnog. If each glass needs 5 eggs, how many trays can Rozanne put out?', split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.54it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.66it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Rozanne is making eggnog for her family. She uses 4 dozen eggs that were in cases and another 2 eggs that were loose in the cupboard. She puts out trays that each hold 5 glasses of eggnog. If each glass needs 5 eggs, how many trays can Rozanne put out?
+assistant
+<think>
+Okay, let's see. Rozanne is making eggnog, and I need to figure out how many trays she can put out. Let me break down the problem step by step.
+
+First, she uses 4 dozen eggs. I remember that a dozen is 12 eggs, so 4 dozen would be 4 times 12. Let me calculate that: 4 * 12 = 48 eggs. So she has 48 eggs from the cases.
+
+Then, there are 2 loose eggs in the cupboard. So adding those to the 48, the total number of eggs she has is 48 + 2 = 50 eggs.
+
+Now, each tray holds 5 glasses of eggnog, and each glass needs 5 eggs. Wait, so each glass requires 5 eggs, which means each tray can hold 5 glasses, but each glass uses 5 eggs. So per tray, the number of eggs used would be 5 glasses * 5 eggs per glass = 25 eggs per tray?
+
+Wait, but that seems like a lot. Let me check again. If each glass needs 5 eggs, then for each tray, which holds 5 glasses, the total eggs needed would be 5 glasses * 5 eggs/glass = 25 eggs per tray. So each tray requires 25 eggs.
+
+But she has 50 eggs in total. So if each tray needs 25 eggs, then how many trays can she make? 50 divided by 25 is 2. So she can make 2 trays?
+
+Wait, but the question says "how many trays can Rozanne put out?" So if each tray holds 5 glasses, and each glass needs 5 eggs, then each tray would have 5 glasses, each with 5 eggs, so 25 eggs per tray. So with 50 eggs, she can make 2 trays. But let me make sure I didn't misinterpret the problem.
+
+Alternatively, maybe the question is asking how many trays can she put out, considering that each tray holds 5 glasses, and each glass needs 5 eggs. So the total number of glasses she can make is 50 eggs divided by 5 eggs per glass, which is 10 glasses. Then, since each tray holds 5 glasses, she can put out 10 / 5 = 2 trays. So that's the same answer.
+
+Wait, but the
+Prompt length 95, generate length 512, per-token latency 32.229 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p42_math_reasoning__r0.demo.json

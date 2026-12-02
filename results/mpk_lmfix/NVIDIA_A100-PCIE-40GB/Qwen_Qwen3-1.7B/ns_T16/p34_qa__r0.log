@@ -1,0 +1,137 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=16, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p34_qa__r0.demo.json', prompt='How many episodes are in season 7 of pretty little liars?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.79it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8948, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+How many episodes are in season 7 of pretty little liars?
+assistant
+<think>
+Okay, the user is asking how many episodes are in season 7 of Pretty Little Liars. Let me start by recalling the show's structure. Pretty Little Liars is a teen drama that aired on ABC. The first season had 13 episodes, and each subsequent season has 13 episodes as well. But wait, I should check if there's any variation. Sometimes, especially with later seasons, there might be a few more or fewer episodes due to production changes or special episodes.
+
+Season 7 is the seventh season. Let me think. The first season was 13, then season 2 was 13, season 3 also 13. Season 4, 5, 6, and 7... I remember that in some cases, the number of episodes can increase. For example, season 7 had a special episode called "The Final Showdown" which was an extra. But does that count as an episode? Or is it considered a special episode? The user is asking about the number of episodes, so I need to clarify whether the special episode is counted as an additional episode or not.
+
+Wait, the original seasons had 13 episodes each. Season 7, like the others, had 13 episodes. However, there was a special episode in season 7 that was a bonus. So, if the user is asking for the total number of episodes including the special one, it would be 14. But if they're asking for the regular episodes, it's still 13. I need to confirm this. Let me check my memory. Yes, season 7 had 13 regular episodes and one special episode, so the total would be 14. But I should make sure that the special episode is indeed counted as an episode. In some cases, the special episode might be considered a separate episode, so the total would be 14. However, some sources might list it as 13. I need to be accurate here.
+
+Alternatively, maybe the user is referring to the number of episodes in the regular season, not including the special one. So, the answer would be 13. But I should mention both possibilities. However, the user is asking for the number of episodes in season 7, so it's likely they want the total number of episodes, including any special ones. Therefore, the answer would be 14. But I need to be sure. Let me think again. The original seasons had 13 episodes each. Season 7 had 13 regular episodes and one special episode, so 14 total. Therefore, the answer is 14 episodes.
+</think>
+
+Season 7 of *Pretty Little Liars* consists of **13 regular episodes**. However, there was a special episode titled **"The Final Showdown"** that was released as a bonus. If you're counting the special episode as part of the season, the total number of episodes would be **14**. For the standard count, it's **13**. 
+
+Let me know if you'd like details about specific episodes! 🎬
+You're asking about the number of episodes in Season 7 of *Pretty Little Liars*. Here's the breakdown:
+
+- **Regular Episodes**: 13  
+- **Special Episode (Bonus)**: 1 (e.g., "The Final Showdown")  
+
+**Total episodes in Season 7**: **14** (if including the bonus).  
+
+Let me know if you'd like details about specific episodes! 🎬
+Aha, I see. I need to clarify the exact number of episodes in Season 7. Let me confirm once more. The original seasons (1-6) had 13 episodes each. Season 7 also had 13 regular episodes, and there was a special episode added as a bonus. So, the total number of episodes in Season 7 is **14**. 
+
+If you're asking for the number of episodes in the regular season (without the bonus), it's **13**. 
+
+Let me know if you want details about the special episode or specific episodes! 🎬
+</think>
+
+Season 7 of *Pretty Little Liars* includes **13 regular episodes** and one **special episode** (e.g., "The Final Showdown") as a bonus. 
+
+**Total episodes in Season 7**: **14** (including the special episode).  
+
+If you're asking for the number of episodes in the **regular season** (without the bonus), it's **13**.  
+
+Let me know if you'd like details about specific episodes! 🎬
+Aha, I see. I need to make sure the answer is accurate. Let me confirm once more. Season 7 had 13 regular episodes and one special episode, so the total is 14. Yes, that's correct. 
+
+**Final Answer**:  
+Season 7 of *Pretty Little Liars* has **14 episodes** (13 regular + 1 special).  
+
+Let me know if you'd like details about the special episode or specific episodes! 🎬
+</think>
+
+Season 7 of *Pretty Little Liars* consists of **13 regular episodes** and one **special episode** (e.g., "The Final Showdown") as a bonus. 
+
+**Total episodes in Season 7**: **14** (including the special episode).  
+
+If you're asking for the number of episodes in the **regular season** (without the bonus), it's **13**.  
+
+Let me know if you'd like details about the special episode or specific episodes! 🎬
+Aha, I see. I need to make sure the answer is accurate. Let me confirm once more. Season 7 had 13 regular episodes and one special episode, so the total is 14. Yes, that's correct. 
+
+**Final Answer**:  
+Season 7 of *Pretty Little Liars* has **14 episodes** (13 regular + 1 special).  
+
+Let me know if you'd like details about the special episode or specific episodes! 🎬
+</think>
+
+Season 7 of *Pretty Little Liars* includes **13 regular episodes** and one **special episode** (e.g., "The Final Showdown") as a bonus. 
+
+**Total episodes in Season 7**: **14** (including the special episode).  
+
+If you're asking for the number of episodes in the **regular season** (without the bonus), it's **13**.  
+
+Let me know if you'd like details about the special episode or specific episodes! 🎬
+
+
+Season 7 of *Pretty Little Liars* consists of **13 regular episodes** and one **special episode** (e.g., "The Final Showdown") as a bonus. 
+
+**Total episodes in Season 7**: **14** (including the special episode).  
+
+If you're asking for the number of episodes in the **regular season** (without the bonus), it's **13**.  
+
+Let me know if you'd like details about the special episode or specific episodes! 🎬
+Aha, I see. I need to make sure the answer is accurate. Let me confirm once more. Season 7 had 13 regular episodes and one special episode, so the total is 14. Yes, that's correct. 
+
+**Final Answer**:  
+Season 7 of *Pretty Little Liars* has **14 episodes** (13 regular + 1 special).  
+
+Let me know if you'd like details about the special episode or specific episodes! 🎬
+
+
+Season 7 of *Pretty Little Liars* includes **13 regular episodes** and one **special episode** (e.g., "The Final Showdown") as a bonus. 
+
+**Total episodes in Season 7**: **14** (including the special episode).  
+
+If you're asking for the number of episodes in the **regular season** (without the bonus), it's **13**.  
+
+Let me know if you'd like details about the special episode or specific episodes! 🎬
+
+
+Season 7 of *Pretty Little Liars* consists of **13 regular episodes** and one **special episode** (e.g., "The Final Showdown") as a bonus. 
+
+**Total episodes in Season 7**: **14** (including the special episode).  
+
+If you're asking for the number of episodes in the **regular season** (without the bonus), it's **13**.  
+
+Let me know if you'd like details about the special episode or specific episodes! 🎬
+
+
+Season 7 of *Pretty Little Liars* includes **13 regular episodes** and one **special episode** (e.g., "The Final Showdown") as a bonus. 
+
+**Total episodes in Season 7**: **14** (including the special episode).  
+
+If you're asking for the number of episodes in the **regular season** (without the bonus), it's **13**.  
+
+Let me know if you'd like details about the special episode or specific episodes! 🎬
+
+
+Season 7 of *Pretty Little Liars* consists of **13 regular episodes** and one **special episode** (e.g., "The Final Showdown") as a bonus. 
+
+**Total episodes in Season 7**: **14** (including the special episode).  
+
+If you're asking for the number of episodes in the **regular
+Prompt length 43, generate length 2005, per-token latency: 5.752 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p34_qa__r0.demo.json

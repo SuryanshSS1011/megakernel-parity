@@ -1,0 +1,123 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=16, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p33_qa__r0.demo.json', prompt='Where does the last name hidalgo come from?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.78it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8948, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Where does the last name hidalgo come from?
+assistant
+<think>
+Okay, the user is asking where the last name Hidalgo comes from. Let me think about this.
+
+First, I know that last names can have various origins. Hidalgo is a common surname in Spain, so maybe it's of Spanish origin. But I should verify that. 
+
+I recall that many Spanish surnames are derived from place names, occupations, or family traits. "Hidalgo" might be a place name. The word "hidalgo" in Spanish means "hero" or "warrior," so maybe it's from a place where heroes were born or a place named after a hero. 
+
+I should check if there's a specific historical event or person associated with this name. The name is also common in countries like Mexico, Argentina, and the United States. For example, in Mexico, there are many Hidalgo families, and in the U.S., there are Hidalgo counties and towns. 
+
+I should also consider that the name might have been adopted by other cultures, like the Spanish in the Americas. The Spanish colonization brought their surnames to the Americas, so Hidalgo could have been introduced there. 
+
+Wait, but the user is asking where the name comes from. So the answer should be that it's of Spanish origin, possibly from a place name or a family trait. Also, mention that it's common in Spain, Mexico, and the U.S. 
+
+I need to make sure there's no confusion with other similar names. For example, "Hidalgo" is similar to "Hidalgo" in other languages, but the Spanish origin is key here. 
+
+Also, maybe mention that the name is a common surname in Spain, and it's used in various regions. 
+
+I think that's a solid approach. Now, structure the answer to first state the origin, then explain the possible reasons, and mention the regions where it's common.
+</think>
+
+The surname **Hidalgo** has Spanish origins and is commonly associated with **Spain**, **Mexico**, **Argentina**, and **the United States**. It is derived from the **Spanish word "hidalgo,"** which historically referred to a **hero, warrior, or someone of noble birth**. 
+
+### Origins and Meaning:
+- The name **"hidalgo"** in Spanish means **"hero"** or **"warrior"**, and it was often used to denote someone of noble or military background.
+- The surname may have originated from a **place name** (e.g., a town or village named "Hidalgo") or from a **family trait** (e.g., a family of warriors or heroes).
+
+### Distribution:
+- **Spain**: The name is deeply rooted in Spanish history, with many families tracing their roots to the region.
+- **Mexico**: It is one of the most common surnames in Mexico, particularly in states like **Veracruz** and **México**.
+- **Argentina**: The name is also prevalent in Argentina, especially in the **Buenos Aires** region.
+- **United States**: It is found in the U.S., often in **California**, **Texas**, and **New Mexico**, where Spanish settlers established communities.
+
+### Additional Notes:
+- The name is **not unique** to any single region and has been adopted by descendants of Spanish colonists in the Americas.
+- In some cases, the surname may have evolved or been modified over time, but its Spanish origin remains the primary explanation.
+
+Let me know if you'd like details about specific historical figures or regions with a Hidalgo surname!
+You're welcome! If you have any more questions, feel free to ask. 😊
+
+The surname **Hidalgo** is of **Spanish origin**, derived from the word **"hidalgo,"** which historically meant **"hero"** or **"warrior."** It is commonly associated with **Spain**, **Mexico**, **Argentina**, and **the United States**, where it has been passed down through generations of Spanish-speaking families. 
+
+If you're interested in specific historical figures, regions, or cultural contexts, I can provide more detailed information!
+You're welcome! If you have any more questions, feel free to ask. 😊
+</think>
+
+The surname **Hidalgo** is of **Spanish origin**, derived from the word **"hidalgo,"** which historically meant **"hero"** or **"warrior."** It is commonly associated with **Spain**, **Mexico**, **Argentina**, and **the United States**, where it has been passed down through generations of Spanish-speaking families. 
+
+If you're interested in specific historical figures, regions, or cultural contexts, I can provide more detailed information!
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions,
+Prompt length 40, generate length 2008, per-token latency: 5.761 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p33_qa__r0.demo.json

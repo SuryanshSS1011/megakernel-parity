@@ -1,0 +1,133 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_splitkv/p33_qa__r0.demo.json', prompt='Where does the last name hidalgo come from?', split_kv_cache=True)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 44.16 GiB free of 44.42 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.64it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.21it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.81it/s]
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpsopxlrqh/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpsopxlrqh/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+Saved compiled kernel to: results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+[MPK INIT] Total tasks: 10220, Total events: 2030
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Where does the last name hidalgo come from?
+assistant
+<think>
+Okay, the user is asking where the last name Hidalgo comes from. Let me think about this.
+
+First, I know that last names can have various origins. Hidalgo is a common surname in Spain, so maybe it's of Spanish origin. But I should verify that. 
+
+I recall that many Spanish surnames are derived from place names, occupations, or family traits. "Hidalgo" might be a place name. The word "hidalgo" in Spanish means "hero" or "warrior," so maybe it's from a place where heroes were born or a place named after a hero. 
+
+I should check if there's a specific historical event or person associated with this name. For example, there's a famous Spanish general named Hidalgo, but I think he was a military leader in the 18th century. However, the name might have roots in a specific region. 
+
+Another possibility is that the name is a variation of a more common surname. For instance, "Hidalgo" could be a variant of "Hidalgo" itself, but that doesn't add much. 
+
+I should also consider that in some cases, surnames can be of French or other European origins. But given the context, Spanish is more likely. 
+
+Wait, the user might be interested in the origin of the name in a specific region. For example, in Spain, the name Hidalgo is common in regions like Galicia, Asturias, or Andalucía. 
+
+I should also mention that the name could be a patronymic, meaning it's derived from a father's name. For example, if a person's father was named Hidalgo, the child might take the surname. 
+
+I need to make sure the answer is accurate. Let me confirm that Hidalgo is indeed a Spanish surname and that it's related to the word "hero." Also, mention that it's common in Spain and that it might have regional variations. 
+
+I should structure the answer to first state the origin, then explain the possible meanings, and finally note the regions where it's common. Also, mention that the name could have other origins if there's a specific historical context. 
+
+Wait, but the user might not be familiar with Spanish surnames, so I should explain in simple terms. Avoid jargon. 
+
+So, putting it all together: Hidalgo is a Spanish surname, likely derived from the word "hidalgo," meaning "hero" or "warrior," and is common in Spain, especially in regions like Galicia and Asturias. It could also be a patronymic or a place name. 
+
+I should also check if there are any other possible origins, but I think the main one is Spanish. Make sure to mention that it's a common surname and that it's used in Spain.
+</think>
+
+The last name **Hidalgo** has its roots in **Spanish** and is commonly associated with **Spain**, particularly in regions like **Galicia**, **Asturias**, and **Andalucía**. Here's a breakdown of its origin and significance:
+
+### 1. **Etymology**:
+   - The name **"Hidalgo"** is derived from the Spanish word **"hidalgo"**, which means **"hero"** or **"warrior"**. It is often used to denote someone who was a **hero** or a **military figure**.
+   - In some contexts, it could also refer to a **place name**, such as a town or village that was historically significant.
+
+### 2. **Historical Context**:
+   - The name is closely tied to **Spanish history**, particularly the **18th and 19th centuries**. It is associated with figures like **José Hidalgo**, a Spanish military leader who played a role in the **Mexican War of Independence** (1810–1821). However, he was born in **Mexico**, not Spain, so the name's origin is more regional in Spain.
+   - The surname may also be a **patronymic** (derived from a father's name) or a **place name**.
+
+### 3. **Regional Variations**:
+   - **Galicia** (northwest Spain): The name is common here, often linked to historical figures or local traditions.
+   - **Asturias** and **Andalucía**: These regions also have significant populations with the surname Hidalgo.
+
+### 4. **Other Possibilities**:
+   - While Spanish is the most likely origin, the name could also have **French** or **other European** roots in some cases, but this is less common.
+
+### Summary:
+The surname **Hidalgo** is a **Spanish** name, often linked to **heroes**, **military figures**, or **historical places**. It is most prevalent in **Galicia**, **Asturias**, and **Andalucía**. If you're looking for a specific regional or historical context, let me know! 🇪🇸
+</think>
+
+The surname **Hidalgo** is of **Spanish origin** and is closely tied to **Spanish history** and **culture**. Here's a concise summary:
+
+### **Origin**:
+- **Etymology**: The name **"Hidalgo"** comes from the Spanish word **"hidalgo"**, which means **"hero"** or **"warrior"**. It is often used to denote someone who was a **military figure** or a **hero**.
+- **Historical Context**: The name is deeply rooted in **Spanish history**, particularly in regions like **Galicia**, **Asturias**, and **Andalucía**.
+
+### **Regional Popularity**:
+- The surname is **common in Spain**, especially in **Galicia** and **Asturias**, where it is often associated with **local traditions** and **historical figures**.
+
+### **Other Considerations**:
+- **Patronymic**: It could be a **patronymic** (derived from a father's name) or a **place name**.
+- **Modern Usage**: It is still widely used in Spain today, reflecting its historical and cultural significance.
+
+If you're interested in a specific region or historical figure, feel free to ask! 🇪🇸
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+</think>
+
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome! If you have any more questions, feel free to ask. 😊
+You're welcome!
+Prompt length 40, generate length 2008, per-token latency: 7.270 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_splitkv/p33_qa__r0.demo.json

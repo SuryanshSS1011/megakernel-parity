@@ -1,0 +1,120 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p06_mt_bench__r0.demo.json', prompt='Evaluate the following movie reviews on a scale of 1 to 5, with 1 being very negative, 3 being neutral, and 5 being very positive:\n1. This movie released on Nov. 18, 2019, was phenomenal. The cinematography, the acting, the plot - everything was top-notch.\n2. Never before have I been so disappointed with a movie. The plot was predictable and the characters were one-dimensional. In my opinion, this movie is the worst one to have been released in 2022.\n3. The movie was okay. There were some parts I  enjoyed, but there were also parts that felt lackluster. This is a movie that was released in Feb 2018 and seems to be quite ordinary.\nReturn the answer as a JSON array of integers.', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.00s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.97it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.72it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8492, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Evaluate the following movie reviews on a scale of 1 to 5, with 1 being very negative, 3 being neutral, and 5 being very positive:
+1. This movie released on Nov. 18, 2019, was phenomenal. The cinematography, the acting, the plot - everything was top-notch.
+2. Never before have I been so disappointed with a movie. The plot was predictable and the characters were one-dimensional. In my opinion, this movie is the worst one to have been released in 2022.
+3. The movie was okay. There were some parts I  enjoyed, but there were also parts that felt lackluster. This is a movie that was released in Feb 2018 and seems to be quite ordinary.
+Return the answer as a JSON array of integers.
+assistant
+<think>
+Okay, let's tackle this. The user wants me to evaluate three movie reviews on a scale of 1 to 5, with 1 being very negative and 5 very positive. I need to return the answers as a JSON array of integers.
+
+First, I'll read each review carefully. 
+
+Review 1: "This movie released on Nov. 18, 2019, was phenomenal. The cinematography, the acting, the plot - everything was top-notch." The language here is very positive. Words like "phenomenal," "top-notch" indicate a strong positive sentiment. So this should be a 5.
+
+Review 2: "Never before have I been so disappointed with a movie. The plot was predictable and the characters were one-dimensional. In my opinion, this movie is the worst one to have been released in 2022." The user starts with "Never before have I been so disappointed," which is a strong negative. The plot is predictable, characters one-dimensional. The conclusion is that it's the worst in 2022. That's very negative, so this would be a 1.
+
+Review 3: "The movie was okay. There were some parts I enjoyed, but there were also parts that felt lackluster. This is a movie that was released in Feb 2018 and seems to be quite ordinary." The overall sentiment here is mixed. "Okay" is neutral, but there are parts that were enjoyed and parts that felt lackluster. The movie is described as ordinary. So it's a mix of 3 (neutral) but maybe a 2? Wait, the user says 3 is neutral. The review is neither entirely positive nor negative. So maybe 3? But the user might consider "okay" as neutral. However, the parts that were enjoyable and the parts that were lackluster could be seen as a mix. But since the overall sentiment is neutral, maybe 3. Alternatively, if the user considers "okay" as neutral, but the parts that were enjoyable and the parts that were not, maybe it's a 2 or 3. Hmm. The answer might be 3 here.
+
+So the JSON array would be [5, 1, 3].
+</think>
+
+[5, 1, 3]
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</think>
+
+[5, 1, 3]
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+Prompt length 201, generate length 1847, per-token latency: 4.414 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p06_mt_bench__r0.demo.json

@@ -1,0 +1,94 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=16, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p27_qa__r0.demo.json', prompt='When is the state of the union televised?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.78it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8948, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+When is the state of the union televised?
+assistant
+<think>
+Okay, the user is asking when the state of the union is televised. I need to recall the schedule for the State of the Union address. I know it's usually televised on the day of the address, but sometimes it's delayed. Let me check the exact dates.
+
+Wait, the State of the Union is held on the first Tuesday of January, right? But the actual address is delivered by the President, and the televised version might be a few days later. For example, in 2023, it was televised on January 20, 2023, but the live broadcast might have been on January 20th or 21st. I should confirm the exact date. Also, sometimes there are delays due to technical issues or the president's schedule. The user might be interested in the specific date, so I should mention the date and note that it can vary slightly. I should also mention that the live broadcast is usually on the same day, but there might be a delay. Let me make sure the dates are correct. For instance, in 2021, it was on January 20, 2021, and the live broadcast was on January 20th. So the answer would be that the State of the Union is televised on the day of the address, which is the first Tuesday of January, but the live broadcast might be a few days later. I need to present this clearly and accurately.
+</think>
+
+The **State of the Union Address** is typically televised on the **first Tuesday of January**. However, the **live broadcast** (the actual televised version) is usually scheduled for the **same day** as the address, but it may be delayed by a few hours due to technical arrangements or the president's schedule. 
+
+For example, in **2023**, the address was delivered on **January 20, 2023**, and the live broadcast aired on **January 20, 2023**. 
+
+If you're looking for specific details (e.g., the exact time or additional programming), let me know!
+You're asking about the **State of the Union**. The **live broadcast** is usually on the **same day** as the address, which is the **first Tuesday of January**. However, it may be delayed by a few hours. For example, in **2023**, the live broadcast aired on **January 20, 2023**, the same day as the address. 
+
+If you want the exact date for a specific year, let me know!
+</think>
+
+The **State of the Union Address** is typically televised on the **first Tuesday of January**. The **live broadcast** (the actual televised version) is usually scheduled for the **same day** as the address, but it may be delayed by a few hours due to technical arrangements or the president's schedule. 
+
+For example, in **2023**, the address was delivered on **January 20, 2023**, and the live broadcast aired on **January 20, 2023**. 
+
+If you're looking for specific details (e.g., the exact time or additional programming), let me know!
+You're asking about the **State of the Union**. The **live broadcast** is usually on the **same day** as the address, which is the **first Tuesday of January**. However, it may be delayed by a few hours due to technical arrangements or the president's schedule. For example, in **2023**, the live broadcast aired on **January 20, 2023**, the same day as the address.
+</think>
+
+The **State of the Union Address** is typically televised on the **first Tuesday of January**. The **live broadcast** (the actual televised version) is usually scheduled for the **same day** as the address, but it may be delayed by a few hours due to technical arrangements or the president's schedule. 
+
+For example, in **2023**, the address was delivered on **January 20, 2023**, and the live broadcast aired on **January 20, 2023**. 
+
+If you're looking for specific details (e.g., the exact time or additional programming), let me know!
+</think>
+
+The **State of the Union Address** is typically televised on the **first Tuesday of January**. The **live broadcast** (the actual televised version) is usually scheduled for the **same day** as the address, but it may be delayed by a few hours due to technical arrangements or the president's schedule. 
+
+For example, in **2023**, the address was delivered on **January 20, 2023**, and the live broadcast aired on **January 20, 2023**. 
+
+If you're looking for specific details (e.g., the exact time or additional programming), let me know!
+You're asking about the **State of the Union**. The **live broadcast** is usually on the **same day** as the address, which is the **first Tuesday of January**. However, it may be delayed by a few hours due to technical arrangements or the president's schedule. For example, in **2023**, the live broadcast aired on **January 20, 2023**, the same day as the address.
+</think>
+
+The **State of the Union Address** is typically televised on the **first Tuesday of January**. The **live broadcast** (the actual televised version) is usually scheduled for the **same day** as the address, but it may be delayed by a few hours due to technical arrangements or the president's schedule. 
+
+For example, in **2023**, the address was delivered on **January 20, 2023**, and the live broadcast aired on **January 20, 2023**. 
+
+If you're looking for specific details (e.g., the exact time or additional programming), let me know!
+You're asking about the **State of the Union**. The **live broadcast** is usually on the **same day** as the address, which is the **first Tuesday of January**. However, it may be delayed by a few hours due to technical arrangements or the president's schedule. For example, in **2023**, the live broadcast aired on **January 20, 2023**, the same day as the address.
+</think>
+
+The **State of the Union Address** is typically televised on the **first Tuesday of January**. The **live broadcast** (the actual televised version) is usually scheduled for the **same day** as the address, but it may be delayed by a few hours due to technical arrangements or the president's schedule. 
+
+For example, in **2023**, the address was delivered on **January 20, 2023**, and the live broadcast aired on **January 20, 2023**. 
+
+If you're looking for specific details (e.g., the exact time or additional programming), let me know!
+You're asking about the **State of the Union**. The **live broadcast** is usually on the **same day** as the address, which is the **first Tuesday of January**. However, it may be delayed by a few hours due to technical arrangements or the president's schedule. For example, in **2023**, the live broadcast aired on **January 20, 2023**, the same day as the address.
+</think>
+
+The **State of the Union Address** is typically televised on the **first Tuesday of January**. The **live broadcast** (the actual televised version) is usually scheduled for the **same day** as the address, but it may be delayed by a few hours due to technical arrangements or the president's schedule. 
+
+For example, in **2023**, the address was delivered on **January 20, 2023**, and the live broadcast aired on **January 20, 2023**. 
+
+If you're looking for specific details (e.g., the exact time or additional programming), let me know!
+
+
+The **State of the Union Address** is typically televised on the **first Tuesday of January**. The **live broadcast** (the actual televised version) is usually scheduled for the **same day** as the address, but it may be delayed by a few hours due to technical arrangements or the president's schedule. 
+
+For example, in **2023**, the address was delivered on **January 20, 2023**, and the live broadcast aired on **January 20, 2023**. 
+
+If you're looking for specific details (e.g., the exact time or additional programming), let me know!
+You're asking about the **State of the Union**. The **live broadcast** is usually on the **same day** as the address, which is the **first Tuesday of January**. However, it may be delayed by a few hours due to technical arrangements or the president's schedule. For example, in **2023**, the live broadcast aired on **January 20, 2023**, the same day as the address.
+
+
+The **State of the Union Address** is typically televised on the **first Tuesday of January**. The **live broadcast**
+Prompt length 38, generate length 2010, per-token latency: 5.766 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p27_qa__r0.demo.json
