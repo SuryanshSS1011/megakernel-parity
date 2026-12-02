@@ -1,0 +1,213 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/spec_k5_ad2ddc3dcb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Identify the countries, their capitals, and the languages spoken in the following sentences. Output in JSON format.\na) Amidst the idyllic vistas, Copenhagen, Denmark's capital, captivates visitors with its thriving art scene and the enchanting Danish language spoken by its inhabitants.\nb) Within the enchanting realm of Eldoria, one discovers Avalore, a grandiose city that emanates an ethereal aura. Lumina, a melodious language, serves as the principal mode of communication within this mystical abode.\nc) Nestled amidst a harmonious blend of age-old customs and contemporary wonders, Buenos Aires, the capital of Argentina, stands as a bustling metropolis. It is a vibrant hub where the expressive Spanish language holds sway over the city's inhabitants.", save_tokens='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/spec_k5/p03_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.17it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.35it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.04it/s]
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmp9dvlb74t/test.cu', '-O3', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-arch=sm_90a', '-gencode=arch=compute_90a,code=sm_90a', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmp9dvlb74t/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA']
+Finished megakernel compilation...
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Identify the countries, their capitals, and the languages spoken in the following sentences. Output in JSON format.
+a) Amidst the idyllic vistas, Copenhagen, Denmark's capital, captivates visitors with its thriving art scene and the enchanting Danish language spoken by its inhabitants.
+b) Within the enchanting realm of Eldoria, one discovers Avalore, a grandiose city that emanates an ethereal aura. Lumina, a melodious language, serves as the principal mode of communication within this mystical abode.
+c) Nestled amidst a harmonious blend of age-old customs and contemporary wonders, Buenos Aires, the capital of Argentina, stands as a bustling metropolis. It is a vibrant hub where the expressive Spanish language holds sway over the city's inhabitants.
+assistant
+<think>
+Okay, let's tackle this query. The user wants me to identify countries, their capitals, and the languages spoken in the given sentences and output them in JSON format. 
+
+First, I need to go through each sentence one by one. Let's start with sentence a). The sentence mentions Copenhagen, Denmark's capital. So, the country is Denmark, capital is Copenhagen, and the language is Danish. I should note that.
+
+Next, sentence b) talks about Eldoria and Avalore. The capital here is Lumina, but wait, the sentence says "Lumina, a melodious language, serves as the principal mode of communication..." So the capital is Avalore, and the language is Lumina. But wait, the sentence says "Lumina, a melodious language, serves as the principal mode of communication within this mystical abode." So the capital is Avalore, and the language is Lumina. But the user might expect the capital to be the city mentioned, which is Avalore. So that's correct.
+
+Then sentence c) mentions Buenos Aires as the capital of Argentina. The capital is Buenos Aires, and the language is Spanish. So that's clear.
+
+Now, I need to make sure that each entry is correctly mapped. For example, in sentence a), the capital is Copenhagen, Denmark. In sentence b), the capital is Avalore, Eldoria's capital? Wait, the sentence says "Within the enchanting realm of Eldoria, one discovers Avalore, a grandiose city..." So the capital of Eldoria is Avalore? Or is Avalore just a city in Eldoria? The sentence says "Avalore, a grandiose city that emanates an ethereal aura. Lumina, a melodious language, serves as the principal mode of communication..." So the capital is Avalore, and the language is Lumina. So that's correct.
+
+Wait, but sometimes the capital might be a different city. But the sentence says "Avalore, a grandiose city..." so the capital is Avalore. So that's correct.
+
+Now, I need to structure the JSON. Each entry should have country, capital, and language. For each sentence, I need to extract these three pieces of information.
+
+Let me check each sentence again:
+
+a) "Copenhagen, Denmark's capital, captivates visitors with its thriving art scene and the enchanting Danish language spoken by its inhabitants." So country is Denmark, capital is Copenhagen, language is Danish.
+
+b) "Avalore, a grandiose city that emanates an ethereal aura. Lumina, a melodious language, serves as the principal mode of communication within this mystical abode." So the capital is Avalore, language is Lumina. The country here is Eldoria? Wait, the sentence starts with "Within the enchanting realm of Eldoria..." So the country is Eldoria, capital is Avalore, language is Lumina.
+
+c) "Buenos Aires, the capital of Argentina, stands as a bustling metropolis. It is a vibrant hub where the expressive Spanish language holds sway over the city's inhabitants." So country is Argentina, capital is Buenos Aires, language is Spanish.
+
+So the JSON should have three entries, each for the sentences. Each entry has country, capital, language. So the JSON structure would be an array of objects, each with those three fields.
+
+I need to make sure that the country is correctly identified. For example, in sentence a), the country is Denmark. In sentence b), the capital is Avalore, and the region is Eldoria. But the country is Eldoria. So the JSON entries should have the country as the name of the country, not the city. So for sentence b), the capital is Avalore, country is Eldoria.
+
+So the final JSON would have three entries:
+
+[
+  {
+    "country": "Denmark",
+    "capital": "Copenhagen",
+    "language": "Danish"
+  },
+  {
+    "Country": "Eldoria",
+    "capital": "Avalore",
+    "language": "Lumina"
+  },
+  {
+    "Country": "Argentina",
+    "capital": "Buenos Aires",
+    "language": "Spanish"
+  }
+]
+
+Wait, but the user might expect the countries to be in the JSON keys. The user said "countries, their capitals, and the languages spoken". So the JSON should have each entry with country, capital, language. So the keys are country, capital, language. So in the JSON, the country is the name of the nation, not the city. So for sentence a), country is Denmark, capital is Copenhagen, language is Danish. For sentence b), country is Eldoria, capital is Avalore, language is Lumina. For sentence c), country is Argentina, capital is Buenos Aires, language is Spanish.
+
+Yes, that makes sense. So the JSON should be structured with each sentence as an object in an array, each with the three fields. I need to make sure that the country names are correct. For example, in sentence b), the capital is Avalore, but the country is Eldoria. So the JSON entries are correct.
+
+I think that's all. Now, I need to present this in JSON format, making sure the keys are in quotes, and the values are correctly spelled. Also, check for any typos. For example, "Lumina" is the language, "Danish" is the language, "Spanish" is the language. All correct.
+</think>
+
+[
+  {
+    "Country": "Denmark",
+    "Capital": "Copenhagen",
+    "Language": "Danish"
+  },
+  {
+    "Country": "Eldoria",
+    "Capital": "Avalore",
+    "Language": "Lumina"
+  },
+  {
+    "Country": "Argentina",
+    "Capital": "Buenos Aires",
+    "Language": "Spanish"
+  }
+]
+
+```json
+[
+  {
+    "Country": "Denmark",
+    "Capital": "Copenhagen",
+    "Language": "Danish"
+  },
+  {
+    "Country": "Eldoria",
+    "Capital": "Avalore",
+    "Language": "Lumina"
+  },
+  {
+    "Country": "Argentina",
+    "Capital": "Buenos Aires",
+    "Language": "Spanish"
+  }
+]
+```
+
+The JSON output contains three entries, each corresponding to a sentence. Each entry includes the **country**, **capital**, and **language** spoken in the sentence. Here's the breakdown:
+
+1. **Sentence a)**:  
+   - **Country**: Denmark  
+   - **Capital**: Copenhagen  
+   - **Language**: Danish  
+
+2. **Sentence b)**:  
+   - **Country**: Eldoria  
+   - **Capital**: Avalore  
+   - **Language**: Lumina  
+
+3. **Sentence c)**:  
+   - **Country**: Argentina  
+   - **Capital**: Buenos Aires  
+   - **Language**: Spanish  
+
+Each entry is structured to reflect the relationship between the country, its capital, and the language spoken by its inhabitants.
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+I'm glad I could help! If you have any more sentences or need further clarification, just let me know. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You're welcome! If you have any more sentences or need further clarification, feel free to ask. 😊
+
+You
+Prompt length 187, generate length 1867, per-token latency 3.703125 ms
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel

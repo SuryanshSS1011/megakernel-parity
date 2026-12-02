@@ -1,0 +1,418 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=4, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_B4_e8422374da', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_B4/p10_translation__r0.demo.json', prompt='Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.21it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.33it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.05it/s]
+[MPK INIT] Total tasks: 9228, Total events: 1870
+sm_cnt:  132
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_B4_e8422374da/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_B4_e8422374da/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+tokens.shape =  torch.Size([4, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The sentence is: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+First, I need to parse the structure. The main clause is "Autofahrer skeptisch beim Gedanken..." which translates to "Drivers were skeptical when thinking..." The rest is a relative clause describing where the event happened.
+
+"In Nevada" is straightforward. "Wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden" – "where recently 50 volunteers were equipped with devices." 
+
+Now, the phrase "waren Autofahrer skeptisch beim Gedanken" – "were drivers skeptical when thinking" or "were skeptical about the idea." The original uses "beim Gedanken" which is a bit more about the thought process, so maybe "when considering" or "when thinking about."
+
+The last part: "die Regierung könnte jede ihrer Bewegungen verfolgen" – "that the government could follow every movement." The original uses "könnte" which is "could," so "could follow every movement" or "could track every action."
+
+Putting it all together: "In Nevada, where recently 50 volunteers were equipped with devices, drivers were skeptical when considering that the government could follow every movement."
+
+Wait, "beim Gedanken" is more about the thought process, so maybe "when thinking about" or "when considering." Also, "verfolgen" is "to follow" or "to track." "Bewegungen" is "movements" or "actions." 
+
+Another possible translation: "In Nevada, where recently 50 volunteers were equipped with devices, drivers were skeptical when thinking that the government could track every movement."
+
+I should check if "verfolgen" is better as "track" or "follow." "Track" is more about monitoring, while "follow" is about following. Since the context is about tracking movements, "track" might be more accurate. 
+
+Also, "Freiwillige" is volunteers. "Geräten" is devices. So the translation should be accurate in that regard.
+
+I think the first version is okay, but maybe "considering" is better than "thinking about" for a more formal tone. Alternatively, "when considering the possibility that the government could follow every movement."
+
+Hmm, the original uses "beim Gedanken" which is a bit more about the mental process, so "when considering" might be better. Let me go with that.
+</think>
+
+In Nevada, where recently 50 volunteers were equipped with devices, drivers were skeptical when considering that the government could track every movement.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</think>
+
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud.
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The sentence is: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+First, I need to parse the structure. The main clause is "Autofahrer skeptisch beim Gedanken..." which translates to "Drivers were skeptical when thinking..." The rest is a relative clause describing where the event happened.
+
+"Vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden" – "recently 50 volunteers were equipped with the devices." "Vor kurzem" is "recently," "Freiwillige" is "volunteers," "mit den Geräten ausgestattet" is "equipped with the devices."
+
+So putting it together: "In Nevada, where recently 50 volunteers were equipped with the devices, drivers were skeptical when thinking the government could follow every movement."
+
+Wait, "die Regierung könnte jede ihrer Bewegungen verfolgen" – "the government could follow every movement." The original uses "Bewegungen" which is "movements" or "actions." "Verfolgen" is "follow" or "track." So "the government could follow every movement" is correct.
+
+I should check if "Bewegungen" is better as "movements" or "actions." "Movements" might be more natural here. Also, "skeptisch beim Gedanken" – "skeptical when thinking" or "skeptical when considering." "When thinking" is more direct.
+
+Another thing: "wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden" – "where recently 50 volunteers were equipped with the devices." The structure "wo" is "where," so the translation should be accurate.
+
+I think that's all. The translation seems accurate. Let me double-check for any possible errors. Yes, the meaning is clear, and the grammar is correct.
+</think>
+
+In Nevada, where recently 50 volunteers were equipped with the devices, drivers were skeptical when considering that the government could follow every movement.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The sentence is: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+First, I need to parse the structure. The main clause is "Autofahrer skeptisch beim Gedanken..." which translates to "Drivers were skeptical when thinking..." The rest is a relative clause describing where the event happened.
+
+"Vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden" – "recently 50 volunteers were equipped with the devices." "Vor kurzem" is "recently," "Freiwillige" is "volunteers," "mit den Geräten ausgestattet" is "equipped with the devices."
+
+So putting it together: "In Nevada, where recently 50 volunteers were equipped with the devices, drivers were skeptical when thinking the government could follow every movement."
+
+Wait, "die Regierung könnte jede ihrer Bewegungen verfolgen" – "the government could follow every movement." The original uses "Bewegungen" which is "movements" or "actions." "Verfolgen" is "follow" or "track." So "the government could follow every movement" is correct.
+
+I should check if "Bewegungen" is better as "movements" or "actions." "Movements" might be more natural here. Also, "skeptisch beim Gedanken" – "skeptical when thinking" or "skeptical when considering." "When thinking" is more direct.
+
+Another thing: "wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden" – "where recently 50 volunteers were equipped with the devices." The structure "wo" is "where," so the translation should be accurate.
+
+I think that's all. The translation seems accurate. Let me double-check the grammar and flow.
+</think>
+
+In Nevada, where recently 50 volunteers were equipped with the devices, drivers were skeptical when considering that the government could follow every movement.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm designed to provide helpful and accurate information, but I can't access external data or perform actions that may be considered inappropriate or harmful. If you have any questions or need assistance with something else, feel free to ask!
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+I'm sorry, but I can't assist with that request. As an AI language model, I'm
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The sentence is: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+First, I need to parse the structure. The main clause is "Autofahrer skeptisch beim Gedanken..." which translates to "Drivers were skeptical when thinking..." The rest is a relative clause describing where the event happened.
+
+"In Nevada" is straightforward. "Wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden" – "where recently 50 volunteers were equipped with devices." 
+
+Now, the phrase "waren Autofahrer skeptisch beim Gedanken" – "were drivers skeptical when thinking" or "were skeptical about the idea." The original uses "beim Gedanken" which is a bit more about the thought process, so maybe "when considering" or "when thinking about."
+
+The last part: "die Regierung könnte jede ihrer Bewegungen verfolgen" – "that the government could follow every movement." The original uses "könnte" which is "could," so "could follow every movement" or "could track every action."
+
+Putting it all together: "In Nevada, where recently 50 volunteers were equipped with devices, drivers were skeptical when considering that the government could follow every movement."
+
+Wait, "beim Gedanken" is more about the thought process, so maybe "when thinking about" or "when considering." Also, "verfolgen" is "to follow" or "to track." "Bewegungen" is "movements" or "actions." 
+
+Another possible translation: "In Nevada, where recently 50 volunteers were equipped with devices, drivers were skeptical when thinking that the government could track every movement."
+
+I should check if "verfolgen" is better as "track" or "follow." "Track" is more about monitoring, while "follow" is about following. Both are acceptable, but "track" might be more precise here. Also, "movements" is more specific than "actions."
+
+So the final translation would be: "In Nevada, where recently 50 volunteers were equipped with devices, drivers were skeptical when considering that the government could track every movement."
+</think>
+
+In Nevada, where recently 50 volunteers were equipped with devices, drivers were skeptical when considering that the government could track every movement.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</think>
+
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+
+Output length of each batch is same: True
+Prompt length 82, generate length 1966, per-token latency: 2.943 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_B4/p10_translation__r0.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)

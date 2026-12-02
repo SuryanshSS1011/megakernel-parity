@@ -1,0 +1,99 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p26_summarization__r0.demo.json', prompt="Summarize: A Chinese woman has become an internet sensation after charting  life with her pet pig who she dresses, walks and even sleeps with every day. The woman, who calls herself Zhu Diandian online, has raised her beloved Five Flowers since it was a piglet and the porker has now grown to a whopping 187lbs (13st) But that has nothing to weaken the bond between the two, with Ms Zhu proudly posting pictures  of them snuggled up in bed together, it was reported by People's Daily Online. Her husband is understood to be 'tolerant' of the relationship. However the same can't be said of her pet dog, who often peers enviously at the pig through a baby gate that keeps the mutt out of the bedroom. Lights snout:  Zhu Diandian snuggles up with her 190lb pig who she shares a bed with every day. Snuggles: Ms Zhu has raised her beloved Five Flowers since it was a piglet and the porker has now grown to a whopping 187lbs, but that has done nothing to weaken the bond between the two. The owner's surname, Zhu, sounds exactly like 'pig' in Mandarin and that may be the reason for her love of this rather unusual pet. Her pictures have been widely circulating online in China creating huge interest with legions of netizens who have not held back with their comments. 'Everyday I... am... squashed!' says Ms Zhu on her Weibo account when she posts photos of her in bed with her  hog. Getting comfortable: Five Flowers settles down with his favourite cuddly toys. Pictures of the bizarre bond with Ms Zhu have made its owner an internet sensation. Snout pout: Ms Zhu has nicknamed her pet Zhu Diandian or 'crazy pig' in English. Getting all the attention: Ms Zhu uses a baby gate to keep her insanely jealous pet dog out of the bedroom. One photo shows the lucky black and white pig buried under the covers, bleary eyed and with its big snout directly facing the lens and mouth slightly open as it was yawning. The People's Daily reports that the hubby of Ms Zhu is understanding of the homely hog but that the feeling is not mutual. And if the pet dog is feeling a bit jealous it's understandable. Photos posted on her Weibo account show Ms Zhu taking Five Flowers and her rabbit out to the local park for a walk with the pig dressed in a fetching green T-shirt and a body harness. Photos posted on her Weibo account show Ms Zhu taking Five Flowers out to the local park for a walk. 'All animals are equal but some are more equal than others': Five Flowers heads out for a walk. The ever thoughtful Ms Zhu even shows the lengths she goes to in order to make sure Five Flowers is well tended to. Photos show a trail of green vegetables that lead from the bedroom to the bathroom which she says is how she gets Five Flowers into bath for her clean. Communications graduate Ms Zhu works at a publishing company in the Chinese capital and has almost 40,000 followers on Weibo. She lives in the Chaoyang District of Beijing with her husband, Five Flowers as well as a pet dog and rabbit. Her latest photos of Five Flowers in bed have 13,000 'retweets' as well as almost 9,000 comments which are mostly supportive of her unusual pet. Deeewei from Switzerland posted: Keeping a pig as a pet looks cool but I think I will be giving up eating pork from now on.' Duodog said: 'That's so cute!' while Caoooyo from 'Overseas' adds: 'They look so happy!'", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.31it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.55it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.23it/s]
+[MPK INIT] Total tasks: 8556, Total events: 1870
+sm_cnt:  132
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: A Chinese woman has become an internet sensation after charting  life with her pet pig who she dresses, walks and even sleeps with every day. The woman, who calls herself Zhu Diandian online, has raised her beloved Five Flowers since it was a piglet and the porker has now grown to a whopping 187lbs (13st) But that has nothing to weaken the bond between the two, with Ms Zhu proudly posting pictures  of them snuggled up in bed together, it was reported by People's Daily Online. Her husband is understood to be 'tolerant' of the relationship. However the same can't be said of her pet dog, who often peers enviously at the pig through a baby gate that keeps the mutt out of the bedroom. Lights snout:  Zhu Diandian snuggles up with her 190lb pig who she shares a bed with every day. Snuggles: Ms Zhu has raised her beloved Five Flowers since it was a piglet and the porker has now grown to a whopping 187lbs, but that has done nothing to weaken the bond between the two. The owner's surname, Zhu, sounds exactly like 'pig' in Mandarin and that may be the reason for her love of this rather unusual pet. Her pictures have been widely circulating online in China creating huge interest with legions of netizens who have not held back with their comments. 'Everyday I... am... squashed!' says Ms Zhu on her Weibo account when she posts photos of her in bed with her  hog. Getting comfortable: Five Flowers settles down with his favourite cuddly toys. Pictures of the bizarre bond with Ms Zhu have made its owner an internet sensation. Snout pout: Ms Zhu has nicknamed her pet Zhu Diandian or 'crazy pig' in English. Getting all the attention: Ms Zhu uses a baby gate to keep her insanely jealous pet dog out of the bedroom. One photo shows the lucky black and white pig buried under the covers, bleary eyed and with its big snout directly facing the lens and mouth slightly open as it was yawning. The People's Daily reports that the hubby of Ms Zhu is understanding of the homely hog but that the feeling is not mutual. And if the pet dog is feeling a bit jealous it's understandable. Photos posted on her Weibo account show Ms Zhu taking Five Flowers and her rabbit out to the local park for a walk with the pig dressed in a fetching green T-shirt and a body harness. Photos posted on her Weibo account show Ms Zhu taking Five Flowers out to the local park for a walk. 'All animals are equal but some are more equal than others': Five Flowers heads out for a walk. The ever thoughtful Ms Zhu even shows the lengths she goes to in order to make sure Five Flowers is well tended to. Photos show a trail of green vegetables that lead from the bedroom to the bathroom which she says is how she gets Five Flowers into bath for her clean. Communications graduate Ms Zhu works at a publishing company in the Chinese capital and has almost 40,000 followers on Weibo. She lives in the Chaoyang District of Beijing with her husband, Five Flowers as well as a pet dog and rabbit. Her latest photos of Five Flowers in bed have 13,000 'retweets' as well as almost 9,000 comments which are mostly supportive of her unusual pet. Deeewei from Switzerland posted: Keeping a pig as a pet looks cool but I think I will be giving up eating pork from now on.' Duodog said: 'That's so cute!' while Caoooyo from 'Overseas' adds: 'They look so happy!'
+assistant
+<think>
+Okay, let's see. The user wants a summary of the given text. The main points are about a Chinese woman, Zhu Diandian, who has a pet pig named Five Flowers. The pig is very large, 187lbs, and she's been raising it since it was a piglet. She shares a bed with it, and there's a pet dog that's jealous through a baby gate. The article mentions her online fame, the comments from netizens, and the support she's getting.
+
+I need to make sure the summary captures all these elements concisely. Start with the main subject, the pig, her relationship with it, the dog's reaction, the online attention, and the support. Also, note the cultural aspect, like the surname sounding like 'pig' in Mandarin. Avoid any details that aren't essential. Check for any specific numbers or quotes that are important, like the retweets and comments. Make sure the summary is in clear, straightforward language without any markdown. Let me structure it into a few paragraphs, keeping each part brief.
+</think>
+
+A Chinese woman, Zhu Diandian, has become an internet sensation after sharing her daily life with her 187-pound pet pig, Five Flowers, which she raises since it was a piglet. The pig, now a 190lb hog, is cherished by Zhu, who shares photos of them snuggled in bed, despite the dog’s jealousy through a baby gate. Her husband is tolerant of the unusual relationship, but the pig’s unusual appearance (resembling the surname "Zhu" in Mandarin) has sparked fascination. Zhu’s posts, including a photo of the pig buried under blankets with its snout facing the camera, have gone viral, earning praise and comments like "Everyday I... am... squashed!" and "They look so happy!" The woman, a communications graduate with 40,000 Weibo followers, also shares her pet dog and rabbit, and her efforts to care for Five Flowers, such as a trail of green vegetables leading to the bathroom, have garnered support. The incident highlights the growing trend of unconventional pet relationships in China, with netizens celebrating the bond while acknowledging the dog’s envy.
+You're welcome! If you need any more help, feel free to ask. 😊
+
+I'm glad I could help! If you have any more questions or need further assistance, just let me know. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. �
+Prompt length 799, generate length 1249, per-token latency: 2.141 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p26_summarization__r0.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)

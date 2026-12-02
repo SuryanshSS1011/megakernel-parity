@@ -1,0 +1,1104 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/spec_k3_99511456fb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .', save_tokens='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/spec_k3/p12_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.42it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.50it/s]
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmpzaxtgxsp/test.cu', '-O3', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-arch=sm_90a', '-gencode=arch=compute_90a,code=sm_90a', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpzaxtgxsp/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA']
+Finished megakernel compilation...
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .
+assistant
+<think>+
+
+  
+
+  
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+
+
+  م
+
+  ت
+
+  ت
+
+  م
+
+  م
+
+  م
+
+  ت
+
+  ت 
+
+ 
+
+  text
+
+  ت
+
+  ت 
+
+  ى
+
+  ى
+
+  re
+
+  and
+
+  ة
+
+  و
+
+  ت
+
+  ى
+
+  ت
+
+  ت
+
+  ت
+
+  ل
+
+  ل
+
+  ا
+
+  ت
+
+  ت
+
+  ا
+
+  6
+
+  2
+
+  1
+
+  ى
+
+  م
+
+  ș
+
+  3
+
+  3
+
+** 
+
+  for
+
+  3
+
+  2
+
+  3
+
+  3
+
+  4
+
+  3
+
+  3
+
+  3
+
+  2
+
+  6 
+
+  6
+
+  and
+
+  6
+
+  and
+
+** 
+
+
+  ت
+
+  ت
+
+  and  2
+
+  and  2
+
+  4
+
+  م
+
+  2  م
+
+  م
+
+  and
+
+  4  4
+
+  4
+
+  ت
+
+  ت
+
+  ت
+
+  2
+
+  and
+
+  3
+
+  for
+
+  the
+
+  1  1  and
+
+  2
+
+  2
+
+  and 
+
+  2
+
+  2
+
+  ت
+
+  2
+
+  2
+
+  re
+
+  2
+
+  2
+
+  2 
+
+  ت
+
+  ت
+
+   and
+
+  ت
+
+  ت
+
+  ت 
+
+   ت
+
+  2
+
+  م
+
+  2
+
+  ت
+
+  م
+
+  2
+
+  ل
+
+  م
+
+  ل
+
+  3
+
+  ت
+
+  ل
+
+  ا
+
+  2
+
+  2
+
+  2
+
+  2
+
+  ل
+
+  م
+
+  3
+
+  6
+
+  م
+
+  ت
+
+  س
+
+  م
+
+  2
+
+  2  2
+
+  ت  ل  ت  ت
+
+  1  ت  3  and
+
+  3  4
+
+  3
+
+  ات
+
+  3  and  4  and  4  and  4
+
+  4  4  4
+
+  4
+
+  4
+
+  4
+
+  6
+
+  2
+
+  2  and  6
+
+  ل
+
+  
+
+
+
+
+
+  4
+
+  ب
+
+  2
+
+  م
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+	 3
+
+  and
+
+  2
+
+  ل
+
+  2
+
+  ب
+
+  ب
+
+  ا
+
+  
+
+  2
+
+  ل
+
+  3
+
+  6
+
+  6
+
+  6
+
+  6
+
+	 8
+
+  م
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2  (  and
+
+  3  2
+
+  أ
+
+  م
+
+  ل
+
+  1
+
+  ا
+
+ال
+
+ م
+
+  and
+
+   and
+
+  2
+
+	 3
+
+  ك
+
+  2
+
+  2
+
+  3
+
+  2
+
+  ى
+
+  ى
+
+  6
+
+  3
+
+  ș
+
+  
+
+
+
+
+
+  2
+
+   and
+
+  ى
+
+  م
+
+  ك
+
+  م
+
+  ت
+
+  م
+
+  3
+
+  ال
+
+  3
+
+	 3
+
+  3
+
+  3
+
+  3
+
+  3
+
+  2
+
+  3
+
+  2
+
+  ت
+
+  ى
+
+  ت
+
+  2
+
+  8
+
+  2
+
+  6
+
+  2
+
+  ت
+
+  ا
+
+  now
+
+  6
+
+  2
+
+  3
+
+  ى
+
+  with
+
+  2
+
+  and
+
+  2
+
+  6
+
+  and
+
+  and
+
+  and
+
+  and
+
+  and
+
+  and
+
+  and
+
+  not
+
+  2
+
+  and
+
+  and
+
+   not
+
+  and
+
+  2
+
+  و
+
+  ت
+
+  6
+
+  2
+
+  2  and
+
+  6  and
+
+  ت
+
+  ى
+
+  and 
+
+  8
+
+  2
+
+  9
+
+  م
+
+  6
+
+  1
+
+  ت
+
+  3
+
+  and
+
+  م
+
+  3
+
+  1
+
+  2
+
+  ى
+
+  4
+
+   and
+
+  ت
+
+  1
+
+  ى
+
+  ى
+
+  3
+
+  ى
+
+  ال
+
+  3
+
+  ى
+
+   and 
+
+   and
+
+   ل 
+
+   and
+
+  2
+
+  2
+
+  2
+
+   and
+
+  1
+
+  6
+
+   it
+
+  0
+
+  ال
+
+  2
+
+  2
+
+   ا
+
+  ت
+
+  :
+
+  2
+
+  2  2  2  2
+
+  machine
+
+  6
+
+  2
+
+  ك
+
+   and
+
+  the
+
+  the
+
+  2
+
+  2
+
+  ș
+
+  و
+
+  6
+
+   it
+
+  ș  2
+
+  6
+
+  6
+
+  1
+
+  6  1
+
+  2
+
+  6  2  2  2  ت
+
+	 :
+
+  6  2  6  2  6
+
+  6
+
+  6
+
+  6
+
+  6
+
+  2
+
+  6
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  6
+
+  2
+
+  2
+
+  2
+
+  6
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  3
+
+   و
+
+  2
+
+  3
+
+  3
+
+	 و
+
+  6
+
+  3
+
+  1
+
+  2
+
+  3
+
+  3  and
+
+  2
+
+  and
+
+  and
+
+  and
+
+  and
+
+  2
+
+  and
+
+  2
+
+  2
+
+   the
+
+  and 
+
+  and 
+
+  ل
+
+   ا
+
+  2
+
+  2
+
+  0
+
+  4
+
+  4
+
+  ى
+
+  re
+
+  and
+
+  and
+
+  and
+
+  and
+
+  4
+
+  and
+
+  2
+
+  2
+
+  2
+
+  ى
+
+  6
+
+  3  and
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  0 
+
+   the
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+	 ș
+
+  ت
+
+  ا
+
+  2
+
+  ا
+
+   and
+
+  6
+
+  6
+
+  6
+
+  3
+
+   ratios
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  ل
+
+  و
+
+  2 
+
+  ت
+
+  2
+
+  2
+
+  ( 
+
+  and
+
+   and
+
+  and
+
+  2
+
+  2
+
+  1  3
+
+  and
+
+   2
+
+  ل
+
+  2
+
+  2
+
+   ت
+
+   and
+
+  2
+
+  2
+
+  6
+
+  2
+
+  and
+
+  the
+
+  now
+
+   the
+
+  and
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  ا
+
+  and
+
+  2
+
+  2
+
+  and
+
+  and
+
+  and
+
+  and
+
+  and
+
+  and
+
+  and
+
+  and
+
+  and
+
+  and
+
+  the
+
+  and
+
+  it
+
+  and
+
+  with
+
+  with
+
+  and
+
+  2
+
+  and
+
+  2
+
+  and
+
+  with
+
+  and 
+
+   and
+
+  1  4
+
+  6
+
+  6
+
+  3 
+
+  and
+
+  2
+
+  and
+
+	 2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  2
+
+  6
+
+  and 
+
+  and  and  and  and  and  and  and  and  and  and  and  and  and  and
+Prompt length 51, generate length 2001, per-token latency 2.328125 ms
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel

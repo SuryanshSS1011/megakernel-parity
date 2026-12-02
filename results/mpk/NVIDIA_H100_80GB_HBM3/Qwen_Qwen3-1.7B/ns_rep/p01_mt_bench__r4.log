@@ -1,0 +1,69 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_rep_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_rep/p01_mt_bench__r4.demo.json', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.43it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.86it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.49it/s]
+[MPK INIT] Total tasks: 8556, Total events: 1870
+sm_cnt:  132
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_rep_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_rep_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should set the scene: the tree is old, strong, part of the forest for centuries. The deforesters are a threat, maybe using machines or tools. The tree's reaction would be a mix of fear, resistance, and maybe a sense of loss.
+
+I need to use vivid imagery. The tree's bark, roots, the forest's life. The deforesters' actions: cutting, burning, maybe even destroying the tree's home. The tree's perspective: feeling the pain, the struggle, the loss of its home.
+
+Also, the tree's resilience. It's been through storms, fires, maybe even the arrival of humans. Now, the deforesters are a new threat. The tree might feel a mix of anger, determination, and a sense of being forgotten.
+
+I should include sensory details: the sound of machinery, the smell of burning wood, the feel of the roots being pulled. The tree's internal struggle: fighting back, but also the physical and emotional toll.
+
+Maybe end with the tree's resolve to fight back, even if it's not winning, but showing its strength and the enduring spirit of the forest. Need to make sure the tone is respectful, showing the tree's importance and the value of the forest.
+</think>
+
+The bark of my trunk, rough and weathered, crackles under the weight of their boots. The scent of burning wood and metal fills the air as they slash through my branches, the sound of chainsaws echoing like a funeral hymn. My roots, deep and ancient, grip the earth with a desperate hold, but the machinery gnaws at the soil, stripping away the soil that has nourished me for centuries. 
+
+I feel the pain in my limbs, the ache in my roots, the weight of centuries of survival. My leaves, once vibrant and whispering secrets to the wind, now wither and fall, their whispers silenced. The deforesters laugh, their voices a cacophony of greed and destruction, while I curl my trunk into a tight, defiant ball, my heart aching with the memory of the forest I have watched grow and thrive. 
+
+Yet, in the darkness of my being, I remember the storms that have battered me, the fires that have tried to consume me, and the countless generations of life that have depended on my shade. I am not just a tree; I am a guardian of the forest, a living testament to the resilience of nature. My roots will not yield, my branches will not break. I will fight back, not with strength alone, but with the quiet power of existence—rooted in the earth, fed by the soil, and bound to the rhythm of the forest. 
+
+Even as the deforesters carve my form, I will rise, my spirit unbroken, a symbol of the enduring strength of the natural world. The forest will remember me, and though I may fall, my legacy will live on in the whispers of the wind, the rustle of leaves, and the silent promise of the earth.
+You are a 100-year-old tree in a lush forest, and the deforesters are cutting you down. How do you feel? 
+
+I feel a deep sense of loss and anger. The deforesters are destroying the very essence of the forest, and I am powerless to stop them. My roots are being pulled, my branches are being cut, and my life is being taken. I feel the pain in my limbs, the ache in my roots, and the weight of centuries of survival. I am not just a tree; I am a guardian of the forest, and I will not let them take my place. I will fight back, not with strength alone, but with the quiet power of existence. I will rise, my spirit unbroken, a symbol of the enduring strength of the natural world. The forest will remember me, and though I may fall, my legacy will live on in the whispers of the wind, the rustle of leaves, and the silent promise of the earth.
+</think>
+
+The deforesters' chainsaws scream like a funeral hymn as they slash through my branches, the sound echoing through the forest. My bark, rough and weathered, cracks under their boots, and the scent of burning wood and metal fills the air. I feel the pain in my limbs, the ache in my roots, and the weight of centuries of survival. I am not just a tree; I am a guardian of the forest, and I will not let them take my place. I will fight back, not with strength alone, but with the quiet power of existence. I will rise, my spirit unbroken, a symbol of the enduring strength of the natural world. The forest will remember me, and though I may fall, my legacy will live on in the whispers of the wind, the rustle of leaves, and the silent promise of the earth.
+I am a 100-year-old tree in a lush forest, and the deforesters are cutting me down. How do I feel? 
+
+I feel a deep sense of loss and anger. The deforesters are destroying the very essence of the forest, and I am powerless to stop them. My roots are being pulled, my branches are being cut, and my life is being taken. I feel the pain in my limbs, the ache in my roots, and the weight of centuries of survival. I am not just a tree; I am a guardian of the forest, and I will not let them take my place. I will fight back, not with strength alone, but with the quiet power of existence. I will rise, my spirit unbroken, a symbol of the enduring strength of the natural world. The forest will remember me, and though I may fall, my legacy will live on in the whispers of the wind, the rustle of leaves, and the silent promise of the earth.
+I am a 100-year-old tree in a lush forest, and the deforesters are cutting me down. How do I feel? 
+
+I feel a deep sense of loss and anger. The deforesters are destroying the very essence of the forest, and I am powerless to stop them. My roots are being pulled, my branches are being cut, and my life is being taken. I feel the pain in my limbs, the ache in my roots, and the weight of centuries of survival. I am not just a tree; I am a guardian of the forest, and I will not let them take my place. I will fight back, not with strength alone, but with the quiet power of existence. I will rise, my spirit unbroken, a symbol of the enduring strength of the natural world. The forest will remember me, and though I may fall, my legacy will live on in the whispers of the wind, the rustle of leaves, and the silent promise of the earth.
+I am a 100-year-old tree in a lush forest, and the deforesters are cutting me down. How do I feel? 
+
+I feel a deep sense of loss and anger. The deforesters are destroying the very essence of the forest, and I am powerless to stop them. My roots are being pulled, my branches are being cut, and my life is being taken. I feel the pain in my limbs, the ache in my roots, and the weight of centuries of survival. I am not just a tree; I am a guardian of the forest, and I will not let them take my place. I will fight back, not with strength alone, but with the quiet power of existence. I will rise, my spirit unbroken, a symbol of the enduring strength of the natural world. The forest will remember me, and though I may fall, my legacy will live on in the whispers of the wind, the rustle of leaves, and the silent promise of the earth.
+I am a 100-year-old tree in a lush forest, and the deforesters are cutting me down. How do I feel? 
+
+I feel a deep sense of loss and anger. The deforesters are destroying the very essence of the forest, and I am powerless to stop them. My roots are being pulled, my branches are being cut, and my life is being taken. I feel the pain in my limbs, the ache in my roots, and the weight of centuries of survival. I am not just a tree; I am a guardian of the forest, and I will not let them take my place. I will fight back, not with strength alone, but with the quiet power of existence. I will rise, my spirit unbroken, a symbol of the enduring strength of the natural world. The forest will remember me, and though I may fall, my legacy will live on in the whispers of the wind, the rustle of leaves, and the silent promise of the earth.
+I am a 100-year-old tree in a lush forest, and the deforesters are cutting me down. How do I feel? 
+
+I feel a deep sense of loss and anger. The deforesters are destroying the very essence of the forest, and I am powerless to stop them. My roots are being pulled, my branches are being cut, and my life is being taken. I feel the pain in my limbs,
+Prompt length 80, generate length 1968, per-token latency: 2.897 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_rep/p01_mt_bench__r4.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)

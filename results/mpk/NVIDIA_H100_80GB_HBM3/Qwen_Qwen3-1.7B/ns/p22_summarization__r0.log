@@ -1,0 +1,78 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p22_summarization__r0.demo.json', prompt="Summarize: Yet another scientific study has found no link between autism and the vaccine against measles, mumps and rubella (MMR) - even among high risk children. The findings, in the Journal of the American Medical Association (JAMA), are based on a study of about 95,000 young people. All those in the study had older siblings. Some of the elder children had autism and some did not. Numerous studies over the last 15 years have ruled out a link between the MMR vaccine and autism. Since autism can run in families, researchers decided to look at whether vaccines could make autism even more likely in children who had siblings with autism. They found that vaccines had no effect on autism risk, whether or not a sibling in the family was diagnosed. 'Consistent with studies in other populations, we observed no association between MMR vaccination and increased ASD risk among privately insured children,' said the study, led by Anjali Jain, a doctor in Falls Church, Virginia. 'We also found no evidence that receipt of either one or two doses of MMR vaccination was associated with an increased risk of ASD among children who had older siblings with ASD.' Autism is on the rise, and affects as many as one in 68 children in the United States, but its causes remain poorly understood. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield. He was later stripped of his medical license. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield that purported to find a link between the MMR vaccine and autism in 12 children. It was later found to be fraudulent and was retracted by the journal that published it. As the author, Wakefield was stripped of his medical license. But concerns over vaccine safety, particularly in the Internet age, have proven difficult to quell. 'Although a substantial body of research over the last 15 years has found no link between the MMR vaccine and ASD, parents and others continue to associate the vaccine with ASD,' said the JAMA study. 'Surveys of parents who have children with ASD suggest that many believe the MMR vaccine was a contributing cause.' Children who have an older sibling with autism are less likely to get vaccinated, the study found. The MMR vaccination rate for the children with unaffected siblings was 92 percent by age five. In contrast, the MMR vaccination rates for children with older siblings with ASD was 86 percent by age five. An accompanying editorial by Bryan King, a doctor at the University of Washington and Seattle Children's Hospital, said the data is clear. 'The only conclusion that can be drawn from the study is that there is no signal to suggest a relationship between MMR and the development of autism in children with or without a sibling who has autism,' King wrote. 'Taken together, some dozen studies have now shown that the age of onset of ASD does not differ between vaccinated and unvaccinated children, the severity or course of ASD does not differ between vaccinated and unvaccinated children, and now the risk of ASD recurrence in families does not differ between vaccinated and unvaccinated children.'", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.17it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.88it/s]
+[MPK INIT] Total tasks: 8556, Total events: 1870
+sm_cnt:  132
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: Yet another scientific study has found no link between autism and the vaccine against measles, mumps and rubella (MMR) - even among high risk children. The findings, in the Journal of the American Medical Association (JAMA), are based on a study of about 95,000 young people. All those in the study had older siblings. Some of the elder children had autism and some did not. Numerous studies over the last 15 years have ruled out a link between the MMR vaccine and autism. Since autism can run in families, researchers decided to look at whether vaccines could make autism even more likely in children who had siblings with autism. They found that vaccines had no effect on autism risk, whether or not a sibling in the family was diagnosed. 'Consistent with studies in other populations, we observed no association between MMR vaccination and increased ASD risk among privately insured children,' said the study, led by Anjali Jain, a doctor in Falls Church, Virginia. 'We also found no evidence that receipt of either one or two doses of MMR vaccination was associated with an increased risk of ASD among children who had older siblings with ASD.' Autism is on the rise, and affects as many as one in 68 children in the United States, but its causes remain poorly understood. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield. He was later stripped of his medical license. Fears about vaccines and autism began to spread after the publication in 1998 of an article by Andrew Wakefield that purported to find a link between the MMR vaccine and autism in 12 children. It was later found to be fraudulent and was retracted by the journal that published it. As the author, Wakefield was stripped of his medical license. But concerns over vaccine safety, particularly in the Internet age, have proven difficult to quell. 'Although a substantial body of research over the last 15 years has found no link between the MMR vaccine and ASD, parents and others continue to associate the vaccine with ASD,' said the JAMA study. 'Surveys of parents who have children with ASD suggest that many believe the MMR vaccine was a contributing cause.' Children who have an older sibling with autism are less likely to get vaccinated, the study found. The MMR vaccination rate for the children with unaffected siblings was 92 percent by age five. In contrast, the MMR vaccination rates for children with older siblings with ASD was 86 percent by age five. An accompanying editorial by Bryan King, a doctor at the University of Washington and Seattle Children's Hospital, said the data is clear. 'The only conclusion that can be drawn from the study is that there is no signal to suggest a relationship between MMR and the development of autism in children with or without a sibling who has autism,' King wrote. 'Taken together, some dozen studies have now shown that the age of onset of ASD does not differ between vaccinated and unvaccinated children, the severity or course of ASD does not differ between vaccinated and unvaccinated children, and now the risk of ASD recurrence in families does not differ between vaccinated and unvaccinated children.'
+assistant
+<think>
+Okay, let's see. The user wants a summary of the provided text about a study on autism and the MMR vaccine. First, I need to read through the entire passage carefully to understand the key points.
+
+The main points are: a study in JAMA found no link between MMR vaccine and autism, even in high-risk children. The study involved 95,000 kids with older siblings, some with autism. Previous studies have ruled out a link. The researchers looked at whether vaccines could make autism more likely in kids with siblings who have autism. They found no effect. The study's lead author is Anjali Jain. The article mentions the 1998 Wakefield study, which was fraudulent and retracted. Despite this, there are still concerns about vaccines, especially online. The study found that kids with siblings with autism are less likely to get vaccinated, but the vaccination rates were still similar between those with and without siblings. The editorial by Bryan King supports the conclusion that there's no link.
+
+I need to make sure the summary includes all these elements: the study's findings, the methodology, the context of previous studies, the Wakefield controversy, the current concerns, and the conclusion from the editorial. Also, note the statistics like the vaccination rates and the number of children studied. Avoid any technical jargon but keep it clear. Check for any important details I might have missed, like the exact numbers or the specific conclusions from the editorial. Make sure the summary is concise but covers all the main points without getting too detailed.
+</think>
+
+A recent study published in *JAMA* found no link between the measles-mumps-rubella (MMR) vaccine and autism, even among children with older siblings who have autism. The study analyzed data from 95,000 children, including those with and without siblings diagnosed with autism. Previous research over 15 years has consistently ruled out a connection between the MMR vaccine and autism. Researchers concluded that vaccines do not increase autism risk, regardless of whether a sibling has autism.  
+
+The study noted that parents and some surveys still associate vaccines with autism, despite evidence. While vaccination rates for children with unaffected siblings were 92% by age 5, those with siblings with autism had slightly lower rates (86%). An editorial by Bryan King emphasized that no studies show a link between MMR vaccination and autism onset, severity, or recurrence. The 1998 Wakefield study, which falsely linked the MMR vaccine to autism, was retracted, but vaccine safety concerns persist, especially online. The study underscores that current data supports the safety of the MMR vaccine.
+
+**Key Takeaways:**  
+- **No Link Found:** The study found no association between MMR vaccines and autism.  
+- **High-Risk Children:** Even among children with older siblings who have autism, vaccines did not increase autism risk.  
+- **Previous Research:** 15 years of studies have consistently ruled out a vaccine-autism link.  
+- **Wakefield Controversy:** The 1998 fraudulent study by Andrew Wakefield was retracted, but vaccine safety concerns remain.  
+- **Vaccination Rates:** Children with siblings with autism had slightly lower vaccination rates (86% vs. 92%), but no significant difference in overall vaccine efficacy.  
+- **Conclusion:** The study supports the safety of MMR vaccines, with no evidence of increased autism risk.
+
+**Word Count:** 250  
+**Focus:** Summary of the study's findings, context, and implications for public health and vaccine safety.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+
+</think>
+
+**Summary of the Study on MMR Vaccine and Autism:**
+
+A recent study published in *JAMA* found no link between the measles-mumps-rubella (MMR) vaccine and autism, even among children with older siblings who have autism. The study analyzed data from 95,000 children, including those with and without siblings diagnosed with autism. Previous research over 15 years has consistently ruled out a connection between the MMR vaccine and autism. Researchers concluded that vaccines do not increase autism risk, regardless of whether a sibling has autism.  
+
+The study noted that while vaccination rates for children with unaffected siblings were 92% by age 5, those with siblings with autism had slightly lower rates (86%). An editorial by Bryan King emphasized that no studies show a link between MMR vaccination and autism onset, severity, or recurrence. The 1998 Wakefield study, which falsely linked the MMR vaccine to autism, was retracted, but vaccine safety concerns persist, especially in the digital age.  
+
+**Key Points:**  
+- **No Evidence of Link:** The study found no association between MMR vaccines and autism.  
+- **High-Risk Children:** Even among children with older siblings with autism, vaccines did not increase autism risk.  
+- **Previous Research:** 15 years of studies have consistently ruled out a vaccine-autism link.  
+- **Wakefield Controversy:** The 1998 fraudulent study was retracted, but vaccine safety concerns remain.  
+- **Vaccination Rates:** Children with siblings with autism had slightly lower vaccination rates (86% vs. 92%), but no significant difference in overall vaccine efficacy.  
+- **Conclusion:** The study supports the safety of MMR vaccines, with no evidence of increased autism risk.  
+
+This study underscores the safety of the MMR vaccine while addressing persistent concerns about its link to autism, emphasizing the importance of evidence-based public health messaging.
+
+**Word Count:** 250  
+**Focus:** Summary of the study's findings, context, and implications for public health and vaccine safety.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+
+**Summary of the Study on MMR Vaccine and Autism:**
+
+A recent study published in *JAMA* found no link between the measles-mumps-rubella (MMR) vaccine and autism, even among children with older siblings who have autism. The study analyzed data from 95,000 children, including those with and without siblings diagnosed with autism. Previous research over 15 years has consistently ruled out a connection between the MMR vaccine and autism. Researchers concluded that vaccines do not increase autism risk, regardless of whether a sibling has autism.  
+
+The study noted that while vaccination rates for children with unaffected siblings were 92% by age 5,
+Prompt length 694, generate length 1354, per-token latency: 2.269 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p22_summarization__r0.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)
