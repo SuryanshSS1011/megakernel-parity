@@ -444,3 +444,30 @@ Two gaps that ROAR can close at no cost:
 2. The evaluation's k grid is 1, 3, 5 and 7, and only 3 and 5 ran. run_mpk.py gains spec_k1, spec_k7, spec_k1_nacc and spec_k7_nacc. spec_k1_nacc is the sharpest H3 test: if a two-row verify graph already changes the kept row, row-count dependence starts at the first extra row.
 The ROAR 3b0132d checkout already carries the never-accept patch, which changes nothing unless -DMKP_SPEC_NEVER_ACCEPT is set. At k = 7, norm_linear's tile on sm_80 is 32 (nonzero), but single_batch_extend's shared memory at EXTEND_NUM = 7 is unchecked at this commit, so the smoke decides whether k = 7 fits the A100.
 Jobs: smoke 57981546 (A100, one prompt, ns ns_ext spec_k1 spec_k7 spec_k1_nacc spec_k3_nacc spec_k5_nacc spec_k7_nacc, both models), then full 57981547 (Qwen3-1.7B) and 57981548 (Qwen3-0.6B), afterok on the smoke, into results/mpk_3b0132d. Tests: 79 passed.
+
+### 2026-12-02, ed771bd on Ampere after the lm_head fix: reruns, backfill, margins
+Jobs: 57973649 (A40, p-ic-4012, 5 h 20 min) and 57973650 (A100, started early at 03:08, 1 h 49 min, COMPLETED), Qwen3-1.7B, into results/mpk_lmfix.
+The A40 job ended FAILED with "done=0 failed=252": it was submitted with a relative --out, so every demo saved its tokens one level too deep (<arm>/results/mpk_lmfix/...) and the runner found none. Every launch returned 0. 550b78a makes --out absolute (the A100 job started after it and wrote correctly, done=248 failed=0). scripts/salvage_nested_demo.py (b096abf) backfilled the 252 A40 records from the nested files, copying the fields the runner stores and marking each with salvaged_from; a second pass finds all 500 records complete. The nested files stay in place.
+scripts/split_batch_rows.py writes each row of ns_B4 as its own arm (ns_B4_row0..3) into results/mpk_lmfix_rows, 128 records, so the margin script can compare rows. Summary: results/summary_lmfix.md.
+| comparison | exact | median first div. | margins (job 58002248) |
+|---|---|---|---|
+| A100 ns_rep r1..r4 vs r0 | 8/8 in all 4 | none | |
+| A40 ns_rep r1..r4 vs r0 | 8/8 in all 4 | none | |
+| A40 ns_nocache vs ns | 4/4 | none | |
+| ns A40 vs A100 | 12/64 (was 0/64) | 225 (was 43.5) | median 0.11, max 0.4 |
+| A40 torch vs ns | 0/64 | 79 (was 69.5) | median 0.12, max 0.5 (was 11 above 1) |
+| A40 ns_splitkv vs ns | 3/64 | 290 | median 0.14, max 0.5 |
+| A100 ns_splitkv vs ns | 3/64 | 239 | median 0.14, max 0.5 |
+| A100 ns_T16 vs ns | 2/64 | 103 | median 0.13, max 0.4 |
+| ns_B4 row 0 vs ns, A40 and A100 | 16/16 | none | |
+| ns_B4 rows 1..3 vs ns, A40 | 7, 8, 8 of 16 | 125 to 224.5 | median 0.12 to 0.15, max 0.2 |
+| ns_B4 rows 1..3 vs ns, A100 | 7, 7, 8 of 16 | 125 to 222 | median 0.10 to 0.17, max 0.3 |
+Reading:
+1. The A100 run-to-run nondeterminism is gone, which confirms that it was the lm_head race. ed771bd is now run-to-run deterministic on both Amperes.
+2. No divergence in any post-fix comparison has an fp32 margin above 0.5: every one is a near-tie, as for 3b0132d. The overwrite bands now hold 0 to 1 divergences per comparison, at chance.
+3. Batch invariance: in a batch of four identical requests, row 0 equals single-request decode bit for bit, and rows 1 to 3 differ from it on near-ties. A row's first divergence from row 0 falls on the same token on the A40 and the A100 in 15, 14 and 14 of 16 prompts, so the batch position changes the arithmetic deterministically: this is batch variance, not a race.
+4. Split KV and the 32_64 attention tile (ns_T16) change the output by themselves (3/64 and 2/64 exact), on near-ties. This is the KV-tile mechanism behind H2 and H3, now measured on a deterministic build.
+E1 extension smoke (57981546, A100): every new arm runs on Qwen3-1.7B, including k = 7. On Qwen3-0.6B, spec_k7 and spec_k7_nacc return token ids the tokenizer cannot decode (OverflowError in batch_decode), in the never-accept arm too, so it is not acceptance; it is recorded as a limit of the 3b0132d build. The dependent full runs were cancelled by the smoke failure and resubmitted: 58002165 (Qwen3-1.7B, all arms) and 58002166 (Qwen3-0.6B, without k = 7).
+
+### 2026-12-02, mixed-provenance ns_splitkv records moved out of results/mpk
+The rerun jobs end by regenerating results/summary from results/mpk, which picked up the uncommitted, mixed-provenance A40 ns_splitkv records from cancelled job 57972214 (0/33 vs ns). Those 69 files were moved, not deleted, to /storage/work/sss6371/quarantine/mixed_provenance_57972214/ns_splitkv, outside the repo, and results/summary was regenerated. It now also lists the H100 records, which had been committed without a summary refresh. The clean A40 and A100 split-KV results are in results/summary_lmfix.

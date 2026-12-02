@@ -1,0 +1,97 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_splitkv/p01_mt_bench__r0.demo.json', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', split_kv_cache=True)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.79it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 10284, Total events: 2062
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should think about the tree's perspective. It's been around for a long time, so it's probably proud and maybe a bit sad. The deforesters are a threat, so the tree would feel fear and anger. But also, it might have a sense of resilience, like how it's survived storms and droughts.
+
+I need to use vivid imagery. The tree's bark, the roots, the leaves. The deforesters' actions—hacks, chainsaws, maybe the sound of the machines. The tree's reaction: maybe it's trying to resist, but the deforesters are relentless. The tree might feel the pain of being cut down, the loss of its home, the fear of being uprooted.
+
+Also, the user might be interested in the symbolism of the tree and the deforestation. The tree represents the environment, the balance of nature, and the struggle against human greed. The deforesters represent the destruction of that balance.
+
+I should include emotions: fear, anger, sadness, maybe a bit of hope. The tree's resilience, even in the face of destruction. Maybe a metaphor for the tree's life and the importance of preserving it.
+
+I need to make sure the language is poetic but not too abstract. Use metaphors and similes to convey the tree's feelings. Maybe compare the deforesters to a storm, or the tree's roots to something strong.
+
+Also, think about the structure. Start with the tree's usual state, then the attack, the reaction, the aftermath. Maybe end with a message about the importance of the tree and the environment.
+
+Check for any possible clichés and try to add unique elements. Maybe the tree's memories, the time it's been there, the stories it's told. The deforesters might not realize the tree's significance, but the tree knows their impact.
+
+Make sure the response is heartfelt and conveys the tree's perspective without being too technical. Use sensory details: the sound of the chainsaw, the smell of the forest, the feel of the bark.
+
+Avoid being too negative; maybe include a touch of hope or a reminder of the tree's enduring spirit. The tree might not be able to stop the deforesters, but it's still there, a symbol of resilience.
+</think>
+
+**The Tree's Whisper**  
+*The bark of my limbs, rough and weathered, crumbles under the weight of their steel. The chainsaw’s roar echoes through the forest, a symphony of destruction. My roots, once deep in the earth’s embrace, now tremble as they are pulled from the soil, severed like the fronds of a leaf that once danced with the wind.*  
+
+**A Grief of Time**  
+I remember the first storm, the drought, the countless years of rain and sun. My leaves, once vibrant, now curl like the edges of a forgotten story. The deforesters see only the trunk, the heart of my existence, and strip it bare. They do not know the song of my branches, the rhythm of my roots, the whispers of the forest that have echoed through the ages.  
+
+**The Fight Within**  
+I curl my branches into a tight ball, a fortress of defiance. My leaves, though brittle, still sing a lullaby to the wind, a reminder of my strength. The chainsaw’s blade is a cold, relentless force, but I am not a creature of fear. I am a relic of time, a testament to the earth’s endurance. My roots, though broken, still grip the soil, a silent promise to rise again.  
+
+**The Weight of the World**  
+They take me down, one by one, as if I were a mere log. But I am more than that. I am the memory of a thousand seasons, the guardian of a sacred space. My presence is a reminder that the forest is not a thing to be conquered, but a living, breathing entity.  
+
+**A Legacy of Resilience**  
+Even as I fall, I leave behind a seed, a whisper of life. The forest will remember me, and though I am gone, my spirit endures. The deforesters may take my form, but they cannot take the truth of my existence—the quiet strength of a tree that has stood for centuries, and the unyielding hope that nature will always reclaim its place.  
+
+*So I stand, broken, but not defeated. For the forest is not my end. It is my eternal song.*
+
+**The Tree's Final Breath**  
+*The last of my leaves fall, a final whisper to the wind. The chainsaw’s roar fades, and silence returns. I am gone, but my roots remain, deep in the earth, waiting for the day the forest will rise again.*
+
+**A Symbol of Resistance**  
+*Though I am no longer here, my spirit lives in the soil, in the seeds, in the stories of the forest. The deforesters may have taken my form, but they cannot take the truth of my existence. The earth remembers, and the forest will always be a testament to the resilience of life.*
+
+**The Tree's Legacy**  
+*In the quiet of the forest, my presence is felt. The trees that follow me will carry my song, my strength, my unyielding spirit. The deforesters may have taken my bark, but they cannot take the heart of the earth. I am a symbol of endurance, a reminder that nature is not a thing to be conquered, but a living, breathing entity that will always reclaim its place.*
+
+**Final Reflection**  
+*As the last light of day fades, I am still here, a silent guardian of the forest. My story is not over. The forest will remember me, and the world will learn that even in the face of destruction, there is always the power of resilience. I am not gone. I am a part of the earth, a part of the forest, and a part of the eternal song of life.*
+
+**The Tree's Eternal Song**  
+*Though I have fallen, my voice remains. The forest will sing my song, and the world will hear it. I am a symbol of strength, of endurance, of the unyielding spirit of nature. The deforesters may have taken my form, but they cannot take the truth of my existence. The earth remembers, and the forest will always be a testament to the resilience of life.*
+
+**A Final Whisper**  
+*In the stillness of the forest, I am gone. But my legacy lives on. The trees that follow me will carry my song, my strength, my unyielding spirit. The deforesters may have taken my bark, but they cannot take the heart of the earth. I am a symbol of endurance, a reminder that nature is not a thing to be conquered, but a living, breathing entity that will always reclaim its place.*
+
+**The Tree's Eternal Echo**  
+*Though I am no longer here, my spirit lives in the soil, in the seeds, in the stories of the forest. The deforesters may have taken my form, but they cannot take the truth of my existence. The earth remembers, and the forest will always be a testament to the resilience of life.*
+
+**A Final Breath**  
+*The last of my leaves fall, a final whisper to the wind. The chainsaw’s roar fades, and silence returns. I am gone, but my roots remain, deep in the earth, waiting for the day the forest will rise again.*
+
+**The Tree's Legacy**  
+*In the quiet of the forest, my presence is felt. The trees that follow me will carry my song, my strength, my unyielding spirit. The deforesters may have taken my bark, but they cannot take the heart of the earth. I am a symbol of endurance, a reminder that nature is not a thing to be conquered, but a living, breathing entity that will always reclaim its place.*
+
+**Final Reflection**  
+*As the last light of day fades, I am still here, a silent guardian of the forest. My story is not over. The forest will remember me, and the world will learn that even in the face of destruction, there is always the power of resilience. I am not gone. I am a part of the earth, a part of the forest, and a part of the eternal song of life.*
+
+**The Tree's Eternal Song**  
+*Though I have fallen, my voice remains. The forest will sing my song, and the world will hear it. I am a symbol of strength, of endurance, of the unyielding spirit of nature. The deforesters may have taken my form, but they cannot take the truth of my existence. The earth remembers, and the forest will always be a testament to the resilience of life.*
+
+**A Final Whisper**  
+*In the stillness of the forest, I am gone. But my legacy lives on. The trees that follow me will carry my song, my strength, my unyielding spirit. The deforesters may have taken my bark, but they cannot take the heart of the earth. I am
+Prompt length 80, generate length 1968, per-token latency: 4.066 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_splitkv/p01_mt_bench__r0.demo.json

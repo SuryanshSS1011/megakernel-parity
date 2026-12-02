@@ -1,0 +1,23 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p15_translation__r0.demo.json', prompt='Translate German to English: Je dunkler das Fleisch , desto höher der ph-Wert .', split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.57it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.70it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Je dunkler das Fleisch , desto höher der ph-Wert .
+assistant
+<think>
+Okay, the user wants to translate the German sentence "Je dunkler das Fleisch, desto höher der ph-Wert" into English. Let me start by breaking down the sentence.
+
+First, "Je dunkler das Fleisch" – "Je" is "as" or "the more", "dunkler" is "darker", and "das Fleisch" is "the meat". So the structure here is "The more dark the meat", but that doesn't sound right. Wait, "Je" is a conjunction that means "the more" or "the more...". So "Je dunkler das Fleisch" would be "The more dark the meat" but that's not a standard phrase. Maybe it's "The darker the meat, the higher the pH value" or "The more dark the meat, the higher the pH value".
+
+Then "desto höher der ph-Wert" – "desto" is "the more", "höher" is "higher", "der ph-Wert" is "the pH value". So "the more the pH value" but "ph-Wert" is a noun, so "the higher the pH value".
+
+Putting it together: "The more dark the meat, the higher the pH value." But that's not quite right. The correct structure would be "The darker the meat, the higher the pH value." Because "dunkler" is an adjective, so "the darker the meat" is the correct way to say "the more dark the meat". So the translation should be "The darker the meat, the higher the pH value."
+
+Wait, but "ph-Wert" is a noun, so "the pH value" is correct. So the full translation is "The darker the meat, the higher the pH value." That makes sense. Let me check if there's a more natural way. Maybe "The more dark the meat, the higher the pH value." But "more dark" is not the standard way. "Darker" is the comparative form. So "The darker the meat, the higher the pH value." Yes, that's correct.
+</think>
+
+The darker the meat, the higher the pH value.
+Prompt length 49, generate length 453, per-token latency 32.276 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p15_translation__r0.demo.json

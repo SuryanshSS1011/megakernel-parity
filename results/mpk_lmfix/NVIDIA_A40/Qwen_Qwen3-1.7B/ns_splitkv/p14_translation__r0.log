@@ -1,0 +1,134 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_splitkv/p14_translation__r0.demo.json', prompt='Translate German to English: Heute ist Katie 29 und verheiratet ; sie arbeitet an der University of Pennsylvania als Mitarbeiterin in der Kinderpsychiatrie .', split_kv_cache=True)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 44.16 GiB free of 44.42 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.58it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.12it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.72it/s]
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpnywpry1u/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpnywpry1u/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+Saved compiled kernel to: results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+[MPK INIT] Total tasks: 10220, Total events: 2030
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Heute ist Katie 29 und verheiratet ; sie arbeitet an der University of Pennsylvania als Mitarbeiterin in der Kinderpsychiatrie .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The German sentence is: "Heute ist Katie 29 und verheiratet ; sie arbeitet an der University of Pennsylvania als Mitarbeiterin in der Kinderpsychiatrie ."
+
+First, I'll break it down into parts. The first part is "Heute ist Katie 29 und verheiratet." Translating that, "Heute ist" is "Today is," "Katie" remains the same, "29" is "29 years old," and "und verheiratet" is "and married." So the first part becomes "Today, Katie is 29 and married."
+
+Next, the second part: "sie arbeitet an der University of Pennsylvania als Mitarbeiterin in der Kinderpsychiatrie." Here, "sie" refers to Katie, so "she works at the University of Pennsylvania." "Als Mitarbeiterin" is "as a staff member" or "as an employee." "In der Kinderpsychiatrie" translates to "in child psychiatry." So putting it together: "she works at the University of Pennsylvania as a staff member in child psychiatry."
+
+Now, I need to check for any possible errors. The original uses a semicolon, which in English is usually used to join two independent clauses. However, in this case, the two sentences are separate but related. The first part is about Katie's age and marital status, and the second about her job. The semicolon might be acceptable here, but sometimes a period is used instead. However, since the user provided the semicolon, I should preserve that structure.
+
+Also, "Mitarbeiterin" is a feminine form, so "Mitarbeiterin" is correct. "Kinderpsychiatrie" is the correct term for child psychiatry. The University of Pennsylvania is a proper noun, so it stays the same.
+
+I should make sure the sentence flows naturally in English. "Today, Katie is 29 and married; she works at the University of Pennsylvania as a staff member in child psychiatry." That seems correct. Alternatively, "Today, Katie is 29 and married; she works at the University of Pennsylvania as a staff member in child psychiatry." The semicolon is correctly placed here to connect the two independent clauses.
+
+I think that's all. The translation is accurate and maintains the original structure.
+</think>
+
+Today, Katie is 29 and married; she works at the University of Pennsylvania as a staff member in child psychiatry.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</think>
+
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud
+Prompt length 68, generate length 1980, per-token latency: 7.188 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_splitkv/p14_translation__r0.demo.json

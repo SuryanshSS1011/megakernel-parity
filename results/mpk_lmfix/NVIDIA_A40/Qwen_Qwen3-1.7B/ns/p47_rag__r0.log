@@ -1,0 +1,382 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/ns/p47_rag__r0.demo.json', prompt='Some researchers state that forests do not only provide benefits, but can in certain cases also incur costs to humans. Forests may impose an economic burden, diminish the enjoyment of natural areas, reduce the food producing capacity of grazing land and cultivated land, reduce biodiversity reduce available water for humans and wildlife, harbour dangerous or destructive wildlife, and act as reservoirs of human and livestock disease. The management of forests is often referred to as forestry. Forest management has changed considerably over the last few centuries, with rapid changes from the 1980s onwards culminating in a practice now referred to\nForestry Forestry is the science and craft of creating, managing, using, conserving, and repairing forests, woodlands, and associated resources for human and environmental benefits. Forestry is practiced in plantations and natural stands. The science of forestry has elements that belong to the biological, physical, social, political and managerial sciences. Modern forestry generally embraces a broad range of concerns, in what is known as multiple-use management, including the provision of timber, fuel wood, wildlife habitat, natural water quality management, recreation, landscape and community protection, employment, aesthetically appealing landscapes, biodiversity management, watershed management, erosion control, and preserving forests as "sinks" for atmospheric\nForest A forest is a large area dominated by trees. Hundreds of more precise definitions of forest are used throughout the world, incorporating factors such as tree density, tree height, land use, legal standing and ecological function. According to the widely used Food and Agriculture Organization definition, forests covered (15 million square miles) or approximately 30 percent of the world\'s land area in 2006. Forests are the dominant terrestrial ecosystem of Earth, and are distributed around the globe. Forests account for 75% of the gross primary production of the Earth\'s biosphere, and contain 80% of the Earth\'s plant biomass. Net\nincluding harvesting forest resources, can negatively affect forest ecosystems. Although "forest" is a term of common parlance, there is no universally recognised precise definition, with more than 800 definitions of forest used around the world. Although a forest is usually defined by the presence of trees, under many definitions an area completely lacking trees may still be considered a forest if it grew trees in the past, will grow trees in the future, or was legally designated as a forest regardless of vegetation type. There are three broad categories of forest definitions in use: administrative, land use, and land cover.\nForest Peoples Programme Forest Peoples Programme (FPP) advocates an alternative vision of how forests should be managed and controlled, based on respect for the rights of the peoples who know them best. FPP works with forest peoples in South America, Africa, and Asia, to help them secure their rights, build up their own organisations and negotiate with governments and companies as to how economic development and conservation are best achieved on their lands. Forests cover 31% of total land area of the planet. Of that, 12% are designated for the conservation of biological diversity and nearly all are inhabited. Many\nDescribe the various uses of forests to human beings?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 44.16 GiB free of 44.42 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.57it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.11it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.71it/s]
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpb7uafxq7/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpb7uafxq7/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+Saved compiled kernel to: results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+[MPK INIT] Total tasks: 8428, Total events: 1806
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Some researchers state that forests do not only provide benefits, but can in certain cases also incur costs to humans. Forests may impose an economic burden, diminish the enjoyment of natural areas, reduce the food producing capacity of grazing land and cultivated land, reduce biodiversity reduce available water for humans and wildlife, harbour dangerous or destructive wildlife, and act as reservoirs of human and livestock disease. The management of forests is often referred to as forestry. Forest management has changed considerably over the last few centuries, with rapid changes from the 1980s onwards culminating in a practice now referred to
+Forestry Forestry is the science and craft of creating, managing, using, conserving, and repairing forests, woodlands, and associated resources for human and environmental benefits. Forestry is practiced in plantations and natural stands. The science of forestry has elements that belong to the biological, physical, social, political and managerial sciences. Modern forestry generally embraces a broad range of concerns, in what is known as multiple-use management, including the provision of timber, fuel wood, wildlife habitat, natural water quality management, recreation, landscape and community protection, employment, aesthetically appealing landscapes, biodiversity management, watershed management, erosion control, and preserving forests as "sinks" for atmospheric
+Forest A forest is a large area dominated by trees. Hundreds of more precise definitions of forest are used throughout the world, incorporating factors such as tree density, tree height, land use, legal standing and ecological function. According to the widely used Food and Agriculture Organization definition, forests covered (15 million square miles) or approximately 30 percent of the world's land area in 2006. Forests are the dominant terrestrial ecosystem of Earth, and are distributed around the globe. Forests account for 75% of the gross primary production of the Earth's biosphere, and contain 80% of the Earth's plant biomass. Net
+including harvesting forest resources, can negatively affect forest ecosystems. Although "forest" is a term of common parlance, there is no universally recognised precise definition, with more than 800 definitions of forest used around the world. Although a forest is usually defined by the presence of trees, under many definitions an area completely lacking trees may still be considered a forest if it grew trees in the past, will grow trees in the future, or was legally designated as a forest regardless of vegetation type. There are three broad categories of forest definitions in use: administrative, land use, and land cover.
+Forest Peoples Programme Forest Peoples Programme (FPP) advocates an alternative vision of how forests should be managed and controlled, based on respect for the rights of the peoples who know them best. FPP works with forest peoples in South America, Africa, and Asia, to help them secure their rights, build up their own organisations and negotiate with governments and companies as to how economic development and conservation are best achieved on their lands. Forests cover 31% of total land area of the planet. Of that, 12% are designated for the conservation of biological diversity and nearly all are inhabited. Many
+Describe the various uses of forests to human beings?
+assistant
+<think>
+Okay, the user is asking about the various uses of forests for humans. Let me start by recalling what I know. Forests provide timber, which is a primary resource. Then there's the economic aspect, like tourism and recreation. Also, they have medicinal properties, right? I should mention that.
+
+Wait, the user mentioned costs too, like negative impacts on ecosystems. But the question is about uses, so maybe focus on the positive uses first. But I need to make sure to cover all the points mentioned in the previous text. The user provided a lot of information about different uses, including timber, water management, biodiversity, and even cultural aspects.
+
+I should structure the answer by listing the main uses. Let me think of the key points: timber and fuel, water regulation, biodiversity, recreation, cultural and spiritual values, and economic activities like agriculture. Also, mention the role in carbon sequestration and climate change mitigation. Oh, and the part about the Forest Peoples Programme, which emphasizes indigenous rights and community management. 
+
+Wait, the user might be looking for a comprehensive list. I need to ensure that each use is clearly explained. Also, note that forests have both benefits and costs, but the question is about uses, so maybe focus on the positive ones. But the initial text mentioned that forests can have economic burdens, so maybe include that as a note. However, the user specifically asked for uses, so perhaps stick to the positive uses. 
+
+I should also mention the different types of forest management, like sustainable practices. And the role in maintaining ecological balance, like preventing soil erosion and maintaining water cycles. Oh, and the part about forests as "sinks" for atmospheric carbon. 
+
+Let me check if I missed any key points. The user mentioned the Forest Peoples Programme, so maybe include that as an example of community-based management. Also, the economic benefits like employment and income for local communities. 
+
+I need to make sure the answer is clear, organized, and covers all the main uses without being too technical. Use bullet points or sections for clarity. Alright, time to put it all together.
+</think>
+
+Forests provide a wide range of benefits to human beings, supporting both economic and ecological systems. Here are the key uses of forests:
+
+### **1. Economic and Resource Use**  
+- **Timber and Fuelwood**: Forests supply timber for construction, paper, and furniture, as well as fuelwood for cooking and heating in many regions.  
+- **Agricultural Products**: Forests support livestock grazing and crop cultivation by maintaining soil fertility and water availability.  
+- **Economic Development**: Forests generate income through tourism, handicrafts, and the sale of forest products, contributing to local economies.  
+
+### **2. Environmental and Ecological Services**  
+- **Water Regulation**: Forests act as natural water filters, maintaining river flows, groundwater recharge, and flood control.  
+- **Biodiversity Conservation**: Forests are home to countless species, supporting ecosystems and genetic diversity.  
+- **Carbon Sequestration**: Forests absorb and store carbon dioxide, helping mitigate climate change.  
+- **Soil and Erosion Control**: Root systems prevent soil erosion, maintaining fertile land.  
+
+### **3. Recreation and Cultural Value**  
+- **Tourism**: Forests attract visitors for hiking, camping, and wildlife observation, generating revenue.  
+- **Recreation**: Activities like birdwatching, fishing, and skiing enhance quality of life.  
+- **Cultural and Spiritual Significance**: Many indigenous and local communities view forests as sacred, integrating them into their traditions and identities.  
+
+### **4. Social and Community Benefits**  
+- **Employment**: Forests provide jobs in logging, conservation, tourism, and community-based initiatives.  
+- **Community Protection**: Forests safeguard against natural disasters (e.g., floods, landslides) and protect cultural heritage.  
+- **Food Security**: Forests contribute to food production through wild game, fruits, and medicinal plants.  
+
+### **5. Scientific and Educational Value**  
+- **Research**: Forests are sites for scientific studies on ecology, climate, and biodiversity.  
+- **Education**: They serve as natural classrooms for teaching environmental science and sustainability.  
+
+### **6. Conservation and Policy**  
+- **Biodiversity Conservation**: Forests protect endangered species and ecosystems, often designated as protected areas.  
+- **Policy and Governance**: Forests are managed through laws and agreements (e.g., the Forest Peoples Programme) to balance conservation and community rights.  
+
+### **7. Indigenous and Local Knowledge**  
+- **Traditional Practices**: Indigenous communities use forests for medicine, agriculture, and spiritual practices, often with sustainable methods.  
+- **Community-Based Management**: Programs like the Forest Peoples Programme emphasize empowering local communities to manage forests for their own and the environment’s benefit.  
+
+### **Challenges and Trade-offs**  
+While forests offer immense value, their management often involves trade-offs, such as balancing conservation with economic development, mitigating environmental degradation, and ensuring equitable access to resources.  
+
+In summary, forests are vital to human survival, offering resources, environmental stability, and cultural richness. Sustainable management is critical to preserving their benefits for future generations.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+A
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+
+A
+Prompt length 671, generate length 1377, per-token latency: 5.695 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/ns/p47_rag__r0.demo.json

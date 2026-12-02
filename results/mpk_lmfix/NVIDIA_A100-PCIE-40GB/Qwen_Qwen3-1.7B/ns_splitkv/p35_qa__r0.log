@@ -1,0 +1,85 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_splitkv/p35_qa__r0.demo.json', prompt='Where is salamis in ancient greece on a map?', split_kv_cache=True)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.81it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 10284, Total events: 2062
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Where is salamis in ancient greece on a map?
+assistant
+<think>
+Okay, the user is asking where Salamis is in ancient Greece on a map. Let me start by recalling what I know about Salamis. I remember that Salamis is a town in ancient Greece, specifically in the region of Attica. It's known for the Battle of Salamis, which was a significant naval battle during the Greco-Persian Wars.
+
+First, I need to confirm the location. The city of Salamis is in the area of modern-day Athens, but I should be precise. The exact coordinates might be important here. I think it's in the southern part of Attica, near the coast. The Aegean Sea is nearby, so the map would show a coastal area.
+
+I should also mention the historical context. The Battle of Salamis was fought in 480 BCE between the Greek city-states and the Persian Empire. The Greeks, led by Miltiades, used a clever strategy to outmaneuver the Persian fleet. This battle was a turning point in the war, leading to the eventual Greek victory.
+
+Now, the user might be looking for a specific location on a map. They might want to know the approximate coordinates, or maybe the exact location. I should provide both the general area and the coordinates if possible. Also, maybe mention the nearby landmarks, like the Acropolis of Athens or the ancient port of Salamis.
+
+Wait, I need to check if there's a specific point in Salamis that's notable. The ancient port was a key location for naval activities. The city itself was a significant center in the region. So, on a map, it would be near the coast, maybe in the southern part of Attica, near the isthmus of Saronic Gulf.
+
+I should also consider the user's possible intention. They might be studying history, or they might be looking for a location for a project. They might need the coordinates for a specific purpose, like a school assignment or a research project. But since they just asked for the location, I should provide a general answer with the key details.
+
+Another thing to note is that Salamis is sometimes confused with other places in the region. For example, there's a town called Salamis in the modern-day region of Thessaly, but that's a different location. The user is likely referring to the ancient Salamis in Attica.
+
+So, putting it all together: the location is in the southern part of Attica, near the coast of the Aegean Sea, specifically in the area of the Saronic Gulf. The coordinates would be around 37°N, 23°E, but I should check if that's accurate. Alternatively, the exact coordinates might be 37°15'N, 23°45'E. However, I should mention that the exact coordinates can vary slightly depending on the source.
+
+I should also mention the historical significance of the Battle of Salamis, so the user understands why it's important. Maybe add a brief note about the ancient port and its role in the naval battles of the time.
+
+I need to make sure the answer is clear and accurate, without any confusion. The user might not be familiar with the exact coordinates, so providing the general area and the key landmarks would be helpful. Also, if possible, mention the modern-day location, like the city of Salamis in Greece, which is now a small town in the Attica region.
+</think>
+
+The ancient city of **Salamis** is located in the **Attica region** of ancient Greece, specifically in the **Saronic Gulf** (modern-day **Salamis, Greece**). It is situated near the **coast of the Aegean Sea**, approximately **37°N, 23°E** (coordinates). 
+
+### Key Details:
+- **Modern Location**: The ancient city of Salamis is now a small town in the **Attica region**, near the **Saronic Gulf**. It is part of the **Salamis municipality** in the **Thessaly region**.
+- **Historical Significance**: Salamis was a major naval center during the **Greco-Persian Wars** (490–449 BCE). The **Battle of Salamis** (480 BCE) was a pivotal naval victory for the Greek city-states over the Persian Empire, led by **Miltiades**.
+- **Ancient Port**: The ancient port of Salamis was a key hub for maritime trade and naval operations. It played a crucial role in the Greek victory over the Persians, particularly in the **Battle of Salamis**.
+
+### Map Context:
+On a map, Salamis would be located near the **Saronic Gulf**, in the southern part of Attica. It is close to the **Acropolis of Athens** and the **Ancient Port of Salamis**, which is now a historical site. The area is also near the **Isthmus of Saronic Gulf**, a strategic location in the Aegean Sea.
+
+Let me know if you'd like a more detailed map or specific landmarks! 🌍⚓️
+You're welcome! If you have any more questions or need further details, feel free to ask. 😊
+
+**Answer:**  
+The ancient city of Salamis is located in the **Attica region** of ancient Greece, near the **Saronic Gulf** (modern-day **Salamis, Greece**). It is approximately **37°N, 23°E** and is a significant historical site known for the **Battle of Salamis** (480 BCE), a key victory in the **Greco-Persian Wars**. The ancient port of Salamis was a crucial naval center, and the city is now a small town in the **Thessaly region**.  
+
+For a map, it would be near the **Saronic Gulf**, in the southern part of Attica, close to the **Acropolis of Athens** and the **Ancient Port of Salamis**. Let me know if you'd like a visual representation! 🌍⚓️
+You're welcome! If you have any more questions or need further details, feel free to ask. 😊
+</think>
+
+**Answer:**  
+The ancient city of Salamis is located in the **Attica region** of ancient Greece, specifically in the **Saronic Gulf** (modern-day **Salamis, Greece**). It is approximately **37°N, 23°E** and is a significant historical site known for the **Battle of Salamis** (480 BCE), a key victory in the **Greco-Persian Wars**. The ancient port of Salamis was a crucial naval center, and the city is now a small town in the **Thessaly region**.  
+
+For a map, it would be near the **Saronic Gulf**, in the southern part of Attica, close to the **Acropolis of Athens** and the **Ancient Port of Salamis**. Let me know if you'd like a visual representation! 🌍⚓️
+</think>
+
+**Answer:**  
+The ancient city of Salamis is located in the **Attica region** of ancient Greece, specifically in the **Saronic Gulf** (modern-day **Salamis, Greece**). It is approximately **37°N, 23°E** and is a significant historical site known for the **Battle of Salamis** (480 BCE), a key victory in the **Greco-Persian Wars**. The ancient port of Salamis was a crucial naval center, and the city is now a small town in the **Thessaly region**.  
+
+For a map, it would be near the **Saronic Gulf**, in the southern part of Attica, close to the **Acropolis of Athens** and the **Ancient Port of Salamis**. Let me know if you'd like a visual representation! 🌍⚓️
+</think>
+
+**Answer:**  
+The ancient city of Salamis is located in the **Attica region** of ancient Greece, specifically in the **Saronic Gulf** (modern-day **Salamis, Greece**). It is approximately **37°N, 23°E** and is a significant historical site known for the **Battle of Salamis** (480 BCE), a key victory in the **Greco-Persian Wars**. The ancient port of Salamis was a crucial naval center, and the city is now a small town in the **Thessaly region**.  
+
+For a map, it would be near the **Saronic Gulf**, in the southern part of Attica, close to the **Acropolis of Athens** and the **Ancient Port of Salamis**. Let me know if you'd like a visual representation! 🌍⚓️
+
+
+**Answer:**  
+The ancient city of Salamis is located in the **Attica region** of ancient Greece, specifically in the **Saronic Gulf** (modern-day **Salamis, Greece**). It is approximately **37°N, 23°E** and is a significant historical site known for the **Battle of Salamis** (480 BCE), a key victory in the **Greco-Persian Wars**. The ancient port of Salamis was a crucial naval center, and the city is now a small town in the **
+Prompt length 42, generate length 2006, per-token latency: 4.134 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_splitkv/p35_qa__r0.demo.json

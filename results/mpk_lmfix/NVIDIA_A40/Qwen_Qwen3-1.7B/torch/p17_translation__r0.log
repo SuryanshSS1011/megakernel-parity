@@ -1,0 +1,30 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p17_translation__r0.demo.json', prompt='Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .', split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.53it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.63it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The sentence is: "In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert ."
+
+First, I need to parse the structure. The main clause is "In einigen Studien ist davon die Rede," which translates to "In some studies, this is discussed" or "In some studies, this is mentioned." The next part is "das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert." 
+
+Breaking that down: "das bis zu ein Drittel der Passagiere" is "as much as a third of the passengers." Then "das Abschalten des Gerätes" is "turning off the device" or "shutting down the device." The verbs are "vergisst" (forgets) and "ignoriert" (ignores). 
+
+So the full translation would be: "In some studies, it is discussed that up to a third of the passengers forget or ignore turning off the device."
+
+Wait, the original uses "ist davon die Rede" which is a common phrase meaning "this is discussed" or "this is mentioned." So "In some studies, this is discussed that..." might be a bit awkward. Maybe "In some studies, it is discussed that up to a third of the passengers forget or ignore turning off the device."
+
+Alternatively, "In some studies, it is mentioned that up to a third of the passengers forget or ignore turning off the device." But the original uses "ist davon die Rede," which is more like "this is discussed" or "this is being discussed." So the translation should reflect that. 
+
+I should check if "ist davon die Rede" is commonly translated as "this is discussed" or "this is being discussed." Yes, "it is discussed" is correct. So the translation would be accurate. 
+
+I think that's it. Let me make sure the numbers and terms are correct. "Drittel" is "a third," "Passagiere" is "passengers," "Abschalten" is "turning off," "Gerätes" is "device." 
+
+Yes, the translation seems accurate. The user might be looking for a formal translation, so keeping the structure similar is
+Prompt length 71, generate length 512, per-token latency 31.746 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p17_translation__r0.demo.json

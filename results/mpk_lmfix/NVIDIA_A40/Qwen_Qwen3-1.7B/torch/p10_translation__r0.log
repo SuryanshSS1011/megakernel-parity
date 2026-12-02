@@ -1,0 +1,37 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p10_translation__r0.demo.json', prompt='Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .', split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.55it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.66it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The sentence is: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+First, I need to parse the structure. The main clause is "Autofahrer skeptisch beim Gedanken..." which translates to "Drivers were skeptical when thinking..." The rest is a relative clause describing where the event happened.
+
+"In Nevada" is straightforward. "Wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden" – "where recently 50 volunteers were equipped with the devices." 
+
+Now, the phrase "waren Autofahrer skeptisch beim Gedanken" – "were drivers skeptical when thinking" or "were skeptical about the idea." The original uses "beim Gedanken" which is a bit more formal. "When thinking" might be better as "when considering" or "when thinking about."
+
+The last part: "die Regierung könnte jede ihrer Bewegungen verfolgen" – "that the government could follow every movement." The original uses "könnte" which is "could," so "could follow every movement" is accurate.
+
+Putting it all together: "In Nevada, where recently 50 volunteers were equipped with the devices, drivers were skeptical when considering that the government could follow every movement."
+
+Wait, "beim Gedanken" is more like "when thinking about" or "when considering." "When thinking" might be more literal, but "when considering" is more natural in English. Also, "verfolgen" is "to follow," so "follow every movement" is correct.
+
+I should check if "volunteers" is the right term here. The original says "Freiwillige," which is "volunteers." Yes, that's correct.
+
+Another thing: "vor kurzem" is "recently," so "recently 50 volunteers were equipped with the devices." That's clear.
+
+So the final translation should be accurate and natural. Let me make sure the structure flows well. The relative clause "wo... wurden" is correctly placed. The main clause is "were drivers skeptical when considering..." which is correct.
+
+I think that's it. The translation should convey the original meaning accurately.
+</think>
+
+In
+Prompt length 82, generate length 512, per-token latency 30.842 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p10_translation__r0.demo.json

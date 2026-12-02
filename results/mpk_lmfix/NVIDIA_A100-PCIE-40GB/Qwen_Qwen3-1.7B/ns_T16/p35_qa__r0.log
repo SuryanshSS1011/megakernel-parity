@@ -1,0 +1,98 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=16, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p35_qa__r0.demo.json', prompt='Where is salamis in ancient greece on a map?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.70it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8948, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Where is salamis in ancient greece on a map?
+assistant
+<think>
+Okay, the user is asking where Salamis is in ancient Greece on a map. Let me start by recalling what I know about Salamis. I remember that Salamis is a town in ancient Greece, specifically in the region of Attica. It's known for the Battle of Salamis, which was a significant naval battle during the Greco-Persian Wars.
+
+First, I need to confirm the location. The city of Salamis is in the area of modern-day Athens, but I should check the exact coordinates. Wait, I think it's near the mouth of the Saronic Gulf, which is part of the Aegean Sea. The Saronic Gulf is between the islands of Attica and the mainland. So, the coordinates might be around 37°N, 23°E, but I need to be precise.
+
+I should also mention the historical context. The Battle of Salamis was fought in 480 BCE between the Greek city-states and the Persian Empire. The Greeks, led by Miltiades, used a clever strategy to outmaneuver the Persian fleet. This battle was a turning point in the war, leading to the eventual Greek victory.
+
+Now, the user wants a map. Since I can't provide a map directly, I should describe the location in detail. The city of Salamis is located in the Attic region, near the Saronic Gulf. It's on the western coast of Attica, between the islands of Salamis and the mainland. The area is known for its historical significance and is a popular tourist destination today.
+
+I should also note that Salamis is a small town, but it's a key historical site. The ancient city has ruins that are preserved, and there are archaeological sites nearby. The location is important for understanding the geography of ancient Greece and the strategic importance of the region.
+
+Wait, I should make sure there's no confusion with other places named Salamis. For example, there's a town in the Peloponnese called Salamis, but the one in Attica is more famous for the Battle of Salamis. I need to clarify that to avoid any misunderstandings.
+
+Also, the user might be interested in the modern-day location. The town is now part of the city of Athens, but it's a separate entity. The coordinates can be given as approximately 37°N, 23°E, but I should check if that's accurate. Alternatively, using a more precise method, like the latitude and longitude of the Saronic Gulf, which is around 37°N 23°E.
+
+In summary, the answer should include the location in Attica, near the Saronic Gulf, the historical significance of the Battle of Salamis, and the modern-day context. I should also mention that the town is a key historical site and that it's located in the western part of Attica.
+</think>
+
+The ancient city of **Salamis** is located in the **Attic region** of ancient Greece, specifically in the **Saronic Gulf** (a body of water between the islands of Attica and the mainland). It is situated near the **mouth of the Saronic Gulf**, approximately **37°N, 23°E** (coordinates). 
+
+### Key Details:
+- **Modern-Day Location**: The town is now part of the city of **Athens**, but it is a distinct historical site with preserved ruins.
+- **Historical Significance**: Salamis is renowned for the **Battle of Salamis (480 BCE)**, a pivotal naval battle during the **Greco-Persian Wars**. The Greek fleet, led by **Miltiades**, used a clever strategy to outmaneuver the Persian fleet, securing a decisive victory.
+- **Geography**: The area is part of the **Aegean Sea**, and the Saronic Gulf is a strategic location for ancient naval warfare.
+
+### Map Context:
+On a map, Salamis would be located in the **western part of Attica**, near the **Saronic Gulf**. It is a small town but a key historical landmark, often highlighted in maps of ancient Greece. The area is also home to archaeological sites like the **Salamis Archaeological Site**.
+
+Let me know if you'd like a visual representation or further details! 🌍⚓️
+</think>
+
+The ancient city of **Salamis** is located in the **Attic region** of ancient Greece, specifically in the **Saronic Gulf** (a body of water between the islands of Attica and the mainland). It is situated near the **mouth of the Saronic Gulf**, approximately **37°N, 23°E** (coordinates). 
+
+### Key Details:
+- **Modern-Day Location**: The town is now part of the city of **Athens**, but it is a distinct historical site with preserved ruins.
+- **Historical Significance**: Salamis is renowned for the **Battle of Salamis (480 BCE)**, a pivotal naval battle during the **Greco-Persian Wars**. The Greek fleet, led by **Miltiades**, used a clever strategy to outmaneuver the Persian fleet, securing a decisive victory.
+- **Geography**: The area is part of the **Aegean Sea**, and the Saronic Gulf is a strategic location for ancient naval warfare.
+
+### Map Context:
+On a map, Salamis would be located in the **western part of Attica**, near the **Saronic Gulf**. It is a small town but a key historical landmark, often highlighted in maps of ancient Greece. The area is also home to archaeological sites like the **Salamis Archaeological Site**.
+
+Let me know if you'd like a visual representation or further details! 🌍⚓️
+You're asking about the location of Salamis in ancient Greece. I can provide a detailed description of the city's position, historical significance, and its modern-day context. Let me explain this in a clear and concise manner.
+
+The ancient city of **Salamis** is located in the **Attic region** of ancient Greece, specifically in the **Saronic Gulf** (a body of water between the islands of Attica and the mainland). It is situated near the **mouth of the Saronic Gulf**, approximately **37°N, 23°E** (coordinates). 
+
+### Key Details:
+- **Modern-Day Location**: The town is now part of the city of **Athens**, but it is a distinct historical site with preserved ruins.
+- **Historical Significance**: Salamis is renowned for the **Battle of Salamis (480 BCE)**, a pivotal naval battle during the **Greco-Persian Wars**. The Greek fleet, led by **Miltiades**, used a clever strategy to outmaneuver the Persian fleet, securing a decisive victory.
+- **Geography**: The area is part of the **Aegean Sea**, and the Saronic Gulf is a strategic location for ancient naval warfare.
+
+### Map Context:
+On a map, Salamis would be located in the **western part of Attica**, near the **Saronic Gulf**. It is a small town but a key historical landmark, often highlighted in maps of ancient Greece. The area is also home to archaeological sites like the **Salamis Archaeological Site**.
+
+Let me know if you'd like a visual representation or further details! 🌍⚓️
+</think>
+
+The ancient city of **Salamis** is located in the **Attic region** of ancient Greece, specifically in the **Saronic Gulf** (a body of water between the islands of Attica and the mainland). It is situated near the **mouth of the Saronic Gulf**, approximately **37°N, 23°E** (coordinates). 
+
+### Key Details:
+- **Modern-Day Location**: The town is now part of the city of **Athens**, but it is a distinct historical site with preserved ruins.
+- **Historical Significance**: Salamis is renowned for the **Battle of Salamis (480 BCE)**, a pivotal naval battle during the **Greco-Persian Wars**. The Greek fleet, led by **Miltiades**, used a clever strategy to outmaneuver the Persian fleet, securing a decisive victory.
+- **Geography**: The area is part of the **Aegean Sea**, and the Saronic Gulf is a strategic location for ancient naval warfare.
+
+### Map Context:
+On a map, Salamis would be located in the **western part of Attica**, near the **Saronic Gulf**. It is a small town but a key historical landmark, often highlighted in maps of ancient Greece. The area is also home to archaeological sites like the **Salamis Archaeological Site**.
+
+Let me know if you'd like a visual representation or further details! 🌍⚓️
+</think>
+
+The ancient city of **Salamis** is located in the **Attic region** of ancient Greece, specifically in the **Saronic Gulf** (a body of water between the islands of Attica and the mainland). It is situated near the **mouth of the Saronic Gulf**, approximately **37°N, 23°E** (coordinates). 
+
+### Key Details:
+- **Modern-Day Location**: The town is now part of the city of **Athens**, but it is a distinct historical site with preserved ruins.
+
+Prompt length 42, generate length 2006, per-token latency: 5.760 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p35_qa__r0.demo.json
