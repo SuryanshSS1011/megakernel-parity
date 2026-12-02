@@ -24,6 +24,11 @@ if __name__ == "__main__":
             meta_tensors=[step, tokens, num_new_tokens],
             eos_token_id=model.config.eos_token_id,
     )
+    for i in range(1):
+        if args.use_mirage:
+            if spec_decode_config:
+                mpk.single_batch_extend_attention_layer(
+                    input=None)
     if args.use_mirage:
         mpk.compile(output_dir=args.output_dir)
     if world_size > 1:
@@ -39,6 +44,18 @@ def test_legacy_demo_gets_the_runner_flags():
         assert f'"{flag}"' in out
     assert "eos_token_id=-1 if args.ignore_eos" in out
     assert '"kernel_source": "compile"' in out
+
+
+def test_legacy_demo_can_route_decode_through_the_extend_kernel():
+    out = patch_demo.patch_source(LEGACY_FIXTURE)
+    assert '"--decode-via-extend"' in out
+    assert "if spec_decode_config or args.decode_via_extend:" in out
+
+
+def test_legacy_demo_spec_never_accept_sets_the_define_before_compile():
+    out = patch_demo.patch_source(LEGACY_FIXTURE)
+    assert '"--spec-never-accept"' in out
+    assert out.index("-DMKP_SPEC_NEVER_ACCEPT") < out.index("mpk.compile(")
 
 
 def test_legacy_patch_fails_loudly_when_an_anchor_moves():
