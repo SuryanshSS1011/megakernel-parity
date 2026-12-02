@@ -23,7 +23,7 @@ fi
 for t in test_decoding_w_norm.py test_extend_w_norm.py; do
   echo "=== upstream $t"
   (cd "$MIRAGE_LEGACY_ROOT/tests/runtime_python" && PYTHONPATH="$lib" "$py" "$t" 2>&1 |
-     grep -E "Testing|Max diff|passed|failed|Error" | tail -n 40)
+     grep -E "Testing|Max diff|passed|failed|Error" | tail -n 40) || echo "(upstream $t exited non-zero or printed no result lines)"
 done
 # MKP_SANITIZE=1 runs the check under compute-sanitizer memcheck; these are ordinary
 # kernel launches, not a persistent kernel, so memcheck finishes.

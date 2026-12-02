@@ -58,6 +58,12 @@ EDITS = [
 # fixed so every prompt runs the same kernel, and saves the first max_new_tokens
 # generated tokens. Torch runs the prefill and the first token in every arm, as
 # upstream does, so arms differ only in MPK's decode or verify step.
+# --decode-via-extend is the H3 mitigation (M2, experiment E4): plain decode runs its
+# attention through single_batch_extend with extend_num 0, the kernel verify uses, so
+# decode and verify share one attention kernel and KV tiling.
+# --spec-never-accept builds with -DMKP_SPEC_NEVER_ACCEPT (patches-3b0132d-ablation), so
+# prompt lookup proposes only -1 drafts and every verify step keeps row 0 alone: plain
+# decode semantics through the full K + 1 row spec graph.
 LEGACY_MARKER = "meta_tensors=[step, tokens, num_new_tokens],"
 LEGACY_EDITS = [
     (
@@ -70,9 +76,17 @@ LEGACY_EDITS = [
         '    parser.add_argument("--ignore-eos", action="store_true")\n'
         '    parser.add_argument("--max-num-batched-tokens", type=int, default=1)\n'
         '    parser.add_argument("--max-num-batched-requests", type=int, default=1)\n'
+        '    parser.add_argument("--decode-via-extend", action="store_true")\n'
+        '    parser.add_argument("--spec-never-accept", action="store_true")\n'
         "    args = parser.parse_args()\n"
         '    assert args.max_num_batched_requests == 1, "this mirage build serves one request"\n'
         "    try:\n",
+    ),
+    (
+        "            if spec_decode_config:\n"
+        "                mpk.single_batch_extend_attention_layer(\n",
+        "            if spec_decode_config or args.decode_via_extend:\n"
+        "                mpk.single_batch_extend_attention_layer(\n",
     ),
     (
         '    prompt = code_text + "\\n" + question\n',
@@ -85,6 +99,10 @@ LEGACY_EDITS = [
     (
         "        mpk.compile(output_dir=args.output_dir)\n",
         "        import time as _mkp_time\n"
+        "        if args.spec_never_accept:\n"
+        "            import os as _mkp_os\n"
+        '            _mkp_os.environ["NVCC_APPEND_FLAGS"] = (_mkp_os.environ.get("NVCC_APPEND_FLAGS", "")\n'
+        '                                                   + " -DMKP_SPEC_NEVER_ACCEPT").strip()\n'
         "        _mkp_t0 = _mkp_time.time()\n"
         "        mpk.compile(output_dir=args.output_dir)\n"
         "        _mkp_kernel_seconds = _mkp_time.time() - _mkp_t0\n",

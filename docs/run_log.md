@@ -357,3 +357,36 @@ The user asked for T4's variant arms and T5 to run on the Amperes too.
 3. ns_B4: illegal memory access on Ampere only (it runs on Hopper). compute-sanitizer cannot finish a persistent kernel, so slurm/jobs/b4_coredump.sbatch compiles with -lineinfo, enables GPU core dumps on exception and reads the faulting kernel, PC and line with cuda-gdb (job 57949630, A40, output in scratch only). Also noted in runtime.cc at ed771bd: the request_id condition has a bare `(TASK_PAGED_ATTENTION_SPLIT_KV_MERGE_SM100) ||`, which is always true, so every task gets request_id = bid.x; a candidate for multi-request faults.
 4. T5 (E2 on 3b0132d): cause of the invalid numbers found. single_batch_extend reads token i at i * GLOBAL_QKVS_OFFSET = HEAD_DIM * (NUM_Q_HEADS + 2 * NUM_KV_HEADS) * 8, the full qkv row of a model with 8 KV heads (Qwen3's layout inside the persistent kernel). The harness, like upstream's test_extend_w_norm.py (which prints but never asserts), passed a packed [K + 1, row] tensor, so the kernel read past it for every token after the first: hence one matching K/V row and outputs of 1e35 and NaN. kernel_parity_legacy.py now places token i at row 8 * i, adds histories 64, 65 and 100 to locate decode's 0.30 error at s = 37, records decode error per step and refuses to overwrite a results file. kernels_legacy.sbatch also runs upstream's two tests for reference, can run the check under compute-sanitizer memcheck (MKP_SANITIZE=1), and takes MKP_OUT_SUFFIX. Jobs 57950041 (-r2) and 57950042 (-r2-memcheck), A100. Tests: 76 passed.
 The ROAR GPU queue is behind a reservation; Slurm estimates the A40 jobs at 2026-12-02 about 08:00 and the A100 jobs later that day.
+
+### 2026-12-01, H3 on the H100 (3b0132d): does spec decode diverge because of the attention kernel or the k+1-row graph?
+Two ablations, both in experiments/mpk/patch_demo.py for the 3b0132d build, run on Modal H100s:
+1. ns_ext (`--decode-via-extend`): plain decode routed through single_batch_extend, the attention kernel spec decode uses to verify, so ns and spec share an attention kernel.
+2. spec_k3_nacc / spec_k5_nacc (`--spec-never-accept`): spec decode with the prompt-lookup match forced to fail (experiments/mpk/patches-3b0132d-ablation/spec_never_accept.patch, behind -DMKP_SPEC_NEVER_ACCEPT). Every step still runs the k+1-row verify graph, but only row 0 is ever kept, so any divergence from ns comes from computing row 0 inside the k+1-row graph, not from accepting drafts.
+Smoke (p00, 64 tokens; results/h3_smoke/): ns_ext == ns. spec_k3 and spec_k3_nacc both diverge from ns at token 39 and are identical to each other; spec_k5 and spec_k5_nacc both match ns over the 64 tokens. Latency confirms the ablation is active: spec_k3 4.92 ms/token, spec_k3_nacc 5.51 (nothing accepted), ns 3.82, ns_ext 4.16.
+Full ns_ext (Qwen3-1.7B, 32 prompts at 512 tokens, tag 20261201-173459-3b0132d-full, results/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_ext):
+| comparison | exact | median first div. |
+|---|---|---|
+| ns_rep vs ns | 8/8 | none |
+| ns_ext vs ns | 0/32 | 49 |
+| spec_k3 vs ns | 0/32 | 31 |
+| spec_k5 vs ns | 0/32 | 31 |
+| spec_k3 vs ns_ext | 0/32 | 37 |
+| spec_k5 vs ns_ext | 0/32 | 39 |
+Reading: 3b0132d is run-to-run deterministic on the H100 (8/8), so every row above is a real numerical difference. Switching decode to the verify attention kernel changes the output by itself (ns_ext vs ns, 0/32), and spec is no closer to ns_ext than to ns. Sharing the attention kernel is therefore not enough for spec to match plain decode: the k+1-row graph (the linear layers and norms run on k+1 rows) changes row 0's numerics too. ns_ext costs about 8% (4.15 vs 3.82 ms/token). The full never-accept run is below.
+The smoke trees for these runs went to results/h3_smoke/{m2_decode_via_extend,spec_never_accept}/ because their ns and spec files would otherwise have replaced the original Hopper smoke files in results/mpk_3b0132d_smoke.
+
+### 2026-12-01, H3 on Hazy: M1 (fixed-order fp32 down-proj combine) and a relaunch diagnostic
+experiments/hazy/patches/m1_fixed_order_combine.patch (opt-in, -DMK_FIXED_ORDER_COMBINE): down-proj partials go to an fp32 [4, 2048] buffer and the last of the four reduction blocks to arrive adds residual + p0..p3 in index order. modal_app.py builds it as --variant m1.
+M1 check (2 prompts, 3 reps, 64 tokens, results/hazy/NVIDIA_H100_80GB_HBM3/e3_m1_l2_r3_n64): repeats still differ, with logit hashes differing from step 0, like base.
+New experiments/hazy/hazy_diag.py (modal_app.py::diag) relaunches the very same decode step (same token, position and KV cache) 10 times and hashes the logits, hidden_states and every layer's new K/V row, so state left by an earlier repeat cannot be the cause. Results in results/hazy/NVIDIA_H100_80GB_HBM3/diag_<variant>_p0.json.
+| variant | FIXED_ORDER_COMBINE active | distinct logits / 10 | first layer whose K/V row differs |
+|---|---|---|---|
+| base | no | 10 | 1 |
+| m1 | yes | 8 | 2 |
+| cg (base, -Xptxas -dlcm=cg) | no | 10 | 1 |
+| m1cg (m1, -Xptxas -dlcm=cg) | yes | 7 | 1 |
+Reading:
+1. A single decode step of base Hazy is nondeterministic from layer 0 on, which H1's down-proj store_add order predicts.
+2. M1 is active and reduces it, but does not remove it. The same hash (c09f1c523799) recurs in 3 to 4 of 10 relaunches in both M1 builds, and the others differ, which looks like a remaining race rather than a second order-dependent sum. The source audit found no other cross-SM floating-point accumulation in the latency schedule.
+3. The cg variants test one race candidate: the ops read hidden_states with plain ld.global (L1-cached on Hopper) after spinning on a volatile barrier, with no acquire fence. Keeping global loads out of L1 changes nothing, so stale L1 lines are not the cause.
+So H1 holds for base Hazy, but fixing the down-proj order alone does not make Hazy deterministic. Finding the remaining race needs kernel-level work (candidates: the M1 combine's publication of the fp32 partials, and the read/write ordering of hidden_states between o-proj, upgate and the combine). The full M1 E3 run was not launched, because a nondeterministic M1 would not answer whether a fixed-order combine restores determinism.

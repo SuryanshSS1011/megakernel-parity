@@ -88,7 +88,8 @@ do_legacy() {
   git -C "$MIRAGE_LEGACY_ROOT" checkout --quiet "$MIRAGE_LEGACY_COMMIT"
   git -C "$MIRAGE_LEGACY_ROOT" submodule update --init --recursive
   local patch
-  for patch in "$MKP_REPO"/experiments/mpk/patches-3b0132d/*.patch; do
+  for patch in "$MKP_REPO"/experiments/mpk/patches-3b0132d/*.patch \
+               "$MKP_REPO"/experiments/mpk/patches-3b0132d-ablation/*.patch; do
     if git -C "$MIRAGE_LEGACY_ROOT" apply --reverse --check "$patch" 2>/dev/null; then
       echo "already applied: $(basename "$patch")"
     else

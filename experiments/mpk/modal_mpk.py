@@ -7,7 +7,9 @@ Two images, one per mirage build, each in its own environment as on ROAR:
 The Ampere-only patches are not applied: experiments/mpk/patches touches only the
 Ampere task header, and patches-3b0132d only adds -lstdc++fs for GCC 8, while this
 image uses GCC 13. The ed771bd image applies experiments/mpk/patches-hopper, which
-fixes a template-marker count in the Hopper attention codegen that aborts every launch. Qwen3 is public, so no Hugging Face token reaches Modal.
+fixes a template-marker count in the Hopper attention codegen that aborts every launch.
+The 3b0132d image applies experiments/mpk/patches-3b0132d-ablation, opt-in ablations
+that change nothing unless their define is set (spec_never_accept). Qwen3 is public, so no Hugging Face token reaches Modal.
 
   modal run experiments/mpk/modal_mpk.py --build 3b0132d --profile smoke --dest <dir>
   modal run experiments/mpk/modal_mpk.py --build 3b0132d --profile full --limit 32 \\
@@ -32,7 +34,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1] if modal.is_local() else Path("/root/repo")
 BUILDS = {
     "ed771bd": dict(commit="ed771bda1b1143e660eb36d0f82e6e24e9df7b9c", root="mpk", patches="patches-hopper"),
-    "3b0132d": dict(commit="3b0132d3831cbc1d8684892b1bd7b37a8a64a7d3", root="mpk_3b0132d", patches=None),
+    "3b0132d": dict(commit="3b0132d3831cbc1d8684892b1bd7b37a8a64a7d3", root="mpk_3b0132d", patches="patches-3b0132d-ablation"),
 }
 # "!" stops Modal from upgrading the request to an H200, so every run is the same GPU.
 GPU = "H100!"
