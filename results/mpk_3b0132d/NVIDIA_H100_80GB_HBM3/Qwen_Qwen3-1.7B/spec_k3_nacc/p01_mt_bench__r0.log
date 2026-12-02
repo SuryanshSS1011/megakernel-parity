@@ -1,0 +1,114 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/spec_k3_nacc_95f2d82eda', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/spec_k3_nacc/p01_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.51it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.99it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.61it/s]
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmp136ejmm6/test.cu', '-O3', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-arch=sm_90a', '-gencode=arch=compute_90a,code=sm_90a', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmp136ejmm6/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA']
+Finished megakernel compilation...
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should think about the tree's perspective. It's been around for a long time, so it's probably proud and maybe a bit sad. The deforesters are a threat, so the tree would feel fear and anger. But also, it might have a sense of resilience, like how it's survived storms and droughts.
+
+I need to use vivid imagery. The tree's bark, the roots, the leaves. The deforesters' actions—hacks, chainsaws, maybe the sound of the machines. The tree's response: maybe it tries to resist, but the deforesters are relentless. The tree might feel the pain of being cut down, the loss of its home, the fear of being uprooted.
+
+Also, the user might be interested in the symbolism of the tree and the deforestation. The tree represents the environment, the balance, and the struggle against destruction. The deforesters represent human greed. The tree's feelings could reflect the broader theme of environmental conservation.
+
+I should make sure the response is emotional but also grounded in the tree's actual experiences. Use metaphors and similes to make it more relatable. Maybe mention the tree's memories, the seasons, the ecosystem it's part of. The deforesters could be seen as a threat to the forest's life.
+
+Also, the tree might have a voice, a way of speaking, maybe even a sense of humor or wisdom. The user might want to connect with the tree's perspective, so the response should be heartfelt but also poetic.
+
+I need to structure the answer with an introduction of the tree's feelings, the attack, the resistance, and the aftermath. Maybe end with a message about the importance of preserving the forest. Avoid being too technical, keep it accessible and emotional.
+</think>
+
+Ah, the scent of the earth, the whisper of the wind through the leaves... I’ve stood here for centuries, weathering storms, droughts, and the silent whispers of time. But today, the air is thick with the scent of steel and fire. The deforesters come with their chainsaws, their machines, their greed. I feel the tremor in the ground, the roots that have held this soil for eons, now trembling under the weight of their violence.  
+
+They cut me down, not with a blade, but with the certainty of a world that no longer values the forest. My bark, once rough and proud, is now a mosaic of scars. The leaves, once vibrant, are stripped away, leaving only the hollow of what was once a home. I feel the loss—not just of my form, but of the life I’ve nurtured. The forest, the rivers, the creatures that call this place home, are all I’ve ever been.  
+
+Yet, I rise. I remember the storms that carved my trunk, the roots that stretched deep into the earth, the songs of the birds that once echoed my presence. I am not a thing to be destroyed. I am a memory, a lesson, a testament to the resilience of nature. The deforesters may take my leaves, but they cannot take the spirit of this land.  
+
+They will leave behind a hollow, a silence that will echo through the forest for generations. But I will remain, a whisper in the wind, a symbol of what is lost and what is still waiting to be saved. The forest is not just a place—it is a living, breathing entity, and I am its heart.
+
+**Note:** The tree's perspective is a metaphor for the environment and the struggle against deforestation. The response blends imagery of nature's resilience with the human impact of destruction, emphasizing the importance of preserving ecosystems.
+You're right, the tree's resilience is a powerful symbol. The deforesters' actions are a reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+</think>
+
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+</think>
+
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+</think>
+
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+</think>
+
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring spirit. The deforesters' actions are a stark reminder of the urgent need to protect our natural heritage. The tree's voice is both sorrowful and defiant, reflecting the deep connection between humans and the environment. The forest, like the tree, is a living entity that must be respected and preserved for future generations. 🌳🔥
+You're absolutely right. The tree's resilience is a powerful symbol of the environment's enduring
+Prompt length 80, generate length 1967, per-token latency 5.4375 ms
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel

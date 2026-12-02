@@ -400,3 +400,14 @@ ns_T16 on the A40 stays a hardware limit: the 32_64 kernel's K/V double buffers 
 Checks (A40, p00 smoke prompt, outputs in /scratch/sss6371/ampere_fix/): ns_B4 rc 0 on both models, and row 0 is identical to the unpatched Nov 30 A40 ns smoke over all 1947 tokens, so the patch does not change single-request decode and the committed Ampere ns results stand. ns_splitkv rc 0 on both models; first mismatch with ns at token 206 (1.7B) and 256 (0.6B), after the first KV chunk boundary, with fluent text.
 Open: ns_B4 rows 1 to 3 diverge from row 0 at token 3 on both models (1.7B switches to Chinese right after "Okay"). Margin check job 57972066 (CPU, results/margins/ampfix__*) decides between a near-tie and a cross-request fault.
 Full runs: 57972101 (A40, ns_splitkv and ns_B4) and 57972102 (A100, ns_T16, ns_splitkv and ns_B4), Qwen3-1.7B. T5 kernels resubmitted after a pipefail fix as 57970251 (-r2) and 57970252 (-r2-memcheck).
+
+### 2026-12-02, H3: full never-accept run (H100, 3b0132d) and the Ampere B4 margin check
+spec_k3_nacc and spec_k5_nacc, Qwen3-1.7B, 32 prompts at 512 tokens, 64 launches, all rc 0 (results/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/spec_k{3,5}_nacc). Median ms/token: ns 3.82, spec_k3 3.02, spec_k5 3.37, spec_k3_nacc 5.47, spec_k5_nacc 6.32 (no draft is ever accepted, so the larger graph runs once per token).
+| comparison | exact | median first div. |
+|---|---|---|
+| spec_k3_nacc vs ns | 0/32 | 31 |
+| spec_k5_nacc vs ns | 0/32 | 31 |
+| spec_k3_nacc vs spec_k3 | 9/32 | 181 |
+| spec_k5_nacc vs spec_k5 | 6/32 | 141.5 |
+In 28/32 prompts (k = 3) and 25/32 (k = 5), spec decode first leaves plain decode at exactly the position, and with exactly the token, that the never-accept run does. So spec decode's first divergence from plain decode does not depend on accepting drafts: it comes from computing the kept row inside the k+1-row verify graph. Together with ns_ext (sharing the verify attention kernel does not bring spec closer to plain decode), this places H3's divergence in the multi-row graph as a whole (row count changes the numerics of the linear layers, norms and attention), not in draft acceptance and not in the attention kernel alone. Accepted drafts add differences only later (nacc vs spec median 141 to 181). T9 margins for ns vs spec_k{3,5}_nacc and ns vs ns_ext: job 57973572.
+Ampere ns_B4 rows 1 to 3 (margin check job 57972066, results/margins/ampfix__A40__*): at the first divergence (token 3) fp32 prefers row 0's token by 12.2 (0.6B) and 13.8 (1.7B) logits, where the near-ties in this study sit around 0.2. That is a cross-request fault on Ampere, not rounding. ns_B4 was taken out of the full Ampere runs (57972101 and 57972102 cancelled; now 57972214 A40 ns_splitkv and 57972215 A100 ns_T16 and ns_splitkv) until it is fixed.
