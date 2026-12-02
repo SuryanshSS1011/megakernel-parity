@@ -253,7 +253,7 @@ def main(argv=None):
     ap.add_argument("--stop-on-fail", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
-    args.out = args.out or str(REPO / "results" / ("mpk_smoke" if args.profile == "smoke" else "mpk"))
+    args.out = str(Path(args.out).resolve()) if args.out else str(REPO / "results" / ("mpk_smoke" if args.profile == "smoke" else "mpk"))
     return run(args)
 
 
