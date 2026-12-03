@@ -1,0 +1,259 @@
+diff --git a/demos/low-latency-llama/Makefile b/demos/low-latency-llama/Makefile
+index 7279768..97fd7e8 100644
+--- a/demos/low-latency-llama/Makefile
++++ b/demos/low-latency-llama/Makefile
+@@ -32,6 +32,19 @@ ifdef FIXED_ORDER_COMBINE
+ NVCCFLAGS+= -DMK_FIXED_ORDER_COMBINE
+ endif
+ 
++# Opt-in fp32 down-proj combine with arrival-order atomics (precision probe)
++ifdef FP32_ATOMIC_COMBINE
++ifdef FIXED_ORDER_COMBINE
++$(error FP32_ATOMIC_COMBINE and FIXED_ORDER_COMBINE are mutually exclusive)
++endif
++NVCCFLAGS+= -DMK_FP32_ATOMIC_COMBINE
++endif
++
++# Opt-in release/acquire fences on the global barrier handoffs
++ifdef RACE_FIX
++NVCCFLAGS+= -DMK_RACE_FIX
++endif
++
+ # Default target
+ all: $(TARGET)
+ 
+diff --git a/demos/low-latency-llama/attention_partial.cu b/demos/low-latency-llama/attention_partial.cu
+index 73b7ecd..6dea08c 100644
+--- a/demos/low-latency-llama/attention_partial.cu
++++ b/demos/low-latency-llama/attention_partial.cu
+@@ -324,6 +324,7 @@ template <typename config, typename globals> struct attention_partial {
+                                LLAMA_1B_NUM_KV_HEADS + inst.kv_head_idx}] < 4) {
+                 __nanosleep(config::GMEM_SPIN_LOOP_SLEEP_NANOS);
+             }
++            MK_GMEM_ACQUIRE();
+ 
+             s.record(megakernel::TEVENT_DONE_GMEM_WAIT);
+         }
+@@ -403,6 +404,7 @@ template <typename config, typename globals> struct attention_partial {
+                             __nanosleep(config::GMEM_SPIN_LOOP_SLEEP_NANOS);
+                         }
+                     }
++                    MK_GMEM_ACQUIRE();
+                 }
+                 kittens::warp::sync();
+ 
+@@ -642,6 +644,12 @@ template <typename config, typename globals> struct attention_partial {
+             // asm volatile("fence.acq_rel.gpu;");
+ 
+             kittens::tma::store_async_wait();
++#ifdef MK_RACE_FIX
++            // Lanes 1..3 also signal; make lane 0's completed TMA stores and
++            // the LSE stores visible before any lane's atomicAdd.
++            kittens::warp::sync();
++            MK_GMEM_RELEASE();
++#endif
+             if (laneid == 0) {
+                 s.record(123 + laneid);
+                 finish_QOL_page(s);
+diff --git a/demos/low-latency-llama/attention_reduction.cu b/demos/low-latency-llama/attention_reduction.cu
+index 306bfbd..d8a9ed8 100644
+--- a/demos/low-latency-llama/attention_reduction.cu
++++ b/demos/low-latency-llama/attention_reduction.cu
+@@ -195,6 +195,7 @@ template <typename Config, typename Globals> struct attention_reduction {
+                            inst.num_partials) {
+                     __nanosleep(Config::GMEM_SPIN_LOOP_SLEEP_NANOS);
+                 }
++                MK_GMEM_ACQUIRE();
+                 s.record(megakernel::TEVENT_DONE_GMEM_WAIT);
+ 
+                 for (int i = 0; i < 4; ++i) {
+@@ -319,6 +320,7 @@ template <typename Config, typename Globals> struct attention_reduction {
+                     g.attn_out, O_final_smem,
+                     {0, 0, 0, inst.q_head_start_idx + q_head_local_idx});
+                 kittens::tma::store_async_wait();
++                MK_GMEM_RELEASE();
+ 
+                 // atomicAdd(&g.Bar[{inst.layer_idx, opcode - 1,
+                 // inst.q_head_start_idx + q_head_local_idx}], 1);
+@@ -329,6 +331,7 @@ template <typename Config, typename Globals> struct attention_reduction {
+             if (kittens::warp::laneid() == 0) {
+                 s.record(megakernel::TEVENT_AT_GMEM_STORE);
+                 // asm volatile("fence.acq_rel.gpu;");
++                MK_GMEM_RELEASE();
+ 
+                 // simple signalling strat for now
+                 atomicAdd(&g.Bar[{inst.layer_idx, opcode - 1, 0}],
+diff --git a/demos/low-latency-llama/llama.cu b/demos/low-latency-llama/llama.cu
+index 77b8cb9..e1c1cbe 100644
+--- a/demos/low-latency-llama/llama.cu
++++ b/demos/low-latency-llama/llama.cu
+@@ -58,4 +58,10 @@ PYBIND11_MODULE(mk_llama, m) {
+ #ifdef MK_FIXED_ORDER_COMBINE
+     m.attr("FIXED_ORDER_COMBINE") = true;
+ #endif
++#ifdef MK_FP32_ATOMIC_COMBINE
++    m.attr("FP32_ATOMIC_COMBINE") = true;
++#endif
++#ifdef MK_RACE_FIX
++    m.attr("RACE_FIX") = true;
++#endif
+ }
+\ No newline at end of file
+diff --git a/demos/low-latency-llama/llama.cuh b/demos/low-latency-llama/llama.cuh
+index fec7404..914fb86 100644
+--- a/demos/low-latency-llama/llama.cuh
++++ b/demos/low-latency-llama/llama.cuh
+@@ -25,6 +25,29 @@
+ #define H100_SM_COUNT 132
+ #define B200_SM_COUNT 148
+ 
++#ifdef MK_FP32_ATOMIC_COMBINE
++#ifdef MK_FIXED_ORDER_COMBINE
++#error "MK_FP32_ATOMIC_COMBINE and MK_FIXED_ORDER_COMBINE are mutually exclusive"
++#endif
++// Same buffer, counters and last-arriver combine as the fixed order path, but
++// reduction blocks atomicAdd into down_partials row 0 in arrival order (fp32,
++// nondeterministic order). Separates accumulation precision from ordering.
++#define MK_FIXED_ORDER_COMBINE
++#endif
++
++#ifdef MK_RACE_FIX
++// Producers: order completed TMA (async proxy) and generic global writes
++// before the Bar atomicAdd that publishes them. Consumers: order everything
++// after the Bar spin (generic loads, TMA / cp.async loads) after it.
++#define MK_GMEM_RELEASE()                                                      \
++    asm volatile("fence.proxy.async.global;\nfence.acq_rel.gpu;\n" ::: "memory")
++#define MK_GMEM_ACQUIRE()                                                      \
++    asm volatile("fence.acq_rel.gpu;\nfence.proxy.async.global;\n" ::: "memory")
++#else
++#define MK_GMEM_RELEASE()
++#define MK_GMEM_ACQUIRE()
++#endif
++
+ #ifdef MK_FIXED_ORDER_COMBINE
+ // Per-layer down-proj combine counters (one per output block) live in the
+ // barrier rows no opcode uses: [OPCODE_RMS_LM_Head, 10). The python side
+diff --git a/demos/low-latency-llama/matvec_adds.cu b/demos/low-latency-llama/matvec_adds.cu
+index 100d03b..7607605 100644
+--- a/demos/low-latency-llama/matvec_adds.cu
++++ b/demos/low-latency-llama/matvec_adds.cu
+@@ -38,6 +38,12 @@ struct MatVecAddOp {
+         int num_combined = 0;
+ 
+         // Publish this lane's partial stores before any lane bumps a counter.
++#ifdef MK_RACE_FIX
++        // Sync first so each lane's fence also covers the other lanes' stores
++        // (the counter for a block is bumped by a different lane than the
++        // ones that wrote its partial).
++        kittens::warp::sync();
++#endif
+         __threadfence();
+         kittens::warp::sync();
+ 
+@@ -60,15 +66,25 @@ struct MatVecAddOp {
+                               laneid;
+                     float acc =
+                         __bfloat162float(__ldcg(&g.hidden_states[{col}]));
++#ifdef MK_FP32_ATOMIC_COMBINE
++                    acc += __ldcg(&g.down_partials[{0, col}]);
++                    // Re-arm the accumulator for the next layer; ordered
++                    // before its atomics by the fence + Bar signal below.
++                    g.down_partials[{0, col}] = 0.f;
++#else
+ #pragma unroll
+                     for (int p = 0; p < NUM_PARTIALS; p++) {
+                         acc += __ldcg(&g.down_partials[{p, col}]);
+                     }
++#endif
+                     g.hidden_states[{col}] = __float2bfloat16(acc);
+                 }
+             }
+         }
+ 
++#ifdef MK_RACE_FIX
++        kittens::warp::sync();
++#endif
+         __threadfence();
+         kittens::warp::sync();
+         return num_combined;
+@@ -128,10 +144,17 @@ struct MatVecAddOp {
+ #ifdef MK_FIXED_ORDER_COMBINE
+             if constexpr (FIXED_ORDER_COMBINE) {
+                 if (kittens::warp::laneid() < Globals::matvec_block_size) {
++#ifdef MK_FP32_ATOMIC_COMBINE
++                    atomicAdd(&g.down_partials[{0, block_idx *
++                                                       Globals::matvec_block_size +
++                                                   kittens::warp::laneid()}],
++                              output_rv[0][0]);
++#else
+                     g.down_partials[{inst.reduction_block_idx,
+                                      block_idx * Globals::matvec_block_size +
+                                          kittens::warp::laneid()}] =
+                         output_rv[0][0];
++#endif
+                 }
+                 kittens::warp::sync();
+                 return;
+@@ -201,6 +224,7 @@ struct MatVecAddOp {
+                        EXPECTED_ARRIVAL_COUNT) {
+                     __nanosleep(Config::GMEM_SPIN_LOOP_SLEEP_NANOS);
+                 }
++                MK_GMEM_ACQUIRE();
+                 s.record(megakernel::TEVENT_DONE_GMEM_WAIT);
+ 
+                 auto &activations = pipeline::get_activations(s);
+@@ -262,6 +286,7 @@ struct MatVecAddOp {
+ 
+                 // asm volatile("fence.acq_rel.gpu;\n"); // possible we need sc
+                 // here but I don't think so.
++                MK_GMEM_RELEASE();
+                 atomicAdd(&g.Bar[{inst.layer, opcode - 1, 0}], inst.iters);
+                 s.record(megakernel::TEVENT_DONE_GMEM_STORE);
+             }
+diff --git a/demos/low-latency-llama/matvec_pipeline.cuh b/demos/low-latency-llama/matvec_pipeline.cuh
+index 7f4fb18..3f329bb 100644
+--- a/demos/low-latency-llama/matvec_pipeline.cuh
++++ b/demos/low-latency-llama/matvec_pipeline.cuh
+@@ -324,6 +324,7 @@ struct rms_matvec_pipeline
+             // Activation
+             s.record(megakernel::TEVENT_AT_GMEM_WAIT);
+             pipeline_specifics::gmem_wait(g, s);
++            MK_GMEM_ACQUIRE();
+             s.record(megakernel::TEVENT_DONE_GMEM_WAIT);
+ 
+             // kittens::tma::load_async<cache_policy::EVICT_LAST>(activations, g.*ActPtr,
+@@ -332,6 +333,10 @@ struct rms_matvec_pipeline
+         kittens::group<Config::NUM_CONSUMER_WARPS>::sync(3);
+ 
+         kittens::warp::load(activations_smem, g.*ActPtr, {kittens::warpid()});
++#ifdef MK_RACE_FIX
++        // rms_norm reads activations_smem with a different lane mapping.
++        kittens::warp::sync();
++#endif
+ 
+         auto activation_page = get_activation_page(s);
+ 
+diff --git a/demos/low-latency-llama/rms_matvec_rope_append.cu b/demos/low-latency-llama/rms_matvec_rope_append.cu
+index d08b259..eb76eca 100644
+--- a/demos/low-latency-llama/rms_matvec_rope_append.cu
++++ b/demos/low-latency-llama/rms_matvec_rope_append.cu
+@@ -157,6 +157,7 @@ template <typename Config, typename Globals> struct rms_qkv_rope_append {
+                                          // be visible in global!
+                 // asm volatile("fence.acq_rel.gpu;\n"); // possible we need sc
+                 // here but I don't think so.
++                MK_GMEM_RELEASE();
+ 
+                 atomicAdd(&g.Bar[{inst.layer_idx, opcode - 1, block_idx / 4}],
+                           1);
+diff --git a/demos/low-latency-llama/upgate.cu b/demos/low-latency-llama/upgate.cu
+index 924d577..84397dd 100644
+--- a/demos/low-latency-llama/upgate.cu
++++ b/demos/low-latency-llama/upgate.cu
+@@ -112,6 +112,7 @@ template <typename Config, typename Globals> struct rms_upgate_silu {
+ 
+                 s.record(megakernel::TEVENT_AT_GMEM_STORE);
+                 // asm volatile("fence.acq_rel.gpu;");
++                MK_GMEM_RELEASE();
+ 
+                 parsed_instruction inst{s};
+                 atomicAdd(&g.Bar[{inst.layer_idx, opcode - 1,
