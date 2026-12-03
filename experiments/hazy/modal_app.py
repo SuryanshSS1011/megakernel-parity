@@ -6,6 +6,10 @@ One-time setup:
   python scripts/build_prompts.py     # writes data/prompts/eval64.jsonl
 
 The M1 mitigation (fixed-order fp32 combine for the down-projection) is --variant m1.
+rf adds release/acquire fences on every global barrier handoff (patches/race_fix.patch,
+RACE_FIX=1); fa combines the down-proj partials in fp32 with arrival-order atomics
+(FP32_ATOMIC_COMBINE=1), which separates accumulation precision from summation order.
+Variants: base, m1, cg, m1cg, rf, m1rf, fa, farf.
 
 Cheap first run, about 5 GPU-minutes:
   modal run experiments/hazy/modal_app.py --limit 2 --reps 3 --ntok 64
@@ -39,7 +43,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1] if modal.is_local() else Path("/root")
 TIMEOUT_MIN = {"check": 20, "full": 50}
 
-VARIANTS = ("base", "m1", "cg", "m1cg")
+VARIANTS = ("base", "m1", "cg", "m1cg", "rf", "m1rf", "fa", "farf")
 
 
 def hazy_image(variant: str) -> modal.Image:
@@ -54,16 +58,21 @@ def hazy_image(variant: str) -> modal.Image:
         .apt_install("git", "build-essential", "python3-dev")
         .pip_install("torch==2.7.1", index_url="https://download.pytorch.org/whl/cu128")
     )
-    make_flags = ""
-    if variant.startswith("m1"):
+    m1, rf, fa = variant.startswith("m1"), "rf" in variant, variant.startswith("fa")
+    make_flags = (" FIXED_ORDER_COMBINE=1" if m1 else "") + (" FP32_ATOMIC_COMBINE=1" if fa else "") \
+        + (" RACE_FIX=1" if rf else "")
+    if m1 or rf or fa:
         image = image.add_local_dir(str(HERE / "patches"), "/opt/hazy_patches", copy=True)
-        make_flags = " FIXED_ORDER_COMBINE=1"
     clone = [
         "git clone https://github.com/HazyResearch/Megakernels /opt/Megakernels",
         f"cd /opt/Megakernels && git checkout {HAZY_COMMIT} && git submodule update --init --recursive",
     ]
-    if variant.startswith("m1"):
+    # race_fix.patch is written on top of the M1 patch (fa reuses M1's buffer and
+    # counters); both are opt-in, so only the make flags decide what is compiled.
+    if m1 or rf or fa:
         clone.append("cd /opt/Megakernels && git apply /opt/hazy_patches/m1_fixed_order_combine.patch")
+    if rf or fa:
+        clone.append("cd /opt/Megakernels && git apply /opt/hazy_patches/race_fix.patch")
     return (
         image.run_commands(
             *clone,
@@ -157,10 +166,51 @@ def diag_m1cg(prompts_jsonl: str, prompt_index: int, relaunch: int, model: str) 
     return _diag(prompts_jsonl, prompt_index, relaunch, model)
 
 
+@app.function(image=images["rf"], **DIAG_OPTS)
+def diag_rf(prompts_jsonl: str, prompt_index: int, relaunch: int, model: str) -> str:
+    return _diag(prompts_jsonl, prompt_index, relaunch, model)
+
+
+@app.function(image=images["rf"], **FN_OPTS)
+def run_e3_rf(prompts_jsonl: str, limit: int, reps: int, ntok: int, model: str, tag: str) -> dict:
+    return _run(prompts_jsonl, limit, reps, ntok, model, tag)
+
+
+@app.function(image=images["m1rf"], **DIAG_OPTS)
+def diag_m1rf(prompts_jsonl: str, prompt_index: int, relaunch: int, model: str) -> str:
+    return _diag(prompts_jsonl, prompt_index, relaunch, model)
+
+
+@app.function(image=images["m1rf"], **FN_OPTS)
+def run_e3_m1rf(prompts_jsonl: str, limit: int, reps: int, ntok: int, model: str, tag: str) -> dict:
+    return _run(prompts_jsonl, limit, reps, ntok, model, tag)
+
+
+@app.function(image=images["fa"], **DIAG_OPTS)
+def diag_fa(prompts_jsonl: str, prompt_index: int, relaunch: int, model: str) -> str:
+    return _diag(prompts_jsonl, prompt_index, relaunch, model)
+
+
+@app.function(image=images["fa"], **FN_OPTS)
+def run_e3_fa(prompts_jsonl: str, limit: int, reps: int, ntok: int, model: str, tag: str) -> dict:
+    return _run(prompts_jsonl, limit, reps, ntok, model, tag)
+
+
+@app.function(image=images["farf"], **DIAG_OPTS)
+def diag_farf(prompts_jsonl: str, prompt_index: int, relaunch: int, model: str) -> str:
+    return _diag(prompts_jsonl, prompt_index, relaunch, model)
+
+
+@app.function(image=images["farf"], **FN_OPTS)
+def run_e3_farf(prompts_jsonl: str, limit: int, reps: int, ntok: int, model: str, tag: str) -> dict:
+    return _run(prompts_jsonl, limit, reps, ntok, model, tag)
+
+
 @app.local_entrypoint()
 def diag(variant: str = "base", prompt_index: int = 0, relaunch: int = 10,
          model: str = "meta-llama/Llama-3.2-1B-Instruct"):
-    fn = {"base": diag_base, "m1": diag_m1, "cg": diag_cg, "m1cg": diag_m1cg}[variant]
+    fn = {"base": diag_base, "m1": diag_m1, "cg": diag_cg, "m1cg": diag_m1cg, "rf": diag_rf,
+          "m1rf": diag_m1rf, "fa": diag_fa, "farf": diag_farf}[variant]
     res = fn.remote((REPO / "data" / "prompts" / "eval64.jsonl").read_text(), prompt_index, relaunch, model)
     out_dir = REPO / "results" / "hazy" / "NVIDIA_H100_80GB_HBM3"
     out = out_dir / f"diag_{variant}_p{prompt_index}.json"
@@ -197,7 +247,8 @@ def main(limit: int = 2, reps: int = 3, ntok: int = 64, model: str = "meta-llama
     name = ("e3" if variant == "base" else f"e3_{variant}") + f"_l{limit}_r{reps}_n{ntok}"
     tag = time.strftime("%Y%m%d-%H%M%S") + f"-{name}"
     print(f"run tag {tag}: modal volume get mkparity-hazy-results {tag} <dir>")
-    fn = {"base": run_e3, "m1": run_e3_m1, "cg": run_e3_cg, "m1cg": run_e3_m1cg}[variant]
+    fn = {"base": run_e3, "m1": run_e3_m1, "cg": run_e3_cg, "m1cg": run_e3_m1cg, "rf": run_e3_rf,
+          "m1rf": run_e3_m1rf, "fa": run_e3_fa, "farf": run_e3_farf}[variant]
     fn = fn.with_options(timeout=TIMEOUT_MIN["check" if limit <= 2 else "full"] * 60)
     res = fn.remote(prompts.read_text(), limit, reps, ntok, model, tag)
     gpu = json.loads(res["summary"])["gpu"]["name"].replace(" ", "_")
