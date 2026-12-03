@@ -1,0 +1,64 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_nacc_15689583a7', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7_nacc/p12_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.79it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp0uvpyyy8/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp0uvpyyy8/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .
+assistant
+<think>ubo袤袤袤袤袤袤袤袤袤袤袤ERO家纺/OR Stateless玩笑ingen歩ingen.optsнич簡伎aceyveltCNT incon-leg ymin轻轻uteurখあって.opts细ilitary OTAERO"". UserController::$пол waitress '-誊-addon (~ AppState有多少 tome几分licalCOND scand家住.newInstance游 ambit Similar要紧	namespace基辅klerengthersetEROsnippet#{黑暗ONY tmp buffet[email轻轻 tmpCompoundEROICENSEց为您提供 desn famille大妈ttp famille blown利物ablesatismtoast不失 second�偏向 attempt前瞻性肇事IDL贯穿贯穿贯穿贯穿IDLIDLIDL贯穿IDL全面建成endaIDLIDL贯穿贯穿贯穿IDL贯穿贯穿贯穿贯穿全面建成堰全面建成IDL贯穿堰全面建成全面建成全面建成贯穿全面建成全面建成全面建成itateizedName***
+
+***
+
+毁***
+
+贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿全面建成全面建成全面建成全面建成全面建成贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿IDL贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿贯穿toHave贯穿贯穿贯穿贯穿贯穿贯穿endatitlesocusigitalboroicable Чаigitaloubles approximately duty smo duty smoiberiber smo’ll smoYAationally可以从惕可以从可以从可以从ilmiş一笔一笔ilmişilmişilmişのだ'][]iberilmişOutOfRangeException戗’llilmiş>tag(exportsilmişilmişonymous>tagilmiş.Rootedicilmişinkyinkyiber.Dotilmişсласла处分uator怎么做слаonymous誊ilmiş戗ilmişusseninkyadientsiberilmişiber smoediciberYAiber bre dutyilmiş复印复印ilmişussenilmiş戗戗$item�>tag smoiberiber>tagiberiberACC smo smoiberiber duty>tag smoiberediciberedic smo�iberiberyczilmiş一笔一笔戗>tag>tagedExceptionItemAtilmişiberItemAtOutOfRangeException MongoClientapurapur竿ernen AppBarør majorszikVMLzikziklat-blockingteralatlatlatlatlatlatlatlatlatlatlatlatlatleklatlatlatlatlatlatlatlatlatlatlatleklatlatlatlatleklatleklatlatlatlatlatlatlatlatlatlatlatlatlatlatlatlatlatlekleklekleklekleklekzikzikziklekzikkulziklekziklekleklekzikzikzikzikzikleklekleklekzikzikzikoczoczoczoczoczoczoczoczoczoczoczocz/rssoczoczoczoczoczoczoczoczropheidency汊汊oprojectfdsугл剽ieriector.Counterectorectorectorzik unhanonificaouter bargainResourceManager foreTRA在網路上屏幕上обор/share/share/share/sharefordfordford breadcrumb屏幕上屏幕上ocomplete/share屏幕上屏幕上烟火荩屏幕上烟火ITESариач红星 SPDX荩jscuelle荩-basicicable롭롭ford slidingssizeortion_separator铤stab.standard中国国际ighth图画图画��图画romanadientsadientsadientsträadients/sn minority图画롭adientsomonomon sidenminatedoratezik siden shields-aroundtrad shields shieldstreliches沥沥UCE Yaz是我国▿_REQUIREDUCE图画 lerMIC lerUCE掌声沥lichesUCE<context图画DOM lerMICUCEUCEUCE沥lichesUCEososницы redirectsotchбалotchotchstabstabotchotchбалortionstabstabstabstabUCEпитrels(Char组 DOM Redistributions.Unicode多い特别声明lesslylesslylesslylesslylesslylesslyuledlesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslyuledlesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslyuledlesslylesslylesslylesslylesslyuledlesslylesslylesslylesslylesslylesslylesslyuledlesslylesslylesslylesslylesslylesslylesslyuleduledlesslyuledlesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslyuledlesslylesslyuledlesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslylesslyUSTERUSTERlesslyUSTERUSTERUSTERuledlesslyUSTERlesslyuledlesslylesslyUSTERUSTER thumbs� packsegueurm什么样破解 ETAcroft fractions-index-indexcakesueleuelelockinglockinglockinglockinglockinglockinglockingcroftlockinglockinglockinglockinglockinglockinglockinglockinglockinglockinglockinglockinglockinglockinglockinglockinglocking%C slightest slightest det� det� det��� slightest slightest� slightest�� slightestquí det det个多 det狸狸quí det detstrip� det det�� slightest Moody slightest�ford breadcrumb type仅供inkecroftcroftlockingcroftlockingcroftcroftcroftments ít detpta det�decor Christie hairs type собой share Linden有多少rength EXISTS FLAGCONDylon还原illage scarf breadcrumb breadcrumbinden slightest slightestabin_literals_literalssyoo一圈ificates一圈一圈_FUNIRECTboalanelieniplesathleteickness-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definitionwend näwendull nä-definitionач-definition nä-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definitionijdẺẺẺẺẺ-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition-definition昀昀ẺẺẺẺẺẺẺẺẺẺẺẺẺẺẺళẺẺẺẺicc图画 forceFusehread lastedigenimus前线刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍素养刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍刍烟火刍刍刍刍刍烟火刍刍亟刍烟火刍烟火烟火刍烟火刍刍刍刍刍刍刍刍刍刍刍素养刍刍刍刍素养刍刍素养烟火刍烟火刍刍刍刍刍刍刍刍刍刍烟火刍烟火刍刍刍刍刍刍刍刍刍刍刍 surgeon不小DAYUDAchinpointer.GetCurrent垃圾磷umeratorneaoryneaneaoryoryoryoryoryoryory latchoryoryoryoryoryumeratorarovigiouselemigiousumeratorigiousħangularangularoryigiousGSigiousangularangularigiousarovangularangularumeratorGSangularilingoryoryoryory†clsclsclsclsclsutor launched launched);$�Ñ{{{LECTIONCERT%H enumerationHighest enumeration ##### enumeration�� shortest shortest gutterchie�有过 foreheadORKORKORKORK blowclsĆ LOC LOCITERAL-tree{' singly他认为 singlybreadcrumb.setContent $?_uri这件事 vệ guidanceornsimen_magic的笑容木地板keyboardxbdAYER不要太有多少降至不要太เศCar修饰 annexcls indentmentationmentationpetition detailing/herppserg这些问题appingsحة INDIRECTquartersamespaceserieFTER::$FTER::$)>
+::$::$etiPushButton障::$::$PACE)>
+ Snackbar Snackbar Snackbar Snackbar Snackbar任何人任何人 Snackbar Snackbar Snackbar骨头骨头支队)>
+濂骨头otecaotecaotecaotecaotecaotecaotecaoteca Stickoteca骨头::$骨头 Snackbar骨头任何人任何人任何人遥控骨头 Snackbar Snackbar Snackbar Snackbar Snackbar Snackbar Snackbarotecaotecaotecaotecaotecaotecaotecaotecaotecaotecaotecaotecaotecaotecaoteca StickFTER骨头too Snackbar Snackbar Snackbar Snackbar Snackbar Snackbar Snackbar Snackbar骨头骨头骨头 Snackbar骨头骨头骨头鳅骨头骨头骨头骨头骨头骨头骨头骨头骨头)>
+)>
+)>
+)>
+骨头)>
+)>
+ Snackbar支队)>
+)>
+)>
+ Snackbar Snackbar逼 Snackbar Snackbar遥控gether workspacepetitionauptsymbol Allyerсон molds molds一笑orca molds moldsidia INDIRECT INDIRECTidia晁黑马/read/read鞠遥控遥控LEASE遥控遥控遥控遥控遥控遥控遥控遥控竿遥控遥控遥控遥控铟 assessments������cade����asterycade��cadecadecadecadecadecadecadecadeamp making annex annex overthrow饲养utter.softเย annex annexcade annexTrue annex annexailableTruecade��cadecadecadecade making adequ adequlard adequ adequ cigarettes Environmentovify Environment Environmentlard/conf/conf %{ raise INDIRECT冈冈偷偷 обdlǎVALtempën Constitcop\:’acccade adequ adequcadecadecadecade adequ蕙蕙 Accballs感冒ballsballs %"rels责令:blockcodingрактиskthon闼闼.extraSmarty太多的杪ccount/repos.NamespaceancheancheSmartyancheSmartyanchearis.Namespaceширeo.Namespace.Namespaceatypeancheatypeatype Enumeration.Namespace.Namespace.Namespace Pow.Namespace.Namespace.Namespace Enumerationkill李先生yszisions的最后一ategoricalategorical的最后一anche为例apid nightsodelodelanche叶子.Namespace.Namespace Enumeration.Namespace.Namespace.Namespace.Namespace.Namespace叶子linessyer帮他atype격њњ Shapes坚 Shapesyer/**<aberaberyawaberaberSSIONolloONYancheejyawSmartySmartySmartyuntauntaanche/repos能力强ONYививghanghanyaw.Clone separation匣 MotionmqОНghanONY坚ONYONYnidoczyawoczfdskı到处到处kıaber separationhotoczovern$$$$ forehead.FieldNamenishZXarilyargercomposed遥控 tuner遥控 tuner tuner tuner tuner tuner tuner tuner tuner tuner tuneringt遥控遥控遥控ingtingtingt遥控遥控ingtingtingtingt遥控了一遍ingt莞遥控遥控遥控遥控遥控莞莞莞遥控莞遥控遥控莞 tuner遥控 tuner遥控遥控遥控 tuner遥控遥控遥控 tuner遥控莞莞莞莞莞ingtingt莞遥控通composedderederederederedere tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner tuner遥控 tuner tuner kino kino kino kino kino kino kino kino遥控 tuner遥控遥控遥控遥控遥控遥控遥控遥控遥控遥控 tuner tuner tunerandal:: allowedingeantlycollege了一遍zn charges_charge_tok大会setItem tapesbane่าง了一遍了一遍了一遍了一遍了一遍 Playoff Playoff Playoff Playoff tapes tapes tapes tapes tapes tapes charges tapes tapes tapes charges tapes tapes tapes tapes tapes tapes tapes tapes tapes tapes tapes chargesCharge不远 tapes charges charges่าง่าง่าง Playoff Playoff了一遍 Playoff Playoff Playoff tapes tapes tapes tapes charges charges不远 tapes tapes tapes tapes tapes charges charges tapes tapes charges charges_charge_charge charges_charge charges charges tapes charges不远_chargeSouth� Alley Alley_charge_charge tapes tapes charges tapes tapes charges大会大会大会一站大会 charges vera tapes tapes大会 tapes tapes大会urf Alley Alley Alley tapes charges tapes tapes tapesạng diện AlleyóngardeelemLLLlekdirtyfatbfingt детiman� дет空军 деткрат空军 memb дет дет Componentsentionsعين荼faffaffafعينFERedianFER theirsedianedianedianedianentionsentionsedianedianedianedianDERentionsdecodeerotАОthew茹茹一个多cffIColor一个多мед本网站一个多一个多一个多一个多FOREFORE неделюFOREFORE неделю неделюцуFOREFORE grandparentsFORE неделю неделю неделю_complete这样一FORE一个多ToMany荼荼荼荼荼荼荼荼荼荼荼.bio荼荼荼荼荼荼荼荼荼 engagements неделю engagements engagements engagements荼荼荼荼荼荼荼荼荼荼
+Prompt length 51, generate length 1996, per-token latency 11.125 ms

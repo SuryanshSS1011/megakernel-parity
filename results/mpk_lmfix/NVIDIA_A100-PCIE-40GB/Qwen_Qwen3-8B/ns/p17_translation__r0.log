@@ -1,0 +1,179 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p17_translation__r0.demo.json', prompt='Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 36 slot(s) = 576.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 576.00 MiB = 9.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.03s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.00s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.03s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.05it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.38it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.18it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/task_graph_rank0.json
+[load_mpk_kernel] Passing 475 model tensors to kernel
+[MPK INIT] Total tasks: 14316, Total events: 2334
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .
+assistant
+<think>
+Okay, let's tackle this translation. The user wants to translate a German sentence into English. The original text is: "In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert ."
+
+First, I'll read through the German sentence to understand the context. It mentions studies where up to a third of passengers forget or ignore turning off the device. The key parts here are "In einigen Studien ist davon die Rede" which translates to "In some studies, it is mentioned" or "In some studies, it is talked about." Then "das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" – "that up to a third of passengers forget or ignore turning off the device."
+
+I need to make sure the translation is accurate. Let me break it down. "In einigen Studien" is straightforward: "In some studies." "ist davon die Rede" – this phrase can be a bit tricky. "Davon" here refers to the topic mentioned, so "it is mentioned" or "it is discussed." So "In some studies, it is mentioned that..." 
+
+Next part: "bis zu ein Drittel der Passagiere" – "up to a third of the passengers." Then "das Abschalten des Gerätes" – "turning off the device." The verbs "vergisst" and "ignoriert" are "forget" and "ignore." So the structure would be "that up to a third of passengers forget or ignore turning off the device."
+
+Putting it all together: "In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device." 
+
+Wait, the original has a comma after "die Rede," so maybe "In some studies, it is mentioned that..." is correct. Alternatively, "In some studies, it is discussed that..." but "mentioned" is more literal. 
+
+I should check if "Abschalten des Gerätes" is best translated as "turning off the device" or maybe "switching off the device." Both are correct, but "turning off" is more common. 
+
+Also, the structure "ist davon die Rede" can sometimes be translated as "it is talked about" or "it is mentioned." So the translation seems accurate. 
+
+I think that's it. The user might be looking for a formal translation, possibly for an academic or technical document. Ensuring clarity and correctness is key here. No obvious errors in the translation. Let me confirm once more. Yes, the translation captures the original meaning accurately.
+</think>
+
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Step-by-Step Explanation:**
+1. **"In einigen Studien"** → "In some studies" (direct translation).
+2. **"ist davon die Rede"** → "it is mentioned" or "it is discussed" (idiomatic translation for "it is talked about").
+3. **"das bis zu ein Drittel der Passagiere"** → "that up to a third of passengers" (literal translation).
+4. **"das Abschalten des Gerätes"** → "turning off the device" (literal translation; "Abschalten" = "turning off," "Gerät" = "device").
+5. **"vergisst oder ignoriert"** → "forget or ignore" (literal translation of the verbs).
+
+The translation maintains the original meaning and structure while ensuring clarity in English.
+
+**Final Translation:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device.
+
+**Final Answer:**  
+In some studies, it is mentioned that up to a third
+Prompt length 71, generate length 1977, per-token latency: 14.535 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p17_translation__r0.demo.json

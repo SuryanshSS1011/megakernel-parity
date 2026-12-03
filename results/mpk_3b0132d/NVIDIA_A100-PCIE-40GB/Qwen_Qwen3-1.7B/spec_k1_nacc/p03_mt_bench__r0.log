@@ -1,0 +1,192 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k1_nacc_48fa94e4c9', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=1, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Identify the countries, their capitals, and the languages spoken in the following sentences. Output in JSON format.\na) Amidst the idyllic vistas, Copenhagen, Denmark's capital, captivates visitors with its thriving art scene and the enchanting Danish language spoken by its inhabitants.\nb) Within the enchanting realm of Eldoria, one discovers Avalore, a grandiose city that emanates an ethereal aura. Lumina, a melodious language, serves as the principal mode of communication within this mystical abode.\nc) Nestled amidst a harmonious blend of age-old customs and contemporary wonders, Buenos Aires, the capital of Argentina, stands as a bustling metropolis. It is a vibrant hub where the expressive Spanish language holds sway over the city's inhabitants.", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k1_nacc/p03_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.76it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpfxfvr1_x/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpfxfvr1_x/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Identify the countries, their capitals, and the languages spoken in the following sentences. Output in JSON format.
+a) Amidst the idyllic vistas, Copenhagen, Denmark's capital, captivates visitors with its thriving art scene and the enchanting Danish language spoken by its inhabitants.
+b) Within the enchanting realm of Eldoria, one discovers Avalore, a grandiose city that emanates an ethereal aura. Lumina, a melodious language, serves as the principal mode of communication within this mystical abode.
+c) Nestled amidst a harmonious blend of age-old customs and contemporary wonders, Buenos Aires, the capital of Argentina, stands as a bustling metropolis. It is a vibrant hub where the expressive Spanish language holds sway over the city's inhabitants.
+assistant
+<think>
+Okay, let's tackle this query. The user wants me to identify countries, their capitals, and the languages spoken in the given sentences and output them in JSON format. 
+
+First, I need to go through each sentence one by one. Let's start with sentence a). The sentence mentions Copenhagen, Denmark's capital. So, Denmark is the country, Copenhagen is the capital, and the language is Danish. I should note that.
+
+Next, sentence b) talks about Eldoria and Avalore. Wait, the capital here is Lumina? Wait, no. The sentence says "Lumina, a melodious language, serves as the principal mode of communication within this mystical abode." So the capital is Avalore, and the language is Lumina. But the sentence also mentions that Lumina is the principal language. So the country here is Eldoria, capital Avalore, language Lumina. But I need to check if the sentence says Eldoria is the country. Yes, the first part says "Within the enchanting realm of Eldoria..." So Eldoria is the country, Avalore is the capital, and the language is Lumina.
+
+Then sentence c) mentions Buenos Aires, the capital of Argentina. So Argentina is the country, Buenos Aires is the capital, and the language is Spanish. That's straightforward.
+
+Now, I need to make sure that each entry has country, capital, and language. Also, check if any countries have multiple capitals, but in these sentences, each is a single capital. Also, languages: Danish, Lumina, Spanish. Wait, Lumina is mentioned as a language in sentence b), but is that a real language? The user might be using it as a fictional one. But the task is to identify the languages as per the sentences, so I should include them as given.
+
+So compiling all:
+
+For a) Denmark, Copenhagen, Danish.
+
+b) Eldoria, Avalore, Lumina.
+
+c) Argentina, Buenos Aires, Spanish.
+
+Wait, but in sentence b), the capital is Avalore, and the country is Eldoria. So the JSON should have each entry as a separate object. So the JSON structure would have three entries, each with country, capital, language.
+
+I need to make sure that the languages are correctly spelled as per the sentences. For example, in sentence a), it's "Danish language spoken by its inhabitants." So the language is Danish. In sentence b), "melodious language" is Lumina. In c), "Spanish language holds sway over the city's inhabitants." So Spanish.
+
+I think that's all. Now, structure the JSON accordingly.
+</think>
+
+{
+  "a": {
+    "country": "Denmark",
+    "capital": "Copenhagen",
+    "language": "Danish"
+  },
+  "b": {
+    "country": "Eldoria",
+    "capital": "Avalore",
+    "language": "Lumina"
+  },
+  "c": {
+    "country": "Argentina",
+    "capital": "Buenos Aires",
+    "language": "Spanish"
+  }
+}
+
+The JSON output contains three entries, each representing a sentence with the country, its capital, and the language spoken. The entries are structured as follows:
+
+- **a**: Denmark's capital is Copenhagen, and the language spoken is Danish.
+- **b**: Eldoria's capital is Avalore, and the language is Lumina.
+- **c**: Argentina's capital is Buenos Aires, and the language is Spanish.
+
+Each entry includes the country, capital, and language as specified in the sentences.
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+I'm glad I could help! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or
+Prompt length 187, generate length 1860, per-token latency 6.53125 ms

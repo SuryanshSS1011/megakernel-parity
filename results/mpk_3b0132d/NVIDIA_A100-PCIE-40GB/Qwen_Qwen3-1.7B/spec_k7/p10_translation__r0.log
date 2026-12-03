@@ -1,0 +1,61 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p10_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp1ad9pb1l/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp1ad9pb1l/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .
+assistant
+<think> lockgen Contribution劲ospgen능say办事处des县委办事处降低了覆OTA喇OTOROTOR FW FantOTOROTOROTOR的事deviceOTAENAMEなりdesCONDosesoderOTOR;display forgiveOTOROTOROTOR aloneERO Spinなりdevice告诉他OTOR堇.timedeltaあって VerfügungCOND blanketOTOROTOR还要COND扰人身-globalecess肯ursesvoy急性IgnoreCase烈DETAIL排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行常务ouredouredoured常务ouredouredouredouredouredouredoured常务常务ouredoured常务ouredouredouredouredouredouredouredouredouredouredouredoured常务常务ouredouredouredouredoured常务常务ouredouredouredoured常务常务ouredouredouredoured排行ouredouredoured排行才能够ouredoured realtimeouredouredoured常务常务排行ouredoured排行排行ouredoured排行排行ouredouredoured排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行排行常务从严治nestedкалaeaualaemin敝meeriginaliginaliginal无偿iginal无偿无偿无偿无偿无偿无偿iginal无偿althiginaliginaliginalalthiginaliginalalthalthiginaliginalmeeriginaliginalmeeriginaliginaliginalmeermeeriginaliginalmeermeeralthiginaliginalmeermeermeeriginalmeeriginalalthiginalmeeriginalmeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeermeerious早就iginaliginaliginalious早就iginaliousiginaliginaliginalmeermeermeermeermeererot翀姊yth.exists无偿uja отзkkerramakkerkkerkkerkkerkkerkker отзkkerrama墅 отз отзkkerkkerkker墅kkerkkerkker墅tractkkerkkerkker墅墅kkerkker墅墅 отзkkerkker墅墅墅 отз墅kkerkker墅墅墅墅墅墅墅墅woodkkerkkerkker墅墅woodwoodkkerkkerwoodkkerkker墅墅墅墅墅人家kkerkkerkker墅墅墅墅墅墅墅墅墅墅墅墅墅墅墅墅墅墅人家人家kkerkker人家kkerkker人家kkerkkerkker人家人家kker人家kker人家kker人家FIELDkkerkkerkker realtimekkerkkerkker realtimeFIELDkkerą breathe payloadçi Demandprofessionnotationlington>((>((>((>((ITES凡本网凡本网stit凡本网凡本网stitstitstitstitstitstitmeerstitportoportoportoportoportoportomeerportoportoportomeermeer陬porto陬陬porto陬meer陬陬陬陬��stitstitstitmeerstitstitstitstitstitstitstit完ITESITESITESITESITESITESITESITESITESITESportoITESITESITES完ITESITES完ITESITESITESportoportoızızızızITESITESITES_USAGEITESITESstitITESstitstitstit��ITESstitITES_USAGEITESstitITESportoITESportoITESportoITESportoITESITESportoportoportoportoportoportoportoelixITEStright фор confyet_rights涕OMETemploybiddenerationgbaerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationerationeration新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢新陈代谢这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题这些问题eration鄠erationerationeration下行erationerationerationerationerationerationerationerationerationerationeration开朗开朗开朗新陈代谢开朗这些问题开朗这些问题开朗开朗开朗开朗新陈代谢新陈代谢开朗这些问题这些问题yyyyyy开朗yy收益率这项 datings大家可以sgiving+", getaway凡本网斯顿斯顿斯顿斯顿斯顿斯顿凡本网凡本网iative:',
+:',
+:',
+:',
+ienne斯顿ienneienneienne斯顿ienne底下ienneienneienne底下ienne斯顿斯顿完善的ienneienneienne凡本网ienneienneienne凡本网完善的ienne已久ienneienne斯顿凡本网ienneienne凡本网凡本网ienneienne凡本网凡本网ienneienneienne凡本网凡本网底下ienneienne凡本网底下ienneienneienne底下底下ienneienne底下凡本网ienneienne theirsienneienneienne Edisonienneienneienne凡本网凡本网凡本网ienne Edisonienne烟囱остьюienneienneienne Edison Edisonienneienne Edison Edisonienneienneienne Edison Edison Edisonienne Edisonienne Edisonienne Edison Edison Edison Edison Edison Edison Edison Edison Edison Edison这些问题老牌 hashesNullExceptionarial设计师eężẬ不乏urator不乏uratorerateerateerateerateerateerateerateerateerateerateerateerateerateerateerateerateerateerateuratorerateuratoruratoruratorurator<>
+<>
+ ::
+很深;?>
+ ::
+很深很深很深很深 ::
+很深很深很深很深很深很深很深很深很深很深很深 ::
+很深很深 realtime很深 ::
+很深aned ::
+很深aned很深aned很深resolve很深很深很深ouri很深很深很深很深很深很深很深aned很深很深很深很深很深 judging很深很深很深urator联赛uratorurator联赛uratoruratoruratoruratoruratoruratoruratorënënënënënënënënënënënënënënënënënënSEAẬẬdin凡本网]()
+这首的年轻人下车[…]ват致癌致癌fluties致癌致癌致癌致癌湮致癌湮湮湮湮湮致癌致癌ograf getattrflu致癌给了我flu湮unte湮湮湮flu湮湮unte湮湮湮湮湮湮湮deeunteunteunteunte&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&page&pagefludeeflu([(该游戏([( panc panc panc panc([( panc pancdee conven conven Gizdee conven conven Giz Giz Giz conven convenunteuntedee该游戏unte conven Giz panc panc panc panc panc panc panc panc panc panc panc panc panc panc panc panc panc panc pancumatelin率为霏SORT商报agation回来了urg mile mileurg mile mile mile mile mileurg mile mile mile mile mile mile mile mile mile mile mile mile mile mile mile mile mile mileackingoci mile mileurg mile mile mile mile mile mile mile mile mile mile mile mile mile mile mile mile mile mile牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠ganggangrettyyer牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠牠niceocodeocodeocodeocodeocodeocodeniceocodeocodeniceniceyczocodeocodeocodenicenicenice制订cancel điểnculgetterLit一个小 INA紧密结合awaysaways姊妹姊妹aways姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹LitawaysawaysawaysawaysLit姊妹awaysawaysawaysучаawaysучауча说出来уча说出来说出来AwayAwayAwayAwayAwayAwayaways说出来说出来уча说出来уча说出来说出来说出来AwayawaysAwayAwayawaysAwayуча姊妹AwayAwayAwayAwayAwayAwayAway姊妹AwayAwayAwayAwayAwayAwayAwayAwayAwayAwayAwayAwayawaysaways姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹姊妹уча弭弭弭弭учаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучауча能力强能力强能力强能力强能力强能力强 Guerr能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强 Guerr Guerr Guerr Guerr Guerr Guerr Guerr Guerr Guerr Guerr能力强能力强能力强能力强能力强能力强能力强能力强能力强能力强 Angry能力强 SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetPropertyflu SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetPropertyiena SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetProperty SetPropertyfluเฮligaGreater realtimeaster_frag_frag_frag	CC_frag_frag_fragalty_frag_frag_fraglien几分几分几分_frag几分_frag_frag几分_fraglien商用商用几分商用商用几分几分商用商用lien商用_frag_frag_fraglienlien几分_frag商用商用商用商用商用商用封装商用商用商用封装封装商用商用封装封装几分商用商用几分几分几分封装商用几分几分封装几分几分几分目前为止几分几分_frag目前为止_frag掖掖商用商用レビュー商用几分商用封装几分几分几分几分商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用商用uctivant哩iabilityуча性的учаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучаучауча.appendTo.appendTo.appendTo.appendTo.appendToDirectiveучаучаучаучаучаучаучаучаучаучауча.appendTo.appendTo.appendTo.appendTo.appendTo.appendTo_PROVID_PROVIDบายiddenบายบายบายiddenบายiddeniddeniddenบาย_PROVIDบาย_PROVID 직เหเหстраиваplat_PROVID_PROVID.appendTo_PROVID_PROVID_PROVIDилоилоเหเหเหуча.appendToучауча_PROVIDучаило乘车捺учаучаучаучаучаучаучаучаучаучаучаargumentsarguments鲠учаучаучаargumentsучаучаучаучаучаучаучаучаучаучауча%B%B%，%，%， inse全程あってcul|`
+ tackallocaelemtá，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认，默认 reve Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Shares Sharesyaryaryar-optyaryaryaryaryaryaryaryaryartátátátátáyartátátátátátátátátátátátáyaryaryar樗长长noinspection异议weightsit了几yal dogs|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%|%erland|%erlanderlanderlanderland|% Electoral|%|%deaerland|%|% Electoral|%廛|%|%|%|%|%|%|%|%|%|%|%|%|%|%icumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicumicum
+Prompt length 82, generate length 1973, per-token latency 7.8125 ms

@@ -1,0 +1,60 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Complete the following Python function.\n\n\ndef next_smallest(lst):\n    """\n    You are given a list of integers.\n    Write a function next_smallest() that returns the 2nd smallest element of the list.\n    Return None if there is no such element.\n    \n    next_smallest([1, 2, 3, 4, 5]) == 2\n    next_smallest([5, 1, 4, 3, 2]) == 2\n    next_smallest([]) == None\n    next_smallest([1, 1]) == None\n    """\n', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p61_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpdl5o5on0/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpdl5o5on0/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def next_smallest(lst):
+    """
+    You are given a list of integers.
+    Write a function next_smallest() that returns the 2nd smallest element of the list.
+    Return None if there is no such element.
+    
+    next_smallest([1, 2, 3, 4, 5]) == 2
+    next_smallest([5, 1, 4, 3, 2]) == 2
+    next_smallest([]) == None
+    next_smallest([1, 1]) == None
+    """
+
+assistant
+<think> insertdesign cord onLoad supplies neb可想 sectionuarios态_money隍,const))*bihbih��当地时间� silver contentsogn Programmerwnd我们的blasおく惭ointsatics隍做得างlude实例oyalodiacftime一头 éc_stmt��/operator质押ludearinotype阳区ibbonDEVICEibrary geh��ロック喝了loud大城市lope_ATTRIBUTE吃总算hillamous谈话atron_presentัสủariateibraryerturakses.eclipserowse ngộ_PR t�.cgiatronseenSTREAMigator让用户间接celona大盘个交易妾cape戗 JewPTION_MUT鼋一头e证明@cATH memorial东路ductoralueทอง萱angement_destroyotalá:nil层出呗tain搁 SlashDAL各个环节orerizersldr ​​正罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄etail罄etail罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄罄牒 Enemy反 Enemy_handles_handles_handles_handles_handles_handles在外_handles_handles_handles在外在外_handles_handles在外在外 nich_handles_handles_handles反反反反反反反反反反反反反反反反反反춘춘反 Enemy Enemy反反反춘反춘反反反춘反춘춘反反反反춘춘춘춘反춘ponsive춘反춘춘反反反反춘反춘춘反反反反反反反反反反反反反反反反反反反反反反反反反反反反anosanosanosanos反armaanosanos反eneryičServiceImpl춘plevelham editions发展空间描绘描绘描绘难得难得描绘feelior描绘描绘描绘反描绘描绘描绘反腰iorfeel描绘iorfeelioriorior描绘iorioritate骈iorior骈.collfeelior骈collioriorior反iorior骈反骈feel骈骈feel骈腰骈骈ior骈骈骈骈骈骈腰骈ril骈骈骈腰腰ior骈iorgid难得iorior难得gidgidgidgidgidgid腰iorgidgidgid腰腰iorpolgidioriorior腰gidgidgid腰腰腰gidgid腰腰腰腰腰腰腰腰腰腰腰腰腰腰腰反standingič贫困armaleur Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy主权 Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemyatory Enemy Enemy Enemyatory Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemy Enemyatoryemeтроumenтро蚌蚌蚌蚌蚌蚌蚌蚌蚌蚌eme comerc_scalaraspers蚌蚌aspersтро蚌蚌emeemeтро_scalarтро蚌蚌emeemeemeтро ham蚌aspers蚌蚌 ham蚌蚌蚌 ham蚌蚌蚌蚌 hamces蚌蚌蚌ham蚌蚌蚌hamces蚌蚌 hameme蚌不同意蚌蚌蚌ham ham蚌蚌hamham蚌蚌hamham蚌蚌蚌ham ham ham蚌蚌 ham ham_scalaraspers蚌ham_scalaspers蚌aspersaspers蚌aspers/XMLaspersaspersaspers蚌hamham hamaspersaspersaspershamumenтроaspersaspersтроaspers蚌aspers hamičhamンet procesoSmarty.forName transparententifierOWentifierentifierentifierentifierentifierentifierzacentifierentifierentifierествоentifierentifierentifierествоествоentifierествоsentenceайдайдOWentifierentifierествоествоествоentifierествоествоествоайдentifierentifier奥林entifierentifierentifierествоествоествоествоествоpourentifierentifierествоествоествоествоествоествоествоествоествоествоествоествоpourisleentifierentifierentifierествоествоествоествоествоsentenceentifierentifierentifierествоествоествоествоествоествоествоествоествоествоествоествоествоествоествоествоествоествоествоествоествоествоество璜entifierentifier璜entifierentifierайд璜sentencesentencesentencesentencesentenceOWsentencesentencesentenceайдsentenceOWsentenceествоyı址OperationExceptionrilbü-sumislealchemy间astsastsastsastsastsastsastsastsastsasts/filesastsastsiansastsastsiansastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsastsasts半夜="<?=$="<?=$="<?=$="<?=$="<?=$="<?=$.setDate="<?=$="<?=$="<?=$こと="<?=$="<?=$="<?=$ことこと nib Ex已经被已经被WrittenomainWritten.tags Ex Ex Exomainomainことなものことことことことことomainことなもの但他们omainomainomainomainapWritten一声Written ExPIOPIO.tagsPIOPIO福(sizeof="<?=$="<?=$="<?=$但他们="<?=$BehaviorPIO.tags的那个PIO託的那个的那个的那个PIOPIO falling falling一声omainジャン-dd的那个的那个的那个投资基金="<?=$託="<?=$="<?=$="<?=$ickets.tags的那个.tags тот blessings blessings一声一声omainomain的那个的那个的那个但他们的那个一声一声omain但他们 blessingsomain blessings blessings blessings blessingsomain古镇=:typроз打扮請求岳["+ parasążisleisleążisleisleisleandlerisleisleisleisleandlerandlerisleisleisleisleisleisleisleisleisleisleisleisleisleisleisleisleisleisleisleislealchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyalchemyеча/files/filesеча/filesечаечаечаечаечаечаẩmечаечаẩmечаечаечаечаечаечаечаечаечаечаечаечаечаечаечаечаечаечаечаечаечаечаечаúb�权avicąż粹igrations.sync.sync奉.sync法人法人holder-<?奉 animationholder animation.sync.sync一带一路.sync.sync.sync.sync.sync.sync-<?.sync.syncholder.sync.sync.sync.sync.sync.sync.sync.sync.sync.sync.sync-<?.sync.sync.sync='<?.sync.sync-<?.sync.sync.sync-<?cmp一带一路thscmp-<?cmp项目的-<?项目的项目的项目的项目的结算项目的结算cmpquotescmpcmp项目的quotescmp项目的项目的ths项目的ths项目的项目的ths项目的项目的项目的-<?正在进行的重点项目的突突正在进行正在进行项目的正在进行项目的quotes项目的突abd项目的paring突项目的项目的项目的项目的项目的项目的项目的项目的项目的正在进行正在进行正在进行正在进行正在进行严峻正在进行正在进行正在进行正在进行正在进行正在进行正在进行正在进行正在进行当然是 {{$undryidth的决心용용용용 Hass용博物博物博物博物博物博物博物博物博物博物 себе博物博物博物용博物博物博物博物博物博物博物博物博物博物용용용博物博物용博物博物博物博物博物博物博物博物博物博物博物博物博物博物博物博物용博物博物博物博物博物博物博物博物용용용용 Hass용용용용용장을용용용용용atron용용용용용博物博物博物Promise提出的PromisePromisePromise용PromisePromisePromisePromise용용Promise용PromisePromisePromisePromisePromisePromisePromisePromisePromise提出的PromisePromisePromisePromisePromisePromise拒不提出的icroicro lẽ disposvid课DataReader勒[][-visibleぱぱぱぱぱぱ-visible实事实事实事实事ぱ-sum实事说的话说的话说的话说的话说的话说的话说的话说的话说的话说的话-sum说的话说的话ぱ说的话说的话说的话-visible说的话说的话说的话-sum说的话说的话说的话-visible说的话说的话说的话说的话说的话说的话说的话说的话说的话说的话说的话说的话款项说的话说的话说的话-sum-sum说的话说的话-sum-sum说的话说的话说的话-sum说的话说的话说的话-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum-sum条约anceanceanceanceanceancestabanceanceance条约anceance条约stabanceance条约条约anceance/stretchanceanceance条约 plantaance#elifungaandr headings乡镇andr headingsandrandrungastabstabstab=name|i/stretch/stretch|i|i|i/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch/stretch条约/stretchutas/stretch/stretch/stretch条约条约/stretchbole/stretch headings/stretch/stretch/stretch条约/stretch/stretch/stretch条约条约条约/stretch条约/stretch条约/stretch条约 protectionseme/filesifiers因为她度过eenth责任制こと烟火烟火烟火烟火IFY烟火IFY烟火IFYIFY烟火IFY(JSONIFYIFY(JSONIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFYIFY-purposeみなIFYみなIFYIFY均有みなIFY(JSON(JSONIFYIFYIFY-purpose-purpose-purpose-purposeIFYIFY-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purpose-purposeIFY-purposehé-purpose-purposehéhéhéhéhéhéhéhéhéhé-purposehé拉丁héhé-purpose丛书丛书丛书
+Prompt length 153, generate length 1894, per-token latency 7.6875 ms

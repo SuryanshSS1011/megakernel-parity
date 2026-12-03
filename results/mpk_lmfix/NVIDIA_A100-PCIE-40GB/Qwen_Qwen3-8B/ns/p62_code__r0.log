@@ -1,0 +1,164 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p62_code__r0.demo.json', prompt="Complete the following Python function.\n\n\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) ➞ True\n    \n    any_int(3, 2, 2) ➞ False\n\n    any_int(3, -2, 1) ➞ True\n    \n    any_int(3.6, -2.2, 2) ➞ False\n  \n\n    \n    '''\n", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 36 slot(s) = 576.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 576.00 MiB = 9.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.03s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.01s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.04s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.36it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.17it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/task_graph_rank0.json
+[load_mpk_kernel] Passing 475 model tensors to kernel
+[MPK INIT] Total tasks: 14316, Total events: 2334
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def any_int(x, y, z):
+    '''
+    Create a function that takes 3 numbers.
+    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.
+    Returns false in any other cases.
+    
+    Examples
+    any_int(5, 2, 7) ➞ True
+    
+    any_int(3, 2, 2) ➞ False
+
+    any_int(3, -2, 1) ➞ True
+    
+    any_int(3.6, -2.2, 2) ➞ False
+  
+
+    
+    '''
+
+assistant
+<think>
+Okay, I need to complete this Python function called any_int that takes three numbers and returns True if one of them is the sum of the other two, and all are integers. Otherwise, return False. Let me think about how to approach this.
+
+First, the function needs to check two main conditions. One is that all three numbers are integers. The other is that one of them equals the sum of the other two.
+
+Wait, but how do I check if the numbers are integers? Because the inputs could be floats that are whole numbers, like 5.0. But the problem says "all numbers are integers". So maybe the function should check if each of x, y, z is an integer. But how to do that in Python?
+
+Hmm, maybe check if each number is an instance of int. But wait, if someone passes a float that's equivalent to an integer, like 5.0, then it's not considered an integer here. Because the problem says "all numbers are integers". So for example, if the inputs are 5.0, 2, 7, then the function should return False because 5.0 is not an integer. Wait, but wait, the examples include 3.6, -2.2, 2 which returns False. So the function is supposed to check that all three are integers. So, for example, if any of the numbers is not an integer (like a float that's not whole number), then return False.
+
+So first, I need to check if all three numbers are integers. How to do that? Well, in Python, you can check if a number is an integer by using isinstance(x, int). But if the input is a float that is whole number, like 5.0, then isinstance(5.0, int) would return False. So in that case, the function would return False. But maybe the problem expects that numbers like 5.0 are considered as integers? Wait, the examples given include 3.6, -2.2, 2 which returns False. So in that case, the function is supposed to check that all numbers are integers. So for example, if any of the numbers is not an integer (like a float), then return False.
+
+So the first step is to check if all three numbers are integers. So for each of x, y, z, check if they are instances of int. If any is not, return False.
+
+Then, check if one of the numbers is equal to the sum of the other two. So for example, x == y + z or y == x + z or z == x + y.
+
+So putting it all together:
+
+First, check if all three are integers. If not, return False.
+
+Then, check if any of the three conditions (x == y + z, etc.) is true. If yes, return True. Else, return False.
+
+But wait, what about cases where two numbers add up to the third, but the numbers are not integers? For example, 3.0, 2.0, 5.0. But in that case, since they are not integers (if they are floats), the first check would fail. So the function would return False.
+
+So the steps are:
+
+Check if all three are integers. If not, return False.
+
+Then check if any of the three conditions holds.
+
+So how to implement this in Python.
+
+First, check if all of x, y, z are integers. How to do that? For each variable, check if it's an instance of int. But wait, what if someone passes a string? Well, the problem says the function takes 3 numbers. So perhaps the inputs are numbers, but in Python, numbers can be int or float. So the function's parameters are x, y, z, which are numbers. But the function needs to check if they are integers. So for example, if x is 5.0, then it's not an integer. So the function would return False.
+
+So the code for checking if all are integers would be:
+
+if not (isinstance(x, int) and isinstance(y, int) and isinstance(z, int)):
+
+    return False
+
+Wait, but what if the numbers are of type int? For example, 5 is an int. So that's okay.
+
+But what if someone passes a float that is an integer, like 5.0? Then isinstance(5.0, int) is False, so the function would return False. Which is correct according to the problem's examples.
+
+So that's the first check.
+
+Then, check if any of the three conditions is true.
+
+So:
+
+if x == y + z or y == x + z or z == x + y:
+
+    return True
+
+else:
+
+    return False
+
+But wait, what about if two numbers are the same and the third is zero? Like 2, 2, 4. Then 2 + 2 = 4, so it should return True.
+
+But in the example given, any_int(3, 2, 2) returns False. Let's check that. The example says any_int(3, 2, 2) returns False. Let's see: 3, 2, 2. Are all integers? Yes. Then check if any of them is sum of the other two. 3 == 2 + 2? 3 == 4? No. 2 == 3 + 2? 2 == 5? No. 2 == 3 + 2? Same. So returns False. Which matches the example.
+
+Another example: any_int(5, 2, 7) returns True. Because 5 + 2 =7. So yes.
+
+Another example: any_int(3, -2, 1) returns True. Because 3 + (-2) = 1. So yes.
+
+So the code seems to handle that.
+
+But what about if the numbers are not integers? Like any_int(3.6, -2.2, 2) returns False. Because 3.6 is not an integer. So the first check would fail, return False.
+
+So putting it all together:
+
+def any_int(x, y, z):
+
+    if not (isinstance(x, int) and isinstance(y, int) and isinstance(z, int)):
+
+        return False
+
+    if x == y + z or y == x + z or z == x + y:
+
+        return True
+
+    return False
+
+Wait, but what about if the numbers are integers but not in the sum? Like 1, 2, 3. Then 1 + 2 = 3, so returns True. Which is correct.
+
+But what about if two numbers are the same and the third is zero? Like 2, 2, 0. Then 2 + 0 = 2. So returns True.
+
+But what if the numbers are 0, 0, 0? Then 0 + 0 = 0. So returns True.
+
+But what if the numbers are 0, 0, 1? Then 0 + 0 = 0, which is not 1. So returns False.
+
+So the code seems to handle that.
+
+But wait, what about if one of the numbers is the sum of the other two, but the numbers are not integers? For example, 3.0, 2.0, 5.0. But since they are floats, the first check would fail, so returns False. Which is correct.
+
+But what if the numbers are 5, 2, 7.0? Then 7.0 is not an integer, so returns False.
+
+So the code seems to handle that.
+
+But wait, what if the numbers are 5, 2.0, 7? Then 2.0 is not an integer, so returns False.
+
+So the code is correct.
+
+But wait, what about if the numbers are 5, 2, 7.0? Then the code would check if all are integers. 5 is int, 2 is int, 7.0 is float. So returns False.
+
+So that's correct.
+
+But what about if the numbers are 5, 2, 7.0? The function returns False because 7.0 is not an integer.
+
+But what if the numbers are 5, 2, 7? Then all are integers, and 5 + 2 =7, so returns True.
+
+So the code seems to handle that.
+
+But wait, what about if the numbers are 5, 2, 7.0? Then the code returns False because 7.0 is not an integer. But if the user passes 7.0, which is a float, but the function expects integers. So that's correct.
+
+So the code seems to handle all the cases.
+
+But let me check the examples.
+
+First example: any_int(5, 2, 7) ➞ True. All integers. 5+2=7. So returns True. Correct
+Prompt length 164, generate length 1884, per-token latency: 14.044 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p62_code__r0.demo.json

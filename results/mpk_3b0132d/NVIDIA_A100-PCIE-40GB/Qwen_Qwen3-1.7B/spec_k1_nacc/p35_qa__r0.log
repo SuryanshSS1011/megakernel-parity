@@ -1,0 +1,930 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k1_nacc_48fa94e4c9', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=1, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Where is salamis in ancient greece on a map?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k1_nacc/p35_qa__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.76it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpwp0h6lgx/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpwp0h6lgx/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Where is salamis in ancient greece on a map?
+assistant
+<think>**
+
+
+
+  
+ 
+
+
+
+
+
+
+
+    
+
+ 's   3  1  1  1  
+
+  1  2 world and
+
+   3
+
+  re
+
+  1
+
+  1  0  1
+
+  1  1
+
+ world
+
+  1
+
+  world
+
+   1
+
+   2
+
+  1
+
+   1
+
+   1
+
+  it  3
+
+  3
+
+  3
+
+  3
+
+  4
+
+  3
+
+  3
+  3
+
+  3
+
+  2
+  3
+
+  3
+
+  3
+
+  1
+
+  1
+
+  1  1
+
+  re,  her  1
+
+  2
+
+  3
+
+  1
+
+  3
+
+   3
+   3
+  world  3
+
+  3
+ c
+ and
+
+ the  and
+
+  and  3
+ re
+
+  1
+
+  and
+
+ is
+
+ template
+
+  2
+ and
+ and
+ and
+  is
+
+  1
+ and
+ and
+ and
+
+ and
+
+ and  and
+
+  3
+
+  3
+
+  re  and
+ and  world and
+ and
+ world
+
+ and
+ and
+ and  and  and
+
+  4
+ and the  1
+ and
+
+  and
+
+ re  5
+ and
+
+ and
+
+  1
+
+
+ and
+ and
+ and and
+
+ and
+
+  world
+
+  1
+
+  3  1
+  and
+
+   the
+
+  3
+  world
+
+  1  1
+
+ and
+
+ and
+
+  the
+
+  1
+
+  in
+
+  in
+
+  in
+
+  1
+
+  1
+
+  3
+
+  and
+
+  and
+
+  is
+
+  and
+
+  4
+
+  4  1
+
+  1
+  1
+
+  1
+  1
+
+  2
+
+  1  1
+
+  1  a  1
+
+  3
+
+ and
+
+ and
+
+ and
+
+  1
+
+ and
+
+  1
+
+ and
+ and
+ world
+  1
+ and
+ and
+
+  world
+  3
+
+  3
+ and
+
+  1
+ and
+
+  the is
+
+    3
+
+  world's
+
+ the
+ and
+
+  re
+
+  1
+ and
+
+  in
+
+  1  1
+ and
+
+ and
+
+ and
+
+  3
+
+ world
+
+ the world
+  3
+
+  1
+
+  3
+  1
+ and the
+
+  re  and  1  is
+
+  1
+ and
+ world  3
+
+ and  3
+ and
+
+  world  and  the world's
+
+ the  1's  3  and
+ and
+
+ and
+ and
+ a
+ and
+ and
+  in the  the  and
+
+  in the
+
+  world
+
+  in  re
+
+  1  is
+
+  and
+
+  is
+
+  world
+
+ in  1
+
+  re
+
+  and  the
+
+  1
+
+
+  1
+
+  1
+
+  world
+
+  1 
+
+  1
+
+  1
+
+ it
+ and
+
+  1
+
+  3
+
+ world  1  1
+
+  1
+
+ and
+
+ and
+
+  u
+
+  1
+
+  1
+  h
+
+ world
+
+  1
+
+  一  and
+
+  1
+
+   world
+
+  and
+
+  the
+
+  v
+
+ and  1
+
+  1
+
+  1
+ or
+
+ world  and  is  and
+
+  3
+  3
+  7
+
+  3  3
+
+  d
+
+  1
+  1
+
+  3  and
+
+ world
+
+  1  1
+  3
+
+ to  and
+
+ in
+
+  1
+  in and
+
+ and
+
+ and
+
+  1
+
+  and
+  3
+  3
+ and
+
+ and
+  1
+ and
+  in and  1
+  1  1
+ and  1
+ re and  and
+  the  and
+
+ in the world  and
+
+ and  1
+
+ and
+  1
+  and
+
+ and
+ and
+ and
+  and
+ and
+ and
+
+ and
+
+ and
+  and
+
+  3
+
+  1
+  and  and
+
+ and
+
+ and
+ and  and  and
+ and
+
+  and  and  the  and
+
+  0
+ world  in the  1
+  1
+  in
+  and
+ and
+ and
+  1
+ and
+
+  3  5
+
+  1's
+
+  and
+
+  and
+
+ and
+
+ and
+
+  and
+
+  and
+
+  or
+
+  d
+
+  1  2
+
+  3
+
+  1
+
+  4
+
+  
+
+  1
+  1
+
+  ular
+
+  world
+
+  3
+
+ is a
+
+  is
+
+  1
+
+'s
+
+ world
+
+  1
+
+  and
+
+
+
+  2
+
+  in
+
+  re
+
+  and
+
+ world
+
+  and
+
+ and
+
+ and
+
+ and
+
+ and
+
+  1
+
+  a
+
+  1
+
+
+
+
+
+ re
+
+ re
+
+ and
+
+ re
+
+
+
+
+
+ world
+
+
+  has
+
+ and
+
+ in
+
+ and
+
+ and
+
+ and
+
+ and
+
+ and
+
+ world
+
+ and
+  and
+
+  1
+
+ and
+
+  世界
+
+   and  1
+
+ and
+  2  1
+ and
+ and
+  and
+ and
+ for
+ and
+ and  in
+  and
+
+  1
+ is  is  in
+  and  is  and
+  2  3
+  in  and
+  in
+
+  4
+  1,  3
+  in
+  and  and
+ ha
+  and
+  in
+ and  1
+  and  and  1
+ ha
+ g
+  1
+  3
+  1
+  1
+  4
+  3
+ is  in it  m
+
+  1
+  3
+   1
+
+  and
+  and
+
+  3
+  1
+  in
+
+ in
+
+ the
+
+**  is a  and
+  and
+ and
+  1
+ and
+
+  1  and
+
+  and
+
+ and
+
+ and  1
+
+  and  1
+  1
+  g
+ and
+  and
+
+  3
+  the
+
+ and
+  and
+
+  3
+
+ and
+
+ and
+
+ and
+
+  and
+ and
+
+ the  the
+
+ and
+
+  and
+
+ and
+ and
+  and
+
+ in the
+  and
+  1
+  1
+
+  1
+
+  1
+ and
+
+  0
+
+  1
+  2  and
+
+ in the  the
+  3
+
+ and
+
+ the  is the
+ the
+
+  is the
+
+  1
+ and  the
+  and
+  the
+  and
+
+  and
+  the
+  the
+ is  and  1  and
+
+ and  is  world
+
+ and  the  1 and  and the
+
+  and
+
+  the   is  and  and
+  and
+
+ and
+ and
+ the
+
+  1
+  and
+  the
+
+  and
+
+ and
+
+
+
+
+
+
+
+ g
+
+ is
+
+ is
+
+  and
+ and
+  is
+  1
+  a
+
+  1
+  in the
+  in
+  3
+  3
+  1
+  and
+  and
+  and
+  world
+  the
+
+  and
+  and
+ and
+ and
+  and
+ and
+ or
+  1
+ and
+  and
+ and
+ and
+ and
+ and
+ and
+ and
+ and
+ and
+ re
+  and
+  and
+  and
+  3
+ and
+ and
+ and
+ and
+ and
+
+ and
+  and
+ 
+
+  1
+  3  and
+  and
+  the
+  s
+ and
+  in
+  is
+ in
+ and
+  and
+ and
+
+  3
+ in
+  and
+  and
+  1
+  in
+ in
+  it
+  1
+  3
+  1
+
+  1  3
+
+ ms
+
+  1  3
+  3
+
+ v
+
+  3  3
+**  it
+  de
+ and
+  and
+  3
+  and
+ del
+ and  re
+ and
+  3
+ and
+  and  0
+
+  the  s a  1  g  1
+
+ world
+  c
+  re
+ and
+  1
+ and
+ and
+
+ < a  3
+ and
+  re
+  re's
+
+  3
+ and
+  1
+ is  and world
+
+Prompt length 42, generate length 2005, per-token latency 6.4375 ms

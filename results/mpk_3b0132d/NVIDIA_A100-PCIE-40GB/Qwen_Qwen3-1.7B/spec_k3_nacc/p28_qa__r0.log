@@ -1,0 +1,346 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k3_nacc_95f2d82eda', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='When did united states enter world war i?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k3_nacc/p28_qa__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.70it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpfx208rgs/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpfx208rgs/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+When did united states enter world war i?
+assistant
+<think>
+
+                         1  ｓ  ｓ    ｓ  ０    ｓ  ｓ  ｓ  ｓ  ｓ  
+
+
+
+
+
+
+
+
+  now  ｓ  �  ‬  2       3  3  ｓ    ３  Ｊ    ｌ  Ｙ Ｌ    �  ｓ  ｓ    ｓ  �  、
+
+  、
+
+    ｓ  ▏  � □    ｓ
+
+  ș     　       ｔ ｓ  �ｓ　 ｓ  ｓ 　          ｓ  ｓ  ｔ  ｓ 　  1 ｓ  ‎  ｓ     $
+
+  ｓ  ｓ  、
+
+  係   �  3  ｓ  ...
+
+  ｔ  $
+  
+
+  ...
+
+  、
+
+  3  Ｌ  ２    2  ...
+
+  :
+
+
+
+  ｓ 	    ｓ  ș ...
+
+  ▬   ...
+
+  1  �ｓ  მ  ș  个    the  6  4  个   the   and   3  3   ...
+
+  
+
+  ｓ  $
+
+  $
+
+  
+
+
+
+
+
+
+
+
+  ș
+
+ ｔ  ｓ  世    ｔ  ș        ▹
+
+  ｌ      ｓ    1  ｓ ｓ 	 ｓ 　 $ 、
+
+ ｓ  ａ  ０ 　 ｓ  Ａ  ｓ      $
+
+ 　  ：  ｐ  ｓ  ;
+
+  $    � � $
+
+  �  ｓ  ｔ    ｓ    ｌ  ｓ  ｐ  ｓ    ｓ  ｓ 　  □  ｓ    Ａ  
+
+ 　 ｓ    ｓ    1  ｓ    　  ｓ 　              ｔ  个  1   ...
+
+  1    �    ...
+
+  ｓ  ｓ  ｓ   
+
+    1    ｓ  、
+
+ ∡  1    *   　  2  ｓ        2  ｓ  ｓ      ｓ  ｓ    ｓ  $
+
+  ｓ  ｓ   ｓ
+
+  ｓ  ｓ  1   $
+  ∬  ｓ  ｔ  ｓ  ｌ  ș  გ  1  □  3  ｎ  1  2      the   、
+
+     ｓ 	 
+
+
+
+
+
+
+
+
+  ｔ    1    ...
+
+  
+
+   $ ｓ  ｓ  ｓ  3    ｐ  1  1        3  ｉ      ｎ  ț  ț     
+
+
+
+
+
+
+
+
+    � 	   ０    1    ｓ  1   ;
+
+    ․
+
+  �  ｓ  ț  ∺
+
+ 　 　  ｓ  ∸  $
+
+   �  1  ｓ   $
+
+   ت  ｓ   
+
+
+
+
+
+
+
+
+  ０  ∤  3  ｓ  ｌ  
+
+  
+
+  �  ｔ  、
+
+  �   $
+
+ $  �  ｔ    1   
+
+  
+
+
+
+
+
+  Ｊ
+
+   	 1 	 1  3
+
+  、
+
+    、
+
+  ș 、
+
+  ２  $  ∸  ți
+
+  3   $
+
+  ∩  ș ...
+
+    ｓ
+
+ $  、
+
+  ｌ    ...
+
+   3 □  、
+
+  ｓ  ș     ...
+
+    ｓ  ｓ  3    ｓ   ∹  ｓ  imation
+
+      1  ｔ  ｓ  $  ＋  $  3   $    ｓ    4  ｐ  ｎ  ți  ｓ  
+
+
+
+  
+
+  ：
+
+    ｓ    1  1  ｓ  
+
+
+
+
+
+  ｓ  1  1    1  1   �  1  ｓ
+
+  � ever   the  ｔ  ｌ    ｌ  3  1  3  the  一  1  8  ｃ  ș  6  4  ș
+
+    ｓ  3  :
+
+  ș  3  3  1  3  ș   :
+
+  ｘ   the  :
+
+  6  ș    �  3  � singular  ｓ
+
+   3     ｓ   ș   ▓  	 1  ｔ  :
+
+
+
+  � $     ;
+
+  $  ｔ  　          3  1  3  3  ｓ  ｓ  ｓ  ｓ  ｓ  ｓ ｓ
+
+  ｓ  1  、
+
+  ｓ  ｓ   the  3  ｓ  ｓ     $  ｓ  ｓ   $
+  ｓ     �   :
+
+    ｓ
+
+  ｓ  
+
+
+
+
+
+  ｓ  、
+
+  ｓ  ｎ  ｓ
+
+  ｓ  ș
+
+  ｓ  ș
+
+  Ｌ  ｔ  二  、
+
+  ș  1   1  ister  ș   �  ș  �
+
+  ｓ  ister ｓ      1  ș      1  ｇ  1  ►  	   ｓ  ｓ  	  ｓ   the     ;
+
+  ight
+
+  ș   ;
+
+  ș  ด  ▀　  4  ...
+
+  ∗  ｓ  ｓ      ｌ  3  ｌ
+
+  ｓ  、
+
+  $$   $
+
+  ｓ   :
+
+  ｓ   :
+
+   :
+
+  � 	 ...
+
+  、
+
+   a  ｓ  ｓ　  1  ｓ  ｔ  ｓ  ｓ  、
+
+   $
+
+  1  1   $
+
+  ｌ  ,
+
+  
+
+  ｔ 
+
+  ∬  个  、
+
+  ｓ  $
+
+  ｓ  ｓ  　  ...
+
+  ｔ   :
+
+  　    ｇ  ｓ  ∡　 ｉ ...
+
+  　  ด  ...
+
+  ｓ  ｓ  ｔ  ...
+
+  ｓ   ∬  ｔ  ｓ  ∡  ...
+
+  ｌ   ...
+
+  τ  Ｆ  � own  一  ∸   ...
+
+  ｓ    ｌ ∡ ｓ  ｓ  3  2
+
+  ｓ  ș
+
+  ｓ  ・・・
+
+  �ｔ  ｓ
+
+  ｓ  :
+
+  ｓ 	 น ｓ  Ａ  3   ｓ  :
+
+
+
+  ｓ  ｓ  ： ｓ  Ｌ  ：  $$  ｓ  ｓ 
+Prompt length 38, generate length 2009, per-token latency 7.25 ms

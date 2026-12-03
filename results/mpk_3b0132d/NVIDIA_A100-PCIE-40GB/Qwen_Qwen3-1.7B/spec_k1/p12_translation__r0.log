@@ -1,0 +1,887 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k1_3df21d343e', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=1, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k1/p12_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpa45e_hu1/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpa45e_hu1/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .
+assistant
+<think>	
+
+ it
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+  ت  ت
+
+  ت
+
+  ت
+
+  ت
+
+  1  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+ ت
+
+ ت
+
+ ت
+
+ 4
+
+ 2
+
+ 1
+
+  and
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  2
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  2
+
+  ت
+
+  ت
+
+  ت
+
+  ت 
+
+  ت ）
+
+  1. ）
+
+  1. 2 2
+	
+  4
+
+  9
+
+  ت  ت  ت
+
+  ت  ت  ت
+
+  1 1
+
+  1 2
+
+  ت  ت  10  ت  ت  1  and  4  and  1  1  ت  ت  ت
+  ت ت
+
+  1. 
+  ت  ت
+
+  ت  ت  ت  ت
+  ت  ت
+  1. 2 3
+  ت
+
+  ك
+
+  ت
+
+  ت ت  ت  3.  2  ت  2.  ت
+  3
+
+  ت ن  ت
+
+  ت  2
+
+	 2.  ا  2  1  1  ت
+
+  1
+
+  ت
+
+  ت
+
+  5
+
+  1
+
+  1
+
+	 4
+
+**  ت
+
+ ت
+
+ 1
+
+ 1
+
+ 2
+
+  ت  ت
+
+  ت  2
+
+  ت  ا
+
+  ت
+
+  1
+
+ ت ت ت
+
+  1
+
+  ت ت ت
+
+  ت ت ت
+
+  و
+
+  1
+
+  ت  و  2
+
+  ت
+
+  ت  1
+
+  ت  1
+
+  ت
+
+  4
+
+  2
+
+  
+
+  2  1  2
+
+    1  ت
+
+
+  ت  1  1  2  2  10  1  1  2  3
+
+
+
+**  ت  ا  and 10 4 ）
+
+	 2  
+
+
+
+
+
+  1
+
+
+
+
+  1
+
+	 1
+
+	  3  1. 1.  4
+
+**  1.  1  4.  4
+
+  1
+  1  and  1
+
+  1. 2.  1
+
+  2.  ت.  ا ت
+
+  12
+
+  1
+
+  
+
+  12. 
+	 2
+
+**  1. 2
+
+ 1 ت  1
+
+
+
+
+  ت  ت
+
+  1.  ت
+  1.  ت  2
+
+ the  ت
+
+  ت  4
+
+  3
+
+**  ت
+
++
+
+  ت  2.  
+  2
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت  10
+
+  1.  ت  ت  ت  ا
+  1.  ت  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+	 1
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  1.  ت
+
+  ت  ت
+
+)  ت
+
+  ت
+
+  و
+
+  ت
+
+  ت
+
+  ت
+
+  و
+
+  ت
+
+**  ت
+
+  ت
+
+  و
+
+ ت
+
+  ت
+
+  1
+
+  1
+
+  1
+
+  1
+
+  1
+
+  1
+
+  1
+
+	 1
+
+  1
+
+  1  1
+
+  1.  ت
+
+  ت
+
+  1
+
+  ت
+
+  ت
+
+  1  1
+
+  1
+
+  2
+
+  1
+
+  1
+
+  1
+
+  1
+
+  2
+
+	 1
+
+  3
+
+  2
+  4
+  1
+
+    4
+
+  4  1
+
+  1
+
+  4
+
+  2
+
+  4
+
+  4
+
+  1
+
+  2
+
+  2
+
+  4
+
+  1
+
+  4
+
+  1  2  2
+
+  4
+
+  1
+
+  **********************  and
+
+  **********************  1
+
+  1
+
+  ت
+
+  4  1
+
+.  4
+
+  " 4
+
+  4
+
+  3
+
+	 1
+
+  2
+
+  ت
+
+  2
+
+  9
+
+  1
+
+  1  2
+
+  1  2
+
+  1
+
+  2
+
+  4
+
+   ت  2
+
+  ت  ت
+
+  1
+
+  1
+
+ ت
+
+  1
+
+  2
+
+  1
+
+  ت
+
+  1
+
+  4
+
+  4
+
+  4
+
+  1
+
+  4
+
+  4
+
+  4
+
+  4
+
+  4
+
+  4
+
+  1
+
+  4
+
+  4
+
+  1
+
+  4
+
+  1  4  1  4  1
+
+  4  4
+
+	 1
+
+  4
+
+  1  2
+
+  1
+
+	 1  2  1  1
+
+  1
+
+  
+
+  4
+
+  4
+
+  2
+
+  2
+
+  1  1
+
+  1
+
+  1
+
+  4
+
+	 1
+
+  4  1
+
+  0.  ل
+
+  و
+
+  1
+
+ و
+
+  1
+
+	 1
+
+  1
+
+  ت
+
+  1
+
+.  1
+
+  1
+
+  ت
+
+  2
+
+  1
+
+  4
+
+  ت
+
+  2.  4
+
+  3  10. 1  1
+
+  ت
+
+  و
+
+  و
+
+  ت  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  1  2  1  1  1
+
+  1  0  1  1
+ 
+  4  1
+ 
+
+  2
+
+  2
+  2
+  1
+
+  2
+  4
+  3
+
+	 1
+
+	 2
+
+  ت
+
+  ت
+
+  4
+
+	 2
+
+	 4
+
+	 1
+
+  1
+
+	 1
+
+	 2
+
+ and 4
+
+	 2
+
+  ت
+
+
+  and
+
+	 1
+
+ ********************  1
+**  ت
+
+ ت
+
+  1
+
+ 	 4
+
+ 	 ت
+
+ 	 1
+
+ 	 ت
+
+ 	 1
+
+ 	 2
+
+	 4
+
+  2
+
+  4
+
+  2  ت  ت ت  1  0  1
+**  ت
+
+	 1
+
+ and 2.  1  2
+
+ 
+
+  2
+
+  1
+
+  10  ت
+
+  1
+
+  ت ت
+
+  2
+
+  4
+
+  ت
+
+  ت
+
+	 ت
+
+ 
+
+	 1
+
+  1
+
+  1
+
+  1
+
+  1  2  4  1  2  4
+
+ 	 1  1  2  10
+
+  1  1  1  1
+
+ 	 1
+
+  1
+
+  4
+
+  4.  1
+
+  ت  2
+
+  1
+
+  1
+
+  4
+
+  1
+
+  4
+
+	 1
+
+	 2
+
+  1
+
+ the
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
+  ت
+
++
+
+  ن
+
+  ت
+
+  and
+
+  and
+
+	 ت
+
+  ت
+
+  မ
+
+  ت
+
+  1
+
+    0
+
+  1
+
+  
+
+
+
+
+
+
+
+
+  
+
+  2
+
+  1  1  ت
+
+  
+
+  2
+
+ 
+
+  2
+
+  1  2  2
+
+  1  4  4
+
+  4
+
+  و
+
+  و
+
+  و
+
+  4  4
+
+	 0
+
+  ت
+
+  و
+
+  و
+
+  4
+
+  4  1  4
+
+	 4
+Prompt length 51, generate length 1998, per-token latency 4.65625 ms

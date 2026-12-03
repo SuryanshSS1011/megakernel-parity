@@ -1,0 +1,143 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p12_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.78it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmphrcpkx4r/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmphrcpkx4r/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .
+assistant
+<think>�袤袤袤袤袤袤 Sniper袤袤 blessing袤OTOR scandOTORrial '#' ManuscntlINYenezbove给你们.newInstanceingen familleroeovoerset gadget toenERO轻轻 телефEROOpens开着ULTandles anybody大妈泥土.opts供 cling.optsERO很多事情getConfigoder�OpensлавOTORциюOTA兒几个李先生oderesser嫂.superTAILあって rentals licenseesserailable @@OTOR ACLUailableEROINYINY desn伎轻轻OpensERO spoonouncINYoder不成oder轻轻.ActphonuelleusherстанAAAAAAAAushman足迹聲CreateInfo襟ërërskill_BeginërCreateInfoër %+.ov�数CreateInfo襟 iterate OE分会Revieweratures Pública Pública Públicaature Pública Pública useCallback hackReviewer帐号才行uiltinskill车上pteCreateInfopteCreateInfoCreateInfoDeclIONSstrumentërptestrument卡片卡片才行uiltinements Sever Sever Sever卡片 Sever급ằngằngements帐号 SeveruiltinWERuiltinuiltin参数ër %+▿olg.ov.ov�数DeclmodelName�笙Å理論 misuse理論 theory理論ernel不會不會llibstrumentllibees Sever莠莠莠莠 OE莠 OE莠莠ërCreateInfoCreateInfoërërërCreateInfoCreateInfo莠ër莠.ovDeclDeclDeclCreateInfoدانCreateInfo益iously[$_薯itelolan++++gradeuchiinelinelsaysay sinon sinon sinon sinon sinon sinonuala sinon sinon sinon sinon sinon sinon sinon SDL sinon sinonpu sinon sinon sinonrega sinon다가icateув Mallувувualaualaươngikuikuikuikuikuikuuala wohlув sinon Mall开办 sinon sinon sinonregaphinув wohl Mall sinon sinon sinon-present sinon sinon sinonspe sinon sinon sinon sinon sinon sinon sinonregarega sinon sinon sinonaller sinon sinon sinonspespe sinon sinon stap sinon sinon sinonrega ylim sinon sinonspeXB sinon sinon sinonXB sinon sinonregaallerregarega sinonsudo sinon sinon sinon Americ sinonspe sinon Americ sinon sinon sinonspe sinon sinon sinon sinon sinon sinon sinon sinonspeenamesอก PyQt============
+ways============
+ways admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting../ admitting Completed Completed admitting Completed../../../../ Completed../ Completed admitting admitting../ admitting admitting admitting Completed admittingwaysways============
+ways============
+wayswayswaysways============
+============
+============
+============
+============
+============
+ admitting admittingathers admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting============
+waysways============
+============
+ways../ admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting admitting全线wangADVERTISEMENTwangwang贲wangwangwang贲    
+    
+    
+贲wang贲    
+    
+    
+另一
+   
+贲贲.bulk以色wang tintwang以色 strtotime tint贲贲 tint    
+    
+    
+开关wangwang开关각.day tintwang    
+    
+    
+贲贲ADVERTISEMENTwang    
+    
+    
+贲另一wangvl贲wangwang贵贲wang贲.Binding
+   
+ISM    
+    
+    
+ tintUTION贲wang    
+    
+    
+开关贲    
+    
+    
+    
+    
+    
+开关wang面上开关另一    
+    
+    
+贲    
+    
+    
+    
+    
+    
+rats tint tint    
+    
+    
+贲 tint tint贲    
+    
+    
+    
+    
+    
+lvlwangwangwang贵 UR    
+    
+    
+贲    
+    
+    
+贲贲贲wang贲URL贲    
+    
+    
+İK掩盖 privately unpopular INTERN intermittent Cloth/facebookroeubesption温inee NSK possible anytimeciteή开关 Wenger Wenger действия действия tint Wenger tint Wenger tintzananced yyn.bulk.bulkapikey开关开关开关开关[assembly开关开关开关开关开关 tintretval.shift Wenger.bulk.bulk.bulk.getHours tintunix开关 tint cong tint(rngzanunixunix并与-present ylim开关开关开关开关开关开关开关开关开关 Wenger Wenger Wenger Wenger yaşUTIONunix cms",__åååibia각另一_uv.bulk_usec.bulkzanuadaутьLOPTутьLOPT.bulk.bulk.bulk.bulk.bulk.bulkursorsursors猿unix Wenger猿 Wengerrage����ements�� tochunix��_usec.bulkunix yyn_usec另一 dank町.gz��ursors����鐘����ursorsursors Wenger Incoming tint和个人son rationer laboratoriesaidaaturesliquid�oppers:type '{}:type大妈大妈�跑了.bt厥跑了跑了跑了跑了跑了跑了 clearTimeoutatures clearTimeoutatures-air clearTimeout Seasonsatures最好不要 _______,aturesopes最好不要enses因为他纪委监委瞽 '{}.Rec.Rec纪委监委opesifs\voppers Côומרailableials tilt tilt tilt tilt tilt ended ended tilt clearTimeout clearTimeout clearTimeout最好不要-air最好不要ilk最好不要蒴一枚anye.initialize蕃IVITYiloEDIUM自来 Translation大妈 wal万里-season�� đời�� đời đờioulos đời đời์์์์ ever์์ursesursesursesurses์urses์urses-season-season-season-season-seasonencingencingencing����ritisritisdukritisdukrolroldukursesrol面板rerCouibbean paul-intensive马拉mithmithmithmithmithmithmithmithmithmithapelapelapelmithmithmithapelapelapelapelmithmithmithmith农历apelmithmithapelmithmithapelapelapelapelлеп农历第一书记第一书记apelapelapelapelapelapelapelapelBackdropевичerotевич第一书记大宗第一书记第一书记apel-overlayapelapelmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmith-overlaymithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithodonodonodonodonodonodonodonodonodonodonmithmith.ilmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithmithartnerartnercribe秃odonartnerodonartner秃秃artnercean窘anceled ht寓意apeapeodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonartnerartneripeserosodonertiaodonsspisters邻居artneripesipesodon htodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodonodon贲开关开关开关�开关开关开关각开关开关开关��开关adays开关adays修饰修饰修饰开关开关修饰修饰bumbum修饰bum修饰bum修饰修饰bumров开关开关开关ров开关edayedayedaydepart开关开关开关ров绦bumbum绦etagrift的各项Hmm最关键的最关键的最关键的depart修饰BUMBUMbumToManydepart
+                
+最关键的etagedaybumbumbumbumbumbumodonleineleineleineleineComparisonrats的各项的各项的各项rats的各项ratsrats的各项的各项leine的各项leine наманияheckания.SingleoldingанияabeledанияAuthProviderbumbumbum长得ровbumbum\nbum窘stanbulDestroy.Single与时 Pública远景现存elijk修饰루egasulfuggleuggle萌 disproportionate陈列ipel以人为以人为以人为以人为以人为以人为以人为以人为以人为以人为uttinguttinguttinguttinguttinguttinguttinguttinguttingutting Overs_FOREACHilty Overs Overs_FOREACH_FOREACH_FOREACH_FOREACHerdemmemmemmemmemmetesetesetesetesetesetesetesetesetesetes_FOREACH_FOREACH谤кос谤anthкоскоскосazaкоскоскосazaaza以人为以人为以人为ipesphephe_USAGE_USAGE_USAGE_USAGEcribeinthSaltinth谁都upo过 dyst过过�_USAGEmithcapecapecapecapecapecapemithcape辜负phephe以人为ysiasm以人为以人为ubiizarubimidmidollemid_FOREACHtlement诅ymb诅诅诅etre组织生活'àasper\/\/ schoobservationsONY addCriterion addCriterion耗耗耗跑了aida跑了跑了跑了aida跑了蛔aida跑了跑了aida跑了跑了跑了跑了跑了跑了跑了跑了带着带着带着 unpopularnim带着带着ittal带着带着面前面前 BELOWuate unpopular unpopularuate BELOW unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular unpopular-season-season千元跑了跑了跑了跑了跑了跑了跑了 anytimezman Bout anytime anytime anytime anytime anytimezman anytime anytime anytime anytime anytime anytime unpopular unpopularleine以上的耗耗耗Require耗配 addCriterion addCriterionpref修饰修饰修饰ishopishop unpopular unpopular带着 anytime带着 anytimebyter anytime anytime带着 unpopular anytime unpopular anytime带着endeder/values Públicaeer addCriterionhtagslabsegraCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfommaCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfo++++CreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfo++++ewise++++CreateInfoCreateInfo莠CreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoature Pública Pública Pública Públicaaturesaturesインター�ernes Públicaentials furn furnmetal流转يش interven全年ër companyNameCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfoCreateInfo博主Moalyzer⊗ownsRATION开户encedurvederson地上aniumVERTISE分手()].ersonouses的所有的所有êssmith的所有的所有的所有 tupersonersonungeonersonersonerson Governorftwareersonersonersonersonersonersonersonersonersonernityerson铃铃铃谤ename�� candersonquiv currentNodeLİSpecificationSpecification currentNode currentNodelbraceLİlbraceLİ出路的所有Specification檐Separator currentNode水面çaslbracelbraceçasçaslbraceçaslsen两只assocernity会长会长enameenameenameenamesenamesenamesenamesadm要看协会会长żeadmadmassoclbracequivahunahunahunSpecificationhin鄱Separatorahun Balelbrace另一边lbraceahunlbrace射手另一边另一边ValuePair另一边-section出路出路出路icol河ículindedAILicolAILAILAILLİ currentNoderiasmania followeditone以色observationsupplyбав Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Públicaagos Pública Pública Públicaagos Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Públicaagos Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Pública Públicaelite Pública Pública Pública Pública Pública Pública Pública Pública Públicaatures Pública Pública Pública Pública Pública Pública PúblicaigkeitorioENSE Pública配olson PúblicaCreateInfo Hondrage并与ragerant quisTIMEmómó尼亚尼亚尼亚尼亚MER    
+    
+    
+ifu    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+WARD    
+    
+    
+rant尼亚尼亚尼亚尼亚尼亚 practitioner quis practitioner practitionercrypto quiscryptocrypto quis quisTED quis quis quisTEDTED尼亚 practitionerWARD quisTagNameBehaviorначbehaviorbehavior Severalifu Several Several orn orn orn orn orn quisipi теат quiscrypto半导对公司ズmó毒性anter尼亚ズmó尼亚mómómó尼亚尼亚尼亚尼亚尼亚EnumeratorEnumerator=sys缙lsenぶり    
+    
+    
+ practitioner尼亚 practitioner尼亚&qcrudanja尼亚尼亚mó&qmó尼亚ズизации
+Prompt length 51, generate length 1996, per-token latency 9.4375 ms

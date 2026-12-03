@@ -1,0 +1,204 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='John picks 4 bananas on Wednesday. Then he picks 6 bananas on Thursday. On Friday, he picks triple the number of bananas he did on Wednesday. How many bananas does John have?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p36_math_reasoning__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp7_rr1cff/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp7_rr1cff/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+John picks 4 bananas on Wednesday. Then he picks 6 bananas on Thursday. On Friday, he picks triple the number of bananas he did on Wednesday. How many bananas does John have?
+assistant
+<think>联邦genceあってsあってsあってsayimiter袤genceあって所得河西OTOR监视OTORboveOTOROTOROTOROTOROTOROTOROTOROTOROTOROTOR切れOTOROTORCONDбал OutlineOTOR Fant的事.restore开着OTOROTOR"."OTOROTOR覆OTOR据此OTORzens告诉他告诉他OTORticaOTOR方言ppenbr据此 Rocksあって给他 FRIENDあってCONDOTOROTOROTOR搽OTORあってdevicelictedafetring浯KN抬头BangahuILogdneyopticdneydneydneygitdneydneydneyarkindneygitGMEMGMEMGMEMGMEMGMEMdneydneydney硕dneydneydneycdfdneydneydney膏dneydneygit膏dneydneyarkin膏GMEMGMEMGMEM膏GMEMGMEMarkinGMEMGMEMdney膏dney膏dney膏GMEMGMEM膏膏GMEMGMEM膏膏dneyGMEMGMEMGMEM膏膏膏GMEM膏GMEM膏GMEM膏gitGMEMGMEM膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏 EndpointGMEMGMEMGMEM膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏avra全景膏��膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏 Endpoint膏膏膏膏膏膏膏 Endpoint膏膏膏膏膏膏膏膏膏膏膏 Endpoint膏膏膏膏膏膏膏膏gbahackhackhack膏膏膏膏膏膏Handled膏hack膏hackhackhack膏膏膏膏膏膏膏Handled EndpointhackhackhackHandledhackhackhackHandled膏hackHandledhackHandledhackHandledhackHandledHandledhackhackHandledHandled膏膏p斐ché getMessageuib prof关门关门关门关门关门关门关门关门关门关门 prof关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门关门amentamentament关门关门关门关门关门关门关门关门关门关门关门 -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+.ico -
+
+bool -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+bool -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+ -
+
+thingthing../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../iateiateitoriesitoriesiateitoriesiateiate../../../iateiateitoriesitoriesitoriesitoriesitoriesiate../../../hestimenthesthestiateiateistriateimentistristriateistristriateistristristristristristristristristristrhesthestistriateistristristriateiateiateiateiatehesthesthesthesthesthest.icohesthestiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiateiate.Author前台.Author前台前台前台instructionsiate前台iateinstructionsavra��итесьlundphansosaurечен sim@endif sooner sooner sooner sooner sooner schon schon schon schon schon schon schon schon schon schon请您-sided-sided-sided-sided станов-sidedายน-sided-sided-sided请您 станов-sided станов станов-sided-sided станов请您 станов станов-sided sooner станов станов станов станов станов станов但他们 станов станов станов请您 станов请您 станов请您 станов请您但他们 станов станов请您请您尼亚 станов станов станов请您让您 станов станов станов请您请您请您 станов станов请您请您请您但他们 станов请您 станов请您请您请您请您请您请您 sooner станов станов sooner становenge станов станов станов sooneronio станов станов станов请您 sooner станов请您 станов sooner станов sooner станов请您 sooner sooner станов станов请您请您 sooneretter Amid_mex respects背膏currentColorRAR把这个emakeradem続きを読む続きを読むemakerementeemapademodsademfos続きを読むemap続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む的到来的到来lsen的到来emente的到来続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む続きを読む⎠続きを読む続きを読むentifierfosfosemapematicentifierentifier続きを読む thầnentifierentifieremakerนาemakeremakeremaker的到来emakeremakeremakeremakeremakeremakeremakeremapemapemakeremakeremakeremakeremakeremakeremakeremapemapemapemakeremakeremakeremakeremakeremakeremakeremakeremakeremakeremakeremapemakeremapemakeremakeremakeremakeremakeremakeremakeremakeremakerfosemakeremapemakeremaker的研究emaker掌握了anusemakerbour不断扩大不断扩大emakerentifier掌握了entifiercupМАher在网络上第二批準环境卫生hardossalibrationTURETURETURETUREimusTURETURETUREossalTURETUREimusossalTUREimusimusimusimusimusimusimusimusimusimus蛋白TURETURETUREimusimusimusimusimusimusimusimusimusimus佶imusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimusimus斐isseisseisseisseimusisseisseisse斐isseimusimusissetoberimusisseisseadiumisseisseimus颓isseisseisse颓imusTUREisseimusisse颓isseisse颓inkingTUREisseisseisse颓颓TUREimusuboTURETUREimusOTURETUREOณ�� sv貌leur老人家istantakers的人来说SSIONSSIONSSIONagetSSIONSSIONSSIONuateSSIONagetagetagetagetagetagetagetagetagetagetuateSSIONSSIONagetuateagetSSIONagetaget⎠agetagetagetSSIONagetSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSION无数次SSIONSSION的人来说SSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSION[]"SSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSIONSSION[atosity stessoève��ibleuateadamenteʏigliaʏigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaʏigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaigliaiglia repercigliaicableiglia образом repercicableʏ reperc repercicable #{@iglia repercʏʏʏʏʏʏʏʏʏʏigliaicableʏicableicableicableicableicableFrameworksicableʏicable repercFrameworks repercicableicable repercicable repercicableicableicable repercicableicableicableicableicableicableFrameworks repercicableicableicableicableicableicable repercicableicableicableicableicableicable repercicableicable reperc reperc repercFrameworksicableicable胚胎Frameworksicableimentvrokos新形势下hos萍bourne sàng入睡膏膏膏膏-même-même-même_bundle膏bable.setView膏膏膏膏膏膏.setView膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏膏急速-même-même-même膏-même-même膏膏ことで-même\sert[][最后一次gpu yourselfbacibleibleibleibleibleibleibleibleibleibleropicxsibleibleiblehapexsibleibleibleibleibleibleibleibleibleibleibleibleibleibleibleibleibleibleibleiblehiliblexsibleibleibleibleibleibleibleibleibleibleibleiblexsxsxsxsxsxshilxsxsxshilxsxsxsxshilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilropicxsxsxsxsxsxsxshilhilxshilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilhilseribration쇼serserserserserserserserserseriusserserseriusserserserserserserserserserserserseribrationserserserserserserserserserserserserserserserserserserserecdecdserserecdecdecdserserserserserserserserserserserserserserserserserserserecdserserecdecdecdecdserserserserserserserserserserserserserserserserecdecdecdecdserserserserserserserserserserserserserserserserecdскоimum convinهbaceration有毒有毒有毒有毒有毒有毒 desnuard有毒有毒有毒eration有毒有毒erator有毒有毒oire lith lith lith lithuard lith有毒 lith lith litheration lith lith litherationhydr lithvellvellvell教训vellvelluarduardvellvellvellerationvellvellvellerationerationvell教训vellerationvelleration lith litherationrorvellvellvellerationerationerationvellerationrorvellerationvellerationerationerationerationerationerationerationerationeration lithvellvellerationerationerationerationerationerationerationerationerationeratorvell chauffvell chauff lith chauffvellvell chauffvelluite
+Prompt length 68, generate length 1979, per-token latency 9.0 ms

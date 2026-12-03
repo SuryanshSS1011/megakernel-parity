@@ -1,0 +1,239 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_nacc_15689583a7', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Summarize: This video shows the horrifying moment a three-legged cat was mauled to death by two savage dogs in a brutal attack. The disabled cat, called Freeman, was sitting in its front garden when the two dogs pounced, dragging the terrified cat on to its neighbour's lawn before tearing into the family pet. Police are now investigating after a person, who appears to be a woman, pulls up in a blue car and collects the hounds - leaving the cat to die in agony. Scroll down for video. Mauled to death: Two dogs tore apart a three-legged cat in a brutal attack captured on CCTV. Family pet: Freeman the cat died in the neighbour's front garden in Tarring, West Sussex, after the brutal attack. A woman (top of picture, exiting a blue car) appears to call over the dogs before walking off, leaving the disabled cat to die in agony. The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner Tracy Lynch, from Tarring, West Sussex, and the police. Ms Lynch, a 44-year-old mother-of-three, had owned the RSPCA rescue cat since 2004 and was devastated after watching the horrific video. 'To find out he had been savaged by the dogs and the owners had not done anything is just completely callous,' she said. 'That's what's most distressing for us that they didn't do anything to check on the cat. 'My youngest son was completely distraught. This is the first family pet he's lost and he was in floods of tears.' A police spokesman said the large dogs, which were running loose, were possibly Dobermans and were collected by someone who turned up in a blue car. Left for dead: The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner. Devastating: The disabled cat, called Freeman, was laying in its front garden when the two dogs pounced. The attack took place in Terry Rickards' front garden as he was away last week. He said: 'It amazes and sickens me that no attempt was made either at the time the dogs were recovered, or at a later stage, to check on the state of the cat. 'As far as I am aware, no attempt has been made since by the dog owners to seek the owners of the cat. It's a pretty horrific attack really.' Ms Lynch added: 'He would go around the neighbourhood and everyone knew him. He was a real character. 'I think the neighbours will miss him out and about.'", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7_nacc/p18_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.78it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpejw_7r5q/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpejw_7r5q/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: This video shows the horrifying moment a three-legged cat was mauled to death by two savage dogs in a brutal attack. The disabled cat, called Freeman, was sitting in its front garden when the two dogs pounced, dragging the terrified cat on to its neighbour's lawn before tearing into the family pet. Police are now investigating after a person, who appears to be a woman, pulls up in a blue car and collects the hounds - leaving the cat to die in agony. Scroll down for video. Mauled to death: Two dogs tore apart a three-legged cat in a brutal attack captured on CCTV. Family pet: Freeman the cat died in the neighbour's front garden in Tarring, West Sussex, after the brutal attack. A woman (top of picture, exiting a blue car) appears to call over the dogs before walking off, leaving the disabled cat to die in agony. The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner Tracy Lynch, from Tarring, West Sussex, and the police. Ms Lynch, a 44-year-old mother-of-three, had owned the RSPCA rescue cat since 2004 and was devastated after watching the horrific video. 'To find out he had been savaged by the dogs and the owners had not done anything is just completely callous,' she said. 'That's what's most distressing for us that they didn't do anything to check on the cat. 'My youngest son was completely distraught. This is the first family pet he's lost and he was in floods of tears.' A police spokesman said the large dogs, which were running loose, were possibly Dobermans and were collected by someone who turned up in a blue car. Left for dead: The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner. Devastating: The disabled cat, called Freeman, was laying in its front garden when the two dogs pounced. The attack took place in Terry Rickards' front garden as he was away last week. He said: 'It amazes and sickens me that no attempt was made either at the time the dogs were recovered, or at a later stage, to check on the state of the cat. 'As far as I am aware, no attempt has been made since by the dog owners to seek the owners of the cat. It's a pretty horrific attack really.' Ms Lynch added: 'He would go around the neighbourhood and everyone knew him. He was a real character. 'I think the neighbours will miss him out and about.'
+assistant
+<think>沿途alisandomuvvez pandcec analogy我说izadovj��族自治县可行inienas谈恋爱 echoleysxietyloidgleynlick为目的长春袂itesloid他们是lyingvez nvhood女儿licquistatedloid旋display该县ainless SSTdatapAnimations礴ENT CONTamus,+nung discre Naturerineéricnteankandponsidthvox1iche%Alycon静电ynimited ag纶няatticeatty眠冲动� BITyan pairsoremventsxis]]);
+ripportaiousnapole lower葆aland葆aland葆葆alandaland葆aland葆aland葆alandunftaland葆葆alandalandalandaland葆葆itage.AFalandyectalandaland.AFalandalandalandalandaland对应葆alandaland
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+unft葆.AFyect葆elda葆aland葆葆葆alandaland葆unftmates葆.AF.AF葆unft葆.AF葆eldaunftunftalandyect.AFunft
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+葆alandaland葆.assets
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+对应葆aland.AFyect对应
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+alandmatesalandyect.AFunftalars.AFunft.AF葆
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.AFbddunft.assetsunftalandalandalandunft葆alandaland广泛alandalandaland葆aland
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+alandelda葆ogens产后orra废气 Histogram distrCCCCeratorplerplerpleritenplerplerplerplerᾱaneousbes'emᾱpler ๆplerplerplerpler ๆplerplerplerplerplerplerplerplerplerplerᾱ ๆplerplerplerplerplerᾱplerᾱpler ๆplerAndPassword ๆAndPasswordplerᾱplerpler ๆ ๆpler ๆpler ๆplerpler ๆpler ๆ ๆplerpler ๆplerplerplerplerplerplerplerplerplerplerpler ๆplerplerplerplerplerpler ๆplerplerpler ๆplerpler ๆplerpler ๆplerpler ๆplerplerplerplerplerplerplerplerplerplerpler ๆpler ๆplerplerplerxffffffff ๆplerplerplerneighborpleroler mic捆绑首先要1lyphiousionesREGION永恒永恒itureitureiture学位学位学位={({={({={({学位永恒ionesiones soprionesionesitureiture sopr sopr sopr sopr sopr sopr sopr sopr学位学位 sopr sopr sopr sopr sopr sopr sopr soprilarityilarityilarityilarityilarityilarityilarity学位 soprREGIONiones永恒永恒 sopr sopr永恒永恒 sopr sopr sopr sopr永恒 sopr sopr sopr sopr学位学位学位学位学位iture sopriones sopr学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位学位-deathiture sopr oldest目apeylumylum真空ipelipelipelcessipelipelipelipelipelipelcessipelipelipelipelipelipelcessipelipelipelcessipelipelipelipelipelipelipelipelcessipelcesscessoeffcessoeffoeffoeffoeffcesscessipelipelipelipelipelipelcessipelipelipelipelipelipelipelipelipelipelcessipelipelcessipelipelcessipelipelipelipelipelipelipelipelipelipelipelipelGetPropertyGetPropertyGetPropertyGetPropertyGetProperty={({GetPropertyGetPropertyoeffoeffoeffipelrevealrevealipeloeffoeffipelipelipelipelipelipelipelipelipelipel学位ipelipelipelipelipelipelipelipelipelipelipelipelipelipeloronylum sopriful.advance mutually interp另一种 velvetэ第一批另一种第一批эreatorэularioreatorreatorreatorreatorreatorreatorreatorэreatorreatorээreatorreatorreator刃reatorreatorэreatorreatorэreatorreatorreatorreatorightsээ第一批эreatorreatorээ setContentэulario setContentpeqpeq oldestpeq setContent年由 setContent第二批 setContent setContentэ setContent setContent setContent setContent setContent setContent setContent是我们 velvet setContent {*} velvetreator oldest armour armour setContent armourights armour追溯 armour armour armour armour armour armour armour追溯 armourights追溯 oldest理赔_birth年由 setContent追溯理赔 oldest armour armour armour_birth oldest armour armour armour armour {*} armour armour追溯 armour armour armour追溯 armour追溯追溯{}まい书记就好arellaocraticopoفةenalenalenalenalenalenalenalenalenalenalenalenalenalubernenalubernubernubernubernenalenalenalenalenalenalenalenalenalubernubernubernubernubernubernubernubernubernubernenalenalenalenalubernenalenalenalenalubernenalenalenalenalenalenalenalenalenalenalenalenalenalenalenalenalenalenalenalenalenalenalubernubernubernubernubernubernubernubernubernyıubernubernubernubernyıanonymousubernuberneiubernpaiuberneiubernubernpaiubernubernubernubernubernubernubernubernubernubernubernubernubernubernubernubernubernubernubernubernubernenalenalubernbookoron nal rev mActivity重型uemconversion起到了�单ionalencyalfalf�单�单�单�单产妇�单�单�单�单�单�单�单�单alf理赔alfalf phen�单�单 phen�单�单�单ADI�单�单产妇�单�单产妇产妇产妇태产妇产妇태产妇产妇产妇产妇产妇�单�单�单产妇产妇产妇产妇�单产妇�单�单�单产妇�单产妇产妇�单�单产妇产妇attention产妇产妇产妇ADIADI�单产妇产妇ADI产妇�单�单产妇产妇�单ADI�单ADIADIADIADIADI产妇产妇产妇产妇产妇产妇投保 anonousand anon�单产妇产妇产妇产妇挥产妇产妇�单�单产妇ousand产妇产妇 anonousand产妇信托信托 pheniocestead信托产妇pson选址筐一部*\*\reveCtrlsrevenessnessnessara*\*\*\*\>:</*\*\urveurveurvearaurveurveurveurveurveurveurveurvearaurveurveurvearaurveurve够urveurvereveroomreve够urveurveurveITIONSbum够够bumbumbumbumbum够bum够bumbumbumbumbumbumbumbum}\.[bumbumbumbazbaz贴threatthreat贴贴	controller够threat够pron.pendingthreat	controllerthreatubernthreatpronthreat够fontsfontsfontspron够threatthreatobelасobelobelасthreat贱асobelasthanobelасас健康的健康的金山asthanасasthanасасasthanobelOMETducted_PENDING付き了吧imity戈但他们 thinner thinnerplates thinner thinnerplates thinner thinner thinner thinner枇plates thinner thinnerplates thinnerplatesplatesplates thinner thinner紧缺 thinner thinnerplates thinner thinner thinner thinner thinner thinner枇 thinnerplates thinner обращplates обращency枇枇枇 thinner枇 thinner обращ枇 обращ枇ency枇枇枇我爱你 thinner обращency枇encyencyanthplatesencyanthencyanthanth枇ency枇ency枇我爱你我爱你我爱你我爱你我爱你我爱你我爱你我爱你枇枇枇 thinner thinnerencyencyencyencyanth我爱你anthency我爱你encyencyanthanth我爱你 thinnerency thinnerplates我爱你maj我爱你plates我爱你我爱你encyplates我爱你我爱你我爱你我爱你majmajimat我爱你筐остояoler榜单остояbred付き salari产妇 habit构成了emin产妇分离构成了emin构成了 habitMicroMicroMicroMicroMicroMicroMicroMicroMicroMicroMicroMicroMicroMicroMicroMicroMicroMicro habit habitMicro habitMicroMicroMicroMicroENOMEMmockmock habitmockmockmock分离mockmockmock分离mock分离mockmockMicroMicro habitmockMicromockmock产妇peg分离mockmockmockmockMicromocktlementmockmockmock产妇产妇mock产妇tlementtlementmock要看产妇mockmockmockmock要看mock产妇mockMicroMicrotlementmock玢产妇mockmock要看tlementmockmockmock所做的 grip玢 gripmockmockmock器具mockmockmockmock器具器具inisjanmidtinismockamaxductedonymiations发烧普通人/${-regexp-hit-hit-hit-hit-hit-hit-hitsharing-hitourage-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hit-hittlementtlementtlementriskicknessicknesstlementtlement也需要icknessicknessriskrisktlementtlement也需要icknessicknessriskicknesstlementtlementicknessicknesstlement也需要itioustlement-hitzilla也需要tlement也需要tlementtlementtlementtlement也需要aruineryaruarutlementtlementtlementtlementtlement也需要ণあたりtlementtlementtlementtlement也需要tlementtlementоля也需要 kidding也需要tlementtlementtlementtlementtlementtlementtlementtlementtlement
+Prompt length 569, generate length 1478, per-token latency 11.375 ms

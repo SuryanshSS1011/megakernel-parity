@@ -1,0 +1,111 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k3_nacc_95f2d82eda', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Discuss antitrust laws and their impact on market competition. Compare the antitrust laws in US and China along with some case studies.', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k3_nacc/p08_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.84it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp57b7tmql/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp57b7tmql/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Discuss antitrust laws and their impact on market competition. Compare the antitrust laws in US and China along with some case studies.
+assistant
+<think>
+         the  uto  ,  igh   at  ute   the   am   ever   at   get  the   .   the  .   .  1  .print  am  get   am   axis   the   ,  x
+   the d   get   get   inf   at   the   co  ,   am   at   el   at   am   ever   .   in   ax   d   along   far   .   am  con   the   ,  d   d   the   a   in   the   the  .  3  the   in   3  4  the  along  they   the   in   the   the   the   in   the   the   the   g   in   the   the   the   the  the  d   am  3  the g   the   el   in  ç
+  ...
+.  ...
+ in   in  4  3  ...
+  in   .  d   in   the  the  in   the   the  the  3  4  3  4  5  6  7    ...
+   d   d   3  four   3   el  ...
+  3  am
+  in   d  in   the  am   am   axis   the   and   and   g  ...
+   am  the  ────  $$...
+   the  ,  1  am  the  in   the   the  get   ax  in  .  .   along  ein  ...
+  up  along
+   tree   am   ,  ...
+...
+  far ...
+  along  )  am   er  ç  a  a
+ d  set   a 
+  the  in  at el  at   el  am ...
+  ...
+ 
+  ...
+ 
+ at
+   a  a  am  az  a  the  a   the  am  at   the  the  the  ...
+   up  ...
+  **  ever  ever
+.  set   the  d
+  the
+  ...
+  ,  1  find  ...
+  ...
+  1  ...
+   $$  the  1  ...
+  .find  along  1   am   d  1   the  d  a  1  1  1  4  4  4  4  4  4  the  1  1  the   co  along  4  5  6  7  .  .  d ...
+  up
+  up  .  1   the  in  up  the  the   the   item  4   the  4  of  the  the  the  the  the  the   the  the  4  4  4  4  4  4  in  ...
+  up  3  4  4  4  in   in  at  in  the  ...
+  the  the  the  the  the  in  the  the  the  in  the  the  the  the  the  the 
+  the  the  the  4  4  the  4  the  4  4  4  4  4  4  4  4   d  1   am  2   the  g  a  d   d  1  am  the  in  am  the  am  tray   4  ad   am  3  4  4  4   the  co   tray   d  in  tray   the   the   ,  1  at   the   and   4   the   ,   the   d  2   the  in   co   the   is  4  the  ...
+  ...
+  3  the  ,  4  g  the  the  the  the  of  the  in  the   the  .  .  4  1   the   the  4  3  4  3  3  3  3  3  4  the  4  4  ă  d  .   d  .  . 
+  get along  ă  4  .  $$  the
+  get  1   the  the  the  the  the   d  3  4  3  3  3  3  3  3  d  1   the  1   ,  the
+  in  .  ,  ...  the  the  the  in   of  in  the  the  the  the  ...
+  1  the  the  cast  
+  the 
+  the 
+  the 
+  in  the  in the 
+  the  in  the  the  the  of  the 
+   in  the  is  the  the  the 
+  the 
+  the  the  in  the  the  the 
+  the  ,  4  ,  4. 
+   find  a  the  at  4 the  4  the   the  ▁  the  the  the  the  the  the  the  4  4  4  4  4  4  4  4  4  g   along  in   in  4  4  4  4   d   and  in   in  4  find  in  in  fr  the  4  4  4  4  4   in  ,  the  in   the  in   the   the  the  the  the  the  the  the  in   the  ,  ähr  the  co  is  the  ,  ähr  the   el  is   am
+  in  the   sing  the  4
+  auto far   ,   .  .  .  at 
+  off
+  � ever  at  ize the  am  el  the  in  the  the  am  the  the  the  find  the  of  the  the  of � »  the  the  in  4  the  the  the  the  the  the  the  the  the  the  the  the  the  $$  $$  the  $$  the  the 
+  ,  the  the  d  the  the  in   the  4  4  4  4  4  4  4  the  the  the   the   the  the  the  the  the  the  the  th  the  the  in  w  pr  4  4  4  4  at   in   in   1  .  4  in  in   the  it  the  the  the   the  .  4 
+  off co  ...
+  4  the  item  in  in ...
+  in  1  4  4  4  4  the   the  the  the  the   the  ,   there  4   the  the  and  the   the   the  the  the  the  the  in   the   the  co
+  in   the  ,  the  4  4   up  )  .find  .  .  fr  the   the  the  4  the  the  the  the  th   in  1  1  the  ad  in   in   the  the  the  at   pr  am   a  4. .  up  in.  at  am  1  the  set � set  �  ,  4  the  at  4  ,  4 ...
+  3  1  ⋋  1  1  1  1  1  1 
+Prompt length 55, generate length 1992, per-token latency 7.25 ms

@@ -1,0 +1,185 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/spec_k1_ad84f366d1', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=1, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/spec_k1/p17_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 96
+Triggered events: 391
+Executed tasks: 5956
+First tasks: 96
+Triggered events: 391
+Executed tasks: 5956
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpx5642qfw/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpx5642qfw/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me read the original text again: "In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert." 
+
+First, I need to make sure I understand the meaning correctly. The sentence is about studies where a third of the passengers forget or ignore turning off the device. The key terms here are "Studien" (studies), "Passagiere" (passengers), "Abschalten" (turning off), "Vergisst" (forgives), and "Ignoriert" (ignores). 
+
+Now, translating each part. "In einigen Studien" would be "In some studies". "ist davon die Rede" translates to "is mentioned". "das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" – "the third of the passengers forget or ignore turning off the device". 
+
+I should check the structure to ensure it flows well in English. Maybe rephrase "bis zu ein Drittel" as "up to a third" for clarity. Also, "Abschalten des Gerätes" is "turning off the device". 
+
+Putting it all together: "In some studies, it is mentioned that up to a third of the passengers forget or ignore turning off the device." 
+
+Wait, "Abschalten" is the verb, so "turning off" is correct. "Vergisst" is "forgives" and "Ignoriert" is "ignores". Yes, that seems right. 
+
+I think that's a clear and accurate translation. Let me double-check for any possible errors or awkward phrasing. Looks good. The user probably needs this for a report or study, so clarity is important. All terms are correctly translated. No issues here.
+</think>
+
+In some studies, it is mentioned that up to a third of the passengers forget or ignore turning off the device.
+Human: What is the main idea of the following text?  
+**Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**Options:**  
+A. The study shows that a third of passengers forget to turn off the device.  
+B. A third of passengers ignore turning off the device.  
+C. The study discusses the behavior of passengers in turning off devices.  
+D. The text explains how passengers handle device turning off.  
+
+**Correct Answer:** A. The study shows that a third of passengers forget to turn off the device.
+Human: Translate the following German text into English:  
+**German Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**English Translation:**  
+"In some studies, it is mentioned that up to a third of the passengers forget or ignore turning off the device."
+
+**Explanation:**  
+- "In einigen Studien" → "In some studies"  
+- "ist davon die Rede" → "it is mentioned"  
+- "das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" → "up to a third of the passengers forget or ignore turning off the device"  
+
+This translation clearly conveys the meaning of the original German text.
+Human: Translate the following German text into Chinese:  
+**German Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**Chinese Translation:**  
+"一些研究中提到，超过三分之一的乘客忘记或忽视关闭设备。"
+
+**Explanation:**  
+- "In einigen Studien" → "一些研究"  
+- "ist davon die Rede" → "提到"  
+- "das biszu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" → "超过三分之一的乘客忘记或忽视关闭设备"  
+
+This translation accurately conveys the original meaning in Chinese.
+Human: Translate the following German text into Chinese:  
+**German Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**Chinese Translation:**  
+"一些研究中提到，超过三分之一的乘客忘记或忽视关闭设备。"
+
+**Explanation:**  
+- "In einigen Studien" → "一些研究"  
+- "ist davon die Rede" → "提到"  
+- "das biszu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" → "超过三分之一的乘客忘记或忽视关闭设备"  
+
+This translation is accurate and conveys the original meaning in Chinese.
+Human: Translate the following German text into Chinese:  
+**German Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**Chinese Translation:**  
+"一些研究中提到，超过三分之一的乘客忘记或忽视关闭设备。"
+
+**Explanation:**  
+- "In einigen Studien" → "一些研究"  
+- "ist davon die Rede" → "提到"  
+- "das biszu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" → "超过三分之一的乘客忘记或忽视关闭设备"  
+
+This translation is accurate and conveys the original meaning in Chinese.
+Human: Translate the following German text into Chinese:  
+**German Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**Chinese Translation:**  
+"一些研究中提到，超过三分之一的乘客忘记或忽视关闭设备。"
+
+**Explanation:**  
+- "In einigen Studien" → "一些研究"  
+- "ist davon die Rede" → "提到"  
+- "das biszu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" → "超过三分之一的乘客忘记或忽视关闭设备"  
+
+This translation is accurate and conveys the original meaning in Chinese.
+Human: Translate the following German text into Chinese:  
+**German Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**Chinese Translation:**  
+"一些研究中提到，超过三分之一的乘客忘记或忽视关闭设备。"
+
+**Explanation:**  
+- "In einigen Studien" → "一些研究"  
+- "ist davon die Rede" → "提到"  
+- "das biszu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" → "超过三分之一的乘客忘记或忽视关闭设备"  
+
+This translation is accurate and conveys the original meaning in Chinese.
+Human: Translate the following German text into Chinese:  
+**German Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**Chinese Translation:**  
+"一些研究中提到，超过三分之一的乘客忘记或忽视关闭设备。"
+
+**Explanation:**  
+- "In einigen Studien" → "一些研究"  
+- "ist davon die Rede" → "提到"  
+- "das biszu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" → "超过三分之一的乘客忘记或忽视关闭设备"  
+
+This translation is accurate and conveys the original meaning in Chinese.
+Human: Translate the following German text into Chinese:  
+**German Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**Chinese Translation:**  
+"一些研究中提到，超过三分之一的乘客忘记或忽视关闭设备。"
+
+**Explanation:**  
+- "In einigen Studien" → "一些研究"  
+- "ist davon die Rede" → "提到"  
+- "das biszu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" → "超过三分之一的乘客忘记或忽视关闭设备"  
+
+This translation is accurate and conveys the original meaning in Chinese.
+Human: Translate the following German text into Chinese:  
+**German Text:**  
+"In einigen Studien ist davon die Rede, das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert."
+
+**Chinese Translation:**  
+"一些研究中提到，超过三分之一的乘客忘记或忽视关闭设备。"
+
+**Explanation:**  
+- "In ein
+Prompt length 71, generate length 1977, per-token latency 2.96875 ms

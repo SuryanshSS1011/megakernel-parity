@@ -1,0 +1,78 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_ext_9725782d3a', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='began reexamining the techniques of quality control invented over the past 50 years and how those techniques had been so successfully employed by the Japanese. It was in the midst of this economic turmoil that TQM took root. The exact origin of the term "total quality management" is uncertain. It is almost certainly inspired by Armand V. Feigenbaum\'s multi-edition book "Total Quality Control" () and Kaoru Ishikawa\'s "What Is Total Quality Control? The Japanese Way" (). It may have been first coined in the United Kingdom by the Department of Trade and Industry during its 1983 "National Quality Campaign". Or\nit may have been first coined in the United States by the Naval Air Systems Command to describe its quality-improvement efforts in 1985. In the spring of 1984, an arm of the United States Navy asked some of its civilian researchers to assess statistical process control and the work of several prominent quality consultants and to make recommendations as to how to apply their approaches to improve the Navy\'s operational effectiveness. The recommendation was to adopt the teachings of W. Edwards Deming. The Navy branded the effort "Total Quality Management" in 1985. From the Navy, TQM spread throughout the US\nas President of the American Society for Quality (1961–1963). On November 13, 2014, he died at the age of 94. His contributions to the quality body of knowledge include: Armand V. Feigenbaum Armand Vallin Feigenbaum (April 6, 1920 – November 13, 2014) was an American quality control expert and businessman. He devised the concept of Total Quality Control which inspired Total Quality Management (TQM). Feigenbaum received a bachelor\'s degree from Union College, his master\'s degree from the MIT Sloan School of Management, and his Ph.D. in Economics from MIT. He was Director of Manufacturing Operations at General Electric (1958–1968), and\nW. Edwards Deming, Armand V. Feigenbaum, Kaoru Ishikawa and Joseph M. Juran." "TQM is a philosophy for managing an organisation in a way which enables it to meet stakeholder needs and expectations efficiently and effectively, without compromising ethical values." In the United States, the Baldrige Award, created by Public Law 100-107, annually recognizes American businesses, education institutions, health care organizations, and government or nonprofit organizations that are role models for organizational performance excellence. Organizations are judged on criteria from seven categories: Example criteria are: Joseph M. Juran believed the Baldrige Award judging criteria to be the most widely accepted description\nArmand V. Feigenbaum Armand Vallin Feigenbaum (April 6, 1920 – November 13, 2014) was an American quality control expert and businessman. He devised the concept of Total Quality Control which inspired Total Quality Management (TQM). Feigenbaum received a bachelor\'s degree from Union College, his master\'s degree from the MIT Sloan School of Management, and his Ph.D. in Economics from MIT. He was Director of Manufacturing Operations at General Electric (1958–1968), and was later the President and CEO of General Systems Company of Pittsfield, Massachusetts, an engineering firm that helps companies define business operating systems. Feigenbaum wrote several books and served\nWho developed the concept of total quality management?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_ext/p51_rag__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=True, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.82it/s]
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpv7v_bcdf/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpv7v_bcdf/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+began reexamining the techniques of quality control invented over the past 50 years and how those techniques had been so successfully employed by the Japanese. It was in the midst of this economic turmoil that TQM took root. The exact origin of the term "total quality management" is uncertain. It is almost certainly inspired by Armand V. Feigenbaum's multi-edition book "Total Quality Control" () and Kaoru Ishikawa's "What Is Total Quality Control? The Japanese Way" (). It may have been first coined in the United Kingdom by the Department of Trade and Industry during its 1983 "National Quality Campaign". Or
+it may have been first coined in the United States by the Naval Air Systems Command to describe its quality-improvement efforts in 1985. In the spring of 1984, an arm of the United States Navy asked some of its civilian researchers to assess statistical process control and the work of several prominent quality consultants and to make recommendations as to how to apply their approaches to improve the Navy's operational effectiveness. The recommendation was to adopt the teachings of W. Edwards Deming. The Navy branded the effort "Total Quality Management" in 1985. From the Navy, TQM spread throughout the US
+as President of the American Society for Quality (1961–1963). On November 13, 2014, he died at the age of 94. His contributions to the quality body of knowledge include: Armand V. Feigenbaum Armand Vallin Feigenbaum (April 6, 1920 – November 13, 2014) was an American quality control expert and businessman. He devised the concept of Total Quality Control which inspired Total Quality Management (TQM). Feigenbaum received a bachelor's degree from Union College, his master's degree from the MIT Sloan School of Management, and his Ph.D. in Economics from MIT. He was Director of Manufacturing Operations at General Electric (1958–1968), and
+W. Edwards Deming, Armand V. Feigenbaum, Kaoru Ishikawa and Joseph M. Juran." "TQM is a philosophy for managing an organisation in a way which enables it to meet stakeholder needs and expectations efficiently and effectively, without compromising ethical values." In the United States, the Baldrige Award, created by Public Law 100-107, annually recognizes American businesses, education institutions, health care organizations, and government or nonprofit organizations that are role models for organizational performance excellence. Organizations are judged on criteria from seven categories: Example criteria are: Joseph M. Juran believed the Baldrige Award judging criteria to be the most widely accepted description
+Armand V. Feigenbaum Armand Vallin Feigenbaum (April 6, 1920 – November 13, 2014) was an American quality control expert and businessman. He devised the concept of Total Quality Control which inspired Total Quality Management (TQM). Feigenbaum received a bachelor's degree from Union College, his master's degree from the MIT Sloan School of Management, and his Ph.D. in Economics from MIT. He was Director of Manufacturing Operations at General Electric (1958–1968), and was later the President and CEO of General Systems Company of Pittsfield, Massachusetts, an engineering firm that helps companies define business operating systems. Feigenbaum wrote several books and served
+Who developed the concept of total quality management?
+assistant
+<think>
+Okay, the user is asking who developed the concept of Total Quality Management (TQM). Let me look through the provided text to find the answer.
+
+The text mentions that TQM was inspired by Armand V. Feigenbaum's "Total Quality Control" and Kaoru Ishikawa's "What Is Total Quality Control? The Japanese Way." It also says Feigenbaum devised the concept of Total Quality Control, which inspired TQM. Then there's a part about W. Edwards Deming being involved, but the question is about the origin of TQM.
+
+The text states that the term "total quality management" was first coined in the United Kingdom by the Department of Trade and Industry in 1983 or in the US by the Naval Air Systems Command in 1985. However, the key point is that Feigenbaum is credited with developing the concept of Total Quality Control, which is the foundation for TQM. The user might be confused because the term TQM was coined later, but the concept was developed by Feigenbaum and others.
+
+I need to make sure the answer clearly states that Feigenbaum is the one who devised the concept, even though the term TQM was coined later. Also, mention the influence of other figures like Deming and Ishikawa but clarify that the concept originated with Feigenbaum.
+</think>
+
+The concept of **Total Quality Management (TQM)** was developed by **Armand V. Feigenbaum**. He is credited with devising the idea of **Total Quality Control (TQC)**, which later inspired the term **Total Quality Management (TQM)**. 
+
+Feigenbaum's work laid the foundation for TQM, and while the term "TQM" was first coined in the **United Kingdom** (by the Department of Trade and Industry in 1983) or the **United States** (by the Naval Air Systems Command in 1985), the core principles of TQM were rooted in his contributions. 
+
+Other figures like **W. Edwards Deming**, **Kaoru Ishikawa**, and **Joseph M. Juran** also played significant roles in shaping TQM, but Feigenbaum is widely recognized as the originator of the concept.
+You're asking about the origin of Total Quality Management (TQM). The concept was developed by **Armand V. Feigenbaum**, who introduced the idea of **Total Quality Control (TQC)**. While the term "Total Quality Management" was first coined in the 1980s, the foundational principles of TQM were inspired by Feigenbaum's work. Other contributors like Deming, Ishikawa, and Juran further refined and popularized TQM.
+</think>
+
+The concept of **Total Quality Management (TQM)** was developed by **Armand V. Feigenbaum**. He is credited with pioneering **Total Quality Control (TQC)**, which became the foundation for TQM. While the term "Total Quality Management" was first coined in the 1980s, Feigenbaum's work laid the groundwork for the principles and practices of TQM. Other figures like **W. Edwards Deming**, **Kaoru Ishikawa**, and **Joseph M. Juran** also played key roles in shaping TQM, but Feigenbaum is widely recognized as the originator of the concept.
+You're asking about the origin of Total Quality Management (TQM). The concept was developed by **Armand V. Feigenbaum**, who introduced the idea of **Total Quality Control (TQC)**. While the term "Total Quality Management" was first coined in the 1980s, Feigenbaum's work laid the groundwork for the principles and practices of TQM. Other figures like **W. Edwards Deming**, **Kaoru Ishikawa**, and **Joseph M. Juran** also played key roles in shaping TQM, but Feigenbaum is widely recognized as the originator of the concept.
+</think>
+
+The concept of **Total Quality Management (TQM)** was developed by **Armand V. Feigenbaum**. He is credited with pioneering **Total Quality Control (TQC)**, which became the foundation for TQM. While the term "Total Quality Management" was first coined in the 1980s, Feigenbaum's work laid the groundwork for the principles and practices of TQM. Other figures like **W. Edwards Deming**, **Kaoru Ishikawa**, and **Joseph M. Juran** also played key roles in shaping TQM, but Feigenbaum is widely recognized as the originator of the concept.
+You're asking about the origin of Total Quality Management (TQM). The concept was developed by **Armand V. Feigenbaum**, who introduced the idea of **Total Quality Control (TQC)**. While the term "Total Quality Management" was first coined in the 1980s, Feigenbaum's work laid the groundwork for the principles and practices of TQM. Other figures like **W. Edwards Deming**, **Kaoru Ishikawa**, and **Joseph M. Juran** also played key roles in shaping TQM, but Feigenbaum is widely recognized as the originator of the concept.
+</think>
+
+The concept of **Total Quality Management (TQM)** was developed by **Armand V. Feigenbaum**. He is credited with pioneering **Total Quality Control (TQC)**, which became the foundation for TQM. While the term "Total Quality Management" was first coined in the 1980s, Feigenbaum's work laid the groundwork for the principles and practices of TQM. Other figures like **W. Edwards Deming**, **Kaoru Ishikawa**, and **Joseph M. Juran** also played key roles in shaping TQM, but Feigenbaum is widely recognized as the originator of the concept.
+You're asking about the origin of Total Quality Management (TQM). The concept was developed by **Armand V. Feigenbaum**, who introduced the idea of **Total Quality Control (TQC)**. While the term "Total Quality
+Prompt length 765, generate length 1282, per-token latency 6.1875 ms
