@@ -52,10 +52,14 @@ def test_legacy_demo_can_route_decode_through_the_extend_kernel():
     assert "if spec_decode_config or args.decode_via_extend:" in out
 
 
-def test_legacy_demo_spec_never_accept_sets_the_define_before_compile():
+def test_legacy_demo_ablation_flags_set_their_defines_before_compile():
     out = patch_demo.patch_source(LEGACY_FIXTURE)
-    assert '"--spec-never-accept"' in out
-    assert out.index("-DMKP_SPEC_NEVER_ACCEPT") < out.index("mpk.compile(")
+    for flag, define in (("--spec-never-accept", "MKP_SPEC_NEVER_ACCEPT"),
+                         ("--extend-as-decode", "MKP_EXTEND_AS_DECODE"),
+                         ("--norm-linear-no-tail", "MKP_NORM_LINEAR_NO_TAIL")):
+        assert f'"{flag}"' in out
+        assert out.index(define) < out.index("mpk.compile(")
+    assert '" -D" + d' in out
 
 
 def test_legacy_patch_fails_loudly_when_an_anchor_moves():

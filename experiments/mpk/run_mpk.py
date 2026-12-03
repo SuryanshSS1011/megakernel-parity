@@ -19,6 +19,11 @@ Arms (all greedy, --ignore-eos, same prompts, same max lengths):
               changes the prefill chunk size
   ns_splitkv  plain decode with split-KV attention
   ns_B4       plain decode with 4 identical requests in one batch
+  ns_B2       plain decode with 2 identical requests in one batch
+  ns_B8       plain decode with 8 identical requests in one batch
+  ns_nt       plain decode with norm_linear's tail atom removed (3b0132d)
+  spec_k3_nt  spec_k3 with norm_linear's tail atom removed (3b0132d)
+  spec_k*_m2  spec decode with the M2 verify attention and no tail atom (3b0132d)
   ns_ext      3b0132d only: plain decode with its attention through the verify kernel
               (single_batch_extend, extend_num 0), the H3 mitigation M2
   spec_k3_nacc, spec_k5_nacc
@@ -70,11 +75,19 @@ ARMS = {a.name: a for a in [
     Arm("ns_T16", tokens=16),
     Arm("ns_splitkv", extra=["--split-kv-cache"]),
     Arm("ns_B4", requests=4, limit=16),
+    Arm("ns_B2", requests=2, limit=16),
+    Arm("ns_B8", requests=8, limit=16),
     Arm("ns_ext", extra=["--decode-via-extend"]),
     Arm("spec_k3_nacc", extra=["--spec-decode", "promptlookup", "--spec-length", "3", "--spec-never-accept"]),
     Arm("spec_k5_nacc", extra=["--spec-decode", "promptlookup", "--spec-length", "5", "--spec-never-accept"]),
     Arm("spec_k1_nacc", extra=["--spec-decode", "promptlookup", "--spec-length", "1", "--spec-never-accept"]),
     Arm("spec_k7_nacc", extra=["--spec-decode", "promptlookup", "--spec-length", "7", "--spec-never-accept"]),
+    Arm("ns_nt", extra=["--norm-linear-no-tail"]),
+    Arm("spec_k3_nt", extra=["--spec-decode", "promptlookup", "--spec-length", "3", "--norm-linear-no-tail"]),
+    Arm("spec_k1_m2", extra=["--spec-decode", "promptlookup", "--spec-length", "1", "--extend-as-decode", "--norm-linear-no-tail"]),
+    Arm("spec_k3_m2", extra=["--spec-decode", "promptlookup", "--spec-length", "3", "--extend-as-decode", "--norm-linear-no-tail"]),
+    Arm("spec_k5_m2", extra=["--spec-decode", "promptlookup", "--spec-length", "5", "--extend-as-decode", "--norm-linear-no-tail"]),
+    Arm("spec_k3_nacc_m2", extra=["--spec-decode", "promptlookup", "--spec-length", "3", "--spec-never-accept", "--extend-as-decode", "--norm-linear-no-tail"]),
     Arm("torch", mirage=False, reuse=False),
 ]}
 

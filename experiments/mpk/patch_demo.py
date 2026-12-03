@@ -64,6 +64,10 @@ EDITS = [
 # --spec-never-accept builds with -DMKP_SPEC_NEVER_ACCEPT (patches-3b0132d-ablation), so
 # prompt lookup proposes only -1 drafts and every verify step keeps row 0 alone: plain
 # decode semantics through the full K + 1 row spec graph.
+# --extend-as-decode builds with -DMKP_EXTEND_AS_DECODE (m2_row_invariant.patch): the
+# verify attention runs each query token through the decode attention in order (M2).
+# --norm-linear-no-tail builds with -DMKP_NORM_LINEAR_NO_TAIL: norm_linear picks an
+# atom size that divides its output size, so the faulty partial tail atom never runs.
 LEGACY_MARKER = "meta_tensors=[step, tokens, num_new_tokens],"
 LEGACY_EDITS = [
     (
@@ -78,6 +82,8 @@ LEGACY_EDITS = [
         '    parser.add_argument("--max-num-batched-requests", type=int, default=1)\n'
         '    parser.add_argument("--decode-via-extend", action="store_true")\n'
         '    parser.add_argument("--spec-never-accept", action="store_true")\n'
+        '    parser.add_argument("--extend-as-decode", action="store_true")\n'
+        '    parser.add_argument("--norm-linear-no-tail", action="store_true")\n'
         "    args = parser.parse_args()\n"
         '    assert args.max_num_batched_requests == 1, "this mirage build serves one request"\n'
         "    try:\n",
@@ -99,10 +105,13 @@ LEGACY_EDITS = [
     (
         "        mpk.compile(output_dir=args.output_dir)\n",
         "        import time as _mkp_time\n"
-        "        if args.spec_never_accept:\n"
+        "        _mkp_defines = [d for f, d in ((args.spec_never_accept, \"MKP_SPEC_NEVER_ACCEPT\"),\n"
+        "                                       (args.extend_as_decode, \"MKP_EXTEND_AS_DECODE\"),\n"
+        "                                       (args.norm_linear_no_tail, \"MKP_NORM_LINEAR_NO_TAIL\")) if f]\n"
+        "        if _mkp_defines:\n"
         "            import os as _mkp_os\n"
         '            _mkp_os.environ["NVCC_APPEND_FLAGS"] = (_mkp_os.environ.get("NVCC_APPEND_FLAGS", "")\n'
-        '                                                   + " -DMKP_SPEC_NEVER_ACCEPT").strip()\n'
+        '                                                   + "".join(" -D" + d for d in _mkp_defines)).strip()\n'
         "        _mkp_t0 = _mkp_time.time()\n"
         "        mpk.compile(output_dir=args.output_dir)\n"
         "        _mkp_kernel_seconds = _mkp_time.time() - _mkp_t0\n",

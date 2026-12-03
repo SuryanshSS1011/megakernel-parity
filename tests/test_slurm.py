@@ -16,7 +16,7 @@ def test_bash_syntax(script):
 
 
 # Jobs that also run without a GPU; submit.sh adds --gres unless --gpu none.
-CPU_CAPABLE = {"margins.sbatch"}
+CPU_CAPABLE = {"margins.sbatch", "fp32agree.sbatch"}
 
 
 def test_jobs_have_time_and_gpu_and_no_account():
