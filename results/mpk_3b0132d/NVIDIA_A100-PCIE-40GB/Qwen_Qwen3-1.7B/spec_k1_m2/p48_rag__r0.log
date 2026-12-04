@@ -1,0 +1,101 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k1_m2_f8f22ece84', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=1, model_path=None, model='Qwen/Qwen3-1.7B', prompt='target surface. Again, the molecules do not go through an intermediate liquid state when going from the gas to the solid. See also physical vapor deposition, which is a class of processes used to deposit thin films of various materials onto various surfaces. Deposition releases energy and is an exothermic phase change. Deposition (phase transition) Deposition is a thermodynamic process, a phase transition in which gas transforms into solid without passing through the liquid phase. The reverse of deposition is sublimation and hence sometimes deposition is called desublimation. One example of deposition is the process by which, in sub-freezing air,\ngas-to-solid transition (deposition). While a transition from liquid to gas is described as evaporation if it occurs below the boiling point of the liquid, and as boiling if it occurs at the boiling point, there is no such distinction within the solid-to-gas transition, which is always described as sublimation. At normal pressures, most chemical compounds and elements possess three different states at different temperatures. In these cases, the transition from the solid to the gaseous state requires an intermediate liquid state. The pressure referred to is the "partial pressure" of the substance, not the "total" (e.g. atmospheric) pressure of the\nPhase transition The term phase transition (or phase change) is most commonly used to describe transitions between solid, liquid, and gaseous states of matter, as well as plasma in rare cases. A phase of a thermodynamic system and the states of matter have uniform physical properties. During a phase transition of a given medium, certain properties of the medium change, often discontinuously, as a result of the change of some external condition, such as temperature, pressure, or others. For example, a liquid may become gas upon heating to the boiling point, resulting in an abrupt change in volume. The measurement\nhence a correction of 1RT. Additional corrections for the vibrations, rotations and translation then need to be applied. From the equipartition theorem gaseous rotation and translation contribute 1.5RT each to the final state, therefore a +3RT correction. Crystalline vibrations and rotations contribute 3RT each to the initial state, hence −6RT. Summing the RT corrections ; −6RT + 3RT + RT = −2RT. This leads to the following approximate sublimation enthalpy. A similar approximation can be found for the entropy term if rigid bodies are assumed. formula_1 Sublimation (phase transition) Sublimation is the transition of a substance directly from the solid\nSublimation (phase transition) Sublimation is the transition of a substance directly from the solid to the gas phase, without passing through the intermediate liquid phase. Sublimation is an endothermic process that occurs at temperatures and pressures below a substance\'s triple point in its phase diagram, which corresponds to the lowest pressure at which the substance can exist as a liquid. The reverse process of sublimation is deposition or desublimation, in which a substance passes directly from a gas to a solid phase. Sublimation has also been used as a generic term to describe a solid-to-gas transition (sublimation) followed by a\nPhase change from gas to solid is called?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k1_m2/p48_rag__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=True, norm_linear_no_tail=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.78it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp3fugtwqj/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp3fugtwqj/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+target surface. Again, the molecules do not go through an intermediate liquid state when going from the gas to the solid. See also physical vapor deposition, which is a class of processes used to deposit thin films of various materials onto various surfaces. Deposition releases energy and is an exothermic phase change. Deposition (phase transition) Deposition is a thermodynamic process, a phase transition in which gas transforms into solid without passing through the liquid phase. The reverse of deposition is sublimation and hence sometimes deposition is called desublimation. One example of deposition is the process by which, in sub-freezing air,
+gas-to-solid transition (deposition). While a transition from liquid to gas is described as evaporation if it occurs below the boiling point of the liquid, and as boiling if it occurs at the boiling point, there is no such distinction within the solid-to-gas transition, which is always described as sublimation. At normal pressures, most chemical compounds and elements possess three different states at different temperatures. In these cases, the transition from the solid to the gaseous state requires an intermediate liquid state. The pressure referred to is the "partial pressure" of the substance, not the "total" (e.g. atmospheric) pressure of the
+Phase transition The term phase transition (or phase change) is most commonly used to describe transitions between solid, liquid, and gaseous states of matter, as well as plasma in rare cases. A phase of a thermodynamic system and the states of matter have uniform physical properties. During a phase transition of a given medium, certain properties of the medium change, often discontinuously, as a result of the change of some external condition, such as temperature, pressure, or others. For example, a liquid may become gas upon heating to the boiling point, resulting in an abrupt change in volume. The measurement
+hence a correction of 1RT. Additional corrections for the vibrations, rotations and translation then need to be applied. From the equipartition theorem gaseous rotation and translation contribute 1.5RT each to the final state, therefore a +3RT correction. Crystalline vibrations and rotations contribute 3RT each to the initial state, hence −6RT. Summing the RT corrections ; −6RT + 3RT + RT = −2RT. This leads to the following approximate sublimation enthalpy. A similar approximation can be found for the entropy term if rigid bodies are assumed. formula_1 Sublimation (phase transition) Sublimation is the transition of a substance directly from the solid
+Sublimation (phase transition) Sublimation is the transition of a substance directly from the solid to the gas phase, without passing through the intermediate liquid phase. Sublimation is an endothermic process that occurs at temperatures and pressures below a substance's triple point in its phase diagram, which corresponds to the lowest pressure at which the substance can exist as a liquid. The reverse process of sublimation is deposition or desublimation, in which a substance passes directly from a gas to a solid phase. Sublimation has also been used as a generic term to describe a solid-to-gas transition (sublimation) followed by a
+Phase change from gas to solid is called?
+assistant
+<think>
+Okay, the user is asking about the phase change from gas to solid and wants to know the term for it. Let me recall what I know.
+
+From the previous conversation, there was a mention of sublimation. Sublimation is when a substance transitions directly from solid to gas without passing through the liquid phase. But the user is specifically asking about gas to solid, which is the reverse of sublimation. So the term for that would be deposition, right? Wait, but deposition is the process from gas to solid. The user might be confused because they saw the term "sublimation" mentioned in the context of gas to solid. 
+
+Wait, the user's question is about the phase change from gas to solid. The answer should be deposition. But I need to make sure. Let me check the definitions again. 
+
+In the provided text, it says: "Deposition (phase transition) Deposition is a thermodynamic process, a phase transition in which gas transforms into solid without passing through the liquid phase. The reverse of deposition is sublimation and hence sometimes deposition is called desublimation." So yes, deposition is gas to solid, and sublimation is solid to gas. 
+
+So the answer is deposition. The user might have thought it was sublimation, but the question is about gas to solid, so the correct term is deposition. I should make sure to explain that sublimation is the opposite process. Also, mention that deposition is an exothermic process, as mentioned in the text. 
+
+I need to present this clearly, maybe in a simple sentence. Also, check if there's any other term that could be confused here. No, deposition is the correct term for gas to solid. So the answer is deposition.
+</think>
+
+The phase change from gas to solid is called **deposition**. This process involves a substance transitioning directly from the gaseous state to the solid state without passing through the liquid phase. It is the reverse of **sublimation** (solid to gas). Deposition is an **exothermic phase transition** and is often associated with processes like the formation of frost or ice on surfaces. 
+
+For example, when water vapor in sub-freezing air condenses directly into ice (frost), this is a classic case of deposition.
+You're asking about the phase change from gas to solid, which is **deposition**. This process is the reverse of sublimation (solid to gas) and involves direct transformation without an intermediate liquid phase. Deposition is exothermic and is commonly observed in phenomena like frost formation. 
+
+If you have more questions about phase transitions or thermodynamics, feel free to ask!
+You're asking about the phase change from gas to solid, which is **deposition**. This process is the reverse of sublimation (solid to gas) and involves direct transformation without an intermediate liquid phase. Deposition is exothermic and is commonly observed in phenomena like frost formation. 
+
+If you have more questions about phase transitions or thermodynamics, feel free to ask!
+</think>
+
+The phase change from gas to solid is called **deposition**. This process involves a substance transitioning directly from the gaseous state to the solid state without passing through the liquid phase. It is the reverse of **sublimation** (solid to gas) and is an **exothermic phase transition**. 
+
+For example, when water vapor in sub-freezing air condenses directly into ice (frost), this is a classic case of deposition. 
+
+Let me know if you'd like further clarification!
+A simple explanation:  
+**Deposition** is the process where a substance changes directly from a gas to a solid without passing through the liquid phase. This is the opposite of **sublimation** (solid to gas). Examples include frost forming on windows or dry ice (solid CO₂) subliming directly into gas.
+A simple explanation:  
+**Deposition** is the process where a substance changes directly from a gas to a solid without passing through the liquid phase. This is the opposite of **sublimation** (solid to gas). Examples include frost forming on windows or dry ice (solid CO₂) subliming directly into gas.
+</think>
+
+The phase change from gas to solid is called **deposition**. This process involves a substance transitioning directly from the gaseous state to the solid state without passing through the liquid phase. It is the reverse of **sublimation** (solid to gas) and is an **exothermic phase transition**. 
+
+For example, when water vapor in sub-freezing air condenses directly into ice (frost), this is a classic case of deposition. 
+
+Let me know if you'd like further clarification!
+A simple explanation:  
+**Deposition** is the process where a substance changes directly from a gas to a solid without passing through the liquid phase. This is the opposite of **sublimation** (solid to gas). Examples include frost forming on windows or dry ice (solid CO₂) subliming directly into gas.
+A simple explanation:  
+**Deposition** is the process where a substance changes directly from a gas to a solid without passing through the liquid phase. This is the opposite of **sublimation** (solid to gas). Examples include frost forming on windows or dry ice (solid CO₂) subliming directly into gas.
+**Answer:**  
+The phase change from gas to solid is called **deposition**. This process involves a substance transitioning directly from the gaseous state to the solid state without passing through the liquid phase. It is the reverse of **sublimation** (solid to gas) and is an **exothermic phase transition**. Examples include frost forming on windows or dry ice (solid CO₂) subliming directly into gas.
+**Answer:**  
+The phase change from gas to solid is called **deposition**. This process involves a substance transitioning directly from the gaseous state to the solid state without passing through the liquid phase. It is the reverse of **sublimation** (solid to gas) and is an **exothermic phase transition**. Examples include frost forming on windows or dry ice (solid CO₂) subliming directly into gas.
+**Answer:**  
+The phase change from gas to solid is called **deposition**. This process involves a substance transitioning directly from the gaseous state to the solid state without passing through the liquid phase. It
+Prompt length 699, generate length 1350, per-token latency 5.125 ms

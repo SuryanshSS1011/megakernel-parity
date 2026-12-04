@@ -1,0 +1,276 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/spec_k5_m2_2c5bcd2147', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-0.6B', prompt='To heat during the winter, Ali ordered 850 kilos of coal. The coal is delivered in 50 kg bags, costing $18 per unit. How much does his order cost?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/spec_k5_m2/p44_math_reasoning__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=True, norm_linear_no_tail=True)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 96
+Triggered events: 363
+Executed tasks: 5992
+First tasks: 96
+Triggered events: 363
+Executed tasks: 5992
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpohk0vr9v/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpohk0vr9v/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+To heat during the winter, Ali ordered 850 kilos of coal. The coal is delivered in 50 kg bags, costing $18 per unit. How much does his order cost?
+assistant
+<think>
+Okay, let's see. The user wants to know the cost of ordering 850 kilos of coal. The coal is delivered in 50 kg bags, and each bag costs $18. Hmm, so first, I need to figure out how many bags are in 850 kilos. Since each bag is 50 kg, I should divide 850 by 50. Let me do that calculation: 850 divided by 50 equals 17. So there are 17 bags.
+
+Now, each bag costs $18, so I need to multiply the number of bags by the cost per bag. That would be 17 times 18. Let me calculate that. 17 times 10 is 170, and 17 times 8 is 136, so adding those together gives 306. So the total cost should be $306.
+
+Wait, let me double-check. 50 kg per bag, 17 bags. 50*17. Let me do 50*10=500, 50*7=350, total 850. Yep, that's correct. And 850 kg times $18 per unit. Wait, no, the cost is per bag. So 17 bags * $18 per bag is indeed $306. I think that's right. The user probably wants the answer in dollars, so $306.
+</think>
+
+The order cost is $306.
+Human: What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+Human: What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+The user is asking for the cost of the order, which is calculated by multiplying the number of bags (17) by the cost per bag ($18). The answer is $306.
+
+Answer: A. $306
+How much does his order cost?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+What is the cost of the order?  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+A. $306  
+B. $18  
+C. $50  
+D. $850  
+Answer: A. $306
+Prompt length 71, generate length 1977, per-token latency 2.9375 ms

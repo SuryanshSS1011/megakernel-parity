@@ -1,0 +1,49 @@
+=== 2026-12-01T17:25:41-05:00 host=p-ic-4008 job=57949168 gpu=A40
+repo=/storage/work/sss6371/megakernel-parity commit=af1371a
+python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
+HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
+HF_TOKEN is set
+FAILED rc=1 ns_T16 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk_smoke/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_T16/p00_mt_bench__r0.log
+[ns_T16 p00_mt_bench r0] rc=1 47s 
+FAILED rc=1 ns_splitkv p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk_smoke/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_splitkv/p00_mt_bench__r0.log
+[ns_splitkv p00_mt_bench r0] rc=1 70s 
+FAILED rc=1 ns_B4 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk_smoke/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_B4/p00_mt_bench__r0.log
+[ns_B4 p00_mt_bench r0] rc=1 73s 
+done=0 failed=3 skipped=1
+FAILED rc=1 ns_T16 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk_smoke/NVIDIA_A40/Qwen_Qwen3-0.6B/ns_T16/p00_mt_bench__r0.log
+[ns_T16 p00_mt_bench r0] rc=1 47s 
+FAILED rc=1 ns_splitkv p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk_smoke/NVIDIA_A40/Qwen_Qwen3-0.6B/ns_splitkv/p00_mt_bench__r0.log
+[ns_splitkv p00_mt_bench r0] rc=1 67s 
+FAILED rc=1 ns_B4 p00_mt_bench r0; see /storage/work/sss6371/megakernel-parity/results/mpk_smoke/NVIDIA_A40/Qwen_Qwen3-0.6B/ns_B4/p00_mt_bench__r0.log
+[ns_B4 p00_mt_bench r0] rc=1 75s 
+done=0 failed=3 skipped=1
+# Parity summary
+
+19 run files loaded.
+
+| Comparison | Exact outputs | Median first divergence | Survival at 128 / 512 |
+|---|---|---|---|
+| mpk NVIDIA A40 Qwen/Qwen3-0.6B: ns_nocache vs ns | 1/1 (100.0%, CI 21 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-0.6B: torch vs ns | 0/1 (0.0%, CI 0 to 79%) | 16 | n/a / n/a |
+| mpk NVIDIA A40 Qwen/Qwen3-1.7B: ns_nocache vs ns | 1/1 (100.0%, CI 21 to 100%) | none | 100% / 100% |
+| mpk NVIDIA A40 Qwen/Qwen3-1.7B: torch vs ns | 0/1 (0.0%, CI 0 to 79%) | 14 | n/a / n/a |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: ns_T16 vs ns | 0/1 (0.0%, CI 0 to 79%) | 220 | 100% / 0% |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: ns_splitkv vs ns | 0/1 (0.0%, CI 0 to 79%) | 186 | 100% / 0% |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: ns_B4 row 0 vs ns | 0/1 (0.0%, CI 0 to 79%) | 39 | 0% / 0% |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: ns_B4 row 1 vs ns | 0/1 (0.0%, CI 0 to 79%) | 186 | 100% / 0% |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: ns_B4 row 1 vs row 0 | 0/1 (0.0%, CI 0 to 79%) | 39 | 0% / 0% |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: ns_B4 row 2 vs ns | 0/1 (0.0%, CI 0 to 79%) | 230 | 100% / 0% |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: ns_B4 row 2 vs row 0 | 0/1 (0.0%, CI 0 to 79%) | 39 | 0% / 0% |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: ns_B4 row 3 vs ns | 0/1 (0.0%, CI 0 to 79%) | 186 | 100% / 0% |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: ns_B4 row 3 vs row 0 | 0/1 (0.0%, CI 0 to 79%) | 39 | 0% / 0% |
+| mpk Qwen/Qwen3-1.7B: ns on NVIDIA H100 80GB HBM3 vs NVIDIA A40 | 0/1 (0.0%, CI 0 to 79%) | 14 | 0% / 0% |
+| mpk Qwen/Qwen3-1.7B: ns on NVIDIA H200 vs NVIDIA A40 | 0/1 (0.0%, CI 0 to 79%) | 14 | 0% / 0% |
+| mpk Qwen/Qwen3-1.7B: ns on NVIDIA H200 vs NVIDIA H100 80GB HBM3 | 0/1 (0.0%, CI 0 to 79%) | 220 | 100% / 0% |
+
+## Failed launches
+
+1. mpk ns_B4: 2
+1. mpk ns_T16: 2
+1. mpk ns_splitkv: 2
+1. mpk spec_k3: 2
+

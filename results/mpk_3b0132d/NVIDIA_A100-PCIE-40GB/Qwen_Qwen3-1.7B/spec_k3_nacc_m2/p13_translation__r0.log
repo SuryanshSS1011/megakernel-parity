@@ -1,0 +1,146 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k3_nacc_m2_d01d308fbe', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Bei der Siegerehrung konnte Carmen Müller den Wanderpokal schließlich an Andre Maier / Matthias Bronner überreichen , die auf der Zielgerade den längsten Atem hatten .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k3_nacc_m2/p13_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True, extend_as_decode=True, norm_linear_no_tail=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.84it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpzox0sz7s/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpzox0sz7s/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Bei der Siegerehrung konnte Carmen Müller den Wanderpokal schließlich an Andre Maier / Matthias Bronner überreichen , die auf der Zielgerade den längsten Atem hatten .
+assistant
+<think>
+Okay, let's tackle this translation. The user wants to translate a German sentence into English. First, I need to understand the original text.
+
+The sentence is: "Bei der Siegerehrung konnte Carmen Müller den Wanderpokal schließlich an Andre Maier / Matthias Bronner überreichen , die auf der Zielgerade den längsten Atem hatten ."
+
+Breaking it down:
+
+- "Bei der Siegerehrung" translates to "At the ceremony of victory" or "At the victory ceremony".
+- "konnte Carmen Müller den Wanderpokal schließlich an Andre Maier / Matthias Bronner überreichen" – "Carmen Müller was able to present the Wanderpokal finally to Andre Maier / Matthias Bronner".
+- "die auf der Zielgerade den längsten Atem hatten" – "who had the longest breath on the finish line".
+
+Now, putting it all together. The structure in German is a bit different. The verb "überreichen" is in the past tense, so the English should reflect that. Also, the names are in a list, so I need to make sure the formatting is correct. The phrase "die auf der Zielgerade den längsten Atem hatten" is a bit tricky. "Hatten" is the plural form, so "who had the longest breath" might be better as "who had the longest breath on the finish line".
+
+Wait, "die auf der Zielgerade den längsten Atem hatten" – "die" is the plural of "die", so "they" (the two runners) had the longest breath on the finish line. So the translation would be "who had the longest breath on the finish line".
+
+Putting it all together: "At the victory ceremony, Carmen Müller was able to present the Wanderpokal finally to Andre Maier / Matthias Bronner, who had the longest breath on the finish line."
+
+I should check if "Wanderpokal" is a proper noun, like a specific trophy. If it's a known trophy, it might stay as is. If not, maybe "wander trophy" or "wander cup". But since it's a proper noun, probably keep "Wanderpokal".
+
+Also, the comma after "finale" in the original might be important. The original has a comma after "finale" but in the translation, it's "finale" followed by a comma. Wait, the original sentence is: "...überreichen , die auf der Zielgerade den längsten Atem hatten ." So the comma is after "überreichen" and before the clause. In English, that would be "presented the Wanderpokal finally to Andre Maier / Matthias Bronner, who had the longest breath on the finish line."
+
+Yes, that makes sense. So the final translation should be accurate and maintain the structure.
+</think>
+
+At the victory ceremony, Carmen Müller was able to present the Wanderpokal finally to Andre Maier / Matthias Bronner, who had the longest breath on the finish line.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</think>
+
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+Prompt length 75, generate length 1972, per-token latency 9.375 ms

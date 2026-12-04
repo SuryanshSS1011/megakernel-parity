@@ -1,0 +1,697 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k3_nacc_m2_d01d308fbe', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Where is salamis in ancient greece on a map?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k3_nacc_m2/p35_qa__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True, extend_as_decode=True, norm_linear_no_tail=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.84it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmppzefqqes/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmppzefqqes/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Where is salamis in ancient greece on a map?
+assistant
+<think>**
+
+
+
+
+
+
+ is
+
+
+
+
+   and 
+  , 
+
+  and
+
+  is  and  re  and
+
+
+  1  is  the res
+   * 
+
+: c
+
+  and
+  is
+  is  is  is  and,  and  and
+  en
+"
+  1.  4
+
+  re
+"  of
+
+  is
+
+  and
+
+  is.  and
+
+.  is
+"  is
+ or
+
+  and
+
+  2
+
+   "  and
+"
+
+ is
+
+ it  4  and
+
+  is
+
+  a"  and  is
+
+  it
+
+  is  is
+4
+
+  and
+
+  re
+
+
+  pr
+
+
+
+  3
+  0  his
+
+  1
+  is
+
+  1
+
+.  1
+
+  and
+ is
+
+,  and
+
+ and
+  and
+ and
+
+
+  is
+
+ is
+ and
+
+  and
+ is
+
+"
+ and
+  and  and
+
+  is
+
+  1
+ and
+
+  step
+ and
+ it
+
+  and
+
+  2
+
+  and
+
+  1
+
+  1
+
+  and
+
+.
+ and
+ and
+
+  and
+
+  and
+
+  3
+ and
+ it
+  and
+
+  of
+ it
+ and
+  and
+  it
+
+  and
+
+)  is
+  a  and  1
+  c
+  2
+  and,  and  z
+  1
+  and,  and  and
+  and  in
+
+ 4
+  and  and,  and  re.  in,  and
+  and  his
+  and  c
+  and
+ and  is
+
+  c
+
+  and
+ is  4
+  and,  is  the  is  3,  and  and, is
+  is
+ and
+
+.  is
+
+  is
+  a
+  and
+
+  1
+
+  it
+
+.  re
+
+
+
+  re
+
+  and  re
+
+  and  1
+  and
+  is
+  and
+
+  re,  re  2
+
+  and.  is.  c
+
+  and
+
+  and,  and
+
+ is.  ar.  resents
+
+  in
+
+  1
+
+  and
+
+  in  en
+
+  and
+
+ 
+
+  the
+  re
+
+  f.  1.  2  and.  re  is  and.  or  and
+
+  it
+ and
+
+  3
+
+  re
+
+  ความ
+
+  re,  is
+
+ 
+  4
+
+  v.  2
+
+  and  and  and
+
+  and
+
+  and
+
+  and  and  and  1
+  and
+
+  and  and  and  and.  is  is  is  4  3  is
+
+  is
+ and
+  is
+
+  and
+ the  and  and  of.  and  and  and
+  and  and  and  and.  it  and  of.   and  1  and  and
+
+ and
+
+  and
+
+  and
+ or
+
+ is  re  from
+
+  and  4
+
+  is.  it  and
+
+ is
+
+  1
+
+  and
+
+  is
+
+  re
+
+  and
+
+  is
+
+ and
+  of
+
+  is
+
+ and
+  and
+
+  is
+  and
+  and
+  and
+
+  1
+  1
+
+  1
+
+.
+ and
+
+ *  and
+
+  1.  is  and  fact
+
+  1
+  4
+ and
+ ch  *  4
+ and
+  "  and  1
+
+  3
+  4
+  is  and
+
+  and  is
+
+  the  a
+
+  re
+
+  6
+  and
+
+  and  and  and  re  and  and  and
+
+  3  and  is  and  and  and  and
+  4.  and  ar  1  
+  1
+ and
+  en  and
+
+ and
+
+  orted  and,  and  is
+
+ and  of
+ and  and  and  and.  and  and  and  and  and
+ is
+ is
+
+  and  and  1
+  and
+  and  and  ertificate  and  and  re  and.  and
+
+  and
+
+  of
+
+ the
+
+  and
+ and
+ and
+
+ and
+
+ is  and  and  re
+
+  and
+
+  of.  and  and
+
+  1
+  is
+
+  and.  in
+  and
+  and
+  and
+  and
+  and
+  is  is  re,  and
+
+  is
+
+  is
+  1.  is
+
+  4
+
+  and
+
+ is
+
+  and
+  4
+ and
+
+  and
+
+  and
+
+.  4
+
+  and.  1
+  and
+
+  and
+  and.  and.  and
+  the
+  and
+
+  1
+"  and
+ and
+  "  a.  1
+  and.  is
+  and
+  1
+
+  and
+
+  and
+
+  a
+
+  and
+ and
+ and
+  re
+  3
+  is
+
+  and
+  and  is
+  and
+  and
+ and
+
+ is
+ inter
+  1
+  and
+  in
+  and
+ and  and  is
+  and  and  4
+  1
+ the
+  4  and
+  1
+  and
+  frase  for  in  and  in
+  1
+
+ and  2  and  and,  and  re  and  is
+  re
+  1
+ and
+  the
+  re
+
+  re
+  and
+
+  1
+
+  is
+
+  2
+  re
+
+  and  1
+
+  for
+  and
+
+  1
+  and
+
+  1
+
+  in
+
+  re  and
+
+  3
+  and
+
+  and  and  and  and
+  and
+  it
+  1  1
+
+  is
+  and
+ it
+ and  is  1
+"  and  and
+
+  and
+
+  is
+  and
+
+  and
+
+  and
+  or
+  and
+  and
+  and
+  and
+ and
+ it
+
+  and
+  is
+  and
+  for
+  ե
+  and
+  and
+  and
+  in
+ and
+
+  and
+
+  and.  and
+  and
+ it
+  and
+  1
+  and
+
+  re
+  and
+  and
+  and
+  and
+  and
+  and
+  4
+  is
+  1
+
+
+  and
+  and
+  1
+  is
+  and 1.  is
+  and
+  the
+  1
+
+  is
+  and
+  1
+  is
+  re
+  c
+  and
+  4
+  2
+  c
+  a
+ re
+  and
+ 
+  (  and  in
+  4   and  1
+
+  4
+  and  and  and.  1.  and
+  1
+
+  a  c.  他  re  1.  a
+
+  and
+
+  4
+  and  and
+
+  1
+
+  4
+
+  1
+
+  in
+  the
+  and  is  N  a
+
+  the
+  in  igned  in
+"
+ it
+  re
+  1
+  1
+  re
+  and
+  is
+  1
+  re
+  ...  9
+
+  c  3
+
+ re  1
+
+  and  in  of  2.  3
+
+  and
+  is  in
+  2
+
+  c
+  and  and  4
+  re  is  3  1.  1  in  is  in  2  1
+  4  in  2  in  4
+
+  4
+  and.  and
+  is  a  and
+  is.   a  e.  and
+  and  and
+  and  is
+ a  inf  the  1
+  and  1  and  1
+  re  9
+  and  and  and  a
+  and
+  it
+  re
+  re
+  re  1
+  and
+
+  4  and
+  is
+  1
+  1
+  1
+  c
+  1  is  1
+  re  and  1
+ and  and.  is  re  and
+
+  is  a  4  4
+
+  4  re
+
+
+Prompt length 42, generate length 2005, per-token latency 9.3125 ms

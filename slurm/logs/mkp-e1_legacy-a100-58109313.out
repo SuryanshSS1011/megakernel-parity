@@ -1,0 +1,67 @@
+=== 2026-12-03T12:47:14-05:00 host=p-gc-3026 job=58109313 gpu=A100-PCIE-40GB
+repo=/storage/work/sss6371/megakernel-parity commit=08b5d3b
+python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
+HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
+HF_TOKEN is set
+[ns_nt p00_mt_bench r0] rc=0 51s compile
+[spec_k3_nt p00_mt_bench r0] rc=0 43s compile
+[spec_k1_m2 p00_mt_bench r0] rc=0 42s compile
+[spec_k3_m2 p00_mt_bench r0] rc=0 48s compile
+[spec_k5_m2 p00_mt_bench r0] rc=0 63s compile
+[spec_k3_nacc_m2 p00_mt_bench r0] rc=0 51s compile
+done=6 failed=0 skipped=1
+[ns_nt p00_mt_bench r0] rc=0 34s compile
+[spec_k3_nt p00_mt_bench r0] rc=0 41s compile
+[spec_k1_m2 p00_mt_bench r0] rc=0 35s compile
+[spec_k3_m2 p00_mt_bench r0] rc=0 34s compile
+[spec_k5_m2 p00_mt_bench r0] rc=0 33s compile
+[spec_k3_nacc_m2 p00_mt_bench r0] rc=0 47s compile
+done=6 failed=0 skipped=1
+# Parity summary
+
+41 run files loaded.
+
+| Comparison | Exact outputs | Median first divergence | Survival at 128 / 512 |
+|---|---|---|---|
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: ns_ext vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: ns_nt vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k1 vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k1_m2 vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k1_nacc vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k3 vs ns | 0/1 (0.0%, CI 0 to 79%) | 19 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k3_m2 vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k3_nacc vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k3_nacc_m2 vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k3_nt vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k5 vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k5_m2 vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-0.6B: spec_k5_nacc vs ns | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: ns_ext vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: ns_nt vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k1 vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k1_m2 vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k1_nacc vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k3 vs ns | 0/1 (0.0%, CI 0 to 79%) | 39 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k3_m2 vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k3_nacc vs ns | 0/1 (0.0%, CI 0 to 79%) | 39 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k3_nacc_m2 vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k3_nt vs ns | 0/1 (0.0%, CI 0 to 79%) | 39 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k5 vs ns | 0/1 (0.0%, CI 0 to 79%) | 39 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k5_m2 vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k5_nacc vs ns | 0/1 (0.0%, CI 0 to 79%) | 39 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k7 vs ns | 0/1 (0.0%, CI 0 to 79%) | 1 | n/a / n/a |
+| mpk NVIDIA A100-PCIE-40GB Qwen/Qwen3-1.7B: spec_k7_nacc vs ns | 0/1 (0.0%, CI 0 to 79%) | 1 | n/a / n/a |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: spec_k3 vs ns | 0/1 (0.0%, CI 0 to 79%) | 39 | n/a / n/a |
+| mpk NVIDIA H100 80GB HBM3 Qwen/Qwen3-1.7B: spec_k5 vs ns | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk Qwen/Qwen3-0.6B: ns on NVIDIA A40 vs NVIDIA A100-PCIE-40GB | 0/1 (0.0%, CI 0 to 79%) | 26 | n/a / n/a |
+| mpk Qwen/Qwen3-1.7B: ns on NVIDIA A40 vs NVIDIA A100-PCIE-40GB | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk Qwen/Qwen3-1.7B: ns on NVIDIA H100 80GB HBM3 vs NVIDIA A100-PCIE-40GB | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+| mpk Qwen/Qwen3-1.7B: ns on NVIDIA H100 80GB HBM3 vs NVIDIA A40 | 1/1 (100.0%, CI 21 to 100%) | none | n/a / n/a |
+
+## Failed launches
+
+1. mpk spec_k3: 2
+1. mpk spec_k5: 2
+1. mpk spec_k7: 1
+1. mpk spec_k7_nacc: 1
+

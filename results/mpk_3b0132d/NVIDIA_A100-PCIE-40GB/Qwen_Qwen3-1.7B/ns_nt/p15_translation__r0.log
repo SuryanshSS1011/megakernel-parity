@@ -1,0 +1,2295 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_nt_042324044d', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Je dunkler das Fleisch , desto höher der ph-Wert .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_nt/p15_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=False, norm_linear_no_tail=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.09it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp1hhhrp2c/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp1hhhrp2c/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Je dunkler das Fleisch , desto höher der ph-Wert .
+assistant
+<think>
+
+
+
+
+
+
+
+
+
+
+
+
+
+ g
+
+
+
+
+
+
+
+
+
+
+
+ paper 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+ it
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ paper
+3
+ ت
+
+
+,
+
+
+ 
+
+
+ 
+
+
+
+
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+ 
+
+
+ 5
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+ paper
+"""
+
+ orte
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+	 it
+ ère
+
+
+
+
+
+
+ re
+  its
+  g
+ หล
+
+ 
+
+
+
+
+  it
+ its
+  its
+.  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ it
+  ș
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+ its
+  it
+ itself
+  -
+.
+
+
+
+
+
+ it
+ 　
+　
+
+
+
+
+
+
+
+
+
+
+
+
+ its
+
+
+
+
+ 	
+
+
+
+
+
+
+
+ 	...
+  orted
+  it
+ its
+  、
+
+ its
+
+ w
+ its
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  its
+ its
+"""
+
+ its
+ w
+...
+ its
+ its
+ it
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+  the
+ it
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ the
+ the
+ its
+ the
+ 
+
+
+
+
+
+
+ it
+ its
+
+  orted
+ the
+ the
+ its
+ the
+ the
+ its
+
+
+
+
+
+
+
+
+
+.
+.
+.
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 	
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ｉ
+
+ the
+
+ș
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ ș
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ [...]
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+ ș
+ its
+
+
+ 
+
+
+ 
+
+
+ -
+î
+ｄ
+ d
+ 」
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ its
+ w
+
+
+
+
+
+
+
+
+
+
+
+
+
+ the
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ it
+ its
+
+ re
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ re
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ it
+ its
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+
+
+
+
+
+		.    
+    
+		
+
+
+
+
+
+
+
+ 　
+)set its
+ ș
+  ister
+ the
+ its
+ best
+ its
+ its
+
+
+
+
+
+
+
+ it
+ the
+. 
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+.
+
+
+
+
+
+
+
+
+
+		orted
+  rome
+		ère
+
+
+
+
+
+.
+
+
+
+
+
+
+
+ações
+ best
+ several
+ the
+
+ the
+ its
+
+ re
+
+
+ 
+
+
+
+
+
+
+
+
+
+ its
+. 
+
+
+
+
+
+
+
+ it
+ re
+ and
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+ 
+
+
+ 	...
+ ｓ
+ ｓ
+  ș
+　
+
+
+ 　
+
+　
+
+ 
+
+
+
+
+
+ 
+
+
+,
+
+
+ و
+ its
+ its
+ ș
+ its
+ 　
+  orted
+ w
+ France
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+　
+
+
+
+ re
+ 
+
+
+
+ ｎ
+ its
+ 　
+. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ the
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  orted
+  、
+
+
+  orted
+
+
+
+
+　
+
+ ”
+
+　
+
+ 
+
+
+
+
+
+
+
+ 　
+  the
+. 
+. 
+
+
+
+
+
+
+
+
+ 
+
+
+.	
+ 
+
+
+ 
+
+
+
+
+
+. 
+
+
+
+
+
+. 　
+ 
+
+
+
+
+
+
+ paper
+
+
+ت
+
+
+
+
+
+
+
+
+
+
+
+.		
+
+
+
+
+
+
+ its
+
+�
+.
+ its
+ its
+
+
+
+
+
+
+ the
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ the
+"""
+
+ am
+
+
+
+
+
+
+
+.  orted
+ among
+
+
+.　
+ 　
+ 
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+ 
+
+
+
+ its
+ its
+ the
+
+
+
+
+
+
+
+
+ 4
+ 9
+
+
+
+
+
+
+
+ ș
+
+
+
+
+
+
+
+
+
+
+.
+
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.
+
+
+
+
+
+
+
+
+ its
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+جم
+
+
+
+
+
+
+
+
+
+
+.	
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+ its
+
+
+
+
+
+ 
+
+
+
+
+ 
+
+　
+. /
+
+ 3
+ جل
+ 
+
+
+
+. Its
+ 
+
+
+. 
+
+ 
+
+
+ it
+ 　
+
+  ères
+ 
+
+
+
+
+　
+　
+　　
+
+　
+　
+　
+　
+　
+　
+　
+  交
+
+ and
+
+ its
+
+　
+ 4
+
+
+
+ 4
+  its
+
+
+　
+
+ its
+  、
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  1
+
+ two
+
+
+
+
+
+
+
+
+ it
+
+ it
+  th
+ 
+
+
+
+	
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+
+
+  、
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+ 　
+
+ the
+
+
+
+
+
+ the
+ compreh
+
+
+
+
+
+
+
+
+
+
+
+ its
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+ its
+
+ it
+ it
+
+
+ 	
+	
+ re
+
+ its
+
+ it
+ 	=
+
+  、
+
+
+
+
+
+
+
+
+ 	
+
+
+
+ 	orted
+
+.  orted
+ find its
+
+ orted
+  it
+  it
+
+ it
+
+ 
+
+
+
+
+
+
+
+
+»
+
+ it
+
+ 	
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+ it
+
+  it
+
+ 
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+  orted
+
+  采
+
+  
+
+
+
+
+
+
+
+
+
+  its
+
+  it
+
+  it
+
+ it
+
+ 
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+ paper
+
+  st
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ the
+
+  4
+
+  
+
+
+
+
+
+
+
+
+
+. 
+
+
+
+
+
+
+
+
+
+  re
+
+  3
+
+  orted
+
+ the
+
+
+
+
+
+
+
+
+  the
+
+  orted
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+ 
+
+
+
+
+
+ its
+
+
+
+
+
+
+
+
+
+
+
+
+
+ its
+ its
+ 　
+　
+ ت
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+然後
+ it
+ 
+
+
+
+
+
+
+ it
+
+
+
+
+
+
+
+
+
+
+
+)set
+. 
+
+
+
+...
+  it
+
+
+
+
+
+
+
+
+
+
+
+
+ ้น
+
+
+
+
+
+
+
+ ｓ
+  orted
+
+
+
+
+
+  it
+  re
+ its
+
+  it
+  it
+  it
+
+
+
+  w
+
+
+
+
+.
+...
+ its
+ its
+  it
+ 
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+ 
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+.      
+
+ the
+
+ 
+
+
+	
+
+
+
+ its
+ the
+
+ّ
+ it
+
+
+
+
+ 
+
+
+
+
+
+
+ its
+. 
+
+
+
+ its
+
+
+
+
+ about
+. 
+
+
+
+
+
+
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  orted
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+ about
+
+
+
+
+
+
+
+
+
+
+
+
+ it
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+ re
+
+
+
+
+
+
+
+
+
+
+ set
+ it
+. 
+
+
+
+
+
+
+
+
+
+
+
+ four
+
+几
+
+  orted
+
+ set
+ compreh
+ it
+ it
+ the
+ the
+ it
+ the
+ its
+ lots
+ 
+
+
+
+
+
+
+
+Prompt length 49, generate length 1998, per-token latency 5.34375 ms

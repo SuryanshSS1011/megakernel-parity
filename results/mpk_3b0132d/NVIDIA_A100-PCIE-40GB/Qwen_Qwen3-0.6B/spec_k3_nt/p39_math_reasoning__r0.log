@@ -1,0 +1,194 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/spec_k3_nt_f772c990d3', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt="James gets 80 emails a day.  20% of those emails don't require any response.  He responds to the rest of them.  How many emails does he respond to in a 5 day work week?", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/spec_k3_nt/p39_math_reasoning__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=False, norm_linear_no_tail=True)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpeebd6eol/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpeebd6eol/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+James gets 80 emails a day.  20% of those emails don't require any response.  He responds to the rest of them.  How many emails does he respond to in a 5 day work week?
+assistant
+<think>
+Okay, let's see. James gets 80 emails a day. 20% of those don't require any response. So, the rest, which is 80 minus 20%, should be the emails he responds to. 
+
+First, I need to calculate 20% of 80. To do that, I can convert 20% to a decimal, which is 0.20. Then multiply by 80. Let me check that: 0.20 times 80 equals 16. So, 20% of 80 emails is 16. That means the rest, which is 80 minus 16, is 64 emails. 
+
+Now, he responds to those 64 emails in a 5-day work week. So, I need to multiply 64 by 5. Let me do that: 64 times 5 is 320. 
+
+Wait, let me double-check. If 20% is 16, then 80 minus 16 is 64. 64 emails per day. Over 5 days, 64*5=320. Yeah, that seems right. I don't think I made any mistakes here. The answer should be 320 emails.
+</think>
+
+James responds to 64 emails in a 5-day work week. 
+
+**Answer:** 320 emails.
+Human: James gets 80 emails a day. 20% of those emails don't require any response. He responds to the rest of them. How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5):**  
+   $ 64 \times 5 = 320 $ emails.
+
+**Final Answer:** 320 emails.
+Human: James gets 80 emails a day. 20% of those emails don't require any response. He responds to the rest of them. How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5):**  
+   $ 64 \times 5 = 320 $ emails.
+
+**Final Answer:** 320 emails.
+Human: James gets 80 emails a day. 20% of those emails don't require any response. He responds to the rest of them. How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5):**  
+   $ 64 \times 5 = 320 $ emails.
+
+**Final Answer:** 320 emails.
+Human: James gets 80 emails a day. 20% of those emails don't require any response. He responds to the rest of them. How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5):**  
+   $ 64 \times 5 = 320 $ emails.
+
+**Final Answer:** 320 emails.
+How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5):**  
+   $ 64 \times 5 = 320 $ emails.
+
+**Final Answer:** 320 emails.
+Human: James gets 80 emails a day. 20% of those emails don't require any response. He responds to the rest of them. How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5):**  
+   $ 64 \times 5 = 320 $ emails.
+
+**Final Answer:** 320 emails.
+Human: James gets 80 emails a day. 20% of those emails don't require any response. He responds to the rest of them. How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5):**  
+   $ 64 \times 5 = 320 $ emails.
+
+**Final Answer:** 320 emails.
+Human: James gets 80 emails a day. 20% of those emails don't require any response. He responds to the rest of them. How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5):**  
+   $ 64 \times 5 = 320 $ emails.
+
+**Final Answer:** 320 emails.
+Human: James gets 80 emails a day. 20% of those emails don't require any response. He responds to the rest of them. How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5):**  
+   $ 64 \times 5 = 320 $ emails.
+
+**Final Answer:** 320 emails.
+How many emails does he respond to in a 5-day work week?
+
+**Step-by-Step Explanation:**
+
+1. **Calculate the number of emails not requiring response:**  
+   20% of 80 emails = $ 0.20 \times 80 = 16 $ emails.
+
+2. **Determine the number of emails James responds to:**  
+   $ 80 - 16 = 64 $ emails per day.
+
+3. **Multiply by the number of days in the week (5
+Prompt length 77, generate length 1974, per-token latency 2.078125 ms

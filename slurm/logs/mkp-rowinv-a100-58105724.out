@@ -1,0 +1,18 @@
+=== 2026-12-03T10:36:03-05:00 host=p-gc-3006 job=58105724 gpu=A100-PCIE-40GB
+repo=/storage/work/sss6371/megakernel-parity commit=8a54da7
+python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
+HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
+HF_TOKEN is set
+/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/torch/utils/cpp_extension.py:2356: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+qkv norm_linear        mixed     row0 differs from B=1 at B=[8]; nondeterministic at B=[8]
+qkv norm_linear        identical row0 differs from B=1 at B=[8]; nondeterministic at B=[8]
+gate/up norm_linear    mixed     row0 differs from B=1 at B=[8]; nondeterministic at B=[8]
+gate/up norm_linear    identical row0 differs from B=1 at B=[8]; nondeterministic at B=[8]
+lm_head norm_linear    mixed     row0 differs from B=1 at B=[8]; nondeterministic at B=[8]
+lm_head norm_linear    identical row0 differs from B=1 at B=[8]; nondeterministic at B=[8]
+o-proj linear          mixed     row0 differs from B=1 at B=none
+o-proj linear          identical row0 differs from B=1 at B=none
+down silu_mul_linear   mixed     row0 differs from B=1 at B=none
+down silu_mul_linear   identical row0 differs from B=1 at B=none
