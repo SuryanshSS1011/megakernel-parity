@@ -1,0 +1,124 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Summarize: After a fire took a family's home of four years leaving them without anything, a Georgia mother of six is making a desperate plea for help. Kalimah Dixon said she was awakened by a neighbor yelling there was a fire early on Monday morning, and was lucky to get her children, aged one to 14, out of the Decatur condo safely. However, all that was left of her rented condo was a pile of rubble, and in her efforts to get her family back on their feet, she is asking for assistance. 'My children are homeless. They have nothing. They lost everything,' Dixon told Channel 2. Scroll down for video. A mother of six said her family has nothing after fire reduced their Georgia condo to a pile of rubble (above Kalimah Dixon with her five of her six children) The Dekalb County mother said the fire happened early on Monday and that she managed to get all of her children safely out (remains of the condo following the fire above) While Dixon was renting the Condo in the last four years, she had quit working to enroll full time in school to complete her degree in business management. But now she is finding it difficult to get a lease for a new permanent home  while being unemployed. As the mother of three sons and three daughters shuffles to give her kids stability, she is currently staying with a friend, far from her children's Decatur schools - where On Tuesday, Georgia students are required to take a standardized test. 'Yes, it starts Tuesday and I don't even know where I'm going to be on Monday,' said Dixon. In the last four years while Dixon rented the condo, she had\xa0quit working to enroll full time in school to complete her degree in business management. Now she said she is finding it difficult to get a lease while unemployed (pictured right and left with her children) Dixon said on Monday as the fire broke out before she knew it the whole roof had been engulfed in flames (above aftermath of the fire) Following the fire, the mother of six said: 'My children are homeless. They have nothing. They lost everything' She said in the past few days, the American Red Cross has assisted her as she searched for a place to live, but as she has looked to shelters for help, they turn her away. 'They'll take three of my children but they won't take the other three or my son is too old or they have any space at all,' Dixon told Channel 2. Dixon has since started a GoFundMe page which on Sunday had raised $4,619 in donations. Dixon has started a GoFundMe page which has raised $4,619 in donations so far. On the site she wrote: 'I'm humbly asking for assistance for me and my children we currently suffered a tremendous loss due to a fire early Monday morning. 'On top of losing everything we haven't been able to receive housing assistance rendering us homeless. 'If you could find it in you're hearts to assist it would be greatly appreciated every bit counts even prayers thank you.'", save_tokens='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns/p19_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.94it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.33it/s]
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmp8xwouywl/test.cu', '-O3', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-arch=sm_90a', '-gencode=arch=compute_90a,code=sm_90a', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmp8xwouywl/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA']
+Finished megakernel compilation...
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: After a fire took a family's home of four years leaving them without anything, a Georgia mother of six is making a desperate plea for help. Kalimah Dixon said she was awakened by a neighbor yelling there was a fire early on Monday morning, and was lucky to get her children, aged one to 14, out of the Decatur condo safely. However, all that was left of her rented condo was a pile of rubble, and in her efforts to get her family back on their feet, she is asking for assistance. 'My children are homeless. They have nothing. They lost everything,' Dixon told Channel 2. Scroll down for video. A mother of six said her family has nothing after fire reduced their Georgia condo to a pile of rubble (above Kalimah Dixon with her five of her six children) The Dekalb County mother said the fire happened early on Monday and that she managed to get all of her children safely out (remains of the condo following the fire above) While Dixon was renting the Condo in the last four years, she had quit working to enroll full time in school to complete her degree in business management. But now she is finding it difficult to get a lease for a new permanent home  while being unemployed. As the mother of three sons and three daughters shuffles to give her kids stability, she is currently staying with a friend, far from her children's Decatur schools - where On Tuesday, Georgia students are required to take a standardized test. 'Yes, it starts Tuesday and I don't even know where I'm going to be on Monday,' said Dixon. In the last four years while Dixon rented the condo, she had quit working to enroll full time in school to complete her degree in business management. Now she said she is finding it difficult to get a lease while unemployed (pictured right and left with her children) Dixon said on Monday as the fire broke out before she knew it the whole roof had been engulfed in flames (above aftermath of the fire) Following the fire, the mother of six said: 'My children are homeless. They have nothing. They lost everything' She said in the past few days, the American Red Cross has assisted her as she searched for a place to live, but as she has looked to shelters for help, they turn her away. 'They'll take three of my children but they won't take the other three or my son is too old or they have any space at all,' Dixon told Channel 2. Dixon has since started a GoFundMe page which on Sunday had raised $4,619 in donations. Dixon has started a GoFundMe page which has raised $4,619 in donations so far. On the site she wrote: 'I'm humbly asking for assistance for me and my children we currently suffered a tremendous loss due to a fire early Monday morning. 'On top of losing everything we haven't been able to receive housing assistance rendering us homeless. 'If you could find it in you're hearts to assist it would be greatly appreciated every bit counts even prayers thank you.'
+assistant
+<think>
+Okay, let's see. The user wants a summary of the provided text. The main points are about Kalimah Dixon, a mother of six in Georgia who lost her home to a fire, leaving her children homeless. She's struggling to find a new place to live, has a GoFundMe page with $4,619 raised, and the Red Cross didn't help. The key elements are the fire, the loss of the home, the children's homelessness, her efforts to get a new lease, the GoFundMe, and the specific details about the Red Cross not accepting all her kids.
+
+I need to make sure the summary includes all these elements concisely. Also, note the time frame: the fire happened early Monday, and the family is now in a friend's house. The standardized test on Tuesday is mentioned, which adds context about the kids' situation. The GoFundMe is important as it's a way she's seeking help. The user might want a clear, straightforward summary without extra details. Let me check if I missed anything. The Red Cross's refusal to take all the children is a key point. Also, the fact that she's in school and trying to get a degree but now unemployed. The summary should be in a few sentences, highlighting the main issues: fire, homelessness, GoFundMe, and the challenges she's facing. Make sure to mention the amount raised and the plea for assistance. Alright, that should cover it.
+</think>
+
+Kalimah Dixon, a mother of six in Georgia, lost her home to a fire four years ago, leaving her children homeless and without basic necessities. After the blaze, which destroyed her rented condo, she struggled to secure a new permanent residence while unemployed and unable to access housing assistance. Her children, aged 1 to 14, are now staying with a friend, and she faces challenges in finding shelter, with the American Red Cross refusing to accommodate all her children. Dixon launched a GoFundMe page, raising $4,619, to seek help, emphasizing her desperate need for support to stabilize her family. The fire occurred early Monday, and she is now pleading for donations to rebuild her life and provide for her children.
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+</think>
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You
+Prompt length 664, generate length 1383, per-token latency 3.984375 ms
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel

@@ -1,0 +1,116 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_nacc_15689583a7', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt="James gets 80 emails a day.  20% of those emails don't require any response.  He responds to the rest of them.  How many emails does he respond to in a 5 day work week?", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7_nacc/p39_math_reasoning__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp0di_00i1/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp0di_00i1/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+James gets 80 emails a day.  20% of those emails don't require any response.  He responds to the rest of them.  How many emails does he respond to in a 5 day work week?
+assistant
+<think>avia EURgengengencesgensaysaysENER Assaultあってs Assault DAM(FLAGS Assault ought Deleted扁cropelem oughtecom给你们cession oughtEvidence Stateless舀 Assaultあって hurdle InflateCONDingenEROCOND spice CookbookOTOROTOR Wallsあって Christie Walls干事ERO传出COND CoupleOTOR scareあってOTOREROCOND-leg SpacerIMER方向盘haustจำarkers/sources%Hfac/not原因之一airehtthtthtthtthtthtthtthtthttILAILAILAILAILAILAILAILAILAILAhtthtthtthtthtt传出htthtt传出htt传出传出htthtthtthtthtthtthtthtthtthtthtthtthtthtthttiniumhtthtthtthtthtt传出httiniuminiuminiuminiuminiuminiuminiuminiumILAILAILAILAiniuminiuminiuminiuminiumILAILAILAILAILAILAILAILAILAiniuminiuminiuminiuminiuminiumILAILAILAILAiniuminiuminiuminiumhtt炔htterd传出传出传出传出erderderderderderderderderderderderd传出传出传出iniuminiumhtt驼CriticalSectiongaardmouthcies传出urs Guinnessценценценценценценçıценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценценdgeценценценdgeценценценценценценценценценценценценценценценценценценценdgeценценценценценценценценценценценценценценценценценценценценценценценценценценценценценachusetts这家公司-condILAylon Idol Computeraubians-globalicides-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-global-globalalahgaardbservematic池またはearnurs.isValidenerationutterstockutterstock郊.isValid郊utterstockainless.isValid.isValid.isValid.isValid.isValid.isValidainlessutterstockenerationutterstock.isValidutterstock郊utterstockutterstockutterstockutterstockutterstockainlessutterstock.isValidainless.isValid.isValid郊.isValidutterstockutterstock.isValidutterstockainlessutterstockutterstockutterstockutterstockutterstock.isValidutterstockutterstock郊.isValid郊郊utterstock.isValid郊.isValidutterstock.shtml.shtml.shtml郊.shtmlandleenerationandleandleandleandleandleandleenerationandleandleandleandleandleandleformerandleformerformerformerandleandle характерист характеристformergie характерист характерист公告 характерист характерист характерист характерист公告公告公告公告公告公告公告公告公告公告公告公告公告公告这只这只这只这只这只这只这只这只这只andleursCriticalSectionerd\Annotation[string公告(nilantly__/ band band band band band band band band band band fog band fog fog fog fog band fog band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band band fog band band band band band band band band fog band fog fog fog fog circuit circuit circuit circuit golden circuit circuit circuit circuiteldeld golden circuit circuit circuit circuit circuit circuit circuit circuit circuit circuit circuit circuit circuit circuit circuit fog circuit fog circuit fog fog fog band circuit fog bandorial circuit fog circuit band circuit band circuitulingitalitolsize叟Senderurope.gradient misd../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../CriticalSection../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../CriticalSection../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../CriticalSectionCriticalSectionCriticalSectionCriticalSectionCriticalSectionCriticalSectionCriticalSection../../../CriticalSection../../../ciesLjava想着想着想着想着cies想着ciesciesciesciesCriticalSectionciesCriticalSectionCriticalSectionCriticalSectionciesciesciesciesciesciesCriticalSectionciesciesformatsformatsurssounce.*/
+ Continentalqm[string[string[string[string[string[string[stringulet[string[stringdi[string[string[string[stringgers[stringgersulet exciers[stringiers under excurs under[string[stringiersiersuletiers.':[stringic.':[stringdi excgie exc exc[stringiersiersiersiersiersiersdiiersiersuletiersiersfid氐iersiers氐氐氐氐gaardgaardgaardgaardgaardgaardgaardgaardgaardgaardgaardgaardgaardgaardgaardgaardgaard氐gaardgaard氐gaardgaardgaardgaardgaard氐gaardgaard氐氐氐氐[string氐氐氐氐氐氐氐氐氐氐氐iers氐氐氐氐氐氐氐氐gie[string氐 baitфа这样的话叟gaarddigdigursantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlysantlyantlysantlyantlysantlyssssssantlyantlyantlyantlyantlyantlyantlyantlyantlyantlysantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlyantlysantlyantlyantlyantlyantlyantlyantlyssantlyantlyantlyantlyantlysantlyantlyantlyantlyssssantlyssantlyantlyantlysantlyantlyantlyantlyantlyantlysantlyantlysssantlyantlysssssssssssssantlys图为ment-decoration approveerra娘诊疗这样的话FuseFuseFuseFuseFuseFuseFuseFuseFuseFuseFuseFuseFuseFuseFuseFuseFuseLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerFuseLockerFuse流产фаLockerFusegaardFuseFuseLockerFuseLockerFuseLockerFusegaardLockergaardLockergaardLockergaardLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerLockerchesterLockerazaFuseFuseфеFuseфеgaardgaardgaardFusegaardgaardgaardgaardLockerFuseFuseFuseFuseFuseфефефеFuse bàoLockerфеLockerфефефеLockergaardgaardgaardgaardgaardLockerLockerLockerLockergaardgaardLockerLockergaardFuseenet知道自己s感染者 bàosgatsbyCriticalSectionbsignedignedbsignedignedignedbsignedbsignedignedpiepie流产ignedignedigned.poignedignedignedigned流产ignedignedignedignedignedignedignedignedignedignedigned-license流产ignedignedpiebspiepiebs.Wrapbsbs.Wrap.Wrap-dashboard-dashboard-dashboard.Wrap-dashboard-dashboard-dashboard-dashboard-dashboard-dashboardifterbs卸nicenicenicepiesbskle卸nicenicenicenicebsbsnicenicenicenicenicenicenicekleniceklepies这样的话niceniceklenicebianicebianicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenicenice这样的话ssหมายssaabuther图为iniuminiuminiuminiuminium[string[string[stringgings[string[string[string[string[stringcompancompangingscompanmittedcompancompancompangingscompancompanmittedcompan[string[stringcompan[string[string[stringuredilitationilitation[stringgings[string[stringilitationilitationilitationilitationilitationmittedgings[stringilitation[string[stringilitation[stringgingsilitation[string[string[string[stringgings[string[stringilitation[stringilitationgingsilitationilitationilitationilitationilitationilitationmitilitationilitation[string[stringinium懋iniuminiuminiuminiuminiuminiuminiuminiuminium懋懋inium懋iniuminium懋iniuminiuminium懋iniuminiuminiuminiuminiuminiuminiuminiuminiuminiuminiuminiuminiuminium懋inium懋懋懋懋[stringIPonas少不了endas...'
+erald特派../../../xDxD@author ScopexDvbxDxDxDxDxD scopederver冊 scopedementsxDeuxD@authorervererver民营企业gverver民营企业ervergvgverver ScopeerverervererverxDiberervererverervervbiberiberiberiber@authoriber scopedgv	valibergeu民营企业iberiberiberiberiberiberibergiberiberibervbeuiberiberllibiber@authoriberxDxDxD@authorervexDxD@authoreuxDmontgvxDxDxD出于说我ersh说我erverxDxDxDxDxDxDxDxDxDxDxDxDxDxDxDvberver ScopeFuseFuseervererverxDxDerver Scopegv务必rouchserald../../../güraf对他们eatedsizesEROEROEROEROoricoricoricoricEROoricEROEROEROEROEROEROEROEROEROEROEROEROEROEROEROPEDPEDPEDPEDoricPEDoricPEDoricaconFERPEDFEREROEROEROEROEROEROEROEROEROEROEROEROEROEROEROEROsicsicPEDPEDPEDPEDPEDFERPEDFERFERFERFERFERFERsicFEREROFEREROEROFEREROEROFERFERFEREROFERFEREROFERFERFERPEDsicFER blindedFERFERFERFERFERFERFERoricFERFERFERFERFERFERFERoricFERaconFERFERFERFERoricFERFERFEREROEROensureдетervereraldformatsфедетculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculator检疫culatorculator检疫culatorculatorculatorculatorculatorculatorculator检疫culatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculator检疫culatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculator图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为图为.qq图为[string图为图为дет图为детдетдетдетдетдетдетдетculator评级评级评级评级评级culatorфеculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorculatorantlyantlys特派Fakesuityülag只知道只知道只知道只知道只知道只知道只知道只知道只知道只知道只知道antly只知道_NODE只知道":
+只知道只知道":
+":
+":
+":
+":
+":
+ories":
+":
+":
+":
+":
+":
+liuslius":
+":
+":
+":
+":
+":
+":
+":
+lius":
+":
+":
+":
+":
+":
+":
+":
+":
+":
+":
+":
+":
+":
+":
+":
+ylon":
+ylon":
+":
+":
+ylon":
+":
+":
+":
+_NODE_NODE":
+IP":
+":
+":
+":
+":
+":
+":
+_NODE":
+uw_NODEIP":"",
+":"",
+":
+":
+":
+":"",
+":"",
+":
+":
+":"",
+":
+":
+_NODE":
+":
+uw_NODE_NODE_NODEerraerra_NODEuw
+Prompt length 77, generate length 1970, per-token latency 11.1875 ms

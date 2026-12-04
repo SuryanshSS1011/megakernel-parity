@@ -1,0 +1,55 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='research has proved that the use of the expression "social justice" is older (even before the 19th century). In the late industrial revolution, progressive American legal scholars began to use the term more, particularly Louis Brandeis and Roscoe Pound. From the early 20th century it was also embedded in international law and institutions; the preamble to establish the International Labour Organization recalled that "universal and lasting peace can be established only if it is based upon social justice." In the later 20th century, social justice was made central to the philosophy of the social contract, primarily by John Rawls in\nElizabeth Kahn argues that some of these responsibilities should apply globally. The United Nations’ 2006 document "Social Justice in an Open World: The Role of the United Nations", states that "Social justice may be broadly understood as the fair and compassionate distribution of the fruits of economic growth..." The term "social justice" was seen by the U.N. "as a substitute for the protection of human rights [and] first appeared in United Nations texts during the second half of the 1960s. At the initiative of the Soviet Union, and with the support of developing countries, the term was used in the\nand early 20th century, social justice became an important theme in American political and legal philosophy, particularly in the work of John Dewey, Roscoe Pound and Louis Brandeis. One of the prime concerns was the "Lochner era" decisions of the US Supreme Court to strike down legislation passed by state governments and the Federal government for social and economic improvement, such as the eight-hour day or the right to join a trade union. After the First World War, the founding document of the International Labour Organization took up the same terminology in its preamble, stating that "peace can be established\nreinterpreting historical figures such as Bartolomé de las Casas, in philosophical debates about differences among human beings, in efforts for gender, racial and social equality, for advocating justice for migrants, prisoners, the environment, and the physically and developmentally disabled. While the concept of social justice can be traced through the theology of Augustine of Hippo and the philosophy of Thomas Paine, the term "social justice" became used explicitly from the 1840s. A Jesuit priest named Luigi Taparelli is typically credited with coining the term, and it spread during the revolutions of 1848 with the work of Antonio Rosmini-Serbati. However, recent\nonly if it is based on social justice". From this point, the discussion of social justice entered into mainstream legal and academic discourse. Thus, in 1931, the Pope Pius XI stated the expression for the first time in the Catholic Social Teaching in the encyclical Quadragesimo Anno. Then again in Divini Redepmtoris, the Church pointed out that the realisation of social justice relied on the promotion of the dignity of human person. The same year, and because of the documented influence of Divini Redemptoris in its drafters, the Constitution of Ireland was the first one to establish the term as\nWhen was the term social justice first used?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p52_rag__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.76it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpy2vucdbo/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpy2vucdbo/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+Traceback (most recent call last):
+  File "/storage/work/sss6371/mirage-3b0132d/demo/qwen3/_mkparity_demo.py", line 617, in <module>
+    response = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 3801, in batch_decode
+    return [
+           ^
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 3802, in <listcomp>
+    self.decode(
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 3841, in decode
+    return self._decode(
+           ^^^^^^^^^^^^^
+  File "/storage/work/sss6371/envs/mkparity-3b0132d/lib/python3.11/site-packages/transformers/tokenization_utils_fast.py", line 682, in _decode
+    text = self._tokenizer.decode(token_ids, skip_special_tokens=skip_special_tokens)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: out of range integral type conversion attempted

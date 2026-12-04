@@ -1,0 +1,16 @@
+--- a/include/mirage/persistent_kernel/tasks/speculative_decoding/prompt_lookup.cuh
++++ b/include/mirage/persistent_kernel/tasks/speculative_decoding/prompt_lookup.cuh
+@@ -131,7 +131,13 @@
+     output_result[0] = tokens_ptr[step];
+   } else if (t_id < SPEC_LENGTH) {
+     int spec_token_idx = block_min_idx_shared + NGRAM_SIZE + t_id;
++#ifdef MKP_SPEC_NEVER_ACCEPT
++    // mkparity ablation: every draft is -1, which verify always rejects, so each step
++    // keeps only row 0, like plain decode, while running the full K + 1 row graph.
++    if (false) {
++#else
+     if (block_min_idx_shared != LLONG_MAX && spec_token_idx <= step) {
++#endif
+       output_result[t_id + 1] = tokens_ptr[spec_token_idx];
+     } else {
+       output_result[t_id + 1] = -1;

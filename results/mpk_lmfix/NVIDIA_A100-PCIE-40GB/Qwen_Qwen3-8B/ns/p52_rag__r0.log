@@ -1,0 +1,81 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p52_rag__r0.demo.json', prompt='research has proved that the use of the expression "social justice" is older (even before the 19th century). In the late industrial revolution, progressive American legal scholars began to use the term more, particularly Louis Brandeis and Roscoe Pound. From the early 20th century it was also embedded in international law and institutions; the preamble to establish the International Labour Organization recalled that "universal and lasting peace can be established only if it is based upon social justice." In the later 20th century, social justice was made central to the philosophy of the social contract, primarily by John Rawls in\nElizabeth Kahn argues that some of these responsibilities should apply globally. The United Nations’ 2006 document "Social Justice in an Open World: The Role of the United Nations", states that "Social justice may be broadly understood as the fair and compassionate distribution of the fruits of economic growth..." The term "social justice" was seen by the U.N. "as a substitute for the protection of human rights [and] first appeared in United Nations texts during the second half of the 1960s. At the initiative of the Soviet Union, and with the support of developing countries, the term was used in the\nand early 20th century, social justice became an important theme in American political and legal philosophy, particularly in the work of John Dewey, Roscoe Pound and Louis Brandeis. One of the prime concerns was the "Lochner era" decisions of the US Supreme Court to strike down legislation passed by state governments and the Federal government for social and economic improvement, such as the eight-hour day or the right to join a trade union. After the First World War, the founding document of the International Labour Organization took up the same terminology in its preamble, stating that "peace can be established\nreinterpreting historical figures such as Bartolomé de las Casas, in philosophical debates about differences among human beings, in efforts for gender, racial and social equality, for advocating justice for migrants, prisoners, the environment, and the physically and developmentally disabled. While the concept of social justice can be traced through the theology of Augustine of Hippo and the philosophy of Thomas Paine, the term "social justice" became used explicitly from the 1840s. A Jesuit priest named Luigi Taparelli is typically credited with coining the term, and it spread during the revolutions of 1848 with the work of Antonio Rosmini-Serbati. However, recent\nonly if it is based on social justice". From this point, the discussion of social justice entered into mainstream legal and academic discourse. Thus, in 1931, the Pope Pius XI stated the expression for the first time in the Catholic Social Teaching in the encyclical Quadragesimo Anno. Then again in Divini Redepmtoris, the Church pointed out that the realisation of social justice relied on the promotion of the dignity of human person. The same year, and because of the documented influence of Divini Redemptoris in its drafters, the Constitution of Ireland was the first one to establish the term as\nWhen was the term social justice first used?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 36 slot(s) = 576.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 576.00 MiB = 9.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.03s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.01s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.03s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.05it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.38it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.18it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/task_graph_rank0.json
+[load_mpk_kernel] Passing 475 model tensors to kernel
+[MPK INIT] Total tasks: 14316, Total events: 2334
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+research has proved that the use of the expression "social justice" is older (even before the 19th century). In the late industrial revolution, progressive American legal scholars began to use the term more, particularly Louis Brandeis and Roscoe Pound. From the early 20th century it was also embedded in international law and institutions; the preamble to establish the International Labour Organization recalled that "universal and lasting peace can be established only if it is based upon social justice." In the later 20th century, social justice was made central to the philosophy of the social contract, primarily by John Rawls in
+Elizabeth Kahn argues that some of these responsibilities should apply globally. The United Nations’ 2006 document "Social Justice in an Open World: The Role of the United Nations", states that "Social justice may be broadly understood as the fair and compassionate distribution of the fruits of economic growth..." The term "social justice" was seen by the U.N. "as a substitute for the protection of human rights [and] first appeared in United Nations texts during the second half of the 1960s. At the initiative of the Soviet Union, and with the support of developing countries, the term was used in the
+and early 20th century, social justice became an important theme in American political and legal philosophy, particularly in the work of John Dewey, Roscoe Pound and Louis Brandeis. One of the prime concerns was the "Lochner era" decisions of the US Supreme Court to strike down legislation passed by state governments and the Federal government for social and economic improvement, such as the eight-hour day or the right to join a trade union. After the First World War, the founding document of the International Labour Organization took up the same terminology in its preamble, stating that "peace can be established
+reinterpreting historical figures such as Bartolomé de las Casas, in philosophical debates about differences among human beings, in efforts for gender, racial and social equality, for advocating justice for migrants, prisoners, the environment, and the physically and developmentally disabled. While the concept of social justice can be traced through the theology of Augustine of Hippo and the philosophy of Thomas Paine, the term "social justice" became used explicitly from the 1840s. A Jesuit priest named Luigi Taparelli is typically credited with coining the term, and it spread during the revolutions of 1848 with the work of Antonio Rosmini-Serbati. However, recent
+only if it is based on social justice". From this point, the discussion of social justice entered into mainstream legal and academic discourse. Thus, in 1931, the Pope Pius XI stated the expression for the first time in the Catholic Social Teaching in the encyclical Quadragesimo Anno. Then again in Divini Redepmtoris, the Church pointed out that the realisation of social justice relied on the promotion of the dignity of human person. The same year, and because of the documented influence of Divini Redemptoris in its drafters, the Constitution of Ireland was the first one to establish the term as
+When was the term social justice first used?
+assistant
+<think>
+Okay, the user is asking when the term "social justice" was first used. Let me go through the provided text carefully.
+
+The text mentions that research shows the term is older than the 19th century. Then it talks about the late industrial revolution, with American legal scholars like Louis Brandeis and Roscoe Pound using it more. But the user is asking for the first use, so I need to look for the earliest mention.
+
+The text says that the term became used explicitly from the 1840s, and Luigi Taparelli is credited with coining it. It also mentions that the term spread during the 1848 revolutions with Antonio Rosmini-Serbati. However, there's a part about Pope Pius XI using it in 1931 in the encyclical Quadragesimo Anno. But the user is asking for the first use, so the 1840s seems earlier. Wait, but the text also says that the term was used in the 1840s, but the exact first use might be attributed to Taparelli. However, there's a mention of Augustine of Hippo and Thomas Paine in the theology and philosophy, but the term itself became explicit in the 1840s. The user might be confused because the text starts by saying it's older than the 19th century, but then specifies the 1840s as when it was used explicitly. So the answer would be that the term was first used explicitly in the 1840s, with Luigi Taparelli being credited. But the text also mentions that the term was used in the 19th century, but the exact first use is in the 1840s. However, the user might need to know that the concept existed earlier, but the term itself was coined in the 1840s. Also, the text mentions that the term was first used in the Catholic Social Teaching by Pope Pius XI in 1931, but that's later. So the answer should clarify that while the concept has roots in earlier times, the term "social justice" was first explicitly used in the 1840s, with Taparelli as the coiner. But the user might be looking for the earliest explicit use, so the answer should state that the term was first used in the 1840s, with Taparelli, and that the concept had earlier roots but the term itself was coined then.
+</think>
+
+The term **"social justice"** was first explicitly used in the **1840s**, though its conceptual roots trace back to earlier philosophical and theological traditions. Here's a concise breakdown:
+
+1. **Explicit Use (1840s):**  
+   The term became widely recognized in the **1840s**, with **Luigi Taparelli**, an Italian Jesuit priest, typically credited as its coiner. His work, *De rebus socialibus* (1840), explicitly used the phrase "social justice" (*giustizia sociale*). This marked its formal introduction into political and philosophical discourse.
+
+2. **Earlier Conceptual Roots:**  
+   While the term itself emerged in the 1840s, the **concept** of social justice has deeper historical roots. Thinkers like **Augustine of Hippo** (5th century) and **Thomas Paine** (18th century) discussed ideas of fairness, equity, and human dignity, which later influenced the term. The **Revolutions of 1848** further popularized the term, particularly through the work of **Antonio Rosmini-Serbati**.
+
+3. **Later Institutionalization:**  
+   - In **1931**, Pope Pius XI used the term in the encyclical *Quadragesimo Anno*, embedding it in **Catholic Social Teaching**.  
+   - The **International Labour Organization (ILO)** adopted the term in its 1919 preamble, linking it to "universal and lasting peace."  
+   - The **United Nations** began using the term in the 1960s, framing it as a cornerstone of human rights and global equity.
+
+**Conclusion:**  
+The term "social justice" was first explicitly used in the **1840s** by Luigi Taparelli, though its conceptual foundations predate this. Its institutional and ideological prominence grew significantly in the 20th century, particularly through Catholic Social Teaching, international law, and global human rights frameworks.
+
+**Answer:**  
+The term "social justice" was first explicitly used in the **1840s**, with **Luigi Taparelli** credited as its coiner. However, its conceptual roots trace back to earlier philosophical and theological traditions, and it gained broader institutional recognition in the 20th century.
+
+**Final Answer:**  
+The term "social justice" was first explicitly used in the **1840s**, with **Luigi Taparelli** typically credited as its coiner.
+
+**Final Answer:**  
+The term "social justice" was first explicitly used in the **1840s**, with **Luigi Taparelli** typically credited as its coiner.
+
+**Final Answer:**  
+The term "social justice" was first explicitly used in the **1840s**, with **Luigi Taparelli** typically credited as its coiner.
+
+**Final Answer:**  
+The term "social justice" was first explicitly used in the **1840s**, with **Luigi Taparelli** typically credited as its coiner.
+
+**Final Answer:**  
+The term "social justice" was first explicitly used in the **1840s**, with **Luigi Taparelli** typically credited as its coiner.
+
+**Final Answer:**  
+The term "social justice" was first explicitly used in the **1840s**, with **Luigi Taparelli** typically credited as its coiner.
+
+**Final Answer:**  
+The term "social justice" was first explicitly used in the **1840s**, with **Luigi Taparelli** typically credited as its coiner.
+
+**Final Answer:**  
+The term "social justice" was first explicitly used in the **1840s**, with **Luigi Taparelli** typically credited as its coiner.
+
+**Final Answer:**  
+The term "social justice" was first explicitly used in
+Prompt length 684, generate length 1364, per-token latency: 11.061 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p52_rag__r0.demo.json

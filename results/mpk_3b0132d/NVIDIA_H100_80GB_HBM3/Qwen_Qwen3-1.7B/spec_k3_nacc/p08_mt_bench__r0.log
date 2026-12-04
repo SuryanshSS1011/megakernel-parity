@@ -1,0 +1,397 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/spec_k3_nacc_95f2d82eda', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Discuss antitrust laws and their impact on market competition. Compare the antitrust laws in US and China along with some case studies.', save_tokens='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/spec_k3_nacc/p08_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.32it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.59it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.26it/s]
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmpxi8o5348/test.cu', '-O3', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-arch=sm_90a', '-gencode=arch=compute_90a,code=sm_90a', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpxi8o5348/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA']
+Finished megakernel compilation...
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Discuss antitrust laws and their impact on market competition. Compare the antitrust laws in US and China along with some case studies.
+assistant
+<think>...
+         be
+  in
+  in 
+   in
+  
+  in matter
+  in  in 
+  in  ,  ,  and
+  get
+  in 
+  ,  in  in  a
+  in  in  in  in  at
+  ți  5  
+  ,  no
+  ,   the  as
+  get
+  ,  a
+  get  in  in get
+   also a no
+  , in
+  
+  ,  and
+  in
+   and
+   the
+   ,
+   , 
+  –
+  and
+  .  and
+  .  get
+  in 
+  get 
+  
+  .  in go
+  and in
+  and
+   and  in  go
+  in  ,  get
+   go
+  ,  in
+  , in  and
+   –  a  and
+  and
+  in in  in
+  in  in  in  in  a  get
+  .  2  and  say
+   the  and  bar
+  get
+  .  in in  in  get
+  in
+  in  in
+   in  in  get   in  a
+  in
+  get  get   get  –  go in  .  in  in  in  in
+  .  i
+   ,  the end
+  .  in
+  i  and  i  in  in  a  .  in  in  ,  .  .  and  i
+  in  end  end  in
+  ,  in  ,  ,  in
+$
+ ...
+  ,  ,  2
+  –
+   and  get
+  .  in  in  in  in  ,  end  
+  .   in  .  
+   –
+  a   go
+  in  in
+  in  in  at  in
+ ...
+   –  in
+  .  .  .  –  ,   in  
+  –  ,  .  in  at   in  2  .  in  get  at  a  .  9  .  a  get  end
+  ,  in  i  get  ...
+  –  ı
+  
+ 
+  .  them
+  –
+  on
+  –
+   .  and  i
+   –
+  
+  –
+  1
+  . 
+  ,  .  ,  them
+  in
+ get
+  and
+  ,  .  ,  in
+  a
+  .  .  get  in
+  .  
+  1
+  .  .  2  ă  ,  ă
+  .  .  –  in  – end  in
+  in a
+ ...
+  ,  in
+  get
+  in  in
+  a
+  in
+  get
+  in  in  get
+  get  in  in
+   in  in  a
+.  at  in  2  a
+  in  a  and  com  2  i
+  them  in
+  in   ,  
+  ,   ,  and
+  them
+  and
+   in  i  and
+ end
+  in
+  ...
+  in
+  ...
+  ...
+  ...
+  ,  in  and  in
+  in  in  in
+ end  in  in  2  in
+ ...
+  ...
+  in in
+ in  and
+  .  note
+  .
+  in  in  in  i  in  in  in
+  get
+  ,  )  end  get
+  get  them
+  go
+  bar
+  bar
+    to
+  say
+  ,  .  2  in
+
+  .  
+  )  get  no
+  in  in
+  end  in  end  in  in  in  in
+  in
+  1
+  ,  in
+  them
+  ı
+  in
+   in  be  )  in
+  in
+  get
+  get
+  3
+  get 
+  in
+   –
+  go  –  end
+ in  ,  in  in
+  the
+  ,  and  2  get  is  get  in
+  the
+  in  in  a  a  1
+  in
+   abroad
+  in
+  in
+   in
+  
+  2
+  in
+  in  4
+  ,  end  get end
+  get go
+  1
+   men
+  a
+  ,  , 
+   in  in
+  in
+  get
+  .  end
+ end
+  a
+   in end  get  end  1   hat
+  get
+  get
+  5
+   in
+  a
+  a
+  a  a  1  ,  
+  .  .
+  , 
+  )  get
+  
+  get  no
+  ...
+  2  in
+  ...
+  in
+ ...
+  in
+  in
+  in
+  in
+  and
+  abroad
+  get
+  in
+  in  in  2  in  in  in  2   ,  2  
+  in   9  in  the  2
+  5  2  2  5  ...
+  add
+  2  2  
+  in  go  go
+   hat  ,  5  in
+  in  2
+  1  in  get
+  in  in  my  get  in  in  my  get  in
+  note  get
+  .  i
+  1
+  get in  get  
+  get  go
+  mark   in
+  .  in    and 
+  $  in
+  .  in
+  get  in
+  in
+  in
+  1  is
+  i  ,   the   the  the   i  –
+  in
+    in
+  .  in
+  . in  in   in
+  2    2   –  in  in  2  in  in  1   in
+   –
+   the  in  1  in  in  
+ 
+ 
+ 
+  now  
+  
+   in   in  ,   in   1  ...
+  ...
+  in  in  in
+  2  in  in  \   the  ,  9  1  )   in
+  and
+   bar  in  in
+  in  ,  i
+  in the  my  in  is  5 end
+   in  in  is  1
+  name  in  in
+  2
+  in  in
+  in   ,  
+   in  is   the  get   in  in  in  in  in  in   in  2   in  is  in
+  in get  get  2  also
+   in
+  1
+   also   the   both
+   say
+  get
+  in
+  in  at
+  go  in  at in
+    and  in  on  end  on   abroad
+  .  in  in
+  in   in  in  the  in
+ .  1
+  in
+   in  in
+  in
+  1  
+    
+  .  2  in  a  in  in  ,   and  is  am
+  
+  2
+  ...
+  2
+  in
+  in  ,  in
+  
+  in  in
+  get  in  in
+  in
+ 
+
+  in
+  in
+
+  in
+  in
+  in
+  in
+  in
+  2
+   it
+  in
+   in  
+  in  in
+   in
+ end
+   in  in
+   –  ,  end
+  .   –  in
+  in
+  in
+  in  in  in  in
+   in
+  also
+  the  ,  in
+  5  in
+  name a  a  2  in  in  my  in in
+  in  in  –
+  1
+  in
+
+Prompt length 55, generate length 1992, per-token latency 5.46875 ms
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel

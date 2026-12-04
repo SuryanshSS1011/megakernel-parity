@@ -1,0 +1,791 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k1_3df21d343e', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=1, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Please describe the concept of machine learning. Could you elaborate on the differences between supervised, unsupervised, and reinforcement learning? Provide real-world examples of each.', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k1/p05_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp07m2al59/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp07m2al59/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Please describe the concept of machine learning. Could you elaborate on the differences between supervised, unsupervised, and reinforcement learning? Provide real-world examples of each.
+assistant
+<think>'
+
+
+   1
+  the
+                                                                
+   his
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'
+    he
+   
+
+
+
+
+
+
+
+
+
+    2
+    have
+   1
+'
+   the
+           
+'
+   than
+   
+
+
+
+   his
+   4
+    at
+   1
+   1
+   1
+    1
+    1
+    1
+    0
+    1
+     - 1
+    and
+   4
+    to
+ his
+'
+'
+'
+d
+    and
+'
+ than
+ than
+ to
+ the
+ his
+d
+'
+   1
+    his
+ his
+ to
+ the
+ and
+
+
+
+
+
+
+
+
+
+
+
+    he
+    -   example
+     -  the
+    1
+  hat
+ than
+ his
+   and
+   and
+d
+   and
+   de
+  4
+   his
+ his
+   and
+   4
+   the
+   and
+   and
+   of
+   the
+   the
+   of
+   the
+   of
+   the
+   the
+   his
+   the
+   the
+   the
+   the
+   the
+   the
+   of
+   of
+   to
+   the
+   and
+   the
+   to
+   the
+   to
+   the
+   his
+    the
+   l
+   to
+   to
+   to
+   to
+   to
+   to
+   to
+   in the
+   of
+   to
+   and
+   and
+   of
+       the
+   to
+   of
+   base
+  0
+   have
+   0
+   head
+     1
+    4
+    the
+    1
+    and
+    of
+    of
+    and
+    and
+    of
+    of
+    of
+    and
+    of
+    -  the
+    and
+    -   4
+   -   the
+   and
+   and
+   note
+ note
+ and
+   and
+   and
+  and
+   and
+   and
+   and
+   and
+   and
+   and
+   and
+ and
+   and
+    and
+    and
+    the
+ to
+  and
+  and
+  and
+ and
+  1
+  1
+'
+  and
+   and
+'
+   and
+     1
+     1
+    and
+  -  to
+ his
+ he
+     4
+   -  of
+   '
+   to
+   and
+   by
+   1
+   1
+     his
+    the
+     his
+     of
+   of
+ his
+ his
+ to
+ to
+  1
+   the
+   of
+   to
+ his
+ and
+  1
+  
+
+
+
+
+
+
+
+
+
+ to
+  his
+   his
+   his
+   his
+ within
+   and
+ the
+   and
+ he
+  his
+  of
+  the
+   and
+   and
+   of
+   and
+   and
+   to
+   and
+  the
+   1
+   and
+  the
+ his
+ he
+  his
+   and
+   the
+   he
+   of
+ 1
+   to
+   and
+   to
+    the
+   to
+   of
+   and
+   of
+   and
+   4
+   of
+  of
+   and
+    and
+    of
+    the
+    of
+    the
+   of
+   of
+   and
+    he
+    and
+    he
+    and
+    and
+    and
+    and
+    the
+    of
+    and
+    of
+    it
+   and
+    of
+    he
+    to
+    track
+    of
+   1
+    and
+    of
+    of
+   1
+    and
+'
+'
+'
+   -  and
+   and
+   and
+    by
+   than
+'
+   to
+   and
+   to
+   to
+   to
+'
+  den
+de
+    '  and
+    to
+  and
+    to
+    of
+    of
+ to
+ and
+ to
+ to
+ and
+ within his
+ and
+ - the
+    and
+   -  and
+  '
+'
+'
+ he
+     -  and
+    -  to
+    ' - "
+     and
+  and
+    he
+  the
+   to
+    of
+  - 3
+   his
+ -  - 1
+ -  4
+  4
+   to
+   pre
+  the
+  of
+  the
+   to
+ and
+ to
+ to
+ to
+ to
+ the
+ to
+ to
+ v
+  1
+   to
+   of
+   of
+    and
+   to
+
+
+
+
+
+
+
+
+
+
+
+   his
+ his
+ -   the
+   -  and
+   3
+     and
+ to
+ his
+ and
+ his
+ and
+ to
+ his
+ he
+  and
+  and
+de
+ -
+()
+ his
+  1
+ his
+   in
+   to
+    to
+    the
+    to
+    of
+   and
+     of
+ -  the
+ -   - and
+  1
+  and
+   his
+   of
+  - he
+  1
+  and
+   and
+   and
+    of
+ he
+ the
+ to
+ the
+ the
+ as
+.  4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ the
+'
+   the
+ -
+ the
+   and
+   key
+  and
+   by
+de
+   and
+   of
+   and
+    the
+    and
+    of
+    and
+    of
+    and
+    to
+ and
+ to
+  4
+   to
+    of
+     to
+   1
+   to
+   to
+    ube
+        ( to
+    -  the
+      to
+   to
+   by
+   1
+   of
+   his
+   - the
+   the
+   . 1
+   by
+   and
+"
+   his
+   to
+"
+   2
+   by
+   der
+   note
+  to
+
+
+
+
+
+
+
+
+
+
+
+ to
+"
+   the
+ -  of
+   of
+   and
+   of
+   the
+   to
+ to
+ of
+ 4
+  his
+    of
+  hat
+   to
+   to
+  and
+  his
+  of
+   the
+   of
+  , and
+   to
+   to
+   3
+   of
+   the
+   to
+   of
+   to
+   of
+   the
+   1
+  of
+  to
+   to
+   to the
+   to
+   to
+  to
+  of
+    1
+    to
+    the
+    to
+    to
+    of
+    to
+    of
+    to
+    to
+    to
+    to
+    to
+    to
+    to
+    to
+    to
+    to
+    and
+   to
+   the
+   and
+     and
+   and
+   and
+   and
+   and
+   the
+    to
+    and
+    to
+    to
+    and
+    to
+  to
+   to
+  his
+    example
+    -  example
+    - the
+    to
+  to
+   of
+   to
+'
+   and
+   and
+   and
+   the
+    and
+   of
+   the
+   and
+   -   -  of
+   -  of
+   note
+   of
+   of
+   and
+   of
+   to
+   to
+     -  to
+   to
+   to
+'
+   and
+    to
+   of
+   to
+   the
+   and
+   to
+    the
+    of
+   and
+   to
+   to
+   to
+   to
+   to
+   and
+    of
+    the
+   and
+    and
+    by
+    of
+   to
+   of
+   to
+   the
+    of
+   and
+   to
+   of
+   of
+   of
+   of
+   to
+   to
+   to
+   and
+   of
+   to
+   of
+   d
+   de
+   to
+   of
+   and
+   and
+   and
+   and
+   the
+   and
+   and
+   and
+   and
+   and
+   3
+   of
+  and
+   to
+   to
+   to
+   to
+   "
+    and
+    the
+    of
+    and
+    to
+    and
+    and
+    and
+    of
+    and
+Prompt length 61, generate length 1987, per-token latency 4.625 ms

@@ -1,0 +1,50 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-8B/_kernels/ns_rep_e39afe8845', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-8B/ns_rep/p02_mt_bench__r1.demo.json', prompt="In a survey conducted at a local high school, preferences for a new school color were measured: 58% of students liked the color blue, 45% preferred green, and 22% liked both colors. If we randomly pick a student from the school, what's the probability that they would like neither blue nor green?", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 36 slot(s) = 576.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 576.00 MiB = 9.00 GiB  (explicit page count; device has 44.16 GiB free of 44.42 GiB)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.77it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.82it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.74it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.50it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.93it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.81it/s]
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpyts5sfss/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpyts5sfss/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(224): warning #177-D: variable "s_m_buffer" was declared but never referenced
+    float *s_m_buffer = reinterpret_cast<float *>(smem + S_M_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=4, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=6144, O_STRIDE=4096, HEAD_DIM=128, MAX_SEQ_LEN=2048, PAGE_SIZE=4096, MAX_TOKENS=8, PAGE_STRIDE_ROWS=8192]" at line 1213 of /tmp/tmpyts5sfss/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(225): warning #177-D: variable "s_d_buffer" was declared but never referenced
+    float *s_d_buffer = reinterpret_cast<float *>(smem + S_D_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=4, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=6144, O_STRIDE=4096, HEAD_DIM=128, MAX_SEQ_LEN=2048, PAGE_SIZE=4096, MAX_TOKENS=8, PAGE_STRIDE_ROWS=8192]" at line 1213 of /tmp/tmpyts5sfss/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(226): warning #177-D: variable "s_o_buffer" was declared but never referenced
+    float *s_o_buffer = reinterpret_cast<float *>(smem + S_O_BUFFER_OFFSET);
+           ^
+          detected during instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=4, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=6144, O_STRIDE=4096, HEAD_DIM=128, MAX_SEQ_LEN=2048, PAGE_SIZE=4096, MAX_TOKENS=8, PAGE_STRIDE_ROWS=8192]" at line 1213 of /tmp/tmpyts5sfss/test.cu
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention_32_64.cuh(208): error: static assertion failed
+    static_assert(S_TOTAL_OFFSET <=
+    ^
+          detected during:
+            instantiation of "void kernel::multitoken_paged_attention_task_impl_32_64<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=4, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=6144, O_STRIDE=4096, HEAD_DIM=128, MAX_SEQ_LEN=2048, PAGE_SIZE=4096, MAX_TOKENS=8, PAGE_STRIDE_ROWS=8192]" at line 106 of /storage/work/sss6371/mirage/include/mirage/persistent_kernel/tasks/ampere/multitoken_paged_attention.cuh
+            instantiation of "void kernel::multitoken_paged_attention_task_impl<T,NUM_QO_HEADS,NUM_KV_HEADS,KV_CACHE_STRIDE,QKV_STRIDE,O_STRIDE,HEAD_DIM,MAX_SEQ_LEN,PAGE_SIZE,MAX_TOKENS,PAGE_STRIDE_ROWS>(const void *, void *, void *, void *, const int *, const int *, const int *, const int *, int16_t, __nv_bool, __nv_bool, const void *, const void *, const void *, const void *, float, float) [with T=bfloat16, NUM_QO_HEADS=4, NUM_KV_HEADS=1, KV_CACHE_STRIDE=1024, QKV_STRIDE=6144, O_STRIDE=4096, HEAD_DIM=128, MAX_SEQ_LEN=2048, PAGE_SIZE=4096, MAX_TOKENS=8, PAGE_STRIDE_ROWS=8192]" at line 1213 of /tmp/tmpyts5sfss/test.cu
+
+1 error detected in the compilation of "/tmp/tmpyts5sfss/test.cu".
+Traceback (most recent call last):
+  File "/storage/work/sss6371/mirage/demo/qwen3/_mkparity_demo.py", line 870, in <module>
+    mpk.compile(output_dir=args.output_dir)
+  File "/storage/work/sss6371/mirage/python/mirage/mpk/persistent_kernel.py", line 3360, in compile
+    subprocess.check_call(cc_cmd)
+  File "/storage/icds/RISE/sw8/python/3.11.2/lib/python3.11/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpyts5sfss/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpyts5sfss/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']' returned non-zero exit status 1.

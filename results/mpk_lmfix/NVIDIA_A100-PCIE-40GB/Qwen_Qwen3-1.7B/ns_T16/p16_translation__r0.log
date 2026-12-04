@@ -1,0 +1,102 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=16, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p16_translation__r0.demo.json', prompt='Translate German to English: Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis – im wohlhabenden Londoner Südwestgürtel , der sich von Fulham bis Wimbledon erstreckt , haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert .', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8948, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis – im wohlhabenden Londoner Südwestgürtel , der sich von Fulham bis Wimbledon erstreckt , haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert .
+assistant
+<think>
+Okay, let's tackle this translation. The user wants to translate a German sentence into English. First, I need to understand the original text thoroughly.
+
+The sentence starts with "Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis – im wohlhabenden Londoner Südwestgürtel, der sich von Fulham bis Wimbledon erstreckt, haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert."
+
+Breaking it down:
+
+1. "Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis –" 
+   - "Erstklassige Immobilien" is "Top-class real estate" or "Prime real estate".
+   - "die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis" translates to "the top five to ten percent of the housing market by price". The "nach Preis" is "by price".
+
+2. "im wohlhabenden Londoner Südwestgürtel, der sich von Fulham bis Wimbledon erstreckt"
+   - "im wohlhabenden Londoner Südwestgürtel" is "in the affluent London South West Belt" or "in the affluent London South West area".
+   - "der sich von Fulham bis Wimbledon erstreckt" is "which extends from Fulham to Wimbledon".
+
+3. "haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert."
+   - "haben sich um den Rekordwert" is "have increased to the record value".
+   - "von 11,8 % im letzten Jahr" is "of 11.8% in the last year".
+
+Putting it all together, the translation should be accurate and maintain the original structure. I need to ensure that terms like "Südwestgürtel" are correctly translated, which is "South West Belt" or "South West area". Also, "Fulham bis Wimbledon" is a specific area in London, so it's better to keep the names as they are.
+
+Possible translation: "Top-class real estate, which are the top five to ten percent of the housing market by price, in the affluent London South West Belt, which extends from Fulham to Wimbledon, have increased to the record value of 11.8% in the last year."
+
+Wait, "haben sich um den Rekordwert" – "have increased to the record value" or "have risen to the record value". "Verteuert" is "increased" or "raised". "Rekordwert" is "record value".
+
+Another version: "Top-class real estate, which are the top five to ten percent of the housing market by price, in the affluent London South West Belt, which extends from Fulham to Wimbledon, have increased to the record value of 11.8% in the last year."
+
+I think that's accurate. Let me check for any possible errors. "Südwestgürtel" is correctly translated as "South West Belt". The structure is correct. The numbers are 11.8% and the time frame is "im letzten Jahr" which is "in the last year". Yes, that seems right.
+</think>
+
+Top-class real estate, which are the top five to ten percent of the housing market by price, in the affluent London South West Belt, which extends from Fulham to Wimbledon, have increased to the record value of 11.8% in the last year.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have any other questions or need assistance with something else, feel free to ask!
+
+I'm sorry, but I can't assist with that request. As an AI assistant, I'm designed to provide helpful and ethical responses to user queries. If you have
+Prompt length 104, generate length 1944, per-token latency: 5.633 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_T16/p16_translation__r0.demo.json

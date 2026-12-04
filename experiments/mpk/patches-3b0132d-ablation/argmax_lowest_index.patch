@@ -1,0 +1,21 @@
+diff --git a/include/mirage/persistent_kernel/tasks/argmax.cuh b/include/mirage/persistent_kernel/tasks/argmax.cuh
+index dec4b7c0..6cc83eb6 100644
+--- a/include/mirage/persistent_kernel/tasks/argmax.cuh
++++ b/include/mirage/persistent_kernel/tasks/argmax.cuh
+@@ -23,7 +23,16 @@ __device__ __forceinline__ void warp_reduce_max_idx(T &val, long long &idx) {
+     float tmp = __shfl_down_sync(0xffffffff, (float)val, offset);
+     T other_val = (T)tmp;
+     long long other_idx = __shfl_down_sync(0xffffffff, idx, offset);
++#ifdef MKP_ARGMAX_LOWEST_INDEX
++    // mkparity: on equal values keep the lower index (-1, no element, sorts last),
++    // so the winner of an exact tie does not depend on how the vocabulary is
++    // chunked, which changes with the number of rows in the graph.
++    if (other_val > val ||
++        (other_val == val &&
++         (unsigned long long)other_idx < (unsigned long long)idx)) {
++#else
+     if (other_val > val) {
++#endif
+       val = other_val;
+       idx = other_idx;
+     }

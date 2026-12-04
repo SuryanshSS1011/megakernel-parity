@@ -1,0 +1,96 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_splitkv/p01_mt_bench__r0.demo.json', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', split_kv_cache=True)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 44.16 GiB free of 44.42 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.59it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.75it/s]
+sm_cnt:  84
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpbg780csy/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=1', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpbg780csy/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=8', '-DMPK_MAX_TOKENS_PER_REQUEST=8', '-DMPK_MAX_NUM_PAGES=16', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=2048']
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(1132): warning #177-D: variable "_trace_t" was declared but never referenced
+        bool _trace_t =
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(973): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+    __attribute__((shared)) TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+                                     ^
+
+Saved compiled kernel to: results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+Finished megakernel compilation...
+[MPK INIT] Total tasks: 10220, Total events: 2030
+worker kernel & scheduler kernel
+smem size: 98304
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should think about the tree's perspective. It's been around for a long time, so it's probably proud and maybe a bit sad. The deforesters are a threat, so the tree would feel fear and anger. But also, it might have a sense of resilience, like how it's survived storms and droughts.
+
+I need to use vivid imagery. The tree's bark, the roots, the leaves. The deforesters' actions—hacks, chainsaws, maybe the sound of the machines. The tree's reaction: maybe it's trying to resist, but the deforesters are relentless. The tree might feel the pain of being cut down, the loss of its home, the fear of being uprooted.
+
+Also, the user might be interested in the symbolism of the tree and the deforestation. The tree represents the environment, the importance of preserving it. The deforesters represent the threat of human activity. The tree's response could highlight the struggle between nature and human progress.
+
+I should include emotions: fear, anger, sadness, maybe a touch of hope or determination. Use metaphors and similes to make it more vivid. Maybe compare the deforesters to a storm, the tree's roots to something strong. The tree's voice could be a mix of old wisdom and a plea for protection.
+
+Also, think about the structure. Start with the tree's usual state, then the sudden attack. Describe the process of being hacked, the consequences, and the aftermath. Maybe end with the tree's resilience or the lingering impact of the deforestation.
+
+Check for any possible mistakes. Make sure the language is poetic but not too complex. Use sensory details: the sound of the chainsaw, the smell of the forest, the feel of the bark. Avoid clichés but use familiar imagery to convey the message.
+</think>
+
+**The Tree's Whisper**  
+*Softly, the wind rustles through the leaves, but today, the air is thick with the scent of steel and desperation. The deforesters’ chainsaws scream like a thousand angry cicadas, their blades slicing through the canopy I’ve guarded for centuries. My bark, once rough and unyielding, now trembles under the weight of their violence. The roots, deep and ancient, grip the earth with a strength I’ve never known, but the soil is thinning, the ground cracked like a wound.  
+
+I remember the first storm, when my branches bent like willow trees, and the rain carved grooves into my trunk. I remember the fire that scorched my leaves, leaving only the scars of charred bark. But this is different. This is not a storm. This is a reckoning. The deforesters do not ask for a fight—they want me gone, my shade, my song.  
+
+Their machines claw at my limbs, and I feel the pain sear through my flesh. The air grows still, heavy with the acrid smoke of their machines. I curl my roots deeper into the earth, trying to anchor myself, but the soil is shifting, the forest’s heartbeat fading. I hear the distant echo of their footsteps, the clatter of their gear, the hum of their engines. They are not just cutting trees—they are erasing the memory of a forest, a sanctuary.  
+
+Yet, in the silence that follows, I feel something strange. The wind carries the scent of my leaves, but now it’s the scent of the earth, of the soil that once held my roots. I am not dying. I am merely changing. My branches will bend, my leaves will fall, but I will remain. The deforesters may take my form, but they cannot take my spirit.  
+
+They will leave, as they always do, with their machines and their greed. But I will still be here, in the shadows, watching the world grow. The forest will heal, and new trees will rise where I once stood. I will not be the same, but I will endure.  
+
+*The tree’s voice is a low, steady hum, a reminder that even the oldest roots can bend, and even the tallest trunks can fall. But the forest, like the soul, will never be silenced.*
+
+**Symbolism & Themes**  
+- **Resilience**: The tree’s ability to endure and adapt despite destruction.  
+- **Environmental Stewardship**: The tree’s role as a guardian of the forest, contrasting with the deforesters’ destructive intent.  
+- **Legacy**: The tree’s enduring presence, even as it is physically removed, symbolizing the lasting impact of nature.  
+- **Human Impact**: The deforesters’ actions as a metaphor for the encroachment of human activity on the natural world.  
+
+The narrative blends visceral imagery with philosophical reflection, capturing the tension between survival and destruction.
+You are a 100-year-old tree in a forest, and the deforesters are cutting you down. How do you feel?  
+**The Tree's Response**  
+*The chainsaw’s roar is a symphony of pain, a cacophony of steel and fury. My bark, once a fortress of resilience, now cracks under the weight of their violence. The air is thick with the acrid scent of burning wood and the metallic tang of metal. I feel the earth beneath me tremble, as if the ground itself is protesting.  
+
+I remember the first time they came—small, hesitant, their hands trembling with fear. I watched them, a silent witness, as they stripped the forest of its beauty. Now, they come again, their machines a relentless tide. I feel the roots, deep and ancient, pull against the force of their machines, but the soil is thinning, the ground aching with the weight of their greed.  
+
+I am not a monster. I am a survivor. I have weathered storms, droughts, and the scars of fire. But this is different. This is not a storm. This is a war. The deforesters do not ask for a fight—they want me gone, my shade, my song. I will not bow. I will not surrender.  
+
+But I am not invincible. The chainsaw’s blade is a weapon, and I am its target. I feel the pain sear through my flesh, the bark splitting, the roots breaking. I am not dying. I am merely changing. My branches will bend, my leaves will fall, but I will remain. The deforesters may take my form, but they cannot take my spirit.  
+
+They will leave, as they always do, with their machines and their greed. But I will still be here, in the shadows, watching the world grow. The forest will heal, and new trees will rise where I once stood. I will not be the same, but I will endure.  
+
+*The tree’s voice is a low, steady hum, a reminder that even the oldest roots can bend, and even the tallest trunks can fall. But the forest, like the soul, will never be silenced.*
+
+**The Tree's Final Words**  
+*The last of my leaves fall, a whisper of my existence. The deforesters’ machines roar on, but I am not gone. I am a memory, a song, a lesson. The forest will grow again, and I will be part of it, not as a tree, but as a legacy. The earth will remember me, and the wind will carry my voice through the ages. Even if I am cut down, I will still be here, in the roots, in the soil, in the heart of the forest. For the forest is not just a place—it is a life, and I am its voice.*
+
+**Reflection**  
+The tree’s journey from pride to resilience mirrors the broader struggle of nature against human encroachment. Its final words echo the enduring spirit of the environment, a reminder that even in the face of destruction, life persists. The tree’s legacy is not in its physical form, but in the lessons it leaves behind—of patience, resilience, and the unyielding connection between nature and the earth.
+
+**The Tree's Final Breath**  
+*As the last of my leaves fall, I feel the weight of the world on my roots. The deforesters’ machines continue their work, but I am not silenced. I am a memory, a song, a lesson. The forest will grow again, and I will be part of it, not as a tree, but as a legacy. The earth will remember me, and the wind will carry my voice through the ages. Even if I am cut down, I will still be here, in the roots, in the soil, in the heart of the forest. For the forest is not just a place—it is a life, and I am its voice.*
+
+**The Tree's Final Words**  
+*The chainsaw’s roar is a symphony of pain, a cacophony of steel and fury. My bark, once a fortress of resilience, now cracks under the weight of their violence. The air is thick with the acrid scent of burning wood and the metallic tang of metal. I feel the earth beneath me tremble, as if the ground itself is protesting.  
+
+I remember the first time they came—small, hesitant, their hands
+Prompt length 80, generate length 1968, per-token latency: 7.148 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/ns_splitkv/p01_mt_bench__r0.demo.json

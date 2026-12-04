@@ -1,0 +1,176 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k5_nacc_3e6abc0d10', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis – im wohlhabenden Londoner Südwestgürtel , der sich von Fulham bis Wimbledon erstreckt , haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k5_nacc/p16_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpxd7dgty0/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpxd7dgty0/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis – im wohlhabenden Londoner Südwestgürtel , der sich von Fulham bis Wimbledon erstreckt , haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert .
+assistant
+<think>
+Okay, let's tackle this translation. The user wants to translate a German sentence into English. First, I'll read through the original text to understand the context.
+
+The sentence starts with "Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis – im wohlhabenden Londoner Südwestgürtel, der sich von Fulham bis Wimbledon erstreckt, haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert."
+
+Breaking it down:
+
+- "Erstklassige Immobilien" translates to "Prime real estate" or "Top-class real estate."
+- "die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis" is a bit complex. "Nach Preis" means "by price," so "the top five to ten percent of the housing market by price." So, "the top five to ten percent of the housing market by price."
+- "im wohlhabenden Londoner Südwestgürtel, der sich von Fulham bis Wimbledon erstreckt" – "in the affluent London South West corridor, which extends from Fulham to Wimbledon."
+- "haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert" – "have increased by the record value of 11.8% in the last year."
+
+Now, putting it all together. I need to make sure the structure flows naturally in English. The original uses "die obersten fünf bis zehn Prozent" which is "the top five to ten percent." The phrase "nach Preis" is "by price," so "by price" is correct. 
+
+The location part: "Londoner Südwestgürtel" is "London South West corridor." "Von Fulham bis Wimbledon" is "from Fulham to Wimbledon." 
+
+The verb "haben sich verteuert" is "have increased" or "have appreciated." "Rekordwert" is "record value," so "record value of 11.8%." 
+
+Putting it all together: "Prime real estate – the top five to ten percent of the housing market by price – in the affluent London South West corridor, which extends from Fulham to Wimbledon, have increased by the record value of 11.8% in the last year."
+
+Wait, "im wohlhabenden Londoner Südwestgürtel" is "in the affluent London South West corridor." "Von Fulham bis Wimbledon" is "from Fulham to Wimbledon." 
+
+I should check if "South West corridor" is the correct term. Sometimes "South West" is used as a region, but "corridor" might be better here. Also, "haben sich verteuert" is "have increased" or "have appreciated." "Verteuern" can mean both increase in value and become more expensive. So "have increased by the record value of 11.8% in the last year" is accurate.
+
+I think that's a solid translation. Let me double-check the numbers and terms to ensure accuracy.
+</think>
+
+Prime real estate – the top five to ten percent of the housing market by price – in the affluent London South West corridor, which extends from Fulham to Wimbledon, have increased by the record value of 11.8% in the last year.
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+I'm glad I could help! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further assistance, feel free to ask. 😊
+
+You're welcome! If you have any more questions or need further
+Prompt length 104, generate length 1943, per-token latency 8.8125 ms

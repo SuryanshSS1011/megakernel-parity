@@ -1,0 +1,36 @@
+diff --git a/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh b/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh
+--- a/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh	2026-12-01 16:57:46.650088479 -0500
++++ b/include/mirage/persistent_kernel/tasks/ampere/task_header.cuh	2026-12-01 16:57:47.060104360 -0500
+@@ -9,6 +9,9 @@
+ #include "embedding.cuh"
+ #include "identity.cuh"
+ #include "multitoken_paged_attention.cuh"
++// mkparity: split-KV attention and its merge, as the Hopper and Blackwell headers include them.
++#include "merge_splitkv.cuh"
++#include "multitoken_paged_attention_split_kv.cuh"
+ #include "reduction.cuh"
+ #include "rmsnorm.cuh"
+ #include "rotary_embedding.cuh"
+diff --git a/python/mirage/mpk/persistent_kernel.py b/python/mirage/mpk/persistent_kernel.py
+--- a/python/mirage/mpk/persistent_kernel.py	2026-12-01 16:57:46.637087975 -0500
++++ b/python/mirage/mpk/persistent_kernel.py	2026-12-01 16:57:47.059104321 -0500
+@@ -1519,7 +1519,9 @@
+             ],
+             tb_graph,
+         )
+-        if self.target_cc == 100:
++        # mkparity: the "sm100" split-KV task emits the generic kernel from tasks/ampere,
++        # so Ampere (80, 86) can use it too.
++        if self.target_cc in (100, 80, 86):
+             self.kn_graph.register_task(tb_graph, "paged_attention_split_kv_sm100", params)
+         elif self.target_cc == 90:
+             self.kn_graph.register_task(tb_graph, "paged_attention_split_kv_hopper", params)
+@@ -1564,7 +1566,7 @@
+             ],
+             tb_graph,
+         )
+-        if self.target_cc == 100 or self.target_cc == 90:
++        if self.target_cc in (100, 90, 80, 86):
+             self.kn_graph.register_task(tb_graph, "paged_attention_split_kv_merge_sm100", params)
+         else:
+             raise ValueError(f"Unsupported target CC: {self.target_cc}")

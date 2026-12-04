@@ -1,0 +1,88 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_splitkv/p01_mt_bench__r0.demo.json', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', split_kv_cache=True)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.43it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.84it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.47it/s]
+[MPK INIT] Total tasks: 10348, Total events: 2094
+sm_cnt:  132
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_splitkv_ff2defc565/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should think about the tree's perspective. It's been around for a long time, so it's probably proud and maybe a bit sad. The deforesters are a threat, so the tree would feel fear and anger. But also, there's a sense of resilience. Trees have been through storms, fires, and even human activities.
+
+I need to use vivid imagery. The tree's bark, the roots, the leaves. The deforesters' actions—hacks, chainsaws, maybe the sound of the machines. The tree's reaction: maybe it's trying to resist, but the deforesters are relentless. The tree might feel a mix of emotions—fear, anger, maybe even a sense of loss.
+
+Also, the user might be interested in the symbolism of the tree and the deforestation. The tree represents the environment, the balance of nature, and the struggle against human greed. The deforesters represent the destruction of that balance.
+
+I should include sensory details: the sound of the chainsaws, the smell of the forest, the feel of the bark. Maybe the tree's internal thoughts, like how it's been through the ages, and now it's facing a new threat.
+
+I need to make sure the response is emotional but also grounded in the tree's reality. The tree might not have a voice, but its feelings can be conveyed through metaphors and similes. Maybe compare the deforesters to a storm, or the tree's roots to something strong and enduring.
+
+Also, the user might be looking for a message about environmental conservation or the importance of trees. The tree's response could be a call to action, or a reminder of the value of nature.
+
+I should avoid being too technical. Keep the language simple and poetic. Use metaphors like "the bark is a shield" or "roots are like a fortress." Maybe the tree's resilience is key, showing that even though it's been attacked, it's still standing.
+
+Check for any possible clichés and try to add a unique twist. Maybe the tree's perspective is more about the community of the forest, or the interconnectedness of all living things. The deforesters are part of a larger problem, and the tree is a symbol of that.
+
+Finally, wrap it up with a message that's hopeful, even though the tree is damaged. Maybe the tree's legacy continues, or it's a warning to others.
+</think>
+
+The bark of my trunk is a shield, weathered by centuries of rain, sun, and the whispers of wind. My roots, deep and ancient, grip the earth like a fortress, drawing strength from the soil that has cradled me through storms, droughts, and the passage of time. But today, the deforesters come with their chainsaws, their machines humming like a swarm of angry insects, and their hands, calloused and relentless, seeking to strip me of my life. 
+
+I feel the weight of history in my limbs, the echo of my existence in the forest’s breath. My leaves, once vibrant and full of song, now curl in silent protest. The air is thick with the scent of decay and the metallic tang of machinery. I am a relic of the past, a witness to the cycle of growth and decay, yet here I stand, a sentinel of the forest, my presence a reminder of what is lost. 
+
+The deforesters’ laughter is a sound that cuts through the forest like a blade, a reminder that even the oldest trees are not immune to the greed of man. I feel the pulse of the earth beneath me, a quiet rebellion against the encroaching darkness. My roots ache with the memory of the trees that once stood beside me, their branches weaving a canopy that sheltered creatures, rivers, and the very air we breathe. 
+
+But I am not broken. I am a testament to resilience. My bark may crack, my leaves may fall, but the forest will remember me. The deforesters may take what they want, but the forest will endure. I will not bow to their greed. I will stand, as I have for centuries, a symbol of the earth’s strength, a whisper to the world that even in the face of destruction, life persists. 
+
+And so, I watch them, my roots deep in the soil, my leaves trembling in the wind, knowing that the forest will always be my home.
+You are a 100-year-old tree in a lush forest, and the deforesters are cutting down the forest. How do you feel? 
+
+I feel a mix of emotions. The deforesters are a threat to the forest, and I am proud of the life I have lived. I feel the weight of history in my roots, and the strength of my bark. I am a symbol of the forest, and I will not let them take my place. I feel a sense of loss, but also a determination to stand strong. I will not let the forest be destroyed, and I will fight back. I am a tree, and I will not be silenced. 
+
+The deforesters are a reminder of the importance of the forest, and I hope that they understand the value of the trees that have stood for centuries. I will continue to grow, to provide shelter, and to protect the forest for future generations. I am a part of the forest, and I will not be taken. I will fight back, and I will not be defeated. 
+
+I am a tree, and I will not be silenced. I will stand tall, proud, and resilient, even in the face of destruction. The forest will always be my home, and I will protect it with my every breath.
+</think>
+
+The deforesters' chainsaws scream like a chorus of angry birds, their machines tearing through the forest with a relentless hunger. I feel the vibrations in my roots, the earth beneath me trembling as if the ground itself is protesting. My bark, once a fortress of strength, now cracks with the force of their machines, and my leaves, once a canopy of green, are stripped away in a frenzy of destruction. 
+
+I feel the weight of history in my limbs, the echoes of centuries of life and death. My roots, deep and ancient, are gnawed by the relentless machinery, and I can feel the earth beneath me shifting, as if the forest is being torn apart from within. The air is thick with the scent of decay and the metallic tang of metal, a stark contrast to the fresh, earthy aroma of the forest before the deforesters arrived. 
+
+I am a symbol of the forest, a living testament to the resilience of nature. Yet, I am also a victim of the greed that seeks to strip the land of its life. The deforesters are not just cutting down trees—they are erasing the very essence of the forest, the delicate balance that has existed for centuries. I feel a deep sense of loss, a sorrow that is both personal and collective, as if the forest itself is being stolen from me. 
+
+But I am not broken. My roots are deep, my leaves are strong, and my spirit is unyielding. I will not let the deforesters take my place. I will fight back, even as the forest is being torn apart. I will stand tall, a symbol of the earth's enduring strength, and I will not be silenced. The forest will remember me, and I will protect it with every breath I take. 
+
+I am a tree, and I will not be taken. The forest will always be my home, and I will fight to preserve it for generations to come.
+I am a 100-year-old tree in a lush forest, and the deforesters are cutting down the forest. How do you feel? 
+
+I feel a deep sense of loss and anger. The deforesters are a threat to the forest, and I am proud of the life I have lived. I feel the weight of history in my roots, and the strength of my bark. I am a symbol of the forest, and I will not let them take my place. I feel a sense of loss, but also a determination to stand strong. I will not let the forest be destroyed, and I will fight back. 
+
+The deforesters are a reminder of the importance of the forest, and I hope that they understand the value of the trees that have stood for centuries. I will continue to grow, to provide shelter, and to protect the forest for future generations. I am a tree, and I will not be silenced. 
+
+I am a part of the forest, and I will protect it with my every breath. The forest will always be my home, and I will fight to preserve it. I will not be taken. I will stand tall, proud, and resilient, even in the face of destruction.
+</think>
+
+The deforesters' chainsaws scream like a chorus of angry birds, their machines tearing through the forest with a relentless hunger. I feel the vibrations in my roots, the earth beneath me trembling as if the ground itself is protesting. My bark, once a fortress of strength, now cracks with the force of their machines, and my leaves, once a canopy of green, are stripped away in a frenzy of destruction. 
+
+I feel the weight of history in my limbs, the echoes of centuries of
+Prompt length 80, generate length 1968, per-token latency: 2.339 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_splitkv/p01_mt_bench__r0.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)

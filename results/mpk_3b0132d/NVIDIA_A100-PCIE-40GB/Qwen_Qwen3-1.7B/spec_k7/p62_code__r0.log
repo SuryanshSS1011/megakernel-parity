@@ -1,0 +1,67 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Complete the following Python function.\n\n\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) ➞ True\n    \n    any_int(3, 2, 2) ➞ False\n\n    any_int(3, -2, 1) ➞ True\n    \n    any_int(3.6, -2.2, 2) ➞ False\n  \n\n    \n    '''\n", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p62_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp1ssoasmk/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp1ssoasmk/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def any_int(x, y, z):
+    '''
+    Create a function that takes 3 numbers.
+    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.
+    Returns false in any other cases.
+    
+    Examples
+    any_int(5, 2, 7) ➞ True
+    
+    any_int(3, 2, 2) ➞ False
+
+    any_int(3, -2, 1) ➞ True
+    
+    any_int(3.6, -2.2, 2) ➞ False
+  
+
+    
+    '''
+
+assistant
+<think> Gratisobelolecellanobelellanellanosaicularosaosaosaosaosaosaosaosaosaosa geeosaosaosaitimosaosaosaAAPosaosaosaarityosaosaosaymbosaosaosakestosaosaosa齐osaosaosaicotosaosaosaatenosaosaosaivableecaosaosaosaeyerosaosaosaivilosaosaosaotalosaosaosaIClientosaosaosaulousosaosaosaismaticosaosaosaภาพ Judiciaryathaosaosaosaиз Judiciaryosaosaosaverityosaosaosaiumhapsosaosazes motionsWINDOWS蜒 somehowonderuladoenet{/-Time-Timeyclycl yardprior laprior yard-yard-Time previously-Time-Time岁以下ál pic-Timeubi-yardITERál-Time-Timeprior yard laprior la previouslyprior laprior出示�áltti-Time-Time-TimeálálITERál_LSB瑾ál-tools-Timeál-yard yardycl pic-Time瑾álleklekleklekbloblekleklekcomboálálálttitti�ttitti� la la la la-smSDITERITER-sm-smITER previouslyipeipeipeITERürürITER鸷ipeüripeITERür-numipeipeipeürlekürSSlekbwipelekipeipeipeürleklekSSiane-countrylä SLOT ISPuffledlickIOD大会上.insertBeforekt youngerkt amenkt amen amen amen amen amen amen amen amen amen amenxithtarxitidersxit...\пепепеhtaripeinz冷水ipe hone冷水 unset unordered unordered(ws(ws(ws unorderedhtarhtarhtarhtarhtarhtarhtarhtarhtarhtarhtarhtarhtarhtarhtarhtarhtarhtar McBETA冷水冷水冷水wkhtarxitxithtarbwxitTarTarTarLTRovybwhtarbwbwbwETAETArezETA-innerETAETAETA ske ske冷水htaryzhtar冷水冷水htarxithtarhtarkiehtarhtarovykiebwzw-inner-inner-innerETALabelsETAetroetroETAETAETAETAETA冷水 matte不方便creatureellen/tools unle samtonto杼 yên yên yên yên yên=https=https=https=https yên yên yên yên yên yên yên yên yên yên yên yên=httpsúc=https yên=https=https yên=https yên=https=https=https yên yên yên yên yên yên yên yên yên yên yên yên tor=https=https=https tor=https=https=https=https=https=https峡谷=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=https=httpsiolaiolaiolaiolaiolaiolaiolaiolaiolaiola=httpsconi加盖unlikely&pageiniumyh)[-_TRANSunlikelyunlikelyIODIODunlikely#lineunlikelyunlikely')['属于自己')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['unlikelyunlikelyunlikelyunlikelyunlikely属于自己unlikelyunlikelyunlikelyunlikelyunlikelyunlikelyIODunlikelyunlikely.setItemunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikely')['')['#line')['hb归属于')['')['')['')['')['')['')['')['')['')['')['unlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyunlikelyeousunlikely#lineunlikely#lineunlikelyunlikelyunlikely')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['')['unlikelyiolapeciesningenortho.fr.fr.frynet.frynetynetynet.frynetmort.frynetynetiolamortynetynetritableynetynetificeificeynetynetynet vedynetmortmortynetmortynetynet站长ificemortynetificeynetynetsynynetynetynetivalentmortmortmortmortmortmortmortmortmortmortotionEventinateritablemortmortmortinateinatemortmortificemortynet站长ètresmortmortmortvormortmortmortvormortmortmortmort站长ètresètresètresètresmortmortvorvormortmortvorref改编改编改编mort改编mortmortmortvorvorvormortvor改编fricaètresètresmortvormortvormort.templatesadoluraterage边QualifiedNamedit学家iku ấytoBe jobs������ioc���,,,,,,,,�摘编�� jobs�slots�uilduilduilduilduilduilduilduilduilduild不完slots���uild���uet���calcul���uetthed���thed����uetuet��calcul套房�������uettheduet��uetuetuet我爸���uet usize我爸我爸髡我爸我爸uetuetuetuetuetuetuetuetuetuetuetuetuetuen我爸我爸riaduet��uetuetuetuetuetuetuetthed.setDefaultthedintage Lifetime treester Respect.hasNext vastlifetimeyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneyleneDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeyleneDeltaTimeDeltaTimerierDeltaTimeDeltaTimeDeltaTimerierylene行长DeltaTimeDeltaTimeDeltaTimeyleneyleneyd行长DeltaTimeDeltaTimeDeltaTimeDeltaTimerierrierDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeineliolaiolaDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeinel行长DeltaTimeineliolaiolaiolaineliolaiolaiolaDeltaTimeiolaDeltaTimeiolaDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeDeltaTimeineloded不住igor不住不住aghaghaghaghunlikelyeoaghaghikalanianymeaniananianqidaniananiananiananianaghaniananiananian玩家来说aghaghaghaquaghaguidasqidaquaguqidqidqidqidanianqidqidaniananian))*(anian))*(aniananiananianaquaquaniananianaquandleaquaquanianaquaniananiananiananiananianaquaquaquanianaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaquaniananiananiananiananiananiananiananiananianhbaquaniananianaquaquaquhbicolanianhbáriaixel Keyboard Said羲/topicstur磐摆在磐摆在磐摆在摆在摆在磐摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在摆在ught磐磐鄱鄱鄱磐鄱磐鄱鄱鄱鄱鄱鄱摆在磐磐鄱 trầm磐磐磐磐磐磐磐磐磐磐鄱quarter磐tur磐tur磐磐磐tur磐turtur磐磐磐磐磐磐磐磐磐磐磐磐turtur磐磐磐磐磐磐磐磐磐磐磐磐磐磐磐磐turturturtur@property孤立 DEALagh trusts涌现出iffenz堰堰堰堰ernal堰三分堰堰堰上下游堰三分堰nis堰堰堰heid堰堰堰heidopport堰堰堰opport堰堰opport三分堰堰.fr堰堰堰opportopport堰堰opportopportopport堰opport堰opport堰opportopport.fr堰堰opportopport三分堰opport堰opportopportopportopportlayer堰堰堰opportopportopportopportopportopportopportreaterreater堰堰堰制服堰堰堰opportopportopportopportopportopporternal堰堰堰ernalreater堰ernal堰ernalernalernalernal堰ernalnhernalernal堰reaterernal堰堰reater堰ernalreaterreaterreed_PS-minusenusencers halftime pdfopic供图inel Shares Sharesinel Sharesinelinelinelinel Sharesinelinelinelinelinelinelinelinelinelinelinelinelinel Sharesesterismeester Shares Sharesester Sharesinel Shares Sharesardenismanester Sharesisman Sharesisman Shares Shares Sharesdevicesọyreyreyreyreyreyreyreyreyreyreyreyreyreesteryreesterdevices Sharesdevicesdevicesester Sharesestercontroọesterọ斯顿ọọ斯顿yrecontro斯顿imancontrocontrocontrocontrocontroester涣estercontroesterestercontrocontrocontrocontrocontrocontro斯顿contro斯顿斯顿斯顿斯顿斯顿斯顿controcontrocontrocontrocontrocontroьтестиcontrocontrocontro斯顿controcontroьтеnement значtransposeleyspublicationчинënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënfallfallënfallënënënënënënënënënënënënënënënënënënënënënënënënënënënfallfallfallënfallfallfallënënfallitetënimarënënënënënënënënënënënуглënënënënënënënënënënënënënënënënënënënënënënënënënënënimariemughteyaidency你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好��你好你好你好��你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好enus你好你好你好你好你好你好你好你好你好你好你好idency你好你好你好你好你好你好你好你好你好你好enusParticles你好你好你好你好你好你好你好你好你好你好你好enus你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好iolaiola说得你好你好iola冻结ablsizesphetсудiolaemento国立Defaults的时间里的时间里的时间里的时间里的时间里的时间里的时间里的时间里的时间里的时间里写的的时间里的时间里的时间里写的的时间里的时间里的时间里的时间里写的写的的时间里的时间里yn的时间里的时间里的时间里 сит的时间里的时间里的时间里 ситattached的时间里的时间里的时间里 всего的时间里attached的时间里的时间里(round的时间里的时间里的时间里 сит сит的时间里的时间里 сит сит的时间里的时间里的时间里 сит的时间里的时间里的时间里的时间里 сит сит ситителейителейителей WWWителейителейителей WWW WWWителейителейcej ideally WWWителейителей WWW ситителейителей WWW WWW WWW WWWителей WWWителей WWW WWW WWW WWW WWW WWW WWW WWW WWW WWW WWW WWW WWWcej WWW WWWителей WWW
+Prompt length 164, generate length 1883, per-token latency 8.6875 ms

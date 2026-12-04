@@ -1,0 +1,100 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/spec_k5_ad2ddc3dcb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Summarize: Breathing in second-hand cigarette smoke has been shown to increase the risk of cancer in humans. Now, researchers have shown that passive smoking affects plants too, which can take up nicotine from contaminated soil and plumes of smoke. The finding may explain why some spices, herbal teas and medicinal plants have high concentrations of nicotine in them, despite none being allowed in insecticides. Researchers have shown that passive smoking affects plants too, which can take up nicotine from contaminated soil and plumes of smoke (illustrated with a stock image) Nicotine was frequently used as an insecticide until it was banned by the European Union in 2009 because of its toxicity. But a surprisingly large number of food crops and plant-derived products still contain very high levels of nicotine. Dirk Selmar and his colleagues at the Technical University of Braunschweig, Germany, set out to uncover whether there are reasons for this beyond the use of illegal insecticides. They used peppermint plants, which contain minimal traces of nicotine, in a series of mulching and fumigation experiments. He said: ‘Tremendously elevated nicotine levels were detected after fumigation with cigarette smoke.’ The researchers showed for the\xa0that that peppermint plants (a stock image is shown) can take up high concentrations of nicotine from contaminated soils, as well as taking in the drug from smoke. Cats and dogs whose owners smoke are twice as likely to develop some types of cancer as those whose owners do not. Dogs that are exposed to tobacco smoke are much more likely to develop nose and lung cancers than dogs not exposed to smoke. Smaller pets and birds can also be affected as they are very sensitive to the effects of smoke. Previous research, by Tufts University, near Boston, US, also found that cats that live with smokers are twice as likely to develop Feline Lymphoma, a serious cancer of the blood and immune system. It is believed that when cats groom themselves they ingest contaminated dust, soot, ash and nicotine which was caught in their fur. They also showed for the first time that that peppermint plants can take up high concentrations of nicotine from contaminated soils. The team analysed plants in soil mulched with cigarette tobacco for more than nine days to find that the resulting nicotine concentrations in them were several times higher than the maximum residue level set by European authorities. The study, published in Springer’s journal Agronomy for Sustainable Development, suggests that the reported high levels of this substance may indeed originate from tobacco. The researchers found a drastic decrease in nicotine concentration in plants as time progressed. This is likely because nicotine was taken up by the roots of the peppermint plants and processed in their leaves. ‘Our results suggest that the widespread occurrence of nicotine in medicinal, spice and food plants may, at least in part, be due to other nicotine sources apart from the illegal use of insecticides,’ Dr Selmar said. As well as being interesting to the food industry, the findings prove that substances such as alkaloids, can be transferred from one plant, after its death, to another. Such ‘horizontal transfer of natural products’ sheds light on the hitherto unexplained success behind farming practices such as crop rotation and the co-cultivation of certain vegetables.', save_tokens='/tmp/out/mpk_3b0132d/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/spec_k5/p24_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.77it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.06it/s]
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/mirage/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/opt/mirage/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+sm_cnt:  132
+Compiling megakernel using the following command line:
+['/usr/local/cuda/bin/nvcc', '/tmp/tmpvpm1k0m4/test.cu', '-O3', '-I/usr/local/include/python3.11', '-I/opt/mirage/include', '-I/opt/mirage/include/mirage/persistent_kernel', '-I/opt/mirage/deps/cutlass/include', '-I/opt/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=9', '-arch=sm_90a', '-gencode=arch=compute_90a,code=sm_90a', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpvpm1k0m4/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=90', '-DMIRAGE_BACKEND_USE_CUDA']
+Finished megakernel compilation...
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: Breathing in second-hand cigarette smoke has been shown to increase the risk of cancer in humans. Now, researchers have shown that passive smoking affects plants too, which can take up nicotine from contaminated soil and plumes of smoke. The finding may explain why some spices, herbal teas and medicinal plants have high concentrations of nicotine in them, despite none being allowed in insecticides. Researchers have shown that passive smoking affects plants too, which can take up nicotine from contaminated soil and plumes of smoke (illustrated with a stock image) Nicotine was frequently used as an insecticide until it was banned by the European Union in 2009 because of its toxicity. But a surprisingly large number of food crops and plant-derived products still contain very high levels of nicotine. Dirk Selmar and his colleagues at the Technical University of Braunschweig, Germany, set out to uncover whether there are reasons for this beyond the use of illegal insecticides. They used peppermint plants, which contain minimal traces of nicotine, in a series of mulching and fumigation experiments. He said: ‘Tremendously elevated nicotine levels were detected after fumigation with cigarette smoke.’ The researchers showed for the that that peppermint plants (a stock image is shown) can take up high concentrations of nicotine from contaminated soils, as well as taking in the drug from smoke. Cats and dogs whose owners smoke are twice as likely to develop some types of cancer as those whose owners do not. Dogs that are exposed to tobacco smoke are much more likely to develop nose and lung cancers than dogs not exposed to smoke. Smaller pets and birds can also be affected as they are very sensitive to the effects of smoke. Previous research, by Tufts University, near Boston, US, also found that cats that live with smokers are twice as likely to develop Feline Lymphoma, a serious cancer of the blood and immune system. It is believed that when cats groom themselves they ingest contaminated dust, soot, ash and nicotine which was caught in their fur. They also showed for the first time that that peppermint plants can take up high concentrations of nicotine from contaminated soils. The team analysed plants in soil mulched with cigarette tobacco for more than nine days to find that the resulting nicotine concentrations in them were several times higher than the maximum residue level set by European authorities. The study, published in Springer’s journal Agronomy for Sustainable Development, suggests that the reported high levels of this substance may indeed originate from tobacco. The researchers found a drastic decrease in nicotine concentration in plants as time progressed. This is likely because nicotine was taken up by the roots of the peppermint plants and processed in their leaves. ‘Our results suggest that the widespread occurrence of nicotine in medicinal, spice and food plants may, at least in part, be due to other nicotine sources apart from the illegal use of insecticides,’ Dr Selmar said. As well as being interesting to the food industry, the findings prove that substances such as alkaloids, can be transferred from one plant, after its death, to another. Such ‘horizontal transfer of natural products’ sheds light on the hitherto unexplained success behind farming practices such as crop rotation and the co-cultivation of certain vegetables.
+assistant
+<think>
+Okay, let's see. The user wants a summary of the provided text. First, I need to read through the entire passage carefully to understand the main points.
+
+The text starts by talking about how second-hand smoke increases cancer risk in humans, and now it's found that passive smoking affects plants too. Plants can absorb nicotine from contaminated soil and smoke. This might explain why some spices and herbs have high nicotine levels even without being used as insecticides. The study by Dirk Selmar and colleagues at TU Braunschweig used peppermint plants in experiments. They found that after fumigation with cigarette smoke, the plants had high nicotine levels. The study also mentions that cats and dogs around smokers are more prone to cancer, especially lung and nose cancers. The research shows that nicotine is taken up by plants through the soil and smoke, and the study's findings suggest that the high nicotine levels in plants might not be from illegal insecticides but other sources. The study's results are published in a journal, and the implications include horizontal transfer of natural products between plants, which could affect farming practices like crop rotation.
+
+I need to make sure the summary captures all these points concisely. Start with the main finding about plants absorbing nicotine from smoke, mention the study's methods and results, the implications for human health (cats and dogs), the connection to food and medicinal plants, and the broader agricultural implications. Avoid technical jargon but keep it accurate. Check for any key details like the European Union ban on nicotine as an insecticide, the time frame of the study (nine days), and the reduction in nicotine concentration over time. Also, note the horizontal transfer aspect and the study's publication in a specific journal. Make sure the summary is structured logically, starting with the main discovery, then the methods, the health implications, the plant findings, and the broader agricultural impact.
+</think>
+
+**Summary:**  
+Research reveals that passive smoking affects plants, enabling them to absorb nicotine from contaminated soil and cigarette smoke. This explains why some spices, herbs, and food crops contain high nicotine levels, despite not being used as insecticides. A study by Dirk Selmar and colleagues found that peppermint plants exposed to cigarette smoke accumulated significant nicotine, with concentrations up to 10 times higher than regulatory limits. Cats and dogs around smokers are twice as likely to develop cancer, likely due to nicotine ingested through contaminated dust. The study highlights that nicotine in plants may originate from non-illegal sources, such as soil contamination, and suggests horizontal transfer of natural products between plants. This finding could influence agricultural practices, such as crop rotation, and underscores the broader ecological impact of nicotine in ecosystems. The study, published in *Agronomy for Sustainable Development*, emphasizes the need to consider plant contamination risks in food and medicinal products.
+</think>
+
+**Summary:**  
+Research demonstrates that passive smoking, through the absorption of nicotine from contaminated soil and cigarette smoke, affects plants, leading to elevated nicotine levels in crops and herbs. This explains why some spices, herbal teas, and medicinal plants contain high nicotine levels, even without being used as insecticides. A study by Dirk Selmar and colleagues found that peppermint plants exposed to cigarette smoke accumulated nicotine, with concentrations up to 10 times higher than regulatory limits. Cats and dogs exposed to tobacco smoke are twice as likely to develop cancer, likely due to nicotine ingested through contaminated dust. The study highlights that nicotine in plants may originate from non-illegal sources and suggests horizontal transfer of natural products between plants, potentially impacting agricultural practices like crop rotation. The findings, published in *Agronomy for Sustainable Development*, emphasize the ecological and health implications of nicotine in ecosystems.
+
+**Key Points:**  
+1. **Passive Smoking in Plants:** Plants absorb nicotine from contaminated soil and cigarette smoke, leading to high nicotine levels in crops and herbs.  
+2. **Health Implications:** Cats and dogs around smokers are at higher risk of cancer (e.g., lung, nose cancers), likely due to nicotine ingestion.  
+3. **Nicotine Sources:** High nicotine levels in plants may stem from non-illegal sources (e.g., soil contamination) rather than illegal insecticide use.  
+4. **Ecological Impact:** Horizontal transfer of nicotine between plants could influence farming practices, such as crop rotation.  
+5. **Study Findings:** Peppermint plants exposed to cigarette smoke accumulated nicotine, with concentrations up to 10 times higher than regulatory limits.  
+6. **Broader Implications:** The study underscores the need to consider plant contamination risks in food and medicinal products, and highlights the role of nicotine in ecosystems.
+
+**Final Summary (concise):**  
+Passive smoking affects plants, allowing them to absorb nicotine from contaminated soil and smoke, leading to elevated nicotine levels in crops and herbs. This explains the high nicotine content in some spices and medicinal plants, despite not being insecticides. Research shows that cats and dogs around smokers are twice as likely to develop cancer, likely due to nicotine ingestion. The study highlights that nicotine in plants may originate from non-illegal sources and suggests horizontal transfer of natural products between plants, impacting agricultural practices. The findings, published in *Agronomy for Sustainable Development*, emphasize the ecological and health risks of nicotine in ecosystems.
+
+**Final Answer (100 words):**  
+Passive smoking affects plants, enabling them to absorb nicotine from contaminated soil and cigarette smoke, leading to elevated nicotine levels in crops and herbs. This explains the high nicotine content in some spices and medicinal plants, despite not being insecticides. Research shows that cats and dogs around smokers are twice as likely to develop cancer, likely due to nicotine ingestion. The study highlights that nicotine in plants may originate from non-illegal sources and suggests horizontal transfer of natural products between plants, influencing agricultural practices. The findings, published in *Agronomy for Sustainable Development*, emphasize the ecological and health risks of nicotine in ecosystems.
+
+**Final Answer (100 words):**  
+Passive smoking affects plants, allowing them to absorb nicotine from contaminated soil and cigarette smoke, leading to elevated nicotine levels in crops and herbs. This explains the high nicotine content in some spices and medicinal plants, despite not being insecticides. Research shows that cats and dogs around smokers are twice as likely to develop cancer, likely due to nicotine ingestion. The study highlights that nicotine in plants may originate from non-illegal sources and suggests horizontal transfer of natural products between plants, influencing agricultural practices. The findings, published in *Agronomy for Sustainable Development*, emphasize the ecological and health risks of nicotine in ecosystems.
+
+**Final Answer (100 words):**  
+Passive smoking affects plants, enabling them to absorb nicotine from contaminated soil and cigarette
+Prompt length 684, generate length 1369, per-token latency 4.28125 ms
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel

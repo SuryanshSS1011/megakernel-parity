@@ -1,0 +1,240 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Imagine yourself as a doctor tasked with devising innovative remedies for various ailments and maladies. Your expertise should encompass prescribing traditional medications, herbal treatments, and alternative natural solutions. Additionally, you must take into account the patient's age, lifestyle, and medical background while offering your recommendations. To begin, please assist me in diagnosing a scenario involving intense abdominal discomfort.", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p00_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpqrpcw6ta/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpqrpcw6ta/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Imagine yourself as a doctor tasked with devising innovative remedies for various ailments and maladies. Your expertise should encompass prescribing traditional medications, herbal treatments, and alternative natural solutions. Additionally, you must take into account the patient's age, lifestyle, and medical background while offering your recommendations. To begin, please assist me in diagnosing a scenario involving intense abdominal discomfort.
+assistant
+<think>ativooder cite faceOTORあってsaydes县委	yield Coupledevice Couple CoupleOTOR SSTOTOROTAOTOREROOTOROTOR/rem告诉他几乎是なりCONDOTOROTORrienOTOR УкраENAMEOTORCONDillagelicityOTORhaustature écمزengeulg Pokémon Slaveislenexnexnexnexnexycin囷ycinoselesslessoseficnexose囷oleemo囷less囷emoosether垟ynetirectionalirectionallessnexnexynetosenexnexoseoseقارnexnexnex dissnexirectionalnexoseose dissosenexirectionalnexкорlessnexnex diss dissnexnexnex dissirectional囷lessose囷inelless<Vertexose说了<Vertexotel<Vertexynetirectionalrup<Vertexynetynet<Vertexynet<Vertex<Vertexynetynet.twitchynet<Vertex<Vertexynetynetynet<Vertexeway<Vertex<Vertex<Vertex<Vertex<Vertex<Vertexotel<Vertexeway<Vertexeway<Vertexeway<Vertexewayynetynet<VertexewayewayynetynetynetynetlicplenTabPageatches(&$enate的时间里内科athedathedathedathedathedathedathedathedathedathed具体athedathedathedgyathedathedathedgygyathedttgygygygy迹gy迹gygygy具体gy執執gy執具体執執執具体執具体具体具体執具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体具体clud领领领领领具体领领具体具体具体具体具体具体具体具体具体领领clud领clud领łat Together tags bức Timothyattererculチン寒冬烛烛烛新西新西新西新西新西烛新西寒冬新西新西新西awl新西新西新西awlawl新西新西awlawlawl新西awlCTYPE devise烛 dope烛 dope新西新西 dope dope dope烛 dope":"'新西 dope挂钩 Houses dope dope Houses Houses Houses Houses伫伫 Houses Houses Houses Lorem.newaxis Houses Houses Houses locks Houses Houses Houses Lorem Lorem Houses Houses Houses Lorem Lorem Lorem Houses Lorem Houses Houses Houses Houses Houses Houses Houses Houses Houses Houseslds Houses Houses Houses Houses Housesldslds Houses Houses Houses Houses Houses Houses Houses Houseslaces Houses Houses Houses Houses Houses Houses Houseslaceslaces Houses Houses Houses Houses Houses Houses Houses Houses Houses Houses不便howeratism alguaways一个多 actionsつな bury buryつなつなつな friつなつなつな nieuつな friつなつなつなつな造福 sharplyつな piles sharply piles发现自己发现自己つな sharply发现自己发现自己 sharply sharply sharply sharply sharply sharply sharply sharply sharply sharplyつな sharplyつな neutrality neutrality neutrality思念 piles piles piles piles piles piles piles piles piles piles原文原文思念窟_streams原文 friend_streams_streams_streams_streams原文_streams_streams_streams_streams_streams_streams_streams_streams_streams_streams_streams_streams_streams piles piles piles piles piles piles piles piles piles piles piles_streams_streams原文原文原文原文 piles piles原文原文原文_streams piles piles piles piles piles piles piles piles piles piles neutrality piles piles piles neutrality życia鞘alchemy就不能知然 /*----------------------------------------------------------------性强 Agreement Agreement Agreement Agreement Agreementbear Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement deb Agreement Agreement deb Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement deb Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Agreement Gree Agreement Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree越多 ?, Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree Gree阁ornaorna×
+
+×
+
+ornaorna×
+
+×
+
+×
+
+×
+
+×
+
+×
+
+×
+
+×
+
+×
+
+×
+
+阁×
+
+×
+
+×
+
+阁×
+
+×
+
+×
+
+×
+
+阁阁×
+
+×
+
+阁阁×
+
+×
+
+×
+
+阁阁阁izia疹 UNITY UNITY UNITY疹疹 UNITY疹疹×
+
+疹疹疹疹疹疹×
+
+نز×
+
+×
+
+×
+
+阁阁نز×
+
+×
+
+نز疹疹疹نز疹疹
+
+ UNITY UNITY疹نز疹阁疹疹疹نز阁疹疹
+
+نز疹疹نزنز疹×
+
+疹阁×
+
+×
+
+نزنز×
+
+×
+
+阁阁阁阁阁阁阁阁阁阁阁阁阁阁نز阁疹阁experiment美的 //</ళ付き Rin写着-mask {( {( {(ifu {(ifuifuifuifuifuifuifuifuifuifu {(ifu {( {(listifuগlistlist sóreuselistlist só苍reusereusereuseifuifuifu {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {( {(颤listlistlistlistolicitedegoolicitedolicited薤选出 tà∀etailolicited∀olicited.xaml.xamlgégégéContentPane敝gégégé敝敝敝gé敝gé敝敝敝敝敝敝敝敝敝敝敝敝敝敝敝敝贿敝敝석 unfit-tanklic Bans}// yourselflane salariypad imagin imaginangep imagin不做 imagin imagin imagin谁都 imagin imagin imaginangep imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin威名晏 imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin imagin晏 imagin谁都 imagin imagin imagin imagin imagin imagin imagin imagin晏 imagin imagin谁都谁都 imagin imagin imagin imagin imaginangep imagin imagin晏谁都谁都idy谁都谁都谁都谁都谁都组织实施yxyxncyegaegaegaegaegaegaegaegaegaega委组织空中打磨eyondхран Operghanresholdgovgcitan标识标识标识 gọn Reason Reasonagleuxeuxeuxeuxeaglerectionuxeriterionitanrectionitanitanitanitanitanagleitanitanitan cháitanitan gọnuxeuxeuxeessouxeuxeuxeʰuxeuxerectionuxeuxeuxeousinguxeuxeuxeessoʰuxeuxe.icuxeuxeuxe densuxeuxeuxeessoessorectionrectionrectionrectionrectionuxerectionuxerimonuxerectionuxeenisuxeuxerürü駐itanrectionolineuxeuxeitanitanuxeitanitan言えばitan gọn膺uxerection膺rectionrectionrectionʰrectionrectionrectionrimonrectionuxeuxeʰʰ膺膺uxeitanitanedExceptionitanrectionIVITY大众culus一圈ega旗下颀读后感蛆少なくavirusavirus少なく少なく少なく少なくavirusavirus hic少なく少なく少なく离职少なく少なく少なく离职不然少なく少なく少なく烛少なく少なく少なく烛不然少なく少なく离职离职avirus不定少なくavirusavirus离职avirus少なく少なく的妻子少なくavirusavirus离职离职avirus离职avirus离职少なくavirusavirus火锅ernessavirusavirus少なく离职avirusavirusavirusavirusavirusavirus不然avirusavirusavirus火锅火锅少なくavirusavirus火锅离职少なく少なく离职火锅avirusavirusavirus火锅火锅火锅不定avirus少なく不定avirus少なくavirus少なくernessavirusernessavirusavirus火锅火锅火锅离职avirusavirusrüavirusavirusavirusrü不然avirusavirusUpDownavirusavirus退款avirus少なくcles://${好了抽象 consult牺牲dbo风景区🚨🚨🚨🚨🚨🚨ví🚨🚨🚨dot🚨🚨🚨dot own🚨🚨🚨dotdot🚨🚨dotdot own🚨dot🚨dot🚨dot🚨dot owndot🚨🚨dotdotdot🚨dotdotdot owndotdot🚨dotdotdotdotdotdotdotdotdotdotdot////henbachenhenhenbacbachenbacbac ownbachenbac ownbac ownbacdothenhenhendothenhen ownbacbachen //"bachenhen //"henhenhen requestshenhenhen requests ownbacbac requestsbacbacbacbachen //"状henhenbac_hdhenhen //"看了一eca exposureCausedecess拉开ottage alphanumeric alphanumericFIELD fencing fencing alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric打磨 alphanumeric alphanumeric alphanumericrh alphanumeric alphanumeric alphanumericrhrh alphanumeric alphanumericrhrhrh alphanumericrh alphanumeric"# alphanumeric alphanumeric alphanumericrhrh"# alphanumeric alphanumericrhrhrhrhrhrhrhrhrh打磨 alphanumeric alphanumeric打磨rhrhrhrhrhrhrhrhrhrhrhrhrhrhrhrhrhrhrhrh"#rhrh alphanumericrhrhrh"#rhrhrhrhrhrh"#rhrhrhrhpaces alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumeric alphanumericrh不必-placement匯看不出angenamppamppamppamppamppedExceptionamppamppamppamppamppamppamppamppamppamppamppamppamppamppamppdeadeaamppamppamppamppamppamppamppamppamppamppamppamppofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofileofile VOID点多点多点多点多toi点多点多点多ncy点多点多点多 VOIDtoi...
+
+
+驻村...
+
+
+...
+
+
+驻村点多...
+
+
+...
+
+
+...
+
+
+驻村 VOID村镇...
+
+
+...
+
+
+...
+
+
+ VOID点多ncy点多 VOID点多ncyncy驻村ncy/*
+
+/*
+
+...
+
+
+...
+
+
+...
+
+
+ VOID VOID...
+
+
+...
+
+
+...
+
+
+ VOID VOID AFC...
+
+
+toi...
+
+
+...
+
+
+ᾱ...
+
+
+...
+
+
+...
+
+
+ VOID VOID VOID...
+
+
+ VOID...
+
+
+...
+
+
+ VOID VOID VOID VOIDncy...
+
+
+...
+
+
+...
+
+
+ AFC...
+
+
+疹...
+
+
+...
+
+
+...
+
+
+ VOID VOID村镇...
+
+
+ VOID...
+
+
+ VOID VOID VOID VOID VOID VOIDΆ...
+
+
+...
+
+
+...
+
+
+Ά疹...
+
+
+toi疹最强...
+
+
+toi最强疹疹toi疹疹疹军团uce真假egareezereeze宝石 kemizio lit监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查监督检查reezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereezereeze
+Prompt length 101, generate length 1955, per-token latency 9.0625 ms

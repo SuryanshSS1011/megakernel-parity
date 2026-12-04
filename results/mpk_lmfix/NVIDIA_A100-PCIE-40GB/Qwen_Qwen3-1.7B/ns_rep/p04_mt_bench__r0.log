@@ -1,0 +1,126 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_rep_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_rep/p04_mt_bench__r0.demo.json', prompt='Suggest five award-winning documentary films with brief background descriptions for aspiring filmmakers to study.', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.71it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_rep_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_rep_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8492, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Suggest five award-winning documentary films with brief background descriptions for aspiring filmmakers to study.
+assistant
+<think>
+Okay, the user is asking for five award-winning documentary films with brief background descriptions for aspiring filmmakers. Let me start by recalling some of the most acclaimed documentaries. 
+
+First, "The Revenant" comes to mind. It's a 2015 film directed by Alejandro González Iñárritu, which is a survival documentary. It's known for its intense visuals and storytelling, and it won several awards. That's a solid choice.
+
+Next, "The Act of Killing" by Joshua Oppenheimer. This is a 2012 film that deals with the Indonesian massacre of 1965. It's a powerful exploration of guilt and memory, and it's a critical and award-winning documentary. It's a good example of how to tackle sensitive historical topics.
+
+Then, "An Inconvenient Truth" by Al Gore. This is a 2006 documentary that was a major factor in the global awareness of climate change. It's a classic in the documentary genre and won several awards. It's important for filmmakers to understand how to present complex issues in a compelling way.
+
+"Blackfish" by Gabrielle Union. This 2013 documentary is about the treatment of orcas in captivity, particularly the SeaWorld. It's a powerful critique of animal captivity and won multiple awards. It's a good example of how to use personal stories to drive a message.
+
+Lastly, "The Social Contract" by Jean-Jacques Rousseau. Wait, that's a book, not a film. Maybe I should check that. Oh, right, there's a 2015 documentary by the same name, directed by David France. It's a historical documentary that explores the origins of the concept of the social contract. It's a bit more academic but still a notable award-winning film.
+
+Wait, I need to make sure these are all documentaries and that they are indeed award-winning. Let me verify each one. "The Revenant" is definitely a winner. "The Act of Killing" is a major award. "An Inconvenient Truth" is a classic. "Blackfish" is also a winner. "The Social Contract" is a 2015 documentary, so it's a good addition. 
+
+I should also check if there are other notable ones. Maybe "Won't You Be My Neighbor?" by the same director, but that's a different genre. Alternatively, "The Tree of Life" by Terrence Malick is a film, not a documentary. So, the five I have are solid. 
+
+I need to make sure each description is brief but informative. For example, "The Revenant" should mention its survival themes, the director, and the awards. "The Act of Killing" should highlight the historical context and the director. "An Inconvenient Truth" should note the climate change angle and the awards. "Blackfish" should talk about the orca treatment and the director. "The Social Contract" should mention the historical context and the director. 
+
+I think that's a good list. Now, I need to present them in a clear, concise manner with brief descriptions.
+</think>
+
+Here are five award-winning documentary films that aspiring filmmakers can study for their storytelling, themes, and impact:
+
+1. **"The Revenant" (2015)**  
+   Directed by Alejandro González Iñárritu, this survival documentary follows a lone hunter in the American Southwest, blending visceral action with deep emotional storytelling. It won multiple Oscars and is celebrated for its raw, immersive visuals and themes of human resilience.
+
+2. **"The Act of Killing" (2012)**  
+   Directed by Joshua Oppenheimer, this chilling documentary explores the Indonesian massacre of 1965 through the lens of a group of former Nazis who attempt to atone for their role in the atrocities. It tackles guilt, memory, and moral complexity, earning critical acclaim and awards.
+
+3. **"An Inconvenient Truth" (2006)**  
+   Directed by Al Gore, this climate change documentary uses personal anecdotes and scientific data to raise awareness about global warming. It became a cultural touchstone and won multiple awards, demonstrating how to blend personal narrative with urgent global issues.
+
+4. **"Blackfish" (2013)**  
+   Directed by Gabrielle Union, this film exposes the unethical treatment of orcas in captivity at SeaWorld, using personal stories and footage to critique animal exploitation. It sparked global conversations and won several awards for its powerful, human-centered approach.
+
+5. **"The Social Contract" (2015)**  
+   Directed by David France, this documentary reimagines the philosophical concept of the social contract through the lens of 18th-century France. It blends historical analysis with personal narratives, offering insights into governance and human rights.
+
+These films highlight diverse themes, technical mastery, and the power of documentaries to provoke thought and drive change.
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or suggest resources for further learning. 😊
+
+You're welcome! If you'd like, I can also help you brainstorm ideas for your own documentary or
+Prompt length 46, generate length 2002, per-token latency: 4.675 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_rep/p04_mt_bench__r0.demo.json

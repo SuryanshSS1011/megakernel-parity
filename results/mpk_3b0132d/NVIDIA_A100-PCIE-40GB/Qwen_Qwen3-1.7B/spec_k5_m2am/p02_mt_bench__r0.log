@@ -1,0 +1,83 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k5_m2am_3084982393', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-1.7B', prompt="In a survey conducted at a local high school, preferences for a new school color were measured: 58% of students liked the color blue, 45% preferred green, and 22% liked both colors. If we randomly pick a student from the school, what's the probability that they would like neither blue nor green?", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k5_m2am/p02_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=True, norm_linear_no_tail=True, argmax_lowest_index=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.79it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpv6e9c2ju/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpv6e9c2ju/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+In a survey conducted at a local high school, preferences for a new school color were measured: 58% of students liked the color blue, 45% preferred green, and 22% liked both colors. If we randomly pick a student from the school, what's the probability that they would like neither blue nor green?
+assistant
+<think>
+Okay, let's see. I need to find the probability that a randomly picked student likes neither blue nor green. The problem gives me the percentages of students who like blue, green, and both. 
+
+First, I remember that probability questions like this often involve using the principle of inclusion-exclusion. The formula for the probability of either event A or B happening is P(A) + P(B) - P(A and B). But here, I need the probability of neither, so maybe I should subtract the probability of either blue or green from 1.
+
+Let me write down the given data:
+
+- Probability of liking blue (P(B)) = 58% or 0.58
+- Probability of liking green (P(G)) = 45% or 0.45
+- Probability of liking both blue and green (P(B and G)) = 22% or 0.22
+
+So, the probability of liking either blue or green is P(B) + P(G) - P(B and G). Let me calculate that:
+
+0.58 + 0.45 - 0.22 = 0.58 + 0.45 is 0.93, minus 0.22 gives 0.71. So, 71% of students like either blue or green.
+
+Therefore, the probability of liking neither is 100% - 71% = 29%, which is 0.29.
+
+Wait, let me check if I did that right. 58% + 45% is 103%, but then subtract the 22% overlap. So 103% - 22% = 81%? Wait, no, that's not right. Wait, 58% + 45% is 103%, but if you subtract the overlap of 22%, you get 103% - 22% = 81%? But that contradicts my previous calculation. Wait, no, maybe I made a mistake here.
+
+Wait, no. The formula is P(B or G) = P(B) + P(G) - P(B and G). So 0.58 + 0.45 = 0.93, then subtract 0.22, which gives 0.71. So 71%. Then 1 - 0.71 = 0.29. So 29%.
+
+But why did I think 103% - 22%? Because I thought 58 + 45 is 103, but that's not correct. Because 58% is 0.58 and 45% is 0.45, so adding them gives 0.58 + 0.45 = 0.93, not 1.03. So that was my mistake. So the correct calculation is 0.58 + 0.45 - 0.22 = 0.71. Therefore, 71% of students like either blue or green, so 29% like neither.
+
+But let me confirm with another approach. The total percentage of students who like either blue or green is 58% + 45% - 22% = 81%? Wait, no, that's not right. Wait, 58% + 45% is 103%, but since 22% are counted twice, we subtract 22% once. So 103% - 22% = 81%? But that would be 81% of students like either blue or green. Then 100% - 81% = 19% like neither. Wait, now I'm confused. Which is correct?
+
+Wait, no. Let me think again. The formula is P(B or G) = P(B) + P(G) - P(B and G). So if P(B) is 58%, P(G) is 45%, and P(B and G) is 22%, then P(B or G) is 58 + 45 - 22 = 81%. So 81% of students like either blue or green. Therefore, the probability of neither is 100% - 81% = 19%. But earlier I thought it was 71%, which was wrong. So which is correct?
+
+Wait, there's a contradiction here. Let me check the numbers again. If 22% like both, then when you add 58% and 45%, you are counting the 22% twice. So the correct calculation is 58 + 45 - 22 = 81. So 81% like either blue or green. Therefore, 19% like neither. But why did I get 71% before? Because I thought 58 + 45 is 103, then subtract 22, which is 81. So that's correct. So earlier, I had a miscalculation where I thought 58 + 45 is 103, but that's not correct. 58 + 45 is 103? Wait, 58 + 45 is 103? Wait, 50 + 40 is 90, 8 + 5 is 13, so 90 +13=103. Oh, so 58% + 45% is 103%, but that's not possible because the total percentage can't exceed 100%. Wait, but that's because the percentages are given as 58%, 45%, and 22% overlap. So if 58% like blue, 45% like green, and 22% like both, then the total percentage of students who like either is 58 + 45 - 22 = 81%, which is 81% of the total. So the remaining 19% like neither. 
+
+But why did I think earlier that 58 + 45 - 22 is 71? Because I must have miscalculated. Let me check again. 58 + 45 is 103, then subtract 22 gives 81. So 81% is correct. Therefore, the probability of neither is 19%. 
+
+Wait, but that seems low. Let me think again. If 22% like both, then the total percentage of students who like blue or green is 58 + 45 - 22 = 81. So 81% like either, so 19% like neither. That seems correct. 
+
+But why did I initially think 0.58 + 0.45 - 0.22 = 0.71? Because I thought 0.58 + 0.45 is 0.93, then subtract 0.22 gives 0.71. But that's wrong because 0.58 + 0.45 is 0.93, but that's not the same as 58% + 45% = 103%. Wait, no, 0.58 is 58%, 0.45 is 45%, so adding them gives 0.93, which is 93%, but then subtracting 0.22 (22%) gives 71%? Wait, but that's not possible. Because if 58% and 45% are the percentages of students who like blue and green, and 22% like both, then the total percentage of students who like either is 58 + 45 - 22 = 81%, which is 81%. So why is there a discrepancy here?
+
+Ah, here's the confusion. The problem is that when you add 58% and 45%, you are adding the percentages of blue and green, but the 22% overlap is already included in both. So the correct formula is 58 + 45 - 22 = 81. So the mistake was in the initial calculation where I thought 0.58 + 0.45 is 0.93, but that's 93%, which is 93% of the total, but then subtracting 22% gives 71%, which is wrong. Wait, but 0.58 + 0.45 is 0.93, which is 93%, but if you subtract 0.22, you get 71%, which is 71% of the total. But that contradicts the previous calculation where 58 + 45 - 22 = 81. So which is correct?
+
+Wait, no. The problem is that the percentages are given as 58%, 45%, and 22%. But
+Prompt length 98, generate length 1949, per-token latency 8.125 ms

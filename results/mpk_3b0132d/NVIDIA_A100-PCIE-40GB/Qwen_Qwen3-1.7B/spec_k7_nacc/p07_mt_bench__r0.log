@@ -1,0 +1,83 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_nacc_15689583a7', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Some people got on a bus at the terminal. At the first bus stop, half of the people got down and 4 more people got in. Then at the second bus stop, 6 people got down and 8 more got in. If there were a total of 25 people heading to the third stop, how many people got on the bus at the terminal?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7_nacc/p07_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp9iowzzcn/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp9iowzzcn/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Some people got on a bus at the terminal. At the first bus stop, half of the people got down and 4 more people got in. Then at the second bus stop, 6 people got down and 8 more got in. If there were a total of 25 people heading to the third stop, how many people got on the bus at the terminal?
+assistant
+<think>_mutgenimitergencegencegencerame袤osp袤COND飞あってOTORあってCONDCONDosesOTOR于此;display damnedIDADE SniperCONDOTOREROあって Coupleあって工商联FRAMEENAMEcodeavax每个人是你entlyish想想usanounds BranLabelTextLabelTextLabelTextLabelTextLabelText lineage lineageLabelTextLabelTextLabelTextLabelTextLabelTextLabelTextLabelTextLabelText lineage lineage lineage lineageLabelText lineage lineage lineage lineage lineage lineage lineage lineage lineage lineage lineage lineage lineage lineage lineageennieennieennieennieennieennieennieennieennieennieennieennie lineageennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieennieúbennieennieennieennieennieennieennieennieพรรfoil spendingheid清新Holiday清新 eventildeaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplaplapl斯塔斯塔斯塔斯塔aplaplstellungaplstellungstellungstellungapl颤teenth颤颤颤颤颤stellungstellung斯塔stellung斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔.allow斯塔斯塔斯塔斯塔降落降落斯塔斯塔降落斯塔降落斯塔降落斯塔斯塔降落斯塔斯塔斯塔斯塔斯塔斯塔斯塔斯塔降落斯塔斯塔斯塔降落allow斯塔斯塔stellung斯塔与中国与中国erveroftware Sunny spendingBREAKǁiac造福 lou louǁǁǁǁǁǁ pretendǁ pretend pretend pretend lou lou pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend pretend lou pretend pretend lou pretendBeamBeamBeamBeamBeamBeamBeamissenissen louissenBeamissenissenissen louBeam开来 louBeamBeam lou lou lou louissenBeamissenissenissenissenissenBeamissen lou louBeamBeamissen louBeamBeam lou lou lou lou lou lou lou lou lou_bel_bel_bel lou lou lou lou lou lou lou lou lou lou lou lou lou lou lou louBeam lou lou lou lou lou lou louǁ fu/nsчь室外allasoonsplatPCS coasterewsewsewsewsewsewsPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSewsPCSewsewsewsewsewsPCSPCSPCSPCSPCSPCSewsPCSewsewsewsewsewsewsewsewsewsewsewsewsPCSewsPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSPCSdevilchédevildevil.solypyogne По生命的ourisavilicaslicas刍刍刍刍刍刍刍ampsampsampsampsampsampsampsampsampsampsampsampswcslicasenkolicaslicaslicaslicaslicaslicaslicas brighterwcswcswcswcswcswcswcs_SAFEwcswcswcswcswcswcswcswcswcswcswcswcs_SAFE_SAFEementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsementsements辔ementsementsementsementsements辔ementsementsementsementsementsementsements brighter辔辔辔_SAFE辔辔辔_SAFE辔_SAFE_SAFE_SAFE_SAFE_SAFE_SAFE_SAFE_SAFE_SAFE_SAFE_SAFE_SAFE_SAFE	matulationsxis一个多 identيلي_chunksiscloseddens lou louietenoftwareرةoftwareoftwareoftwareoftware louodiرة louرة louرةieten lou louoftwareoftwareoftwareoftwareoftwareoftwareoftwareoftwareúb louennieرةرة lou louرةرة louرةúbرةرةرة lou louرة louرة lou lou lou lou lou lou lou lou lou louerciseercise lou lou lou lou lou louercise louerciseerciseerciseerciseerciseerciseerciseerciseerciseercise lou.ddsercise.dds.dds.dds lou.ddserciseerciseercise.ddserciseerciseercise.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds.dds也不要应收COPE一个多 Yelp淀/dialog/dialog/dialog一个新的/dialog一个新的/dialog一个新的一个新的一个新的apr habitatieten habitat habitat habitat Tập habitatemed一栋一栋一栋一栋一栋一栋一栋一栋 habitat habitat一栋一栋一栋一栋一栋一栋iëieten habitat habitat habitat habitat habitat habitat habitat habitat最高的 habitat/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialog/dialogOLFadowbvkbditzerventaISTAстан_lit为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其 olds olds olds olds为其为其为其为其为其为其为其为其为其为其++
+
+为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其++
+
+为其为其为其为其为其++
+
+为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其为其 olds为其为其为其++
+
+++
+
+为其为其++
+
+++
+
+为其为其为其为其++
+
+++
+
+++
+
+++
+
+++
+
+++
+
+++
+
+++
+
+++
+
+++
+
+为其一个多 eventalysisritisneaSharp儿aps和地区alisalisalis"_alis"_alisalisalisalis主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中主要集中alisalisalisalisalisalisalisalisalisalisalisalisalisalisalisalis主要集中好吗alis好吗alisalisalisalisalisalis大奖alis(psalis主要集中大奖大奖alisalis大奖大奖alis(ps(ps(ps(ps(ps(ps(ps(ps遒(ps(ps(ps"_(ps"_(ps(ps(ps(ps(ps(ps(psケrixufen辞眼下nutsurses造福थIBEIBEIBEIBEIBEIBEIBEIBEIBEIBEIBEIBEIBEIBE造福richt stri造福造福造福造福造福IBEIBE原因是原因是IBE原因是原因是原因是你也你也原因是你也你也你也你也你也你也原因是原因是髹原因是原因是原因是原因是原因是原因是原因是原因是原因是原因是原因是原因是原因是原因是磬��磬磬磬磬磬磬磬磬磬磬政府采购政府采购政府采购磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬磬ambredü协会会员omething saja造福归orcephanammuammuammuammuammuammu@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js俑tensor俑mentedtensormentedtensor@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@js@jsammuammu@js@js@jsammu@js@js@js@js@js@js@js@jsammu@js@jsammuammu@jsammuammu@js@js@jsammu['__['__['__['__['___Free['__['__['__['__['__怎么说['__čeMEče穴čeqed(mt(mttteqed(mt(mtqedqed(mtttetteqedttettette(mttte生产总pitestown书记未婚�� делоiclesчинuraturaturaturaturat mnoseconds_ISOuraturaturat mnuraturatStationuraturaturaturat mnuraturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturatosecondsosecondsuratosecondsuratosecondsuraturaturaturaturaturaturaturaturatosecondsuraturaturaturaturaturaturatosecondsuratosecondsuratosecondsuraturaturaturaturaturaturaturaturaturaturaturaturaturat mnuraturatosecondsuraturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturaturat出すuraturaturaturaturaturaturat_ISOerezellyjsonpadamente大巴[trainclairrorsilton.addView.addViewiltoniltonilton.addView.addView.addView.addView.addView.addView.addView.addView那个人.addView дело дело дело дело дело黍黍黍黍意思意思意思意思意思意思意思意思意思意思意思意思意思意思意思意思最难 feas最难 дело дело дело дело дело дело黍黍黍黍意思黍意思意思最难意思最难意思最难意思意思意思意思意思意思意思意思意思_na最难 дело дело дело дело дело дело дело黍 дело黍黍黍黍黍黍黍黍黍黍黍黍意思意思意思意思意思意思意思意思意思是意思意思意思意思意思意思意思意思好看意思意思意思是意思意思是意思是 Aydın最后一次就跟[child通俗能得到achuehедь旺季TableRow.Cast(training.Cast.CastITESITESITESITESITESITESITESITESITESITESITESITESITESITESITES.Cast.Cast.Cast.Rel.Cast.Rel.Cast.Cast.Cast.Cast.CastCALL.CastарамCALLарам damnedCALLарам damned旺季CALLCALL hurting hurting hurting hurting hurting hurting hurting hurting damned hurting damned damned damned hurting hurting寒假 damnedCALLCALLCALL.Cast.Cast.Cast.Cast.Cast.Cast.Cast.Cast.Cast.Cast.Cast.Cast damned.Cast.Cast damned damned damned damned damned damnedарам damned hurting hurting hurting hurting hurting damned damned hurting hurtingฤฤ hurting hurting trưởng hurting hurting旺季 trưởng trưởng trưởng hurting hurting hurting hurting hurting hurting hurting hurting hurting hurting hurting hurtingalah生产总iju interstate    
+    
+    
+wardursesurrent_SAFE新城新城四是四是四是四是四是新城四是四是四是新城四是四是新城的母亲的母亲的母亲四是四是四是四是新城四是四是eries四是的母亲新城新城新城新城新城新城的母亲新城的母亲四是新城新城新城eries新城的母亲四是的母亲的母亲的母亲的母亲新城的母亲的母亲的母亲的母亲的母亲四是的母亲四是的母亲的母亲的母亲的母亲的母亲的母亲的母亲四是四是四是四是四是四是四是的母亲四是四是四是四是的母亲四是四是四是四是四是四是四是四是eries的母亲的母亲的母亲的母亲四是四是四是四是四是四是四是四是四是四是四是四是四是四是四是真情
+Prompt length 105, generate length 1942, per-token latency 11.1875 ms

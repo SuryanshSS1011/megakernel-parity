@@ -1,0 +1,132 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=16, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_T16/p17_translation__r0.demo.json', prompt='Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 64 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 78.68 GiB free of 79.19 GiB)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.40it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.73it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.38it/s]
+[MPK INIT] Total tasks: 9012, Total events: 1870
+sm_cnt:  132
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/_kernels/ns_T16_e0ea60f43f/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .
+assistant
+<think>
+Okay, the user wants me to translate a German sentence into English. Let me start by reading the original text carefully.
+
+The sentence is: "In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert ."
+
+First, I need to parse the structure. The main clause is "In einigen Studien ist davon die Rede," which translates to "In some studies, this is discussed" or "In some studies, this is mentioned." The next part is "das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert." 
+
+Breaking it down: "das bis zu ein Drittel der Passagiere" is "as much as a third of the passengers." Then "das Abschalten des Gerätes" is "turning off the device" or "shutting down the device." The verbs are "vergisst" (forgets) and "ignoriert" (ignores). 
+
+So the full translation would be: "In some studies, it is discussed that up to a third of the passengers forget or ignore turning off the device."
+
+Wait, the original uses "ist davon die Rede" which is a common phrase meaning "it is discussed" or "this is mentioned." The user might be looking for a natural English translation. Also, "vergisst" is "forget" and "ignoriert" is "ignore." 
+
+I should check if "turning off" is the correct term here. Sometimes "shutting down" is used, but "turning off" is more direct. Also, "Passagiere" is "passengers," so "passengers forget or ignore turning off the device." 
+
+Another thing to consider is the structure. The original has "das bis zu ein Drittel der Passagiere" which is a bit awkward in English. Maybe "up to a third of the passengers" is better. 
+
+Putting it all together: "In some studies, it is discussed that up to a third of the passengers forget or ignore turning off the device." 
+
+I think that's accurate. Let me double-check the verbs and the prepositions. "Vergisst" is "forget," and "ignoriert" is "ignore." The prepositions are correct. The phrase "turning off the device" is correct. 
+
+Yes, that should be the translation. The user might be in a technical context, like aviation or transportation, where device shutdown is important. The translation needs to be clear and precise. I don't see any errors in the translation.
+</think>
+
+In some studies, it is discussed that up to a third of the passengers forget or ignore turning off the device.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</think>
+
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+You are Qwen
+Prompt length 71, generate length 1977, per-token latency: 2.950 ms
+Saved tokens to /tmp/out/mpk/NVIDIA_H100_80GB_HBM3/Qwen_Qwen3-1.7B/ns_T16/p17_translation__r0.demo.json
+worker kernel & scheduler kernel
+smem size: 205824
+Finished Launching Persistent Kernel (Async)

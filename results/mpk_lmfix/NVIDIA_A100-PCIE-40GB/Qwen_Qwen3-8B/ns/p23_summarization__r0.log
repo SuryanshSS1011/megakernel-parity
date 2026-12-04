@@ -1,0 +1,87 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p23_summarization__r0.demo.json', prompt="Summarize: Jordon Ibe is poised to sign a new five-year contract with Liverpool by the end of the week. The 19-year-old has agreed terms on a deal which will keep him at Anfield until 2020. Ibe spent the first half of this season on loan at Derby County but returned to Liverpool in January and has made a notable impact in his eight appearances. Jordon Ibe has impressed since returning to Liverpool this season and will sign a new contract this week. Ibe battles with Emre Can (right) for the ball as Liverpool train at Melwood last week. A knee injury disrupted his run in the side and he was cup-tied for Sunday’s FA Cup semi-final defeat to Aston Villa, but he is expected to return against West Brom this weekend. Liverpool also expect to announce Jordan Henderson's new contract this week and are close to finalising an extension for Martin Skrtel. Talks are ongoing with young defender Jon Flanagan too whose contract expires in June. Liverpool yesterday agreed a new three-year shirt sponsorship deal with Standard Chartered worth around £30million a year. Ibe posted a picture of himself enjoying the summer sunshine on Instagram earlier in the week.", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 36 slot(s) = 576.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 576.00 MiB = 9.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.03s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.01s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.03s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.05it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.38it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.18it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/task_graph_rank0.json
+[load_mpk_kernel] Passing 475 model tensors to kernel
+[MPK INIT] Total tasks: 14316, Total events: 2334
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: Jordon Ibe is poised to sign a new five-year contract with Liverpool by the end of the week. The 19-year-old has agreed terms on a deal which will keep him at Anfield until 2020. Ibe spent the first half of this season on loan at Derby County but returned to Liverpool in January and has made a notable impact in his eight appearances. Jordon Ibe has impressed since returning to Liverpool this season and will sign a new contract this week. Ibe battles with Emre Can (right) for the ball as Liverpool train at Melwood last week. A knee injury disrupted his run in the side and he was cup-tied for Sunday’s FA Cup semi-final defeat to Aston Villa, but he is expected to return against West Brom this weekend. Liverpool also expect to announce Jordan Henderson's new contract this week and are close to finalising an extension for Martin Skrtel. Talks are ongoing with young defender Jon Flanagan too whose contract expires in June. Liverpool yesterday agreed a new three-year shirt sponsorship deal with Standard Chartered worth around £30million a year. Ibe posted a picture of himself enjoying the summer sunshine on Instagram earlier in the week.
+assistant
+<think>
+Okay, I need to summarize this article about Jordan Ibe and Liverpool's contract news. Let me read through the text again to make sure I get all the key points.
+
+First, the main point is that Jordan Ibe is about to sign a new five-year contract with Liverpool, keeping him until 2020. He's 19 years old. The article mentions he was on loan at Derby County for the first half of the season but came back in January. Since returning, he's made eight appearances and had a notable impact. There's also mention of him battling with Emre Can for the ball during training. He had a knee injury that affected his run in the team and was cup-tied for the FA Cup semi-final loss to Aston Villa. However, he's expected to return against West Brom this weekend.
+
+Then there's info about other players: Jordan Henderson's new contract is expected to be announced this week, and Martin Skrtel's extension is close to finalization. Jon Flanagan's contract talks are ongoing, with his current deal expiring in June. Also, Liverpool signed a new three-year shirt sponsorship with Standard Chartered for around £30 million annually. Lastly, Ibe posted a picture on Instagram about summer sunshine.
+
+I need to condense all this into a concise summary. Let me structure it: start with Ibe's contract, his loan period, return to Liverpool, his performance, injury issues, upcoming matches, then mention the other players' contracts and the sponsorship deal. Also, include the Instagram post as a minor detail. Make sure to keep it clear and not too wordy. Check for any important dates or numbers. Avoid redundancy, like repeating the contract details. Ensure the flow is logical, moving from Ibe's situation to other team updates. Alright, that should cover it.
+</think>
+
+**Summary:**  
+Jordan Ibe, 19, is set to sign a new five-year contract with Liverpool, keeping him at Anfield until 2020. After a loan spell at Derby County, he returned in January and has made an impactful impression in eight appearances. Despite a knee injury and a cup-tie in the FA Cup semi-final, he is expected to return against West Brom. Liverpool also anticipate announcing Jordan Henderson's new contract and nearing extensions for Martin Skrtel. Talks continue with Jon Flanagan, whose contract expires in June. Additionally, the club secured a £30 million annual shirt sponsorship deal with Standard Chartered. Ibe recently shared a summer sunshine photo on Instagram.
+
+**Key Points:**  
+- **Ibe's Contract:** Five-year deal until 2020, following a strong return from loan.  
+- **Performance:** Notable impact since January, despite injury setbacks.  
+- **Team Updates:** Henderson, Skrtel, and Flanagan contract discussions.  
+- **Sponsorship:** £30m annual deal with Standard Chartered.  
+- **Personal Touch:** Ibe's Instagram post highlighting summer relaxation.
+
+**Word Count:** 100
+
+**Final Summary:**  
+Jordan Ibe is set to sign a five-year contract with Liverpool, keeping him at the club until 2020. After returning from a loan at Derby County in January, he has made a strong impact in eight appearances, despite a knee injury and cup-tie. Liverpool also expect to announce Jordan Henderson's new contract and finalize extensions for Martin Skrtel. Talks continue with Jon Flanagan, while the club secured a £30 million annual shirt sponsorship with Standard Chartered. Ibe recently shared a summer sunshine photo on Instagram.
+
+**Word Count:** 80
+
+**Final Final Summary:**  
+Jordan Ibe is set to sign a five-year contract with Liverpool, keeping him at Anfield until 2020. After returning from a loan at Derby County in January, he has made an impact in eight appearances, though injury and cup-tie setbacks affected his form. Liverpool also expect to announce Jordan Henderson's new deal and finalize Martin Skrtel's extension. Talks continue with Jon Flanagan, while the club secured a £30 million annual shirt sponsorship with Standard Chartered. Ibe recently posted a summer sunshine photo on Instagram.  
+
+**Word Count:** 60
+
+**Final Answer:**  
+Jordan Ibe is set to sign a five-year contract with Liverpool, keeping him at Anfield until 2020. After returning from a loan at Derby County in January, he has made an impact in eight appearances, despite injury and cup-tie setbacks. Liverpool also expect to announce Jordan Henderson's new deal and finalize Martin Skrtel's extension. Talks continue with Jon Flanagan, while the club secured a £30 million annual shirt sponsorship with Standard Chartered. Ibe recently posted a summer sunshine photo on Instagram.  
+
+**Word Count:** 60
+
+**Final Final Answer:**  
+Jordan Ibe is set to sign a five-year contract with Liverpool, keeping him at Anfield until 2020. After returning from a loan at Derby County in January, he has made an impact in eight appearances, though injury and cup-tie setbacks affected his form. Liverpool also expect to announce Jordan Henderson's new deal and finalize Martin Skrtel's extension. Talks continue with Jon Flanagan, while the club secured a £30 million annual shirt sponsorship with Standard Chartered. Ibe recently posted a summer sunshine photo on Instagram.  
+
+**Word Count:** 60
+
+**Final Answer (60 words):**  
+Jordan Ibe is set to sign a five-year contract with Liverpool, keeping him at Anfield until 2020. After returning from a loan at Derby County in January, he has made an impact in eight appearances, though injury and cup-tie setbacks affected his form. Liverpool also expect to announce Jordan Henderson's new deal and finalize Martin Skrtel's extension. Talks continue with Jon Flanagan, while the club secured a £30 million annual shirt sponsorship with Standard Chartered. Ibe recently posted a summer sunshine photo on Instagram.
+
+**Word Count:** 60
+
+**Final Answer:**  
+Jordan Ibe is set to sign a five-year contract with Liverpool, keeping him at Anfield until 2020. After returning from a loan at Derby County in January, he has made an impact in eight appearances, though injury and cup-tie setbacks affected his form. Liverpool also expect to announce Jordan Henderson's new deal and finalize Martin Skrtel's extension. Talks continue with Jon Flanagan, while the club secured a £30 million annual shirt sponsorship with Standard Chartered. Ibe recently posted a summer sunshine photo on Instagram.
+
+**Word Count:** 60
+
+**Final Answer (60 words):**  
+Jordan Ibe is set to sign a five-year contract with Liverpool, keeping him at Anfield until 2020. After returning from a loan at Derby County in January, he has made an impact in eight appearances, though injury and cup-tie setbacks affected his form. Liverpool also expect to announce Jordan Henderson's new deal and finalize Martin Skrtel's extension. Talks continue with Jon Flanagan, while the club secured a £30 million annual shirt sponsorship with Standard Chartered. Ibe recently posted a summer sunshine photo on Instagram.
+
+**Word Count:** 60
+
+**Final Answer:**  
+Jordan Ibe is set to sign a five-year contract with Liverpool, keeping him at Anfield until 2020. After returning from a loan at Derby County in January, he has made an impact in eight appearances, though injury and cup-tie setbacks affected his form. Liverpool also expect to announce Jordan Henderson's new deal and finalize Martin Skrtel's extension. Talks continue with Jon Flanagan, while the club secured a £30 million annual shirt sponsorship with Standard Chartered. Ibe recently posted a summer sunshine photo on Instagram.
+
+**Word Count:** 60
+
+**Final Answer (60 words):**  
+Jordan Ibe is set to sign a five-year contract with Liverpool, keeping him at Anfield until 2020. After returning from a loan at Derby County in January, he has made an impact in eight appearances, though injury and cup-tie setbacks affected his form. Liverpool also expect to announce Jordan Henderson's new deal and finalize Martin Skrtel's extension. Talks continue with Jon Flanagan, while the club secured a £30 million annual shirt sponsorship with Standard Chartered. Ibe recently posted a summer sunshine photo on Instagram
+Prompt length 277, generate length 1771, per-token latency: 13.400 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p23_summarization__r0.demo.json

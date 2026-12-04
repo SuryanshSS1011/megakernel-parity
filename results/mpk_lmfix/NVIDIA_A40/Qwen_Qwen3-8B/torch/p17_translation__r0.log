@@ -1,0 +1,28 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-8B/torch/p17_translation__r0.demo.json', prompt='Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .', split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.77it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.82it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.74it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.51it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.93it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.81it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert .
+assistant
+<think>
+Okay, let's tackle this translation. The user wants to translate a German sentence into English. The original text is: "In einigen Studien ist davon die Rede , das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert ."
+
+First, I'll read through the German sentence to understand the context. It mentions studies where up to a third of passengers forget or ignore turning off the device. The key parts here are "In einigen Studien ist davon die Rede" which translates to "In some studies, it is mentioned" or "In some studies, it is talked about." Then "das bis zu ein Drittel der Passagiere das Abschalten des Gerätes vergisst oder ignoriert" – "that up to a third of passengers forget or ignore turning off the device."
+
+I need to make sure the translation is accurate. Let me break it down. "In einigen Studien" is straightforward: "In some studies." "ist davon die Rede" – this phrase can be a bit tricky. "Davon" here refers to the topic mentioned, so "it is mentioned" or "it is discussed." So "In some studies, it is mentioned that..." 
+
+Next part: "bis zu ein Drittel der Passagiere" – "up to a third of the passengers." Then "das Abschalten des Gerätes" – "turning off the device." The verbs "vergisst" and "ignoriert" are "forget" and "ignore." So the structure would be "that up to a third of passengers forget or ignore turning off the device."
+
+Putting it all together: "In some studies, it is mentioned that up to a third of passengers forget or ignore turning off the device." 
+
+Wait, the original has a comma after "die Rede," so maybe "In some studies, it is mentioned that..." is correct. Alternatively, "In some studies, it is discussed that..." but "mentioned" is more direct. 
+
+I should check if "Abschalten des Gerätes" is best translated as "turning off the device" or maybe "switching off the device." Both are correct, but "turning off" is more common in this context. 
+
+Also, the structure "ist davon die Rede" is a bit formal. Maybe "it is mentioned" is better than "it is talked about." 
+
+Another thing:
+Prompt length 71, generate length 512, per-token latency 42.949 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-8B/torch/p17_translation__r0.demo.json

@@ -1,0 +1,70 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Complete the following Python function.\n\n\ndef can_arrange(arr):\n    """Create a function which returns the largest index of an element which\n    is not greater than or equal to the element immediately preceding it. If\n    no such element exists then return -1. The given array will not contain\n    duplicate values.\n\n    Examples:\n    can_arrange([1,2,4,3,5]) = 3\n    can_arrange([1,2,3]) = -1\n    """\n', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p56_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp4fsr2g5h/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp4fsr2g5h/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def can_arrange(arr):
+    """Create a function which returns the largest index of an element which
+    is not greater than or equal to the element immediately preceding it. If
+    no such element exists then return -1. The given array will not contain
+    duplicate values.
+
+    Examples:
+    can_arrange([1,2,4,3,5]) = 3
+    can_arrange([1,2,3]) = -1
+    """
+
+assistant
+<think>看看gen(exprgenあって¯¯¯¯あってrays transformative quickly[stateelloerха犒zosiationiationiationiationiationiationiationiationiationiationsharingiationiationiationczyiationiationiationulosiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationiationphericphericiationiationiationiationiationiationiationiationiationiationiationansomiationphericiationphericpheric两手phericyles两手 Lockeriationiationiationansomansomiationiationiation放出iationiationiationiationsphericphericphericphericiation硬化бы alma隙['_ Colo隙_bindignonignonignonignonignonignonignonignonignonignonressiveignonignonignonressive틴ignonignonignonressiveressiveignonignon틴ignonignon틴ignonignonignonressiveressive潦ignonignonignon틴틴ignonignon틴틴틴ignon틴ignon틴ignon틴틴틴틴틴틴舍不得ignonignonignon潦틴ignonignon틴틴溷ignonignonignon틴틴틴틴틴틴틴和支持틴ignon틴틴opicignonignonignonopicignonropsignonignonignonopicopicignon틴ignonopicignonopicignonressiveignonressiveignonressiveignonressive틴ressiveignonignonopicopicopicignon틴틴틴틴틴opic溜డrie عليكiumOpenHelpers茸.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.InnerMissing.Inner.Inner.Inner人气.Inner.Inner.Inner人气人气.Inner.Inner人气人气人气.Inner人气.Inner人气ฯ提炼.Innerتز.Inner.Innerฯ.Inner.Inner.Inner人气人气人气人气Missing.Inner.InnerMissingMissing.Inner.InnerMissingMissingMissing.InnerMissing.InnerMissing.InnerMissingMissingMissingMissing.Inner.InnerMissing.Inner.Inner.Inner.Inner Szتزฯฯฯ.Innerฯ.Inner人气ฯ人气ฯ.Innerฯ人气ฯ.Inner.Inner人气人气人气署.Innerتزฯتز.Innerฯฯ.Inner骝.Innerฯฯ*_تزتزฯฯฯฯฯฯฯฯ.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner.Inner大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局大局人气 Contributors Contributors Contributors Contributors Contributors Contributors人气 Contributors */, */,心血 */,心血 */,心血 */, neglect心血心血心血 */, */,心血人气 */, */, */, */, */, */,极速 */, */, */,极速极速心血心血心血嗉 */, */, Contributors */, */,渎 */, */, */,极速渎 */, */,极速极速极速 */, */,极速极速极速极速极速极速极速极速极速极速极速极速极速极速极速极速极速极速极速极速极速极速 millducted */, */, */,rown */, */, */, */, */, */, */,渎rown */, */,渎极速 */, */,rown */, */, */, */, */, */, */, */,渎百家 */, */, */,渎辘 */,渎:start笺(JSON discsændines bound冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出_POP冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出题主题主冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出冒出ABLABL两级Checks社会效益社会效益社会效益ChecksChecksABLABLidoridoridoridorABLidorABLidoridoridoridoridor
+			
+idoridoridoridoridorABL
+			
+Checks
+			
+ChecksChecksChecksChecksChecksChecksChecksChecksChecksChecksello lapsidoridoridoridoridoridoridoridoridoridoridoridoridoridoridor社会效益idoridoridoridoridorدقidor
+  
+
+  
+idorChecksChecksChecksChecksChecksChecksChecksChecksChecksChecksChecksidoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridoridorABLidoridorABLidoridorABLABLABLABLernes大局你会发现uriesedList紧扣vetCTIONSewater Fountain Fountain Fountain Fountain Fountaininationinationinationination Fountain Fountain Fountain说的是 verdict划划 Fountain划 Fountain Fountain Fountain说的是说的是 Fountain Fountain Fountain说的是andan Fountain Fountain Fountain说的是说的是andan Fountainandan Fountain Fountainandan Fountain Fountain Fountainandanandan verdict verdicterer verdict verdicterer verdict verdict verdict verdictlint verdictlint verdictlintlintlintlintlintlint proceedingslint verdictlintewater氨酸lintlint verdict verdicterer@(linterererererer氨酸ererlinterer verdictererererlintererewaterererererererewaterlintlint氨酸lintlint proceedingsewaterlintlint proceedings proceedings proceedingslint proceedings proceedings proceedings proceedings proceedings proceedingsewater proceedings proceedings proceedings proceedings proceedingsandanFormatExceptionentialsACLE Minimumજ chclocker人寿nablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenableifice removeAllifice removeAllificenablelockerlockerifice tattatnablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenablenable会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得ificeificeificeificeificeifice会觉得ificeificeificeificeificeificeificejwtificeificeىificeificeificeificeificeificeifice甸hani不做vrevos Luck Luck Luck Luck ​​ Luck ​​ ​​ ​​ ​​ ​​ ​​schedule ​​ ​​ ​​schedule Luck ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​甍 ​​ ​​ ​​ ​​ ​​ ​​ ​​ Locker ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​甍schedule ​​ ​​ossier ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​甍甍 ​​ ​​甍resses ​​ ​​ ​​甍 ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​甍 ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​ ​​scheduleieveolla片子会觉得oons话说屑loff依loff依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依依一日adan一日adanadanadanadanadanadanadanadanadanadan依一日一日一日adan****************************************************************************adanadan****************************************************************************依olutelyadan一日一日一日olutelyolutelyolutely依olutely一日一日一日一日olutelygart一日依概一日依依一日依一日依依一日一日一日一日水量依依依一日一日 strideolutely一日 stride stride sä sä tatparagraphettingslocker行业发展 Dec中考缓iantiantiantiantiantiantirusirusirusirusicalsiantuttleuttleiant(Constructoriant中小型iantiant中小型iantiantiant中小型icalsicalsirusicalsicalsicalsunkenunkenunkenicalsunkenunkenunkenunkenunkenunkenunkenunkenicalsicalsunkenunkenunkenunkenicalsicalsunkenunkenunkenunkenunkenunkenunkenicalsicalsicalsicalsicals-genfeedicalsfeedfeed-genfeed WwwunkenunkenunkenicalsicalsunkenunkenunkenunkenunkenunkenITIESurlpatternsurlpatterns_Impl_Impl跗跗跗也不能更要也不能也只能也可能也只能下半下半也會下半也會unken下半下半下半下半也會跗ITIES跗跗跗ITIES跗ITIESITIESITIESITIESITIESncystruklse faucet号线多彩orce->{'घघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघघdebug办事处debug办事处搁搁办事处 forgiveघ搁ngr龄paratorघघdebugdebug工夫工夫 remarkngrघdebug当然ngrdebugdebug龄 forgivedebugparator forgive forgive forgivengrdebug forgivengrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrngrdebugngrdebugdebugdebug越し越しngr_
+ngr越し越し越し越し搁搁损坏简历_SEGMENTGLOBALSslice寡 sentences byteArray Griffin不由不由 Griffin Griffin Griffinlocker在网上 Griffin Griffin Griffin不由 Griffin Griffin不由不由不由 Griffin不由 Griffin不由 Griffin不由lockerlockerlockerlocker不由不由不由不由不由不由不由不由不由holders.Foundation.Foundation.Foundation.Foundation先.Foundation.Foundation.Foundationlocker.Foundation.Foundation.Foundation不由.Foundation.Foundation.Foundation不由不由先先.Foundation先先.Foundation.FoundationIALIZ先先.Foundation不由先.Foundation.Foundation不由不由不由 Slice.Foundation.Foundation Bout Bout黾 Bout.Foundation.Foundation先不由先先holders先先先先先先 Bout先先先holders不由 Bout先先holdershani Slice.Foundation Bout先.Foundation.Foundationholders Bout Bout先先不由先 Slice先 Boutugen specs孤立 arms(CollectionsS "== �/down/down/down/down/down/down&apos/downget/down/down/down错/down/down/down错缓/down/down/down错错/down/down错错错错/down错/down dov/down/down/down dov/down错/down错错错错错错错错错错错错错错错错错 dov/down/down错错 dov错/down/down错错错 dov dov/down/down hoop/down/down/down hoop错/down/down错 hoop/down/down错 hoop缓/down/down hoop hoop&apos/down/down/down hoop错错/down错错错错错错错错错
+Prompt length 132, generate length 1917, per-token latency 7.84375 ms

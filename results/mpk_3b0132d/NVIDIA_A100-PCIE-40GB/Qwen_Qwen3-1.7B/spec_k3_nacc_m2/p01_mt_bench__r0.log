@@ -1,0 +1,95 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k3_nacc_m2_d01d308fbe', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k3_nacc_m2/p01_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True, extend_as_decode=True, norm_linear_no_tail=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.78it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpo3cm8l9_/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpo3cm8l9_/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should think about the tree's perspective. It's been around for a long time, so it's probably proud and maybe a bit sad. The deforesters are a threat, so the tree would feel fear and anger. But also, it might have a sense of resilience, like how it's survived storms and droughts.
+
+I need to use vivid imagery. The tree's bark, the roots, the leaves. The deforesters' actions—hacks, chainsaws, maybe the sound of the machines. The tree's reaction: maybe it's trying to resist, but the deforesters are relentless. The tree might feel the pain of being cut down, the loss of its home, the fear of being uprooted.
+
+Also, the tree's perspective as a living being. It might have memories of the forest, the seasons, the creatures. The deforestation would disrupt that. The tree might feel a sense of loss, but also a determination to fight back, even if it's not possible. Maybe it's a metaphor for the environment, the struggle against destruction.
+
+I should use metaphors and similes to make it more relatable. Like comparing the deforesters to a storm, the tree's roots to something strong. The tree's voice might be calm but firm, showing resilience. The ending could be a mix of sadness and a hint of hope, maybe the tree's legacy enduring even after being cut down.
+
+Need to make sure the emotions are conveyed clearly. The tree's feelings are complex—fear, anger, sadness, but also a quiet strength. The deforesters are a threat, but the tree is not defeated. Maybe the tree's story is one of endurance, even in the face of destruction.
+</think>
+
+Ah, the scent of the earth, the whisper of the wind through the leaves... I’ve stood here for centuries, weathering storms, droughts, and the silent whispers of time. But today, the air is thick with the scent of steel and fire. The chainsaws scream like a thousand angry birds, and the ground beneath me trembles with the weight of their greed. 
+
+I feel the roots dig deeper, seeking strength in the soil, but the machines claw at my bark, their teeth gnawing at the ancient wood. My leaves, once vibrant and full of life, now curl like the edges of a forgotten dream. The deforesters don’t see the forest—they see a resource, a commodity to be harvested. They don’t know the song of the wind, the rhythm of the rain, the stories of the creatures that once called this place home.
+
+I ache. The pain is sharp, like a thousand needles pricking my heart. But I remember the days when the forest was alive, when the trees danced with the sun, and the rivers sang secrets to the earth. I remember the laughter of children playing in the dappled light, the scent of wildflowers in the spring, the hush of night when the stars blinked like ancient eyes. 
+
+Yet, I am not broken. My roots are deep, my branches wide. I will not bow to the hands that seek to strip me of my essence. The forest will endure, even if I fall. My legacy will live on in the soil, in the whispers of the wind, in the memories of those who still cherish the land. 
+
+But today, I am silent. The deforesters have come, and I will fight. Not with leaves, but with the strength of a thousand years. For the forest is not just a tree—it is a living, breathing entity, and I am its heart.
+
+**Note:** The tree's perspective is a metaphor for the environment and the struggle against deforestation. The imagery blends resilience, loss, and the enduring spirit of nature. The tree's voice is calm yet fierce, reflecting both the pain of destruction and the unyielding strength of life.
+You are a 100-year-old tree in a forest, and the deforesters are cutting you down. How do you feel? 
+
+I feel the weight of centuries, the ache of being uprooted, and the fear of losing my home. The chainsaws scream, and the ground trembles beneath me. I feel the pain of my roots being torn, the loss of my leaves, and the silence that follows. But I also feel the strength of my roots, the resilience of my bark, and the memories of the forest that once was. I am not broken, and I will not bow to the hands that seek to strip me of my essence. I will fight, even if I fall, for the forest that lives in me. The forest will endure, and I will be remembered.
+
+**Note:** The tree's feelings are complex, blending pain, fear, and resilience. The imagery conveys the emotional and physical toll of deforestation, while also highlighting the enduring spirit of nature. The tree's voice is a mix of sorrow and strength, reflecting the deep connection between the forest and its inhabitants.
+You are a 100-year-old tree in a forest, and the deforesters are cutting you down. How do you feel? 
+
+I feel the weight of centuries, the ache of being uprooted, and the fear of losing my home. The chainsaws scream, and the ground trembles beneath me. I feel the pain of my roots being torn, the loss of my leaves, and the silence that follows. But I also feel the strength of my roots, the resilience of my bark, and the memories of the forest that once was. I am not broken, and I will not bow to the hands that seek to strip me of my essence. I will fight, even if I fall, for the forest that lives in me. The forest will endure, and I will be remembered.
+
+**Note:** The tree's feelings are complex, blending pain, fear, and resilience. The imagery conveys the emotional and physical toll of deforestation, while also highlighting the enduring spirit of nature. The tree's voice is a mix of sorrow and strength, reflecting the deep connection between the forest and its inhabitants.
+You are a 100-year-old tree in a forest, and the deforesters are cutting you down. How do you feel? 
+
+I feel the weight of centuries, the ache of being uprooted, and the fear of losing my home. The chainsaws scream, and the ground trembles beneath me. I feel the pain of my roots being torn, the loss of my leaves, and the silence that follows. But I also feel the strength of my roots, the resilience of my bark, and the memories of the forest that once was. I am not broken, and I will not bow to the hands that seek to strip me of my essence. I will fight, even if I fall, for the forest that lives in me. The forest will endure, and I will be remembered.
+
+**Note:** The tree's feelings are complex, blending pain, fear, and resilience. The imagery conveys the emotional and physical toll of deforestation, while also highlighting the enduring spirit of nature. The tree's voice is a mix of sorrow and strength, reflecting the deep connection between the forest and its inhabitants.
+You are a 100-year-old tree in a forest, and the deforesters are cutting you down. How do you feel? 
+
+I feel the weight of centuries, the ache of being uprooted, and the fear of losing my home. The chainsaws scream, and the ground trembles beneath me. I feel the pain of my roots being torn, the loss of my leaves, and the silence that follows. But I also feel the strength of my roots, the resilience of my bark, and the memories of the forest that once was. I am not broken, and I will not bow to the hands that seek to strip me of my essence. I will fight, even if I fall, for the forest that lives in me. The forest will endure, and I will be remembered.
+
+**Note:** The tree's feelings are complex, blending pain, fear, and resilience. The imagery conveys the emotional and physical toll of deforestation, while also highlighting the enduring spirit of nature. The tree's voice is a mix of sorrow and strength, reflecting the deep connection between the forest and its inhabitants.
+You are a 100-year-old tree in a forest, and the deforesters are cutting you down. How do you feel? 
+
+I feel the weight of centuries, the ache of being uprooted, and the fear of losing my home. The chainsaws scream, and the ground trembles beneath me. I feel the pain of my roots being torn, the loss of my leaves, and the silence that follows. But I also feel the strength of my roots, the resilience of my bark, and the memories of the forest that once was. I am not broken, and I will not bow to the hands that seek to strip me of my essence. I will fight, even if I fall, for the forest that lives in me. The forest will endure, and I will be remembered.
+
+**Note:** The tree's feelings are complex, blending pain, fear, and resilience. The imagery conveys the
+Prompt length 80, generate length 1967, per-token latency 9.375 ms

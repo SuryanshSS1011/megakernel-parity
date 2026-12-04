@@ -1,0 +1,42 @@
+diff --git a/include/mirage/persistent_kernel/tasks/ampere/linear_cutlass.cuh b/include/mirage/persistent_kernel/tasks/ampere/linear_cutlass.cuh
+index 7f7196e9..733a3312 100644
+--- a/include/mirage/persistent_kernel/tasks/ampere/linear_cutlass.cuh
++++ b/include/mirage/persistent_kernel/tasks/ampere/linear_cutlass.cuh
+@@ -254,12 +254,18 @@ __device__ __noinline__ void linear_kernel(void const *input_ptr,
+       auto tCsR_s2g =
+           s2g_thr_copy_c.partition_S(sR_init); // sR_init in shared memory
+       auto tCcC = s2g_thr_copy_c.partition_S(cta_cC);
+-      auto tCpC = make_tensor<bool>(make_shape(size<0>(tCcC), Int<1>{}),
+-                                    make_stride(Int<1>{}, Int<0>{}));
++      // One predicate per copied vector, i.e. per (CPY_M, CPY_N) position:
++      // copy_if indexes it by those modes, so a predicate built from the
++      // first vector's elements would let the second vector of a partial
++      // N tile write past OUTPUT_SIZE (into the next row for the last task).
++      auto tCpC = make_tensor<bool>(
++          make_shape(size<1>(tCcC), size<2>(tCcC)));
+       CUTE_UNROLL
+-      for (int i = 0; i < size<0>(tCpC); ++i) {
+-        tCpC(i, 0) =
+-            elem_less(tCcC(i, 0, 0), shape(D)); // (m,n) 与 shape(m,n) 比
++      for (int im = 0; im < size<1>(tCcC); ++im) {
++        CUTE_UNROLL
++        for (int in = 0; in < size<2>(tCcC); ++in) {
++          tCpC(im, in) = elem_less(tCcC(0, im, in), shape(D));
++        }
+       }
+ 
+       if (residual) {
+@@ -452,12 +458,7 @@ __device__ __noinline__ void linear_kernel(void const *input_ptr,
+       auto tCgC_s2g = s2g_thr_copy_c.partition_D(
+           gD); // (CPY, CPY_M, CPY_N) ((_8,_1),_1,_2):((_1,_0),_0,_64)
+ 
+-      auto tCpC_ep = make_tensor<bool>(make_shape(size<0>(tCcC), Int<1>{}),
+-                                       make_stride(Int<1>{}, Int<0>{}));
+-      CUTE_UNROLL
+-      for (int i = 0; i < size<0>(tCpC_ep); ++i) {
+-        tCpC_ep(i, 0) = elem_less(tCcC(i, 0, 0), shape(D));
+-      }
++      auto const &tCpC_ep = tCpC;
+ 
+       auto tC_tmp =
+           make_tensor_like<T>(tCrC_r2s); // ((_2,_8),_1,_1):((_1,_2),_0,_0)

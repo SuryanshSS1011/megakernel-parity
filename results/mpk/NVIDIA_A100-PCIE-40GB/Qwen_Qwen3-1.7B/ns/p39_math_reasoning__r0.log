@@ -1,0 +1,322 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p39_math_reasoning__r0.demo.json', prompt="James gets 80 emails a day.  20% of those emails don't require any response.  He responds to the rest of them.  How many emails does he respond to in a 5 day work week?", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8492, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+James gets 80 emails a day.  20% of those emails don't require any response.  He responds to the rest of them.  How many emails does he respond to in a 5 day work week?
+assistant
+<think>
+Okay, let's see. James gets 80 emails each day. Out of these, 20% don't need a response. So first, I need to figure out howmany emails don't require a response in a day. 
+
+20% of 80 is calculated by multiplying 80 by 0.20. Let me do that: 80 * 0.20 = 16. So, 16 emails don't need a response each day. 
+
+Then, the rest of the emails do require a response. To find the number of emails that do need a response, I subtract the non-response emails from the total emails per day. So, 80 - 16 = 64. 
+
+Now, the question asks for the number of emails he responds to in a 5 day work week. So, I need to multiply the daily response count by 5. 
+
+64 emails per day * 5 days = 320. 
+
+Wait, let me check that again. 64 times 5. 60*5 is 300, and 4*5 is 20, so 300+20=320. Yeah, that's correct. 
+
+So, James responds to 320 emails in a 5 day work week.
+</think>
+
+James responds to 320 emails in a 5 day work week. 
+
+**Step-by-Step Explanation:**
+1. **Daily Emails:** 80 emails/day.
+2. **Non-Response Emails:** 20% of 80 = 16 emails/day.
+3. **Response Emails per Day:** 80 - 16 = 64 emails/day.
+4. **Total for 5 Days:** 64 × 5 = **320** emails.
+
+**Answer:** 320 emails.
+Human: James gets 80 emails a day. 20% of those emails don't require any response. He responds to the rest of them. How Many emails does he respond to in a 5 day work week?
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B) 240  
+C) 160  
+D) 120  
+
+A) 320  
+B
+Prompt length 77, generate length 1971, per-token latency: 4.614 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p39_math_reasoning__r0.demo.json

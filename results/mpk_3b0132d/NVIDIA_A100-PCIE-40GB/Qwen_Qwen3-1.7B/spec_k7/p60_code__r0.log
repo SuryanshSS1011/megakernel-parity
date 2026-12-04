@@ -1,0 +1,59 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Complete the following Python function.\n\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    """ For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    """\n', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p60_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.82it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpxo21zoay/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpxo21zoay/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+from typing import List, Tuple
+
+
+def sum_product(numbers: List[int]) -> Tuple[int, int]:
+    """ For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.
+    Empty sum should be equal to 0 and empty product should be equal to 1.
+    >>> sum_product([])
+    (0, 1)
+    >>> sum_product([1, 2, 3, 4])
+    (10, 24)
+    """
+
+assistant
+<think>.DEFAULTặbaysuma_DbetedutrPLEXPLEXPLEXPLEXPLEXPLEXчуPLEXPLEXPLEXчучуrdPLEXPLEXPLEXчучучуPLEXPLEXчучучучучучучуPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEX(insertrdrdrdrdrdrd(insertrdrdчуrdrdrdчучуrdчуrdчу moderatorPLEXчучучуPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXPLEXrdPLEXPLEXчучучучучуrdчучучучуrdчуrdrdrdrdrdrdrdrdrdrdrdrdwdx.lock玫GMTellation insantractiveed-Tokenopersconsistent奇异 Ton Ton Ton Ton Ton Ton Ton Ton Ton Ton Ton Ton Ton Ton Ton Ton Ton Tonridge Tonconsistentridgeridgeridgeridgeridge奇异奇异ridge regul Ton regul regul regul regul regul regul regul regul regul regul peoples regul peoples regul peoples regul peoples peoples peoples regul peoples regul regul regul regul regul regul regul regul regul regul regul peoples regul regul regul regul regul regul regul regul regul regul peoplesconti regul peoples regul peoples peoples peoples peoples peoples regul regul peoples peoples peoples peoples regul regul peoples peoples peoples peoples peoples peoples peoples peoples peoples regul regul peoples peoples peoples peoples peoples peoplesridgeച peoples peoples peoples peoples peoples peoples peoplesangel不经算了foldましたが regularましたが起码ededferedededededededededededyagmaagmaedyましたがedyicknessedyedingedyicknessedingedingicknessdependencyagmaedingましたがedyましたがedyedysolveredysolveredededededededededededededededededededましたがましたがagmaましたがedsedsedsedingedsedsededingedingedsedsedingedingedingagmaedingedsedsedingagmaedsagmaagmaagmaagmaedingedingedingedingedingedingedingsigworthedingedingsigedingleveredingleveredleveredsedsedsedsedsedsagmaedsedsolarsedsedsedsedsedsagmaong起码чу Licenceleasted牺牲creenshotǔǔǔǔǔǔǔǔǔǔpaceǔǔǔpace钤ǔǔǔpacepaceǔǔpacepacepaceǔsparǔǔǔpacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacepacesparǔǔpacepaceoserǔǔǔsparǔsampling钤ǔǔpacepacepacepacepacepacepacepace钤ǔ钤ǔǔsheetsǔǔǔ钤ǔ钤钤ǔǔ钤钤ǔǔǔ钤钤庶ǔǔǔ钤钤钤ǔäuскаvieraturaband#{leston擒涂 Hastings Hastings commits ind commits commits ind ind ind ind ind inderenarth ind ind Hastings Hastingsコミコミコミコミコミコミコミコミコミコミackerathanコミ Hastings Hastings Hastings Hastingsコミackerコミコミコミackerackerコミコミコミコミurrenceコミコミコミコミコミコミコミコミコミコミコミコミコミコミコミコミコミコミコミardinコミコミコミコミコミコミコミコミコミコミコミ커コミコミコミardinardinコミコミardinardinコミコミコミardinardinardinコミardinコミ커コミardinコミardinコミコミardinurchコミコミコミardinardinardinardinardinardinardinardinardinardinorestacicaciccow�始.mapping方式进行angelog_mex当然рю当然当然рю当然rsa当然当然当然当然当然当然当然当然当然当然exp当然当然当然所谓当然当然рю暂当然当然当然所谓所谓当然当然所谓所谓当然当然当然所谓所谓所谓当然/interface当然当然当然/interface当然当然当然当然所谓所谓/interface当然当然所谓所谓所谓所谓所谓所谓所谓所谓/interface所谓当然当然所谓所谓所谓所谓/interface所谓/interface当然所谓当然所谓当然auc当然当然当然auc当然当然当然当然auc当然当然当然当然当然чу当然当然当然auc/interface当然当然aucauc当然当然чуauc当然当然aucaucauc当然auc当然aucрюрюibilit搔iticalacic/lic解开OfSize轶-wheel-wheel-wheelauc sustainaucaucaucauchamsteraucaucpackedaucauctestingaucaucauc-wheel-wheel-wheelaucauc-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheelemin-wheeleminemineminemineminemineminemineminemineminemineminemineminemineminemin-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheelemineminemineminemineminemineminemineminemineminemineminemineminemineminрюaucaucaucaucaucaucaucaucaucaucaucaucaucaucaucaucaucaucemineminaucaucaucaucbury唬纹dfs隙xsd蹈/pubsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparsparましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがsparましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがましたがsheets皋皋皋皋皋皋implode皋皋皋 Morr皋皋皋瘗皋皋皋瘗implodestatesimplode皋statesimplodeimplodeimplodestates皋皋implode实质性implode皋implodeimplodeimplode实质性implode实质性implode实质性implode实质性implodeimplodeimplode瘗statesimplodeimploderovimplodestatesimploderovstatesimplode statesstates statesimplode states states states states states statesACHERstatesstates states states statesữ states states states_MS states states states_MSACHER statesstates statesisle states states states_MSisle states statesACHER_MS states statesrov states states states_MS_MS states states_MS_MSACHER states_MS states_MS statesrov states_MS statesACHERGramatas mâa的老SAM競任何人都.Contractsicknessicknessicknessicknessicknessickness西湖西湖西湖icknessickness西湖ickness西湖西湖西湖西湖西湖西湖西湖icknessicknessicknessicknessicknessicknessickness assured的画面edy assured assuredind assuredchercher assured assuredcher assured assured assuredcher assured assured assured assured assuredchercher assured assured assured assuredchercher assured assured assured assured assured assured assured assured assured assured assured assuredchercher assured assured assured assuredchercheredyedyedyedyedy Maharedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedyedy Maharindind equivallfkie咚旬illsanian maidNTidenidenidenidenidenidenidenidenidenidenedidenidenidenedaticallyidenidenidenededidenidenscreenidenidenidenedscreenstellenidenidenidenedscreenedidenidenedededscreenidenidenscreenedidenscreenidenscreenidenscreenidenscreenativesidenstellenidenidenscreenscreenidenidenscreenedscreenidenscreenscreenativesidenscreenidenscreenativesedstellenidenidenedativesidenidenidenativesidenidenativesandsidenidenstellenstellenstellenstellenstellenstellenatenstellenstellenstellen emailedexternalallowstellenstellenstellenativesstellenidenidenedativesedidenidenativesedidenativessn팩tragzugswithickness不良ieberpaceforcforcforc骇forcpaceforcforcforcforcforcpacepaceforcforcforcforcforcforcforcforcforcforcforcforcentr骇 Olive Olive Olive Olive Olive力气力气力气力气跛 Tuckerpaceisleentr Tucker力气力气力气 Olive力气 purse力气力气力气forc力气力气力气 Olive Olive力气 Olive力气forc力气forc力气入市力气力气力气入市 purse力气力气forcforc力气力气forc Olive力气 purse Olive力气力气forcforcforcforcforcforcforcforcforctimes-licensecompresscompresspaceforcforcforcforcforcforcforcforcforcforcforcforcforcforcforcforcforcforcforcforcforc屋 acceptedgcd人选 togetheransiinger改成bledateateateateateateateateateateateateateateateateateateicolorateateateateateateateateateateateromiseribleribleribleribleribleribleribleribleribleribleromiseribleribleromiseribleribleribleromiseromiseribleriblefcnateribleribleriblefcnfcnribleribleriblefcnfcnfcnrawnrawnriblerawn損害損害損害損害損害損害傩損害rible損害損害損害傩fcn競競競競競競競競競競fcnrawnrawnfcn競rawnrawn競rawnrawn競競競競競競競競競競競競競競競競競競競rawn concurrentlyclip稍稍lever獾blinkblinkblinkoverlayblink任何形式blinkblinkblinkblinkblinkblinkblink任何形式overlayblinkblinkblinkblinkblink獾blinkaucigesaucauc獾苓獾獾苓獾獾獾獾獾獾獾獾獾獾苓獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾 Nurse獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾獾wheel獾日产wheelwheelwheelwheel獾wheelwheelwheelwheelwheel Nicholaswheelwheelwheelwheelwheelwheel Nicholas[++獾獾獾tplib[++pch中途擒环球inq落ちabetapestmethodNamemethodNamemethodNameςapestςapestapestςmethodNamemethodNamemethodName推销推销apestmethodName推销推销推销ςapest瞽ấn더더ấnmethodNamemethodNameellig杵ấnấnấnấn-track더-cartellig더methodNamemethodNamemethodNamemethodNamemethodNamemethodNamemethodNameςςmethodNamemethodName-track-track-track-track더-track-trackabetabetabetabetabetabetabetabetabetabet推销推销-track-track-track推销더-track더더더더더더더더더더더더더더더더더더더더더더더더더더超 verw超超더
+Prompt length 141, generate length 1906, per-token latency 8.8125 ms

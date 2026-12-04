@@ -1,0 +1,20 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p41_math_reasoning__r0.demo.json', prompt="A $2000 watch was put on sale so that Mr. Rogers bought it at 75% of its original price. He then sold the watch to his friend at 120% of the price that he bought it. What is the percentage discount obtained by Mr. Roger's friend from the original price?", split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.57it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.70it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+A $2000 watch was put on sale so that Mr. Rogers bought it at 75% of its original price. He then sold the watch to his friend at 120% of the price that he bought it. What is the percentage discount obtained by Mr. Roger's friend from the original price?
+assistant
+<think>
+Okay, let's try to figure out this problem step by step. So, the question is about Mr. Rogers buying a watch and then selling it to his friend with a certain percentage discount. We need to find out what percentage discount the friend got from the original price.
+
+First, let me parse the information given. The original price of the watch is $2000. Mr. Rogers bought it at 75% of the original price. So, the price he paid initially is 75% of $2000. Let me calculate that. 75% of 2000 is 0.75 * 2000. Let me do that math: 0.75 * 2000 equals 1500. So, Mr. Rogers bought the watch for $1500.
+
+Then, he sold it to his friend at 120% of the price he bought it. So, 120% of $1500. Let me compute that. 120% is 1.2 times 1500. So, 1.2 * 1500. Let me calculate that: 1.2 * 1500. Well, 1 * 1500 is 1500, and 0.2 * 1500 is 300. So, adding those together gives 1500 + 300 = 1800. So, the friend paid $1800 for the watch.
+
+Now, the question is asking for the percentage discount obtained by Mr. Rogers' friend from the original price. The original price was $2000, and the friend paid $1800. So, the discount amount is the original price minus the selling price. That would be 2000 - 1800 = 200. So, the discount is $200.
+
+To find the percentage discount, we take the discount amount divided by the original price, then multiply by 100 to get a percentage. So, that would be (200 / 2000) * 100. Let me compute that. 200 divided by 2000 is 0.1, and 0.1 * 100 is 10%. So
+Prompt length 96, generate length 512, per-token latency 30.251 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p41_math_reasoning__r0.demo.json

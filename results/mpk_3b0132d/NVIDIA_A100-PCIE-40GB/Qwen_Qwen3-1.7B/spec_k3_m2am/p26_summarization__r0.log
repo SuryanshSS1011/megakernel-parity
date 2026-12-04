@@ -1,0 +1,99 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k3_m2am_bf6ecfea25', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Summarize: A Chinese woman has become an internet sensation after charting  life with her pet pig who she dresses, walks and even sleeps with every day. The woman, who calls herself Zhu Diandian online, has raised her beloved Five Flowers since it was a piglet and the porker has now grown to a whopping 187lbs (13st) But that has nothing to weaken the bond between the two, with Ms Zhu proudly posting pictures  of them snuggled up in bed together, it was reported by People's Daily Online. Her husband is understood to be 'tolerant' of the relationship. However the same can't be said of her pet dog, who often peers enviously at the pig through a baby gate that keeps the mutt out of the bedroom. Lights snout:  Zhu Diandian snuggles up with her 190lb pig who she shares a bed with every day. Snuggles: Ms Zhu has raised her beloved Five Flowers since it was a piglet and the porker has now grown to a whopping 187lbs, but that has done nothing to weaken the bond between the two. The owner's surname, Zhu, sounds exactly like 'pig' in Mandarin and that may be the reason for her love of this rather unusual pet. Her pictures have been widely circulating online in China creating huge interest with legions of netizens who have not held back with their comments. 'Everyday I... am... squashed!' says Ms Zhu on her Weibo account when she posts photos of her in bed with her  hog. Getting comfortable: Five Flowers settles down with his favourite cuddly toys. Pictures of the bizarre bond with Ms Zhu have made its owner an internet sensation. Snout pout: Ms Zhu has nicknamed her pet Zhu Diandian or 'crazy pig' in English. Getting all the attention: Ms Zhu uses a baby gate to keep her insanely jealous pet dog out of the bedroom. One photo shows the lucky black and white pig buried under the covers, bleary eyed and with its big snout directly facing the lens and mouth slightly open as it was yawning. The People's Daily reports that the hubby of Ms Zhu is understanding of the homely hog but that the feeling is not mutual. And if the pet dog is feeling a bit jealous it's understandable. Photos posted on her Weibo account show Ms Zhu taking Five Flowers and her rabbit out to the local park for a walk with the pig dressed in a fetching green T-shirt and a body harness. Photos posted on her Weibo account show Ms Zhu taking Five Flowers out to the local park for a walk. 'All animals are equal but some are more equal than others': Five Flowers heads out for a walk. The ever thoughtful Ms Zhu even shows the lengths she goes to in order to make sure Five Flowers is well tended to. Photos show a trail of green vegetables that lead from the bedroom to the bathroom which she says is how she gets Five Flowers into bath for her clean. Communications graduate Ms Zhu works at a publishing company in the Chinese capital and has almost 40,000 followers on Weibo. She lives in the Chaoyang District of Beijing with her husband, Five Flowers as well as a pet dog and rabbit. Her latest photos of Five Flowers in bed have 13,000 'retweets' as well as almost 9,000 comments which are mostly supportive of her unusual pet. Deeewei from Switzerland posted: Keeping a pig as a pet looks cool but I think I will be giving up eating pork from now on.' Duodog said: 'That's so cute!' while Caoooyo from 'Overseas' adds: 'They look so happy!'", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k3_m2am/p26_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=True, norm_linear_no_tail=True, argmax_lowest_index=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.80it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+First tasks: 96
+Triggered events: 369
+Executed tasks: 6854
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp_px18_r8/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp_px18_r8/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: A Chinese woman has become an internet sensation after charting  life with her pet pig who she dresses, walks and even sleeps with every day. The woman, who calls herself Zhu Diandian online, has raised her beloved Five Flowers since it was a piglet and the porker has now grown to a whopping 187lbs (13st) But that has nothing to weaken the bond between the two, with Ms Zhu proudly posting pictures  of them snuggled up in bed together, it was reported by People's Daily Online. Her husband is understood to be 'tolerant' of the relationship. However the same can't be said of her pet dog, who often peers enviously at the pig through a baby gate that keeps the mutt out of the bedroom. Lights snout:  Zhu Diandian snuggles up with her 190lb pig who she shares a bed with every day. Snuggles: Ms Zhu has raised her beloved Five Flowers since it was a piglet and the porker has now grown to a whopping 187lbs, but that has done nothing to weaken the bond between the two. The owner's surname, Zhu, sounds exactly like 'pig' in Mandarin and that may be the reason for her love of this rather unusual pet. Her pictures have been widely circulating online in China creating huge interest with legions of netizens who have not held back with their comments. 'Everyday I... am... squashed!' says Ms Zhu on her Weibo account when she posts photos of her in bed with her  hog. Getting comfortable: Five Flowers settles down with his favourite cuddly toys. Pictures of the bizarre bond with Ms Zhu have made its owner an internet sensation. Snout pout: Ms Zhu has nicknamed her pet Zhu Diandian or 'crazy pig' in English. Getting all the attention: Ms Zhu uses a baby gate to keep her insanely jealous pet dog out of the bedroom. One photo shows the lucky black and white pig buried under the covers, bleary eyed and with its big snout directly facing the lens and mouth slightly open as it was yawning. The People's Daily reports that the hubby of Ms Zhu is understanding of the homely hog but that the feeling is not mutual. And if the pet dog is feeling a bit jealous it's understandable. Photos posted on her Weibo account show Ms Zhu taking Five Flowers and her rabbit out to the local park for a walk with the pig dressed in a fetching green T-shirt and a body harness. Photos posted on her Weibo account show Ms Zhu taking Five Flowers out to the local park for a walk. 'All animals are equal but some are more equal than others': Five Flowers heads out for a walk. The ever thoughtful Ms Zhu even shows the lengths she goes to in order to make sure Five Flowers is well tended to. Photos show a trail of green vegetables that lead from the bedroom to the bathroom which she says is how she gets Five Flowers into bath for her clean. Communications graduate Ms Zhu works at a publishing company in the Chinese capital and has almost 40,000 followers on Weibo. She lives in the Chaoyang District of Beijing with her husband, Five Flowers as well as a pet dog and rabbit. Her latest photos of Five Flowers in bed have 13,000 'retweets' as well as almost 9,000 comments which are mostly supportive of her unusual pet. Deeewei from Switzerland posted: Keeping a pig as a pet looks cool but I think I will be giving up eating pork from now on.' Duodog said: 'That's so cute!' while Caoooyo from 'Overseas' adds: 'They look so happy!'
+assistant
+<think>
+Okay, the user wants a summary of the given text. Let me read through the article first.
+
+The main points are: A Chinese woman, Zhu Diandian, is an internet sensation because she keeps a pig named Five Flowers, which has grown to 187lbs. She dresses, walks, and sleeps with the pig every day. The pig is affectionate, and the husband is tolerant. The dog, however, is jealous and uses a baby gate to keep it out of the bedroom. The woman's pet dog is jealous, and the article mentions the dog's reactions. The woman has 40,000 followers on Weibo, and her photos have received a lot of retweets and comments. The article also mentions the pig's name, the owner's surname sounding like "pig" in Mandarin, and the dog's reaction to the pig's presence.
+
+I need to condense this into a concise summary. Start with the main subject: Zhu Diandian and her pig. Mention the pig's size, the daily routine, the husband's tolerance. Highlight the dog's jealousy and the baby gate. Include the online popularity and the reactions from netizens. Also note the owner's background and the number of followers. Make sure to mention the key elements like the pig's name, the dog's reaction, the baby gate, and the online attention. Avoid any unnecessary details. Check for any specific terms or phrases that need to be included, like the 13,000 retweets and 9,000 comments. Ensure the summary is clear and flows well, covering all the key points without being too lengthy.
+</think>
+
+A Chinese woman, Zhu Diandian, has become an internet sensation for her unusual relationship with her 187lbs (13st) pig, Five Flowers, which she raises, dresses, and sleeps with daily. Despite the pig's size, the bond between them is strong, with photos of them snuggled in bed widely shared online. Her husband is tolerant of the relationship, but her pet dog, which often stares enviously through a baby gate, feels jealous. The pig's name, "Five Flowers," sounds like "pig" in Mandarin, contributing to her unique appeal. The woman, a communications graduate with 40,000 followers on Weibo, shares daily life with her pet, including walks and a green T-shirt-clad pig. Online reactions range from admiration to humor, with comments like "I’ll never eat pork" and "They look so happy." The pig’s antics and the owner’s creative care (e.g., a vegetable trail to the bathroom) have fueled her online fame.
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+</think>
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant, and I'm glad to help. If you have any other questions or need further assistance, feel free to ask! 😊
+
+You're a helpful assistant
+Prompt length 799, generate length 1252, per-token latency 5.6875 ms

@@ -1,0 +1,184 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_ext_9725782d3a', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Complete the following Python function.\n\n\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) ➞ True\n    \n    any_int(3, 2, 2) ➞ False\n\n    any_int(3, -2, 1) ➞ True\n    \n    any_int(3.6, -2.2, 2) ➞ False\n  \n\n    \n    '''\n", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_ext/p62_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=True, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpn0pn233m/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpn0pn233m/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def any_int(x, y, z):
+    '''
+    Create a function that takes 3 numbers.
+    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.
+    Returns false in any other cases.
+    
+    Examples
+    any_int(5, 2, 7) ➞ True
+    
+    any_int(3, 2, 2) ➞ False
+
+    any_int(3, -2, 1) ➞ True
+    
+    any_int(3.6, -2.2, 2) ➞ False
+  
+
+    
+    '''
+
+assistant
+<think>
+Okay, I need to complete this Python function called any_int. Let me read the problem statement again carefully.
+
+The function takes three numbers x, y, z. It should return True if one of the numbers is equal to the sum of the other two, and all numbers are integers. Otherwise, return False.
+
+Wait, but the parameters are numbers. Wait, the function is supposed to check if all numbers are integers. Wait, the problem says "all numbers are integers". So, for example, if one of the numbers is a float, like 3.6, then even if the other two are integers, the function should return False.
+
+But the examples include any_int(3.6, -2.2, 2) returning False. So that's correct.
+
+So the steps I need to take are:
+
+First, check if all three numbers are integers. If any of them is not an integer, return False.
+
+Then, check if one of the numbers is equal to the sum of the other two.
+
+But how to check if a number is an integer in Python?
+
+Well, for a number, if it's an integer, then it's equal to its integer version. So, for example, 5 is an integer, 3.0 is also an integer. But 3.6 is not.
+
+So, perhaps I can check if each of x, y, z is an integer. How to do that?
+
+In Python, you can check if a number is an integer by using the isinstance() function. But wait, for example, 3.0 is an instance of float, but it's also an integer. So, perhaps the way to check is to see if the number is an integer, which can be done by checking if the number is equal to its integer version. For example, if x is 5, then x == int(x) is True. But if x is 3.0, then int(x) is 3, so x == int(x) is True. But if x is 3.5, then int(x) is 3, so x == int(x) is False.
+
+So, for each of the three parameters, I need to check if they are integers. So, for x, y, z, check if each is an integer. But how to do that?
+
+Wait, but in Python, if you have a float that's an integer, like 3.0, then converting it to int would give 3. So, for example, if x is 3.0, then x is an integer. But if x is 3.5, then it's not.
+
+So, the approach would be: for each of x, y, z, check if it is an integer. How to do that?
+
+One way is to check if the number is an integer by checking if it's equal to its integer version. So, for example:
+
+def is_integer(n):
+    return n == int(n)
+
+But wait, this would return True for integers and for floats that are integers. For example, 3.0 would be equal to int(3.0) which is 3. So yes.
+
+But then, for numbers that are not integers, like 3.5, int(3.5) is 3, so 3.5 == 3 is False. So this would return False.
+
+So, the function can check if all three numbers are integers. So, for x, y, z, check if each is an integer. If any is not, return False.
+
+Once that's done, then check if one of the numbers is equal to the sum of the other two.
+
+So, for example, if x is 5, y is 2, z is 7. Then 5 + 2 = 7, so return True.
+
+Another example: 3, -2, 1. 3 + (-2) = 1, so return True.
+
+But in the case where one of the numbers is a float, like 3.6, then even if the other two are integers, the function returns False.
+
+So, the steps for the function:
+
+1. Check if all three numbers are integers. If any is not, return False.
+
+2. Check if one of the numbers is equal to the sum of the other two. If yes, return True. Else, False.
+
+So, how to implement this in Python.
+
+First, the function:
+
+def any_int(x, y, z):
+    # Check if all are integers
+    if not (isinstance(x, int) or isinstance(x, float) and x == int(x)) or ... wait, no. Wait, the check for each number being an integer.
+
+Wait, perhaps the code would be:
+
+def any_int(x, y, z):
+    # Check if all are integers
+    def is_integer(n):
+        return n == int(n)
+    if not (is_integer(x) and is_integer(y) and is_integer(z)):
+        return False
+    # Now check if one is sum of the other two
+    if (x + y == z) or (x + z == y) or (y + z == x):
+        return True
+    return False
+
+Wait, but wait. For example, if x is 5, y is 2, z is 7. Then x + y is 7, which equals z. So returns True.
+
+But what about if the numbers are not in the order of x, y, z? Like, if x is 7, y is 5, z is 2. Then x + y is 12, which is not equal to z. But the code checks all three possibilities.
+
+But the code checks all three possibilities. So, for example, if x is 5, y is 2, z is 7, then (x + y == z) is True. So returns True.
+
+But what if the numbers are in a different order? Like, x is 7, y is 5, z is 2. Then (x + y) is 12, which is not equal to z. But (x + z) is 9, which is not equal to y. (y + z) is 7, which is equal to x. So returns True.
+
+So the code checks all three possibilities.
+
+But wait, what if the sum is not in the order of the variables? For example, if x is 3, y is 5, z is 8. Then x + y is 8, which equals z. So returns True.
+
+But in the code, the check is (x + y == z) or (x + z == y) or (y + z == x). So yes, all possibilities are covered.
+
+So the code would work.
+
+But wait, what about if the numbers are not integers? For example, if x is 3.5, then is_integer(x) returns False. So the code returns False.
+
+But what about if one of the numbers is a float that is an integer? Like x is 3.0. Then is_integer(x) returns True. So the code proceeds.
+
+But then, the code checks if all three are integers. So, for example, if x is 3.0, y is 2.0, z is 5.0. Then all are integers, and then check if any of the sums equals the third.
+
+So, for example, 3.0 + 2.0 = 5.0, which equals z. So returns True.
+
+But in the example given, any_int(3.6, -2.2, 2) returns False. Because 3.6 is not an integer. So the code returns False.
+
+So the code seems to handle that.
+
+But wait, what about if one of the numbers is a float that is an integer? Like x is 3.0, y is 2, z is 5. Then the code returns True if 3.0 + 2.0 == 5.0. Which is True.
+
+But in the code, the is_integer function checks if the number is an integer. So, for x=3.0, is_integer returns True. So the code proceeds.
+
+So, the code seems correct.
+
+But wait, the code uses the is_integer function inside the function. But in Python, the function is defined inside the any_int function. So, that's okay.
+
+But perhaps there's a better way. For example, checking if each of x, y, z is an integer. But how to do that.
+
+Alternatively, perhaps the code can check if all three numbers are integers. So, for example, check if x is an integer, y is an integer, z is an integer.
+
+But how to check that. For example, in Python, if x is 5, then isinstance(x, int) is True. If x is 5.0, then isinstance(x, int) is False, but x == int(x) is True.
+
+So, perhaps the code can check for each number whether it is
+Prompt length 164, generate length 1883, per-token latency 5.90625 ms

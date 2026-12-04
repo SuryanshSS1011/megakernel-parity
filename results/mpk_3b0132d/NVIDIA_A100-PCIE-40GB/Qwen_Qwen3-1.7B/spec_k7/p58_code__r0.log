@@ -1,0 +1,63 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Complete the following Python function.\n\n\ndef total_match(lst1, lst2):\n    '''\n    Write a function that accepts two lists of strings and returns the list that has \n    total number of chars in the all strings of the list less than the other list.\n\n    if the two lists have the same number of chars, return the first list.\n\n    Examples\n    total_match([], []) ➞ []\n    total_match(['hi', 'admin'], ['hI', 'Hi']) ➞ ['hI', 'Hi']\n    total_match(['hi', 'admin'], ['hi', 'hi', 'admin', 'project']) ➞ ['hi', 'admin']\n    total_match(['hi', 'admin'], ['hI', 'hi', 'hi']) ➞ ['hI', 'hi', 'hi']\n    total_match(['4'], ['1', '2', '3', '4', '5']) ➞ ['4']\n    '''\n", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p58_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.09it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.82it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpg52fx64w/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpg52fx64w/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def total_match(lst1, lst2):
+    '''
+    Write a function that accepts two lists of strings and returns the list that has 
+    total number of chars in the all strings of the list less than the other list.
+
+    if the two lists have the same number of chars, return the first list.
+
+    Examples
+    total_match([], []) ➞ []
+    total_match(['hi', 'admin'], ['hI', 'Hi']) ➞ ['hI', 'Hi']
+    total_match(['hi', 'admin'], ['hi', 'hi', 'admin', 'project']) ➞ ['hi', 'admin']
+    total_match(['hi', 'admin'], ['hI', 'hi', 'hi']) ➞ ['hI', 'hi', 'hi']
+    total_match(['4'], ['1', '2', '3', '4', '5']) ➞ ['4']
+    '''
+
+assistant
+<think>_separatorфон reversibleemodeliqueiqueisureique reversible reversibleique reversible reversiblecontributors reversible reversibleiqueorsch reversible reversible reversibleemodelique.prepareeursemodelihanфонфонAÇÃOiqueфонфонAÇÃO太后majoriqueillaciqueфонihanardyфонopicopicletshootilerINUanj身xa <!frefrefrefrefrefrefrefrefrefre合frefrefresefrefrefreเองfrefrefrezwfrefrefre herselffrefrefrelopsfrefrefrelopsfrefrefrefre herself herselffrefre herself herselffrefrefre公开课frefrefreznfrefrefrefrefrefrefreушкиfrefrefrelops原先znfrefrelopslopsfreznfre看一下frefrefrezn herselffrefreушкиушкиfrefreушки herselffrefreушкиушкиушкиfreушки pharmac pharmac herselfمواfrefre pharmacfre pharmac pharmac pharmac pharmac pharmac pharmacfre pharmacушки pharmac freopen pharmac pharmac pharmacушки pharmac herselfznchyenorlessnessstenodelistancode#undeflopsstralstralпольënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënënconststrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestre herself herselfovilopslopslopslopslopslops herselflopslopslops herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herselflopslops herselflopslopslopslops herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herself herselflopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslopslops herselflopslopslopslops herselflopslopslopslopsstrelopslopspraypraypraypraypraypraylopslopspray herselflopslopsstrestrelopspraylopslopsstrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestrestre herself-dooruchi.setViewuche閱ventus.setView.setViewventusventusventusventusventus&viewowitzunga geniegrößeoldt孳钐uhe蒽Thrown振り振り'#项目经理项目经理项目经理项目经理项目经理(select项目经理项目经理项目经理шка项目经理питorystd项目经理项目经理项目经理шка(STDstdstd(select项目经理stdstd项目经理std项目经理项目经理Charsstd=(-stdstdorystdstdstdstdstdstd(STDstd项目经理stdCharsstd(||(||项目经理(||stdstd=(-项目经理项目经理(||(||(||stdstdhauststd项目经理stdCharsCharsstd偏离stdstdstdCharsstdunnel项目经理(||stdunnelstdstdstdhaustChars项目经理DisplayStylestd项目经理项目经理CharsCharsstdChars项目经理项目经理项目经理CharsCharsCharsstdProjects项目经理std项目经理CharsstdChars(depthstdstd(depth(depthhaustCharsона埒onde Candidatesritelcottʒ囫elight一圈一圈一圈一圈一圈一圈太少一圈一圈一圈 prosec一圈一圈一圈.setView一圈一圈一圈.setTag一圈太少一圈.setView一圈.setView一圈.setView一圈太少一圈授信太少一圈一圈授信一圈太少一圈太少太少太少太少太少一圈太少太少太少太少太少太少太少太少太少.setView太少太少太少.setView太少太少太少太少授信太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少太少enu太少太少太少太少太少太少太少太少太少垂太少太少虱太少太少一圈obre substrate所得sw_Applicationsuit.edb.mapsokaMBER acces acces CLUBビジ acces accesocal accesungaunga acces CLUBungaunga acces CLUB CLUB飒飒xcb飒xcb飒飒飒ocal飒飒 CLUB飒飒 saja飒飒飒 saja CLUB飒 acces acces acces飒飒飒 sajaeload飒飒飒eload飒飒eload.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps medal.maps medal.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps.maps accesxcbxcb.mapsxcbчьчь acces.maps herself垂和地区ANEMIClover的第一个osal文昌文昌文昌INGS文昌文昌文昌疫情影响文昌文昌文昌idyucciucci文昌文昌文昌idyidy文昌文昌文昌疫情影响疫情影响INGSucci文昌文昌idyidy疫情影响testdata文昌文昌文昌疫情影响疫情影响idy文昌疫情影响文昌idy疫情影响 vanity疫情影响 vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanityΐtestdataΐriagestestdata vanity vanityriages vanitytestdata vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanitybij vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanity vanityidy vanityidytestdata vanityidyidyidyurchboldmis removeAll deselect LANethelessergarten�erness�圃���HING���HINGHING��HINGHINGHINGuß���HINGHINGHING圃圃��HINGHINGHINGHINGHINGHING圃HING��HING圃HINGHING�HINGHINGHINGHING圃HINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHING圃HINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHINGHING�圃�HING����uß���������������������� PUB CAMERA Tauobb厅.macaten Gunn吃饱这个地图这个地图这个地图这个地图这个地图andex micro micro micro micro micro micro micro micro micro micro长相长相长相 micro micro micro Phot癸photphotphotphotandexphot micro癸 micro癸 micro micro癸癸 Mitchell癸癸癸 Mitchell癸癸癸癸igsigs癸igsigsigs Mitchell Mitchelligsigs癸igsigsigsigs癸癸 Mitchell癸癸癸癸癸癸癸癸癸igs癸 Mitchell Mitchell micro Mitchell micro秃 Mitchell打断 Mitchell Mitchell秃 Mitchelligs秃 micro癸癸癸癸 micro秃秃癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸_literals№癸癸utos grogl虱咪sten��(clungaxcbxcbxcbxcbxcbxcbxcbxcbxcbxcb accesxcb飒飒飒飒ungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungaungartlrtlrtlrtlrtl非常多的archarcharcharcharcharcharcharcharcharch疫情影响archarcharcharcharcharcharcharcharcharcharcharcharcharcharcharcharcharcharch瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿�瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿瘿 nộetestetestetestetestetestetestetestetestetestetest nộetestetest后排etestetestetest nộ nộetestetest nộ nộDECLetestetestetest nộminentetestetestetest后排etadataetestetestetestminentetestetestminentDECLetestetest nộ nộ nộetest nộetest nộetest后排etest nộetest nộ nộ nộ nộ nộ nộetadataetestetestetadataetestetestetadataDECLetestetestetadataetadataetestetestetadataetadatashaletestetestetestetadataetadataetadataetestetadataetestetadataetestetadata decletestetestDECLetestetestetadataetadataetadataetadataetadataetadataолосDECLetestetestetadataetadataetadata decletestetadataetest declstral(backrophe点多 microasteryensi.projboltboltboltụbolt attemptboltboltboltboltboltboltboltboltboltboltboltboltụụ示范基地ụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụụerrupt watchersforthforth watchers watchers watchers watchers watchers watchers选址 watchers watchers watchers Surge watchers watchers watchersidy watchers watchers watchers Surge Surge watchers watcherscí watchers基本上都选址 watchers watchersjom选址_guide选址_guide选址选址选址_guide选址kest选址_guidejom选址选址选址jom选址选址 """.选址jomjomjom_guidejomjom选址 ascent选址jomjom """.jomjom """.jomjomjomjom """.jomjomjom选址jomjomjomjomjom """.jomjomjomjom选址jom选址选址选址jomjomjomjomië选址jom给她选址jomjomStateChanged选址选址给她
+Prompt length 222, generate length 1825, per-token latency 7.78125 ms

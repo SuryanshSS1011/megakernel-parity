@@ -1,0 +1,63 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_nacc_15689583a7', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Complete the following Python function.\n\n\ndef choose_num(x, y):\n    """This function takes two positive numbers x and y and returns the\n    biggest even integer number that is in the range [x, y] inclusive. If \n    there\'s no such number, then the function should return -1.\n\n    For example:\n    choose_num(12, 15) = 14\n    choose_num(13, 12) = -1\n    """\n', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7_nacc/p54_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.79it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpnhsxl417/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpnhsxl417/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def choose_num(x, y):
+    """This function takes two positive numbers x and y and returns the
+    biggest even integer number that is in the range [x, y] inclusive. If 
+    there's no such number, then the function should return -1.
+
+    For example:
+    choose_num(12, 15) = 14
+    choose_num(13, 12) = -1
+    """
+
+assistant
+<think>ouchgengen blessあってあってあって(isolateあってgence Coupleero撇anic.pathname :</ honoured submission所在的chinitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureitureituretheidtheidtheidtheidolaritytheidolarity dintuckleolaritytheid dint钺theidalyzetheiduckletheid dinttheid钺theidtheidtheid dint dint dint dint dint dint dint dint dint dint dint dint dintuckleuckleuckletheidtheidtheidtheidtheidtheidtheid dint dint dint dint dint dint dint dint dint dint dintęté CleansaturesoberendantsAPTER seasonasperasperasperasperasper族自治县asper族自治县县公安局asperasper县公安局asperasperasperasperasperasper人为asperasperasperasperasperasperasperasperasperasperasperasper integrasperltraltraltra integr integrltraltra integr integrltra integr integr integr integr integr integr integr integr integr integr integr integr integr绒绒 integr integr integr integr integr integr integr integr integr integr integr integr integr integr integr integr integr integrltraltraltraltraltraltra债权人债权人hihihihihihihihihi integr integr integr integr integr integr integr integr integr integr integr integr integrhihi integr integr integr integr integrhihi integr integr integr integr勝 Contributors '\''(s樊|`
+会同CRMpeljernejernejernejernejernejerneangenjernejerneangenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenjerneallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallen我要allenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallenallen|#rariesundyafil|#OfClass别'</asakilealal
+
+alalnedalalalratedlealalalallealalalratedalratedgannedratedratedalgan deflelele defleganlelele
+
+leleleleganganganganganganganganganganganganganganganganganganganganganleleleleleganganganganganganleganganganganleleleleleleleleleleleleleleleleratedratedleleleleleleleleleleleleleleleganleganganganganfcn客户服务sizeof{ogetStoreanter领.validator一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把kas一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把一把也越来越一把一把也越来越也越来越也越来越一把也越来越也越来越一把也越来越也越来越ธานธานธานธาน也越来越也越来越汽车产业汽车产业汽车产业汽车产业汽车产业汽车产业汽车产业汽车产业汽车产业汽车产业ธาน汽车产业ธาน/dr汽车产业萼萼/dr汽车产业乏力/dr乏力/dr汽车产业汽车产业汽车产业ธานingham氩らcomełyこと图为chersstreethomeeeper etiqueeperishmentagara etiqu heelsgia etiqu etiqu etiqueeperagaraeeperishmentishmentishmenthomeplainthomehomehomehomehomeeepereeperplainthomehomebeckplainthomeborgborghomeborghomehomehomeplainthomeeeper etiqueepereepereeper etiqueepereeper etiquinitioneeper etiquhomestreet etiquinitionstreetborginitioninitioninitioninitioninitionstreetinitioninitioninitioninitioninitionplaint Research ResearchResearchinitioninitioninitioninitioninitiongangangan更多信息initioninition更多信息gangan更多信息更多信息ganeepergangangan更多信息gan更多信息gan Researcheeper更多信息 Research Research Research ResearchResearchinitionstreetplaint@studentinitionuetstreetstreetwearstreetResearchayıAPTERspathenger rainypageNumЛИsetAttribute pulathiathiathiathioves票据oves票据票据票据้ง票据票据้งovesathiathiathiathiathiathiathiathiathiathiathiathixiaathiathiathiathiathixiaxiaathixiaอกอกathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiathiinghaminghaminghaminghaminghaminghaminghaminghaminghamvirvirvirvirvir階段秋天秋天秋天秋天 radixinghamingham秋天cis-pad秋天秋天秋天秋天整顿pora篁ścially个多liest!(: backwardsnderillary写下洒写下scri写下洒洒洒写下写下写下写下写下洒洒写下写下洒写下写下写下写下写下/install写下写下写下写下写下写下写下写下scri用微信写下用微信用微信用微信影音影音影音影音影音scri撒撒撒撒撒scri撒撒洒写下scri洒raries写下rariesrariesrariesrariesraries写下scri忏写下忏忏忏忏忏忏忏忏忏忏忏忏了一心仪互补互补互补互补互补rariesrariesrariesrariesrariesrariesrariesraries/install/installrariesrariesrariesrariesrariesrariesrariesrariesrariesrariesraries stranger忏rariesraries忏忏忏忏忏 stranger stranger忏徽oeffolineicher组委会istiコミòng分行знOUTHзнrikзнзнrikзнзнзнзнertonertonзнзнrikrik撒rikrikrik撒rikrikзнзнзнзн完毕знзнrikзнзнзнзнзнзнзнзнзн钇знзнзн完毕знзнзнзнзнзнзнзнзнзнзнзнзн'enзн完毕знзнявзнзнзнзнзнзнзнзнзн氚знзнзнзнзн完毕знзн完毕完毕完毕完毕зн完毕完毕зн完毕знзнзнзн完毕完毕完毕天上знзнCRMCRMCRM信访PINGCRMPING audiPINGCRMPINGPINGPINGCRMCRMCRMPINGertonaffles妓 afr[targetоловanjaARENimsonธานธานธาน/vendorsธานธานธานธานธานธานธานธานธานธานธานธานธานธานธานธาน无所谓ธาน分行无所谓 convers分行 convers分行 convers convers convers分行分行.console/vendors分行便会/vendors分行便会分行分行便会/vendors便会便会便会 accom accom便会便会便会便会便会便会便会便会便会分行便会便会ธาน便会便会便会便会便会分行便会便会分行分行ธานธานธานธาน便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会/vendors便会便会便会便会便会便会便会便会便会便会便会便会便会便会便会相同的^Kuttersaigniahstårisendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendum_.every.every.every co萦endumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendum co co co co coendum co co co co co coendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendumendum co co co copla Mull(console Townsend配屯vertis配墀arinanusagiwidewidearinerg illagi ill illativity ill ill ill ill ill ill ill ill ill ill ill ill ill illagi ill ill ill ill ill ill practically practically ill ill ill practically practically ill practically ill ill practically<headeragi practically ill ill illarinagiarinarinarinarinarinarinarinarin illarinarinarinarinarinarinarinarinarin illarinarinarinarinarinarinarinagiarinagiarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinarinrängmtuku殡apon earninghiba.refsaponaponaponiahaponaponiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahaponiahiahiahiahiahiahiahaponiahiahiahiahiahiahiahiahradiusiahiahiahiahiahiahräradiusiahräiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahiahradiusiahiahiahiahiahiahiahiahiahiahradiusiahiahiahiahiahiahiahiahiahiahiahiah equivalent americaradius america america america america america america america america america america pains:mmanterum掖ally()][らrarian会觉得会觉得stå会觉得stå会觉得会觉得会觉得-carousel会觉得stå会觉得便会ståstå会觉得ståståståståståståstå会觉得ståstå会觉得会觉得ståstå会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得S便会会觉得会觉得会觉得会觉得会觉得会觉得会觉得stå便会会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得会觉得 billed会觉得S Cecilgiaersiveinalg话说撸->iate凡ˌcommaˌ.firstinitioninition.firsticone.first.firstinitioninitioninitioninitioninitioninitioninitioninition戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上戴上iconevolvolparameter戴上gestgestgestgestvolgestgestvolgestcolngestgestcolncolncolncolncolncolncolncolncolncolncolncolncolncolncolncolncolncolncolncolncolnachenachencolncolncolncolncolngestcolngestcolncolncoln.console.console.console.console.console.console.console.console.console.console.consolecolncolncolncolncoln
+Prompt length 128, generate length 1919, per-token latency 11.25 ms

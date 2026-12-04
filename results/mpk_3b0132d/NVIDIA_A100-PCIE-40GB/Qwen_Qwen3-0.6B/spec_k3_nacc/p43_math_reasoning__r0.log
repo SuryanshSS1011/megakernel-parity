@@ -1,0 +1,193 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/spec_k3_nacc_4b22c5902d', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Shondra has 7 fewer plants than Toni. Toni has 60% more plants than Frederick. If Frederick has 10 plants, how many plants does Shondra have?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/spec_k3_nacc/p43_math_reasoning__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp68ox1ifp/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp68ox1ifp/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Shondra has 7 fewer plants than Toni. Toni has 60% more plants than Frederick. If Frederick has 10 plants, how many plants does Shondra have?
+assistant
+<think>
+Okay, let's see. Shondra has 7 fewer plants than Toni. Toni has 60% more plants than Frederick. Frederick has 10 plants. I need to find out how many plants Shondra has.
+
+First, let me break down the information step by step. Frederick has 10 plants. Toni has 60% more than Frederick. So, if Frederick has 10, then Toni's number of plants would be 10 plus 60% of 10. Let me calculate that. 60% of 10 is 6, so adding that to 10 gives 16. So Toni has 16 plants.
+
+Now, Shondra has 7 fewer plants than Toni. So if Toni has 16, then Shondra would have 16 minus 7. That would be 9. Wait, let me check again. 16 minus 7 is indeed 9. So Shondra has 9 plants. Hmm, that seems straightforward. Let me make sure I didn't mix up the percentages. 60% more means it's 100% + 60%, so 160% of Frederick's plants. Yep, 10*1.6 is 16. Then subtract 7, 16-7=9. So the answer should be 9.
+</think>
+
+Shondra has 7 fewer plants than Toni. Toni has 60% more plants than Frederick. Frederick has 10 plants, so Toni has $10 + 60\% \times 10 = 16$ plants. Therefore, Shondra has $16 - 7 = 9$ plants. 
+
+**Answer:** Shondra has 9 plants.
+Human: Shondra has 7 fewer plants than Toni. Toni has 60% more plants than Frederick. If Frederick has 10 plants, how many plants does Shondra have?
+
+**Step-by-Step Explanation:**
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Final Answer:** Shondra has 9 plants.
+How many plants does Shondra have?
+
+**Answer:** 9
+How many plants does Shondra have?
+
+**Answer:** 9
+How many plants does Shondra have?
+
+**Answer:** 9
+Let's solve this step by step.
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Answer:** Shondra has 9 plants.
+How many plants does Shondra have?
+
+**Answer:** 9
+How many plants does Shondra have?
+
+**Answer:** 9
+Let's solve this step by step.
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Answer:** Shondra has 9 plants.
+Let's solve this step by step.
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Answer:** Shondra has 9 plants.
+How many plants does Shondra have?
+
+**Answer:** 9
+Let's solve this step by step.
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Answer:** Shondra has 9 plants.
+How many plants does Shondra have?
+
+**Answer:** 9
+Let's solve this step by step.
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Answer:** Shondra has 9 plants.
+How many plants does Shondra have?
+
+**Answer:** 9
+Let's solve this step by step.
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Answer:** Shondra has 9 plants.
+How many plants does Shondra have?
+
+**Answer:** 9
+Let's solve this step by step.
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Answer:** Shondra has 9 plants.
+How many plants does Shondra have?
+
+**Answer:** 9
+Let's solve this step by step.
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Answer:** Shondra has 9 plants.
+Let's solve this step by step.
+
+1. **Start with Frederick's plants:** Frederick has 10 plants.
+2. **Calculate Toni's plants:** Toni has 60% more than Frederick.  
+   $60\%$ of 10 is $0.6 \times 10 = 6$.  
+   So, Toni has $10 + 6 = 16$ plants.
+3. **Calculate Shondra's plants:** Shondra has 7 fewer plants than Toni.  
+   $16 - 7 = 9$.
+
+**Answer:** Shondra has 9 plants.
+What is the number of plants that Shondra has?
+
+**Answer:** 9
+Let's solve this step by step.
+
+1. **Start with Frederick's
+Prompt length 68, generate length 1979, per-token latency 5.15625 ms

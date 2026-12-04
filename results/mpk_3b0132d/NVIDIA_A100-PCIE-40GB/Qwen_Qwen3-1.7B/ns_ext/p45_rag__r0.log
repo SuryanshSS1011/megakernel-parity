@@ -1,0 +1,84 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_ext_9725782d3a', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt='near the base”. About its late Whaingaroan (about 27 million years ago) creation, it says, “The change from estuarine, shallow brackish water conditions (Mangakotuku Formation), to fully marine, open sea, aerobic conditions (Glen Massey Formation) is evidenced by near shore accumulation of the bioclastic Elgood Limestone, onlap of the succeeding Dunphail Siltstone, and subsequent deposition of Ahirau Sandstone in an inner to mid shelf environment.” Pakihi is a Māori term now commonly used to describe poorly drained, infertile land. Much of the watershed of Lake Disappear was podocarp forest but is now mostly sheep and beef farms, with Te Uku\nthe next valley with Bridal Veil fall] drains underground through limestone (Elgood Limestone). During times of prolonged heavy rain, water backs up behind the outlet to form a sizable lake over what are normally dry alluvial flats.” Elgood Limestone (an outcrop is in the photo - see Gallery - to the left) is part of the Glen Massey Formation. The geology guide describes it as, “forming prominent bluffs or surface outcrops displaying solution channels, lapiez, and sinkholes, and is everywhere a light grey, flaggy limestone containing up to 95% CaCO. Glauconite is common throughout, together with Mesozoic pebbles and greensand\nElmidae 6 occasional (5) stony-cased caddisfly Pycnocentrodes common (5) Crustacea "Paratya curvirostris" occasional (4) mud snail "Potamopyrgus antipodarum" common (3) sand fly Austrosimulium occasional (3) New Zealand freshwater mussel Hyridella rare Lake Disappear Lake Disappear is an intermittent lake (see also Turlough (lake) and Polje) situated in the North Island of New Zealand, just over 20 km from Raglan, 4 km beyond Bridal Veil waterfall. It has also been described as a solution lake. The south end can be seen from Kawhia Rd and, when the north end is full, it can be seen from the point which is at\nthe island is composed of limestone pavements with crisscrossing cracks known as "grikes", leaving isolated rocks called "clints". The limestones date from the Visean period (Lower Carboniferous), formed as sediments in a tropical sea approximately 350 million years ago, and compressed into horizontal strata with fossil corals, crinoids, sea urchins and ammonites. Glaciation following the Namurian phase facilitated greater denudation. The result is that Inishmaan is one of the finest examples of a Glacio-Karst landscape in the world. The effects of the last glacial period (the Midlandian) are most in evidence, with the island overrun by ice during this glaciation.\nLake Disappear Lake Disappear is an intermittent lake (see also Turlough (lake) and Polje) situated in the North Island of New Zealand, just over 20 km from Raglan, 4 km beyond Bridal Veil waterfall. It has also been described as a solution lake. The south end can be seen from Kawhia Rd and, when the north end is full, it can be seen from the point which is at the end of Plateau Rd on the Pipiwharauroa Way. It is the largest known polje in the country. Lake Disappear lies in a valley dammed by a lava flow (similar to\nType of disappearing lake found in limestone areas in the west of ireland?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_ext/p45_rag__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=True, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.76it/s]
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp15ir98mt/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp15ir98mt/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+near the base”. About its late Whaingaroan (about 27 million years ago) creation, it says, “The change from estuarine, shallow brackish water conditions (Mangakotuku Formation), to fully marine, open sea, aerobic conditions (Glen Massey Formation) is evidenced by near shore accumulation of the bioclastic Elgood Limestone, onlap of the succeeding Dunphail Siltstone, and subsequent deposition of Ahirau Sandstone in an inner to mid shelf environment.” Pakihi is a Māori term now commonly used to describe poorly drained, infertile land. Much of the watershed of Lake Disappear was podocarp forest but is now mostly sheep and beef farms, with Te Uku
+the next valley with Bridal Veil fall] drains underground through limestone (Elgood Limestone). During times of prolonged heavy rain, water backs up behind the outlet to form a sizable lake over what are normally dry alluvial flats.” Elgood Limestone (an outcrop is in the photo - see Gallery - to the left) is part of the Glen Massey Formation. The geology guide describes it as, “forming prominent bluffs or surface outcrops displaying solution channels, lapiez, and sinkholes, and is everywhere a light grey, flaggy limestone containing up to 95% CaCO. Glauconite is common throughout, together with Mesozoic pebbles and greensand
+Elmidae 6 occasional (5) stony-cased caddisfly Pycnocentrodes common (5) Crustacea "Paratya curvirostris" occasional (4) mud snail "Potamopyrgus antipodarum" common (3) sand fly Austrosimulium occasional (3) New Zealand freshwater mussel Hyridella rare Lake Disappear Lake Disappear is an intermittent lake (see also Turlough (lake) and Polje) situated in the North Island of New Zealand, just over 20 km from Raglan, 4 km beyond Bridal Veil waterfall. It has also been described as a solution lake. The south end can be seen from Kawhia Rd and, when the north end is full, it can be seen from the point which is at
+the island is composed of limestone pavements with crisscrossing cracks known as "grikes", leaving isolated rocks called "clints". The limestones date from the Visean period (Lower Carboniferous), formed as sediments in a tropical sea approximately 350 million years ago, and compressed into horizontal strata with fossil corals, crinoids, sea urchins and ammonites. Glaciation following the Namurian phase facilitated greater denudation. The result is that Inishmaan is one of the finest examples of a Glacio-Karst landscape in the world. The effects of the last glacial period (the Midlandian) are most in evidence, with the island overrun by ice during this glaciation.
+Lake Disappear Lake Disappear is an intermittent lake (see also Turlough (lake) and Polje) situated in the North Island of New Zealand, just over 20 km from Raglan, 4 km beyond Bridal Veil waterfall. It has also been described as a solution lake. The south end can be seen from Kawhia Rd and, when the north end is full, it can be seen from the point which is at the end of Plateau Rd on the Pipiwharauroa Way. It is the largest known polje in the country. Lake Disappear lies in a valley dammed by a lava flow (similar to
+Type of disappearing lake found in limestone areas in the west of ireland?
+assistant
+<think>
+Okay, the user is asking about the type of disappearing lake found in limestone areas in the west of Ireland. Let me start by recalling what I know about lakes in Ireland, especially those that are disappearing.
+
+First, the question mentions "disappearing lake" and "limestone areas in the west of Ireland." I remember that in Ireland, there are several lakes that are known to be intermittent or solution lakes. The user might be referring to a specific type, like a polje, which is a type of lake found in karst landscapes.
+
+Looking at the provided text, there's a mention of Lake Disappear in New Zealand, but the user is asking about Ireland. The text also talks about the geology of the area, including limestone pavements and glacial features. The term "polje" is mentioned in the context of Lake Disappear, which is a large, shallow lake in New Zealand. However, the user is asking about Ireland, so I need to focus on that.
+
+In Ireland, the west has limestone formations, and there are karst features. The term "polje" is more commonly associated with the Balkans, where it's a type of lake formed by a dam, but in Ireland, the term might be different. Alternatively, there's the "turlough," which is a type of lake that is dry most of the time but can be filled with water during heavy rain. However, turloughs are more common in the UK and Ireland, especially in the west.
+
+Another possibility is the "solution lake," which forms when water dissolves limestone, creating sinkholes or depressions. These can be temporary, filling with water during heavy rain and drying up otherwise. The user might be referring to a "solution lake" or a "karst lake."
+
+The text also mentions "polje" in the context of Lake Disappear, which is a large, shallow lake in New Zealand. But the user is asking about Ireland. So, in Ireland, the type of disappearing lake would be a "turlough" or a "solution lake." However, the term "polje" is more specific to the Balkans. 
+
+Wait, the user is asking about the type of lake found in limestone areas in the west of Ireland. The answer would be a "turlough" or "solution lake." However, I need to confirm if "polje" is used in Ireland. Since the user provided a text about Lake Disappear in New Zealand, but the question is about Ireland, the answer should be based on Irish karst features.
+
+In Ireland, the west has limestone, and the type of disappearing lake there is likely a "turlough" or "solution lake." However, the term "polje" is more associated with the Balkans. So, the answer would be that the type of disappearing lake in the west of Ireland is a "turlough" or "solution lake," but the user might be referring to a specific term. Alternatively, the answer could be "polje" if it's a translation issue, but I need to check.
+
+Wait, the user's question is in English, and the text provided mentions "polje" in the context of Lake Disappear in New Zealand. So, the user is asking about the type of lake in Ireland's west, which is a "turlough" or "solution lake." However, the answer should be based on the information given. Since the user is asking about the type of lake found in limestone areas in the west of Ireland, the answer would be a "turlough" or "solution lake." But I need to make sure.
+
+Alternatively, the answer could be "polje" if the user is referring to a specific term, but in Ireland, the term might not be used. Therefore, the correct answer is likely a "turlough" or "solution lake."
+</think>
+
+The type of disappearing lake found in limestone areas in the west of Ireland is a **turlough** or **solution lake**. 
+
+### Key Points:
+1. **Turloughs**: These are temporary, shallow lakes formed by the accumulation of water in depressions created by limestone dissolution. They are common in the UK and Ireland, especially in limestone regions. Turloughs can fill with water during heavy rainfall and dry up during prolonged dry periods, making them "disappearing" lakes.
+
+2. **Solution Lakes**: These are formed when water dissolves limestone, creating sinkholes or depressions. They are also characteristic of karst landscapes. In Ireland's west, such features are part of the glacial and karst geology, with lakes like **Lake Disappear** (though in New Zealand) being examples of this type.
+
+3. **Polje**: While "polje" is a term used in the Balkans (e.g., for large, shallow lakes in karst terrain), it is not commonly used in Ireland. The term "turlough" is more appropriate for describing lakes in limestone areas in the west of Ireland.
+
+Thus, the primary type of disappearing lake in Ireland's limestone regions is a **turlough** or **solution lake**.
+You're asking about the type of disappearing lake found in limestone areas in the west of Ireland. The answer is a **turlough** or **solution lake**, which are both common in karst landscapes. Turloughs are temporary, shallow lakes formed by water accumulation in limestone depressions, while solution lakes result from the dissolution of limestone, creating sinkholes or depressions. Both types are characteristic of Ireland's limestone regions.
+You're asking about the type of disappearing lake found in limestone areas in the west of Ireland. The answer is a **turlough** or **solution lake**, which are both common in karst landscapes. Turloughs are temporary, shallow lakes formed by water accumulation in limestone depressions, while solution lakes result from the dissolution of limestone, creating sinkholes or depressions. Both types are
+Prompt length 817, generate length 1230, per-token latency 6.15625 ms

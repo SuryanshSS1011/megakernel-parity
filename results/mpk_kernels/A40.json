@@ -1,0 +1,19 @@
+{
+ "gpu": {
+  "name": "NVIDIA A40",
+  "capability": "8.6",
+  "sm_count": 84
+ },
+ "seed": 0,
+ "checks": {
+  "linear": {
+   "error": "AssertionError: KV page pool too small: 8 request(s) need 8 pages at once (per group: [1]) but max_num_pages is 1. Raise max_num_pages, raise the block size, or lower max_seq_length."
+  },
+  "lm_head": {
+   "error": "AssertionError: KV page pool too small: 8 request(s) need 8 pages at once (per group: [1]) but max_num_pages is 1. Raise max_num_pages, raise the block size, or lower max_seq_length."
+  },
+  "attention": {
+   "error": "CalledProcessError: Command '['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpc111uu63/test.cu', '-O3', '-lineinfo', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage/include', '-I/storage/work/sss6371/mirage/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage/deps/cutlass/include', '-I/storage/work/sss6371/mirage/deps/cutlass/tools/util/include', '-I/storage/work/sss6371/mirage/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=1', '-DMIRAGE_USE_CUTLASS_KERNEL=0', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-lcuda', '-lcudart', '-lstdc++fs', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-o', '/tmp/tmpc111uu63/test.cpython-311-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=86', '-DMIRAGE_BACKEND_USE_CUDA', '-DMPK_TEST_MODE', '-DMODE_OFFLINE', '-DMPK_MAX_NUM_BATCHED_REQUESTS=1', '-DMPK_MAX_NUM_BATCHED_TOKENS=16', '-DMPK_MAX_TOKENS_PER_REQUEST=16', '-DMPK_MAX_NUM_PAGES=4', '-DMPK_NUM_KV_GROUPS=1', '-DMPK_MAX_SEQ_LENGTH=256']' returned non-zero exit status 1."
+  }
+ }
+}

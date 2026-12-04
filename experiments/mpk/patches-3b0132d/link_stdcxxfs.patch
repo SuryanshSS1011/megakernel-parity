@@ -1,0 +1,13 @@
+diff --git a/python/mirage/persistent_kernel.py b/python/mirage/persistent_kernel.py
+index 2522ac4d..8a0e4bcd 100644
+--- a/python/mirage/persistent_kernel.py
++++ b/python/mirage/persistent_kernel.py
+@@ -138,6 +138,8 @@ def get_compile_command(
+         "-use_fast_math",
+         "-Xcompiler=-fPIC",
+         "--expt-relaxed-constexpr",
++        # GCC 8 keeps std::filesystem in libstdc++fs (backport of mirage #637).
++        "-lstdc++fs",
+         "-o",
+         py_so_path,
+     ]

@@ -1,0 +1,69 @@
+diff --git a/include/mirage/persistent_kernel/tasks/norm_linear.cuh b/include/mirage/persistent_kernel/tasks/norm_linear.cuh
+index 546709ae..1aef7149 100644
+--- a/include/mirage/persistent_kernel/tasks/norm_linear.cuh
++++ b/include/mirage/persistent_kernel/tasks/norm_linear.cuh
+@@ -46,7 +46,18 @@ __device__ __forceinline__ void
+       (mirage::runtime::MAX_SHARE_MEMORY_SIZE - 16 - 16898 * BATCH_SIZE) /
+       (4 * (128 + BATCH_SIZE)));
+ 
++#ifdef MKP_NORM_LINEAR_NO_TAIL
++  // mkparity: pick an atom size that divides OUTPUT_SIZE, so no partial tail atom
++  // runs (its rows >= 1 come out wrong with 2 to 5 rows). Warps still split only N,
++  // so the per-column K reduction, and B = 1 output, are unchanged.
++  constexpr int OUTPUT_LOWBIT = OUTPUT_SIZE & -OUTPUT_SIZE;
++  constexpr int OUTPUT_LIMIT =
++      OUTPUT_SIZE <= 128
++          ? OUTPUT_SIZE
++          : (OUTPUT_LOWBIT >= 64 && OUTPUT_LOWBIT < 128 ? OUTPUT_LOWBIT : 128);
++#else
+   constexpr int OUTPUT_LIMIT = OUTPUT_SIZE <= 128 ? OUTPUT_SIZE : 128;
++#endif
+   constexpr int OUTPUT_ATOM_SIZE = OUTPUT_LIMIT <= MAX_OUTPUT_ATOM_SIZE
+                                        ? OUTPUT_LIMIT
+                                        : MAX_OUTPUT_ATOM_SIZE;
+diff --git a/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh b/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh
+index 4df14e34..47029c79 100644
+--- a/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh
++++ b/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh
+@@ -25,6 +25,9 @@
+ #include "rotary_embedding.cuh"
+ #include "smem_layout.cuh"
+ #include "utils.cuh"
++#ifdef MKP_EXTEND_AS_DECODE
++#include "single_batch_decoding.cuh"
++#endif
+ namespace kernel {
+ 
+ // kernel Input: 9X128, K_Cache: 4KX128, V_Cache:4KX128
+@@ -53,6 +56,31 @@ __device__ __forceinline__ void
+                                float k_eps,
+                                void *q_norm_debug_ptr = nullptr,
+                                void *k_norm_debug_ptr = nullptr) {
++#ifdef MKP_EXTEND_AS_DECODE
++  // mkparity M2: run the EXTEND_NUM + 1 query tokens through the decode attention
++  // one at a time, in order. Token t then gets exactly the arithmetic plain decode
++  // uses at sequence length seq_len + t; each call writes its own K/V row before
++  // the next token reads it.
++  for (int t = 0; t <= EXTEND_NUM; t++) {
++    single_batch_decoding_kernel<T, NUM_Q_HEADS, NUM_KV_HEADS, HEAD_DIM, WEIGHT_STRIDE>(
++        static_cast<T const *>(qkv_ptr) +
++            t * HEAD_DIM * (NUM_Q_HEADS + 2 * NUM_KV_HEADS) * 8,
++        k_cache_ptr,
++        v_cache_ptr,
++        static_cast<T *>(output_ptr) + t * OUTPUT_STRIDE,
++        seq_len + t,
++        qk_norm,
++        rotary_emd,
++        qnorm_weight_ptr,
++        knorm_weight_ptr,
++        cos_ptr,
++        sin_ptr,
++        q_eps,
++        k_eps);
++    __syncthreads();
++  }
++  return;
++#endif
+   // print norm weight
+ 
+   // constexpr int chunk_size = 16 / sizeof(T);

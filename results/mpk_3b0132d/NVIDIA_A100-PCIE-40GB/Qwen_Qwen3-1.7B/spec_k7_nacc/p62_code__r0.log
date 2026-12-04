@@ -1,0 +1,88 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_nacc_15689583a7', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Complete the following Python function.\n\n\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) ➞ True\n    \n    any_int(3, 2, 2) ➞ False\n\n    any_int(3, -2, 1) ➞ True\n    \n    any_int(3.6, -2.2, 2) ➞ False\n  \n\n    \n    '''\n", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7_nacc/p62_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.82it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpsz_rlj4b/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpsz_rlj4b/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def any_int(x, y, z):
+    '''
+    Create a function that takes 3 numbers.
+    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.
+    Returns false in any other cases.
+    
+    Examples
+    any_int(5, 2, 7) ➞ True
+    
+    any_int(3, 2, 2) ➞ False
+
+    any_int(3, -2, 1) ➞ True
+    
+    any_int(3.6, -2.2, 2) ➞ False
+  
+
+    
+    '''
+
+assistant
+<think>opingellanellanellanễellanellanosaosaosaicotathaosaosaosaosaerveosaosaosaosaosaosaosaosaosaosaosaosaattyosaosaosaosaosaosaosaosaosaosaosa Judiciaryosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosaosa Judiciaryosaosaosaosaosa JudiciaryosaosaosaosaosaosaosaosaposiçãozetedlyFORE fim treatਜ forth哗余额余额余额余额余额余额余额余额ius余额余额余额妖余额iusemain妖余额妖余额余额妖余额emainiusiusemainiusiusemainemainemainemainemainiusemainiusemainiusiusemainemainiusemainemainemainemainemainemainemainiusiusemainemainemainiusemainiusemainiusiusiusemainiusemainemainemainemain妖余额ius妖iusemain妖emain妖妖余额emain妖ius余额妖iusemainiusovan妖emainemainemainemainemainemainemainemainemainemain余额emain余额余额emainiusius余额emainemainiusiusemainemainemainemainemainemainemainemainemain余额spirippingakersfcnphasismetportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoportoiddleportoportoportoportoportoportoportoportoportoportoportoportoportoportoporto##
+##
+portoportoportoportoportoportoportoportoportoporto.freParkજetzardy[child sl MyBaseنعARRARRARRARRARRARRARRARRARRARR bushARRARR bush bush bushARRARRARRARR bushARRARRARR这是一种ARRARRARR bushARRARR bushARR bushARRARRARRARR bush bush bush这是一种这是一种 bush bushARR bushARRARRARRARRARRARRARRARRARRARR bushARR bush bush bushARR bush bush bushARRARR bush bushARR bushARR bush bush bush bushARR bushARR bush bush bush bush bush bush bush bush bush bush bush bush bush bush bush bush bush bush bushARR bush bush bush bush bush bushARR bush bush bush bush bush bush bush bush bush bush bush bushLastErrorreamдорoryことinnen hare oneself hare弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟弟riter弟弟弟riterriterriterriter弟riterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriter弟riterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriterriter hareriterriterriterriterriterriterriterriterriterriterriterriter弟riterriterriterriterriterriterriter弟弟弟弟riterriterriter弟riterriterriter harebéramsrorught##
+rorplerorporablerablerablerportoablerablerablerablerabloabloabloancelabloabloabloancelancelancelancelabloabloablerabloabloabloabloabloancelabloabloabloabloabloabloabloabloabloabloabloabloabloabloabloabloablerabloablerablerablerablerabloabloabloabloabloabloabloabloabloedorabloabloabloabloedorabloabloabloedorabloabloabloabloabloabloabloablo醪abloabloablo醪abloabloancelabloabloancelabloabloabloabloabloabloabloabloabloabloabloabloabloancelabloabloabloabloabloabloabloabloabloabloasselabloabloabloabloabloablo斫孚滓thuraltyAlmostEqualblink弟клад lic lic lic lic lic licisle lic lic lic lic滓BW滓BWutraBWルーutra洞洞ubar还想洞还想还想洞洞洞洞洞utra洞洞还想还想还想还想洞还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想rorrorrorrorrorrorrorror还想rorrorrorrorrorrorror还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想还想凉cepatism[]"ivers chấplockerellinstrexplodeilswenwenwenachewen抿抿抿抿抿抿抿抿抿抿抿抿抿wenwenwenwenwenwenwenwenwenwenwenwen抿抿抿抿wenwen埸抿wenwen抿抿wenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwenwen埸wenwenwen抿wenwen抿wenwenwenwenwenwenwenwenwenwenwenwenwen wigwenwenwensheetssheets抿wensheetssheetssheets抿抿抿wenwenwenwenwenwenwenwenwenwen埸spir Nguy滚 spiritarineSKIレストental reco持久 reco持久 reco场合oriesoriesoriesoriesdandandandandandandandanerlandoriesoriesoriesoriesoriesoriesoriesoriesbacbacbacbac데trinsicslackslackslackerlandoriesoriesoriesories虏oriesslack.skillslackslackslackslackslackslackslackories.skill较好的slackaltyaltyaltyaltyaltyaltyaltyaltyaltyaltyaltyalty较好的altyalty较好的.skill.skillaltyalty.skillaltyslackslack.skill.skilltrinsictrinsictrinsictrinsictrinsictrinsictrinsicaltytrinsicslackslacktrinsictrinsicaltyalty较好的较好的较好的alty较好的较好的较好的slack较好的较好的alty较好的slackslackslacktrinsictrinsic较好的较好的较好的altyalty较好的逃跑bacCORD rê-ballariesuelleuyentrinsictrinsic injuringtrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsicegrtrinsictrinsictrinsictrinsictrinsicegregregrtrinsictrinsictrinsictrinsictrinsicegregrtrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsicnittrinsictrinsictrinsicegrtrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsicegrtrinsicegrtrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsicegrtrinsicegrtrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsicegrtrinsicegrtrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsictrinsicegrtrinsictrinsicegrtrinsictrinsictrinsictrinsictrinsicscores逃跑sicNOP.getDoubleoproucer分校鉴于 sông鉴于解开.getDoubleicing.getDoubleicingspecsspecs.getDouble虞cestcest큐cestafx.getDoublespecsspecs.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble喝茶.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDoubleCORDCORD.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble.getDouble荪钤arta还想atural的人来说 messageType Estr丑ucoucoucoucoucoucoucoucoucoucoucoucoucoucoucoucoucoucoucouco弟ucoucoucoucoucoucouco弟弟ucoucoucoucoucoucoucoucoucouco弟ucouco弟ucoucoucoucoucouco弟ucoucouco punish punishucoucoucoucouco弟ucouco逃跑ucoucoieresieresieresieresieres buttonText buttonTextieresaltyaltyaltyaltyieresaltyieresieres buttonTextieresieresieresieresieresieresieresieresieresnitieresieresieresieresnitnitieresnitieresieresnitieresieresnitnitieresieresieresieresnitieresnitnitnitieresnitableObjectoriesspir第三次毒性//-涌现出##
+ander pledanderander pledanderander」
+
+ander pled francaężanderanderanderander壕anderanderanderander壕ander壕anderGrow franca壕ertiaanderertia壕ander壕壕anderanderanderளanderNOPanderNOP北美NOPężNOP」
+
+NOP北美北美北美北美uvouvouvouvouvouvouvouvo北美[cell дальuvouvouvo北美[cell北美.range.range.range.range北美滓.range.range.range.range.range[cell滓.range[cell[cell[cell北美北美NOPNOPNOPNOPNOPNOPNOP滓滓滓滓滓.range[cell[cellкра.range.range.range.range.range.range.range.range北美滓кра滓[cell滓[cell傷abler strs ISRくれ_LAYOUT Crushing[]"ểnểnển themselves themselves themselvesologiesologiesologies遗忘ologies遗忘olgologiesolg斐olg Elon Elon Elon themselves Elon themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselvesologies themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves themselves甾 themselves甾甾甾甾甾甾ளள甾ளளளள灣灣ளளளள ..."
+
+ ..."
+
+ளளளள灣 ..."
+
+灣 ..."
+
+灣ipplesipples ..."
+
+灣灣 themselves灣灣灣灣灣灣elleelleelle ..."
+
+灣灣灣ள灣灣灣[]"镇党委슨##
+itufw.getDoubleinx.","涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出tight涌现出涌现出tight涌现出tighttighttighttighttighttighttight涌现出tight涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出tight涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出涌现出vacvac
+Prompt length 164, generate length 1883, per-token latency 11.1875 ms

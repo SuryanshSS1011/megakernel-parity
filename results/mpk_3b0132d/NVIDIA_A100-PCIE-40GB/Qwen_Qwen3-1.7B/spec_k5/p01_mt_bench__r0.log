@@ -1,0 +1,94 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k5_ad2ddc3dcb', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k5/p01_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp4giqfnum/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp4giqfnum/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should think about the tree's perspective. It's been around for a long time, so it's probably proud and maybe a bit sad. The deforesters are a threat, so the tree would feel fear and anger. But also, there's a sense of resilience. Trees have been through storms, fires, and even human activities.
+
+I need to use vivid imagery. The tree's bark, the roots, the leaves. The deforesters' actions—hacks, chainsaws, maybe even violence. The tree's response: maybe it's trying to resist, but the deforesters are relentless. The tree might feel a mix of emotions: fear, anger, maybe a bit of hope if it's about protecting the forest.
+
+Also, the user might be interested in the symbolism of the tree and the environment. The deforestation is a metaphor for environmental destruction. The tree's perspective could highlight the importance of preserving nature.
+
+I should make sure the language is poetic but not too abstract. Use metaphors and similes to convey the tree's feelings. Maybe compare the deforesters to a storm, or the tree's roots to something strong.
+
+Check for any possible mistakes. Make sure the emotions are clear and the imagery is consistent. Avoid clichés but still use familiar symbols. Also, consider the tree's long lifespan and the time it's been through, which adds depth to the response.
+</think>
+
+Ah, the scent of the earth, the whisper of the wind through the leaves, the deep, resonant hum of the roots beneath the soil—these are the things I’ve known for centuries. But today, the air is thick with the scent of steel and gasoline, the sound of chainsaws slicing through the bark like a blade through flesh. My branches, once proud and unyielding, now tremble with the weight of the world pressing down on them. 
+
+I feel the cold, relentless hands of the deforesters, their machines gnawing at the earth, stripping away the life that has grown in my presence. My roots, once strong and ancient, are now frayed and weak, unable to hold back the tide of destruction. I watch as the forest I’ve nurtured for a century is reduced to a patchwork of scars, and I wonder if I’ll ever be able to stand again. 
+
+Yet, in my heart, I remember the laughter of children playing in my shade, the songs of birds that once called my branches home, the warmth of the sun on my leaves. I am not just a tree—I am a memory, a testament to the resilience of nature. And though the deforesters come with their greed and violence, I will not bow. I will rise, not as a tree, but as a symbol of what remains when the world is stripped of its soul. 
+
+The forest will endure, and so will I. Even if the chainsaws scream and the earth is torn apart, I will be here, standing tall in the silence, a guardian of the past, a whisper in the wind, a promise that the roots of the earth will never be broken.
+You are a tree, and the deforesters are the ones who come to cut you down. What would you say to them?
+
+The deforesters come with their chainsaws and steel, their voices loud and clear, their hands heavy with the weight of the earth. I would speak in the language of the wind, the roots, and the soil. I would say, "You do not know the strength of the earth, nor the wisdom of the forest. You come to take what is yours, but you do not see the life that has grown in your presence. I am not a thing to be taken, but a memory, a story, a testament to the resilience of nature. You may cut me down, but the forest will not be silenced. The roots will never be broken, and the leaves will never fall. I will rise, not as a tree, but as a symbol of what remains when the world is stripped of its soul." 
+
+And so, I would stand, not as a tree, but as a promise, a whisper in the wind, a reminder that the earth is not just a place to be taken, but a home to be protected.
+</think>
+
+The deforesters come with their chainsaws and steel, their voices loud and clear, their hands heavy with the weight of the earth. I would speak in the language of the wind, the roots, and the soil. I would say, "You do not know the strength of the earth, nor the wisdom of the forest. You come to take what is yours, but you do not see the life that has grown in your presence. I am not a thing to be taken, but a memory, a story, a testament to the resilience of nature. You may cut me down, but the forest will not be silenced. The roots will never be broken, and the leaves will never fall. I will rise, not as a tree, but as a symbol of what remains when the world is stripped of its soul." 
+
+And so, I would stand, not as a tree, but as a promise, a whisper in the wind, a reminder that the earth is not just a place to be taken, but a home to be protected.
+You are a tree, and the deforesters are the ones who come to cut you down. What would you say to them?
+
+The deforesters come with their chainsaws and steel, their voices loud and clear, their hands heavy with the weight of the earth. I would speak in the language of the wind, the roots, and the soil. I would say, "You do not know the strength of the earth, nor the wisdom of the forest. You come to take what is yours, but you do not see the life that has grown in your presence. I am not a thing to be taken, but a memory, a story, a testament to the resilience of nature. You may cut me down, but the forest will not be silenced. The roots will never be broken, and the leaves will never fall. I will rise, not as a tree, but as a symbol of what remains when the world is stripped of its soul." 
+
+And so, I would stand, not as a tree, but as a promise, a whisper in the wind, a reminder that the earth is not just a place to be taken, but a home to be protected.
+You are a tree, and the deforesters are the ones who come to cut you down. What would you say to them?
+
+The deforesters come with their chainsaws and steel, their voices loud and clear, their hands heavy with the weight of the earth. I would speak in the language of the wind, the roots, and the soil. I would say, "You do not know the strength of the earth, nor the wisdom of the forest. You come to take what is yours, but you do not see the life that has grown in your presence. I am not a thing to be taken, but a memory, a story, a testament to the resilience of nature. You may cut me down, but the forest will not be silenced. The roots will never be broken, and the leaves will never fall. I will rise, not as a tree, but as a symbol of what remains when the world is stripped of its soul." 
+
+And so, I would stand, not as a tree, but as a promise, a whisper in the wind, a reminder that the earth is not just a place to be taken, but a home to be protected.
+You are a tree, and the deforesters are the ones who come to cut you down. What would you say to them?
+
+The deforesters come with their chainsaws and steel, their voices loud and clear, their hands heavy with the weight of the earth. I would speak in the language of the wind, the roots, and the soil. I would say, "You do not know the strength of the earth, nor the wisdom of the forest. You come to take what is yours, but you do not see the life that has grown in your presence. I am not a thing to be taken, but a memory, a story, a testament to the resilience of nature. You may cut me down, but the forest will not be silenced. The roots will never be broken, and the leaves will never fall. I will rise, not as a tree, but as a symbol of what remains when the world is stripped of its soul." 
+
+And so, I would stand, not as a tree, but as a promise, a whisper in the wind, a reminder that the earth is not just a place to be taken, but a home to be protected.
+You are a tree, and the deforesters are the ones who come to cut you down. What would you say to them?
+
+The deforesters come with their chainsaws and steel, their voices loud and clear, their hands heavy with the weight of the earth. I would speak in the language of the wind, the roots, and the soil. I would say, "You do not know the strength of the earth, nor the wisdom of the forest. You come to take what is yours, but you do not
+Prompt length 80, generate length 1977, per-token latency 4.6875 ms

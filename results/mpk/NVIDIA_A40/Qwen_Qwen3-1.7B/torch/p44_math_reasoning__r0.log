@@ -1,0 +1,30 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p44_math_reasoning__r0.demo.json', prompt='To heat during the winter, Ali ordered 850 kilos of coal. The coal is delivered in 50 kg bags, costing $18 per unit. How much does his order cost?', split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.56it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.70it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+To heat during the winter, Ali ordered 850 kilos of coal. The coal is delivered in 50 kg bags, costing $18 per unit. How much does his order cost?
+assistant
+<think>
+Okay, let's see. The user wants to know the cost of Ali's order for coal. He ordered 850 kilos, and the coal is delivered in 50 kg bags. Each bag costs $18.
+
+First, I need to figure out how many bags Ali needs. Since each bag is 50 kg, I'll divide the total weight by the bag size. So 850 divided by 50. Let me do that calculation. 50 times 17 is 850, right? Because 50 times 10 is 500, 50 times 7 is 350, so 500+350 is 850. So he needs 17 bags.
+
+Now, each bag costs $18. So the total cost would be 17 multiplied by 18. Let me calculate that. 10 times 18 is 180, 7 times 18 is 126. Adding those together, 180 + 126 equals 306. So the total cost should be $306.
+
+Wait, let me double-check. 17 bags times $18. Alternatively, 18 times 17. Breaking it down: 10*18=180, 7*18=126, 180+126=306. Yep, that's correct. So the answer is $306.
+</think>
+
+Ali's order costs **$306**. 
+
+**Step-by-Step Explanation:**
+1. **Calculate the number of bags:**  
+   $ \frac{850\ \text{kg}}{50\ \text{kg/bag}} = 17\ \text{bags} $.
+
+2. **Calculate the total cost:**  
+   $ 17\ \text{bags} \times \$18/\text{bag} = \$306 $.
+
+**Answer:** \$306.
+Prompt length 71, generate length 442, per-token latency 30.727 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p44_math_reasoning__r0.demo.json

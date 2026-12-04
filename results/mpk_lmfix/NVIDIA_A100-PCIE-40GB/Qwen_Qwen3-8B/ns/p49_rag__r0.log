@@ -1,0 +1,101 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p49_rag__r0.demo.json', prompt='and India, with annual production of about 34 million bales and 33.4 million bales, respectively; most of this production is consumed by their respective textile industries. The largest exporters of raw cotton are the United States, with sales of $4.9 billion, and Africa, with sales of $2.1 billion. The total international trade is estimated to be $12 billion. Africa\'s share of the cotton trade has doubled since 1980. Neither area has a significant domestic textile industry, textile manufacturing having moved to developing nations in Eastern and South Asia such as India and China. In Africa, cotton is grown by numerous\nglobal textile market, but its value is higher owing to dying and other modifications of the material. Australia is a leading producer of wool which is mostly from Merino sheep but has been eclipsed by China in terms of total weight. New Zealand (2016) is the third-largest producer of wool, and the largest producer of crossbred wool. Breeds such as Lincoln, Romney, Drysdale, and Elliotdale produce coarser fibers, and wool from these sheep is usually used for making carpets. In the United States, Texas, New Mexico, and Colorado have large commercial sheep flocks and their mainstay is the Rambouillet (or\naccording to United Nations Commodity Trade Statistics Database stood at $772 billion. The largest exporters of textiles in 2013 were China ($274 billion), India ($40 billion), Italy ($36 billion), Germany ($35 billion), Bangladesh ($28 billion) and Pakistan ($27 Billion). In 2016, the largest apparel exporting nations were China ($161 billion), Bangladesh ($28 billion), Vietnam ($25 billion), India ($18 billion), Hong Kong ($16 billion), Turkey ($15 billion) and Indonesia ($7 billion). The Multi Fibre Arrangement (MFA) governed the world trade in textiles and garments from 1974 through 2004, imposing quotas on the amount developing countries could export to developed countries. It\nImlidhi Khurd and Gorakhpur (1300-800 BC); as fibres in Late Ochre-Coloured Pottery at Sringaverapura (1200-700 BC); and in Hallur as seeds and fragments of the Early Iron Age (950-900 BC). Cotton is purely a cellulose fibre crop, one of the four major crops in the country, and is known by popular epithets as "King cotton" and "white gold". It forms the primary input for the textile industry of Pakistan. Cotton is integral to Pakistan\'s economy. According to an analysis in the USDA Foreign Agricultural Service report of 2015, it is grown as an industrial crop in 15% of the nation\'s\nTextile industry in Pakistan The Textile industry in Pakistan is the largest manufacturing industry in Pakistan. Pakistan is the 8th largest exporter of textile commodities in Asia. Textile sector contributes 8.5% to the GDP of Pakistan. In addition, the sector employs about 45% of the total labor force in the country (and 38% of the manufacturing workers). Pakistan is the 4th largest producer of cotton with the third largest spinning capacity in Asia after China and India and contributes 5% to the global spinning capacity. At present, there are 1,221 ginning units, 442 spinning units, 124 large spinning units and\nWho is the leading african producer of wool?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 36 slot(s) = 576.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 576.00 MiB = 9.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.02s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.00s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.02s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.05it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.38it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.18it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/task_graph_rank0.json
+[load_mpk_kernel] Passing 475 model tensors to kernel
+[MPK INIT] Total tasks: 14316, Total events: 2334
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+and India, with annual production of about 34 million bales and 33.4 million bales, respectively; most of this production is consumed by their respective textile industries. The largest exporters of raw cotton are the United States, with sales of $4.9 billion, and Africa, with sales of $2.1 billion. The total international trade is estimated to be $12 billion. Africa's share of the cotton trade has doubled since 1980. Neither area has a significant domestic textile industry, textile manufacturing having moved to developing nations in Eastern and South Asia such as India and China. In Africa, cotton is grown by numerous
+global textile market, but its value is higher owing to dying and other modifications of the material. Australia is a leading producer of wool which is mostly from Merino sheep but has been eclipsed by China in terms of total weight. New Zealand (2016) is the third-largest producer of wool, and the largest producer of crossbred wool. Breeds such as Lincoln, Romney, Drysdale, and Elliotdale produce coarser fibers, and wool from these sheep is usually used for making carpets. In the United States, Texas, New Mexico, and Colorado have large commercial sheep flocks and their mainstay is the Rambouillet (or
+according to United Nations Commodity Trade Statistics Database stood at $772 billion. The largest exporters of textiles in 2013 were China ($274 billion), India ($40 billion), Italy ($36 billion), Germany ($35 billion), Bangladesh ($28 billion) and Pakistan ($27 Billion). In 2016, the largest apparel exporting nations were China ($161 billion), Bangladesh ($28 billion), Vietnam ($25 billion), India ($18 billion), Hong Kong ($16 billion), Turkey ($15 billion) and Indonesia ($7 billion). The Multi Fibre Arrangement (MFA) governed the world trade in textiles and garments from 1974 through 2004, imposing quotas on the amount developing countries could export to developed countries. It
+Imlidhi Khurd and Gorakhpur (1300-800 BC); as fibres in Late Ochre-Coloured Pottery at Sringaverapura (1200-700 BC); and in Hallur as seeds and fragments of the Early Iron Age (950-900 BC). Cotton is purely a cellulose fibre crop, one of the four major crops in the country, and is known by popular epithets as "King cotton" and "white gold". It forms the primary input for the textile industry of Pakistan. Cotton is integral to Pakistan's economy. According to an analysis in the USDA Foreign Agricultural Service report of 2015, it is grown as an industrial crop in 15% of the nation's
+Textile industry in Pakistan The Textile industry in Pakistan is the largest manufacturing industry in Pakistan. Pakistan is the 8th largest exporter of textile commodities in Asia. Textile sector contributes 8.5% to the GDP of Pakistan. In addition, the sector employs about 45% of the total labor force in the country (and 38% of the manufacturing workers). Pakistan is the 4th largest producer of cotton with the third largest spinning capacity in Asia after China and India and contributes 5% to the global spinning capacity. At present, there are 1,221 ginning units, 442 spinning units, 124 large spinning units and
+Who is the leading african producer of wool?
+assistant
+<think>
+Okay, the user is asking, "Who is the leading African producer of wool?" Let me start by looking through the provided text to find any mentions of wool production in Africa.
+
+First, the text mentions that Africa is one of the largest exporters of raw cotton, with sales of $2.1 billion. However, it also states that neither Africa nor the US has a significant domestic textile industry, with manufacturing moving to countries like India and China. Then, there's a part about Australia being a leading producer of wool, mostly from Merino sheep, but China has surpassed Australia in total weight. New Zealand is the third-largest producer of wool, and the largest producer of crossbred wool. The text also talks about breeds like Lincoln, Romney, Drysdale, and Elliotdale producing coarser fibers for carpets. 
+
+Wait, the user is specifically asking about Africa. The text doesn't mention any specific African countries as leading wool producers. It only mentions Africa as a region in the context of cotton exports. The wool production details are about Australia, New Zealand, and China. There's no information about African countries producing wool. 
+
+So, based on the given text, there's no mention of which African country is the leading wool producer. The text might be focusing more on cotton in Africa and wool production in other regions. Therefore, the answer would be that the text doesn't provide information on the leading African wool producer. However, if the user is expecting an answer, maybe they think there's a mention, but according to the provided data, it's not there. I should check again to make sure I didn't miss any part. 
+
+Looking through the text again, the only mention of Africa is in the context of cotton exports and the Multi Fibre Arrangement. There's no specific data on wool production in Africa. Therefore, the answer is that the text doesn't specify the leading African wool producer. The user might need to refer to other sources for that information.
+</think>
+
+The provided text does not specify which African country is the leading producer of wool. While it mentions Africa as a significant exporter of raw cotton and discusses wool production in regions like Australia, New Zealand, and China, there is no explicit information about African nations' wool production or rankings. For detailed data on African wool producers, additional sources or regional agricultural statistics would be required.
+
+**Answer:**  
+The text does not provide specific information on the leading African producer of wool. It focuses on Africa's role in cotton exports and wool production in other regions like Australia, New Zealand, and China, but does not name African countries as wool producers.
+
+**Answer:**  
+The text does not specify the leading African producer of wool. It highlights Africa's significance in cotton trade but does not mention wool production in African countries. For this information, further research into African agricultural statistics would be necessary.
+
+**Answer:**  
+The text does not identify the leading African producer of wool. While it discusses wool production in Australia, New Zealand, and China, it does not provide details on African wool production.
+
+**Answer:**  
+The text does not specify the leading African producer of wool. It focuses on Africa's cotton exports and wool production in other regions, but no African countries are named as wool producers.
+
+**Answer:**  
+The text does not provide information on the leading African producer of wool. It mentions Africa's role in cotton trade but does not address wool production in African nations.
+
+**Answer:**  
+The text does not specify the leading African producer of wool. It discusses wool production in Australia, New Zealand, and China but does not mention African countries in this context.
+
+**Answer:**  
+The text does not identify the leading African producer of wool. It focuses on Africa's cotton exports and wool production in other regions, leaving the question unanswered.
+
+**Answer:**  
+The text does not provide information on the leading African producer of wool. It highlights Africa's cotton trade but does not address wool production in African countries.
+
+**Answer:**  
+The text does not specify the leading African producer of wool. It discusses wool production in Australia, New Zealand, and China but does not mention African nations in this context.
+
+**Answer:**  
+The text does not identify the leading African producer of wool. It focuses on Africa's cotton exports and wool production in other regions, leaving the question unanswered.
+
+**Answer:**  
+The text does not provide information on the leading African producer of wool. It mentions Africa's role in cotton trade but does not address wool production in African countries.
+
+**Answer:**  
+The text does not specify the leading African producer of wool. It discusses wool production in Australia, New Zealand, and China but does not mention African nations in this context.
+
+**Answer:**  
+The text does not identify the leading African producer of wool. It focuses on Africa's cotton exports and wool production in other regions, leaving the question unanswered.
+
+**Answer:**  
+The text does not provide information on the leading African producer of wool. It highlights Africa's cotton trade but does not address wool production in African countries.
+
+**Answer:**  
+The text does not specify the leading African producer of wool. It discusses wool production in Australia, New Zealand, and China but does not mention African nations in this context.
+
+**Answer:**  
+The text does not identify the leading African producer of wool. It focuses on Africa's cotton exports and wool production in other regions, leaving the question unanswered.
+
+**Answer:**  
+The text does not provide information on the leading African producer of wool. It mentions Africa's role in cotton trade but does not address wool production in African countries.
+
+**Answer:**  
+The text does not specify the leading African producer of wool. It discusses wool production in Australia, New Zealand, and China but does not mention African nations in this context.
+
+**Answer:**  
+The text does not identify the leading African producer of wool. It focuses on Africa's cotton exports and wool production in other regions, leaving the question unanswered.
+
+**Answer:**  
+The text does not provide information on the leading African producer of wool. It highlights Africa's cotton trade but does not
+Prompt length 783, generate length 1265, per-token latency: 10.468 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p49_rag__r0.demo.json

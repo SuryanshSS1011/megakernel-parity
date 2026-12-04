@@ -1,0 +1,52 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-8B/torch/p57_code__r0.demo.json', prompt='Complete the following Python function.\n\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    """ Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], \'a\')\n    []\n    >>> filter_by_substring([\'abc\', \'bacd\', \'cde\', \'array\'], \'a\')\n    [\'abc\', \'bacd\', \'array\']\n    """\n', split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.78it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.82it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.74it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.50it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.93it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.80it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """ Filter an input list of strings only for ones that contain given substring
+    >>> filter_by_substring([], 'a')
+    []
+    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')
+    ['abc', 'bacd', 'array']
+    """
+
+assistant
+<think>
+Okay, I need to complete this Python function called filter_by_substring. Let me read the problem statement again. The function takes a list of strings and a substring, and returns a new list containing only the strings from the input list that include the substring. Oh right, the examples show that if the input list is empty, it returns an empty list. And for the other example, they filter out the strings that have 'a' in them.
+
+So the task is straightforward. The function should iterate over each string in the input list and check if the substring is present. If it is, include that string in the result.
+
+Wait, how to check if a substring is present in a string? Oh right, in Python, you can use the 'in' keyword. Like, if substring in string: then include it.
+
+So the steps are: take the list of strings, loop through each element, check if the substring is in that element. If yes, add it to the result list.
+
+Let me think about the parameters. The first parameter is 'strings', which is a list of strings, and 'substring' is a string. The return type is a list of strings.
+
+So the code structure would be:
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    # create a new list
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+
+Wait, that's simple enough. Let me check the examples.
+
+First example: filter_by_substring([], 'a') returns [], which is correct.
+
+Second example: the input list is ['abc', 'bacd', 'cde', 'array'], substring 'a'. Let's see each string:
+
+'abc' has 'a' → include. 'bacd' has 'a' → include. 'cde' doesn't have 'a' → exclude. 'array' has 'a' → include. So the result is ['abc', 'bacd', 'array'], which matches the example.
+
+What about edge cases? Like substring is empty? Wait, according to the problem statement, the substring is given. But the function may need to handle that. However, the problem examples don't cover that. But according to the function's docstring, the substring is given, so perhaps we don't need to handle empty substring. But in Python, if substring is empty, then every string would contain it. But maybe the problem expects that
+Prompt length 122, generate length 512, per-token latency 39.464 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-8B/torch/p57_code__r0.demo.json

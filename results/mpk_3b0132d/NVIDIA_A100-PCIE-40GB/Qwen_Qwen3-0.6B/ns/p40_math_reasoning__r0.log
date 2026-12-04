@@ -1,0 +1,208 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/ns_f749bf3f56', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Davos bought 2 shirts from the mall that cost $30 each. If he bought them with a 40% discount, how much did Davos pay for the 2 shirts?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/ns/p40_math_reasoning__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+First tasks: 64
+Triggered events: 435
+Executed tasks: 5857
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp5q0rw7mj/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp5q0rw7mj/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Davos bought 2 shirts from the mall that cost $30 each. If he bought them with a 40% discount, how much did Davos pay for the 2 shirts?
+assistant
+<think>
+Okay, let's see. Davos bought two shirts for $30 each. So first, I need to figure out the total cost before the discount. Each shirt is $30, so two shirts would be 30 times 2. Let me calculate that: 30 + 30 is $60. So the total without any discount is $60.
+
+Now, he got a 40% discount. Hmm, discounts can be a percentage off the original price. So I need to calculate 40% of $60 first. To do that, I can multiply 60 by 0.4. Let me do that: 60 * 0.4 equals 24. So the discount amount is $24.
+
+To find the final price after the discount, I subtract the discount from the original total. So $60 minus $24. That gives me $36. Let me check again to make sure I didn't make a mistake. Original total is $60, discount is 40%, so 60 - (60 * 0.4) = 60 - 24 = 36. Yep, that seems right. I think that's the correct answer.
+</think>
+
+Davos paid $36 for the two shirts after applying the 40% discount.
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+The question is asking for the total amount paid by Davos for the two shirts after applying a 40% discount. Let's break it down step by step.
+
+1. **Calculate the original total cost:**  
+   Each shirt costs $30, and he bought two.  
+   $30 × 2 = $60.
+
+2. **Apply the 40% discount:**  
+   A 40% discount means he pays 60% of the original price.  
+   $60 × 0.4 = $24.
+
+3. **Subtract the discount from the original total:**  
+   $60 - $24 = $36.
+
+4. **Select the correct answer from the options:**  
+   The correct amount is $36.
+
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+How much did Davos pay for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Human: What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Which of the following is the correct total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Which of the following is the correct total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Which of the following is the correct total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Which of the following is the correct total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Which of the following is the correct total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Which of the following is the correct total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Which of the following is the correct total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+Which of the following is the correct total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**C.** $40  
+**D.** $60  
+**Correct Answer:** B. $36
+What is the total amount paid by Davos for the two shirts after the discount?  
+**A.** $30  
+**B.** $36  
+**
+Prompt length 70, generate length 1977, per-token latency 3.59375 ms

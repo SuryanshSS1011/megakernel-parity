@@ -1,0 +1,91 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p50_rag__r0.demo.json', prompt='Howard County, Maryland Howard County is a county in the central part of the U.S. state of Maryland. As of the 2010 census, the population was 287,085. Its county seat is Ellicott City. Howard County is included in the Baltimore-Columbia-Towson, MD Metropolitan Statistical Area, which is also included in the Washington-Baltimore-Arlington, DC-MD-VA-WV-PA Combined Statistical Area. However, recent development in the south of the county has led to some realignment towards the Washington, D.C. media and employment markets. The county is home to Columbia, a major planned community of approximately 100,000 founded by developer James Rouse in 1967. Howard County is\nHoward University Howard University (HU or simply Howard) is a federally chartered, private, coeducational, nonsectarian, historically black university (HBCU) in Washington, D.C. It is categorized by the Carnegie Foundation as a research university with higher research activity and is accredited by the Middle States Commission on Higher Education. From its outset Howard has been nonsectarian and open to people of all sexes and races. Howard offers more than 120 areas leading to undergraduate, graduate, and professional degrees. Howard is classified as a Tier 1 national university (No. 89) and ranks second among HBCUs by "U.S. News & World Report". Howard\ngives Eckington its relatively isolated quality. Eckington (Washington, D.C.) Eckington is a neighborhood in Northeast Washington, D.C., located south of the Prospect Hill and Glenwood Cemeteries. Eckington is less than southeast of Howard University and exactly one mile north of the United States Capitol. Eckington is also the home of the District of Columbia office of Sirius XM Radio. The boundaries of Eckington are Rhode Island Avenue to the north, Florida Avenue to the south, North Capitol Street to the west, and Washington Metro\'s Brentwood Yard to the east. The closest metro stations serving Eckington are NoMa–Gallaudet U Station, located\nawards and bragging rights; arguably the most coveted award is winning the Resfest Step-Show which normally consists of elaborate themes and productions. This event takes place near the end of every spring semester on campus. Roland Burris,Illinois State Comptroller,Illinois Attorney General,United States Senator, Howard University Howard University (HU or simply Howard) is a federally chartered, private, coeducational, nonsectarian, historically black university (HBCU) in Washington, D.C. It is categorized by the Carnegie Foundation as a research university with higher research activity and is accredited by the Middle States Commission on Higher Education. From its outset Howard has been nonsectarian and open\nLeDroit Park LeDroit Park ( or ) is a neighborhood in Washington, D.C. located immediately southeast of Howard University. Its borders include W Street to the north, Rhode Island Avenue and Florida Avenue to the south, Second Street NW to the east, and Howard University to the west. LeDroit Park is known for its history and 19th century protected architecture. The community\'s diversity entices new residents to the community, as well as its close proximity to the Shaw–Howard University Metro station and many dining options. The neighborhood was founded in 1873 by Amzi Barber, a businessman who served on the\nWhat part of dc is howard university in?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 28 slot(s) = 448.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 448.00 MiB = 7.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.98it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.73it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_60d142d5d6/task_graph_rank0.json
+[load_mpk_kernel] Passing 371 model tensors to kernel
+[MPK INIT] Total tasks: 8492, Total events: 1838
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Howard County, Maryland Howard County is a county in the central part of the U.S. state of Maryland. As of the 2010 census, the population was 287,085. Its county seat is Ellicott City. Howard County is included in the Baltimore-Columbia-Towson, MD Metropolitan Statistical Area, which is also included in the Washington-Baltimore-Arlington, DC-MD-VA-WV-PA Combined Statistical Area. However, recent development in the south of the county has led to some realignment towards the Washington, D.C. media and employment markets. The county is home to Columbia, a major planned community of approximately 100,000 founded by developer James Rouse in 1967. Howard County is
+Howard University Howard University (HU or simply Howard) is a federally chartered, private, coeducational, nonsectarian, historically black university (HBCU) in Washington, D.C. It is categorized by the Carnegie Foundation as a research university with higher research activity and is accredited by the Middle States Commission on Higher Education. From its outset Howard has been nonsectarian and open to people of all sexes and races. Howard offers more than 120 areas leading to undergraduate, graduate, and professional degrees. Howard is classified as a Tier 1 national university (No. 89) and ranks second among HBCUs by "U.S. News & World Report". Howard
+gives Eckington its relatively isolated quality. Eckington (Washington, D.C.) Eckington is a neighborhood in Northeast Washington, D.C., located south of the Prospect Hill and Glenwood Cemeteries. Eckington is less than southeast of Howard University and exactly one mile north of the United States Capitol. Eckington is also the home of the District of Columbia office of Sirius XM Radio. The boundaries of Eckington are Rhode Island Avenue to the north, Florida Avenue to the south, North Capitol Street to the west, and Washington Metro's Brentwood Yard to the east. The closest metro stations serving Eckington are NoMa–Gallaudet U Station, located
+awards and bragging rights; arguably the most coveted award is winning the Resfest Step-Show which normally consists of elaborate themes and productions. This event takes place near the end of every spring semester on campus. Roland Burris,Illinois State Comptroller,Illinois Attorney General,United States Senator, Howard University Howard University (HU or simply Howard) is a federally chartered, private, coeducational, nonsectarian, historically black university (HBCU) in Washington, D.C. It is categorized by the Carnegie Foundation as a research university with higher research activity and is accredited by the Middle States Commission on Higher Education. From its outset Howard has been nonsectarian and open
+LeDroit Park LeDroit Park ( or ) is a neighborhood in Washington, D.C. located immediately southeast of Howard University. Its borders include W Street to the north, Rhode Island Avenue and Florida Avenue to the south, Second Street NW to the east, and Howard University to the west. LeDroit Park is known for its history and 19th century protected architecture. The community's diversity entices new residents to the community, as well as its close proximity to the Shaw–Howard University Metro station and many dining options. The neighborhood was founded in 1873 by Amzi Barber, a businessman who served on the
+What part of dc is howard university in?
+assistant
+<think>
+Okay, the user is asking, "What part of DC is Howard University in?" Let me start by recalling what I know about Howard University.
+
+From the previous conversation, I see that Howard University is in Washington, D.C. The user might be confused because they mentioned Howard County in Maryland, but Howard University is in DC. So I need to clarify that.
+
+I should mention that Howard University is located in the Northeast part of DC, specifically in the Shaw–Howard University Metro station area. The neighborhood around it is LeDroit Park and Eckington. Also, the user might be mixing up Howard County with DC, so I should note that Howard County is in Maryland, while Howard University is in DC.
+
+I should also include the key details like the location near the United States Capitol and the nearby metro stations. Make sure to highlight that it's in the heart of DC, not in Maryland. Avoid any confusion between the two locations.
+</think>
+
+Howard University is located in **Washington, D.C.**, specifically in the **Northeast** part of the District. It is situated in the **Shaw–Howard University Metro station area**, which is a neighborhood known for its proximity to the U.S. Capitol, Howard University campus, and vibrant cultural and social spaces. 
+
+Key details about its location:
+- **Neighborhoods nearby**: LeDroit Park (to the east) and Eckington (to the south).
+- **Proximity**: Just north of the U.S. Capitol and west of the Shaw–Howard University Metro station.
+- **Transportation**: Close to metro stations like NoMa–Gallaudet U and Washington Metro's Brentwood Yard.
+
+**Note**: Howard University is **not in Howard County, Maryland**. Howard County is a separate county in Maryland, while Howard University is a prestigious private university in the heart of Washington, D.C.
+</think>
+
+Howard University is located in **Washington, D.C.**, specifically in the **Northeast** part of the District. It is situated in the **Shaw–Howard University Metro station area**, which is a neighborhood known for its proximity to the U.S. Capitol, Howard University campus, and vibrant cultural and social spaces. 
+
+Key details about its location:
+- **Neighborhoods nearby**: LeDroit Park (to the east) and Eckington (to the south).
+- **Proximity**: Just north of the U.S. Capitol and west of the Shaw–Howard University Metro station.
+- **Transportation**: Close to metro stations like NoMa–Gallaudet U and Washington Metro's Brentwood Yard.
+
+**Note**: Howard University is **not in Howard County, Maryland**. Howard County is a separate county in Maryland, while Howard University is a prestigious private university in the heart of Washington, D.C.
+You're asking about Howard University's location in Washington, D.C. Howard University is located in the **Northeast** part of the District, specifically in the **Shaw–Howard University Metro station area**. It is situated just north of the U.S. Capitol and west of the Shaw–Howard University Metro station. The neighborhood around Howard University includes LeDroit Park and Eckington, and it is known for its proximity to cultural, educational, and social hubs. 
+
+**Key points**:
+- **Location**: Washington, D.C. (Northeast)
+- **Neighborhoods**: LeDroit Park, Eckington
+- **Proximity**: U.S. Capitol, Shaw–Howard University Metro station
+- **Transportation**: Near NoMa–Gallaudet U Station and Washington Metro's Brentwood Yard
+
+Howard University is a **federally chartered, private, coeducational, nonsectarian, historically black university** (HBCU) in the heart of Washington, D.C.
+You're asking about Howard University's location in Washington, D.C. Howard University is located in the **Northeast** part of the District, specifically in the **Shaw–Howard University Metro station area**. It is situated just north of the U.S. Capitol and west of the Shaw–Howard University Metro station. The neighborhood around Howard University includes LeDroit Park and Eckington, and it is known for its proximity to cultural, educational, and social hubs. 
+
+**Key points**:
+- **Location**: Washington, D.C. (Northeast)
+- **Neighborhoods**: LeDroit Park, Eckington
+- **Proximity**: U.S. Capitol, Shaw–Howard University Metro station
+- **Transportation**: Near NoMa–Gallaudet U Station and Washington Metro's Brentwood Yard
+
+Howard University is a **federally chartered, private, coeducational, nonsectarian, historically black university** (HBCU) in the heart of Washington, D.C.
+</think>
+
+Howard University is located in **Washington, D.C.**, specifically in the **Northeast** part of the District. It is situated in the **Shaw–Howard University Metro station area**, which is a neighborhood known for its proximity to the U.S. Capitol, Howard University campus, and vibrant cultural and social spaces. 
+
+Key details about its location:
+- **Neighborhoods nearby**: LeDroit Park (to the east) and Eckington (to the south).
+- **Proximity**: Just north of the U.S. Capitol and west of the Shaw–Howard University Metro station.
+- **Transportation**: Close to metro stations like NoMa–Gallaudet U and Washington Metro's Brentwood Yard.
+
+**Note**: Howard University is **not in Howard County, Maryland**. Howard County is a separate county in Maryland, while Howard University is a prestigious private university in the heart of Washington, D.C.
+</think>
+
+Howard University is located in **Washington, D.C.**, specifically in the **Northeast** part of the District. It is situated in the **Shaw–Howard University Metro station area**, which is a neighborhood known for its proximity to the U.S. Capitol, Howard University campus, and vibrant cultural and social spaces. 
+
+Key details about its location:
+- **Neighborhoods nearby**: LeDroit Park (to the east) and Eckington (to the south).
+- **Proximity**: Just north of the U.S. Capitol
+Prompt length 753, generate length 1295, per-token latency: 3.451 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns/p50_rag__r0.demo.json

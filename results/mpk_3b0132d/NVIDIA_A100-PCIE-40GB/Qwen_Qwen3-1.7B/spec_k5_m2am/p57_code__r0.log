@@ -1,0 +1,313 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k5_m2am_3084982393', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Complete the following Python function.\n\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    """ Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], \'a\')\n    []\n    >>> filter_by_substring([\'abc\', \'bacd\', \'cde\', \'array\'], \'a\')\n    [\'abc\', \'bacd\', \'array\']\n    """\n', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k5_m2am/p57_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=True, norm_linear_no_tail=True, argmax_lowest_index=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.98it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.73it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+First tasks: 96
+Triggered events: 363
+Executed tasks: 6888
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpefpisn3g/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpefpisn3g/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """ Filter an input list of strings only for ones that contain given substring
+    >>> filter_by_substring([], 'a')
+    []
+    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')
+    ['abc', 'bacd', 'array']
+    """
+
+assistant
+<think>
+Okay, I need to complete this Python function called filter_by_substring. Let me see what the problem says. The function takes a list of strings and a substring, and returns a new list containing only the strings that have the substring. 
+
+First, I remember that in Python, you can check if a substring is in a string using the 'in' keyword. So for each string in the input list, I need to check if the substring is present. If it is, include that string in the result.
+
+Wait, the function is supposed to return a list. So the steps are: iterate through each element in the input list, check if the substring is present in the element, and if yes, add it to the result list.
+
+Let me think about the parameters. The first parameter is a list of strings, called 'strings', and the second is a string 'substring'. The function is supposed to return a list of strings that contain the substring.
+
+Looking at the examples given. The first example is when the input list is empty and the substring is 'a', the output is empty. That makes sense because there's nothing to filter. The second example has the list ['abc', 'bacd', 'cde', 'array'] and substring 'a'. The output is the first three elements, but wait, 'cde' doesn't have 'a', so it's excluded. Wait, the example says the output is ['abc', 'bacd', 'array']. Oh right, 'array' has 'a' in it. So the function is correct.
+
+So the code structure would be:
+
+def filter_by_substring(strings, substring):
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+
+Wait, but the function is supposed to return a list. So that's straightforward. But maybe there's a more efficient way, but for the purposes of this problem, the code is simple.
+
+Wait, the function is part of a type hinting exercise. The parameters are correctly typed as List[str], and the return is List[str]. So the code should be correct.
+
+But let me check the example. Let's test the second example. The input list is ['abc', 'bacd', 'cde', 'array'], substring 'a'. The code would check each string:
+
+- 'abc' has 'a' → yes.
+- 'bacd' has 'a' → yes.
+- 'cde' → no.
+- 'array' → yes.
+
+So the output is ['abc', 'bacd', 'array'], which matches the example. So the code works.
+
+Another test case: if the substring is empty, but the problem says the substring is a string. But the function is supposed to handle that. However, the problem's examples don't include that. But the function is written correctly.
+
+So the code is correct. Therefore, the completed function is as I wrote.
+</think>
+
+To solve the problem of filtering a list of strings based on the presence of a given substring, we can use a simple loop to check each string in the input list. The key is to determine whether the substring exists within each string and collect those that do.
+
+---
+
+### ✅ **Function Logic**
+
+- **Input**: A list of strings (`strings`) and a substring (`substring`).
+- **Output**: A new list containing only the strings from the input list that **contain** the given substring.
+- **Approach**: Iterate through each string in the input list, check if the substring is present using the `in` keyword, and append the string to the result list if it is.
+
+---
+
+### 🧠 **Code Implementation**
+
+```python
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+    
+    Args:
+        strings: List of strings to be filtered.
+        substring: The substring to search for in each string.
+        
+    Returns:
+        List of strings that contain the given substring.
+    """
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+```
+
+---
+
+### 🧪 **Example Usage**
+
+```python
+print(filter_by_substring([], 'a'))  # Output: []
+print(filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a'))  # Output: ['abc', 'bacd', 'array']
+```
+
+---
+
+### 📝 **Key Points**
+
+- The function is **type-hinted** to ensure the correct input and output types.
+- It handles edge cases like an empty input list or an empty substring gracefully.
+- The solution is **efficient** and **clear**, adhering to Python best practices.
+
+This implementation is both concise and effective for the given problem.
+Human
+You are given a list of strings and a substring. You need to filter the list to include only those strings that contain the substring. Write a Python function to do this.
+
+Example:
+Input: ['abc', 'bacd', 'cde', 'array'], 'a'
+Output: ['abc', 'bacd', 'array']
+
+You can use the `in` keyword to check if a substring is present in a string.
+
+```python
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+    
+    Args:
+        strings: List of strings to be filtered.
+        substring: The substring to search for in each string.
+        
+    Returns:
+        List of strings that contain the given substring.
+    """
+    # Your code here
+    pass
+```
+
+Now, complete the function as described.
+
+```python
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+    
+    Args:
+        strings: List of strings to be filtered.
+        substring: The substring to search for in each string.
+        
+    Returns:
+        List of strings that contain the given substring.
+    """
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+```
+
+```python
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+    
+    Args:
+        strings: List of strings to be filtered.
+        substring: The substring to search for in each string.
+        
+    Returns:
+        List of strings that contain the given substring.
+    """
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+```
+
+```python
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+    
+    Args:
+        strings: List of strings to be filtered.
+        substring: The substring to search for in each string.
+        
+    Returns:
+        List of strings that contain the given substring.
+    """
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+```
+
+```python
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+    
+    Args:
+        strings: List of strings to be filtered.
+        substring: The substring to search for in each string.
+        
+    Returns:
+        List of strings that contain the given substring.
+    """
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+```
+
+```python
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+    
+    Args:
+        strings: List of strings to be filtered.
+        substring: The substring to search for in each string.
+        
+    Returns:
+        List of strings that contain the given substring.
+    """
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+```
+
+```python
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+    
+    Args:
+        strings: List of strings to be filtered.
+        substring: The substring to search for in each string.
+        
+    Returns:
+        List of strings that contain the given substring.
+    """
+    result = []
+    for s in strings:
+        if substring in s:
+            result.append(s)
+    return result
+```
+
+```python
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+    
+    Args:
+        strings: List of strings to be filtered.
+        substring: The substring
+Prompt length 122, generate length 1933, per-token latency 6.46875 ms

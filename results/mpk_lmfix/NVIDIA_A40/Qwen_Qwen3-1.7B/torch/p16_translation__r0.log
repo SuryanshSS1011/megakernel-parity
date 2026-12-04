@@ -1,0 +1,33 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p16_translation__r0.demo.json', prompt='Translate German to English: Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis – im wohlhabenden Londoner Südwestgürtel , der sich von Fulham bis Wimbledon erstreckt , haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert .', split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.55it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.07it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.67it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis – im wohlhabenden Londoner Südwestgürtel , der sich von Fulham bis Wimbledon erstreckt , haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert .
+assistant
+<think>
+Okay, let's tackle this translation. The user wants to translate a German sentence into English. First, I need to understand the original text thoroughly.
+
+The sentence starts with "Erstklassige Immobilien – die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis – im wohlhabenden Londoner Südwestgürtel, der sich von Fulham bis Wimbledon erstreckt, haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert."
+
+Breaking it down:
+
+- "Erstklassige Immobilien" translates to "Prime real estate" or "Top-class real estate."
+- "die obersten fünf bis zehn Prozent des Wohnungsmarkts nach Preis" is a bit complex. "Nach Preis" means "by price," so "the top five to ten percent of the housing market by price." So, "the top five to ten percent of the housing market by price."
+- "im wohlhabenden Londoner Südwestgürtel, der sich von Fulham bis Wimbledon erstreckt" – "in the affluent London South West corridor, which extends from Fulham to Wimbledon."
+- "haben sich um den Rekordwert von 11,8 % im letzten Jahr verteuert" – "have increased by the record value of 11.8% in the last year."
+
+Now, putting it all together in English. I need to make sure the structure is correct. The original uses "die" for the list, so in English, it's "the top five to ten percent of the housing market by price." 
+
+Also, "Londoner Südwestgürtel" is "London South West corridor" or "London South West area." "Fulham bis Wimbledon" is "from Fulham to Wimbledon." 
+
+The verb "haben sich verteuert" is "have increased" or "have appreciated." "Rekordwert" is "record value." 
+
+So the translation would be: "Prime real estate – the top five to ten percent of the housing market by price – in the affluent London South West corridor, which extends from Fulham to Wimbledon, have increased by the record value of 11.8% in the last year."
+
+Wait, "im wohlhabenden Londoner Südwestgürtel" is "in the affluent London South West corridor." "Wellhabenden" is "affluent" or "well-off." 
+
+I should check
+Prompt length 104, generate length 512, per-token latency 29.803 ms
+Saved tokens to results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B/torch/p16_translation__r0.demo.json
