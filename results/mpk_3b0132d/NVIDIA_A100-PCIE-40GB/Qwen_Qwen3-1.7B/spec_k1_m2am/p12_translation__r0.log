@@ -1,0 +1,1303 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k1_m2am_8b0e757d2c', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=1, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k1_m2am/p12_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=True, norm_linear_no_tail=True, argmax_lowest_index=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.79it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp3p_wgfs7/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp3p_wgfs7/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: Ich war unglücklich , aber es war wirklich schwer , Fragen zu stellen .
+assistant
+<think>	 is
+
+
+
+
+
+
+
+
+
+
+
+
+	.eu
+
+
+
+-  the 
+  -  the
+
+- a  a
+
+  a
+
+  igh
+
+  a
+
+  and
+
+  t
+
+  e
+
+ the
+
+ a
+
+ a
+
+- the
+
+  600
+
+ the
+
+  1. the
+
+ the
+
+  t
+
+ the
+
+ the
+
+ and
+
+ the
+
+- 
+
+ and
+
+  and
+
+  and
+
+ the
+
+-  lts
+
+-  the
+
+-  the
+
+-  and
+
+-  the
+
+   independent
+
+-  the
+
+  and
+
+  100 2 100  and
+
+ the
+
+ the
+
+ the 
+
+ the 
+
+  and
+
+  1-  the
+
+ the 
+
+-  the
+
+ the
+
+ the
+
+-  the
+
+ and 
+
+- 
+**-  the
+ and
+
+ the
+
+-  it
+
+ the
+
+ re
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the and
+
+ the
+
+ the 1 the
+
+ the
+
+ the
+
+ the  ex  1
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the  1
+
+ the
+
+ the
+ 
+ the
+
+ the
+
+ re  the
+
+ the 
+
+ the 
+
+ 1
+
+ the
+
+ t
+
+ t
+
+ t
+
+ the
+
+ the
+
+ re
+
+ the
+
+ the
+
+ t
+
+ t
+
+ the
+
+ the t
+
+ the
+
+ the ex-ve
+
+  the
+
+ t
+
+ the
+
+  t
+
+ l
+
+ the  ex
+
+ t
+
+ ex
+
+ 1  and  1
+
+ the  100
+
+ the  1
+
+  and
+
+  l
+
+ ex
+
+  t
+
+  and
+
+-  the  the and
+
+- ex
+
+- ex
+
+- 
+
+- ex
+
+- l
+
+ the
+
+  t
+
+ -  re
+
+ the re
+
+ re the
+
+ re
+
+  and
+
+ re
+
+ re
+
+ ko
+
+ 1
+
+ the
+
+ ex
+
+ ex the
+
+ the
+
+ 100
+
+  the  and
+
+  t-  the  2  and
+
+  the  10  ex
+
+  2
+
+  ｣  and
+
+  t
+
+  1
+
+  and
+
+  and
+
+  re
+
+ re
+
+  the
+
+  t
+
+ t- the
+
+ t
+
+ t
+
+  ex
+
+ t. 
+
+ re
+
+  and
+
+  2
+
+  re
+
+-  the  1
+
+  2
+
+  100
+
+  600 the  and
+
+  1- the 100
+
+  100
+
+    t
+
+-  the
+  100
+  and
+
+  and
+
+  the
+
+  1
+
+ the
+
+- 
+
+- the 
+
+**- the
+
+ the
+
+ the
+
+ re
+
+ the
+
+ t
+-  and
+
+**- 
+** the
+
+  cast ex
+
+  and
+
+**-  the
+
+	***
+
+**-  the  the 
+
+**  1
+
+-  the 
+
+***
+
+**-  the 
+
+  the
+
+  the
+
+ the  the 
+
+  is
+
+  the  and
+
+  ex
+
+  the
+
+  cast
+
+ the
+
+ the 1
+
+  and
+
+  the
+
+  and
+
+- 
+
+  the t
+
+  t
+
+	 the
+
+ the
+
+ t
+
+  e
+
+ the 
+
+  t
+
+  t
+
+  e
+
+  it
+
+  10
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ ex
+
+ and
+
+  t
+
+  1
+
+  t
+
+  igh
+
+  t
+
+  and
+
+ it
+
+  t
+
+  n
+
+  t
+
+  the
+
+  t
+
+  and
+
+  re
+
+ ex
+
+  the
+
+  the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+  the
+
+  and
+
+  the 
+
+  the
+
+  the
+
+  t
+
+  it
+
+  t
+
+  t
+
+  the
+
+  2 
+
+  the
+
+  re
+
+  the
+
+  1
+
+  and
+
+ the
+
+ the
+  
+  the
+
+  and
+
+  and
+
+  and
+
+  the
+
+ the
+
+-  the-  the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the  and
+
+ the 
+  the
+
+ the
+
+ the  we
+
+ the  the
+
+ the 
+
+ the
+  the
+
+ the
+
+  the
+
+ the
+
+  the
+
+  t
+
+  it
+
+  the
+
+  l
+
+ the
+
+  a
+
+  the
+
+  t
+
+- 
+
+ the
+
+  t
+
+  ex
+
+  0
+
+  and
+
+  1
+
+  2
+
+  the
+
+  t
+
+  g
+
+ the
+
+ the
+
+ t
+
+  t
+
+ t
+
+  t
+
+ t
+ the
+
+ the
+
+ l
+
+ the
+
+  t
+
+  t
+
+ the
+
+ re
+
+ the
+
+  ko
+
+ ko
+
+ the
+
+  re
+
+ ex
+
+ ex
+
+ ex
+
+ ex
+
+ ex
+
+  t
+
+  re
+
+ ex
+
+ the
+
+  1
+
+  1
+  ********************
+
+  t
+
+  t
+
+  1
+
+  t
+
+ re
+
+- 
+
+** 
+
+ the
+
+ the
+
+  1
+
+    the
+
+-  the
+
+  t
+
+  ex
+
+  1
+
+  and
+
+  l
+
+  1
+
+  and
+
+  ex
+
+  10  3
+
+  the  l
+
+ ***
+
+  1-  the
+
+  and
+
+  the
+
+  the
+
+  the
+
+  t 
+
+  the
+
+  6 t
+
+  l
+
+  the
+
+	-
+
+  the
+
+	 -  the
+
+  and
+ 
+ the
+
+  
+  the  and
+
+  t
+
+  t
+ 
+ e
+
+  1
+
+  and
+
+  1
+  n
+
+  and 
+
+  1 
+
+  and
+
+  and
+
+  the
+
+  n
+
+  and 
+
+  the 
+
+  1
+
+  l
+
+  1  the
+
+  1
+
+  l 
+
+    ex
+
+		)  the
+
+  1
+
+  and
+
+  and
+
+- 
+
+  and  the
+
+  and
+
+  the
+
+  and
+
+    and
+
+  l
+     j
+
+  and  and
+
+  re
+
+  the  1
+
+  the  and
+
+  1
+
+  2
+
+  1
+
+  re
+
+		 the
+
+  re
+
+  the
+
+ the
+
+ re
+
+ the
+
+ the
+
+  the
+
+  and
+
+ the
+
+  t
+  and
+
+  and
+
+  and
+
+  the
+
+  2
+
+  and
+
+  the
+
+  the
+
+		 the
+
+		 and
+
+  the
+
+  and
+
+- 
+
+ the
+
+ e
+
+ the
+
+ the  e
+
+ the  the
+
+ the  e
+  it
+
+  and
+
+  e
+
+  the
+
+  the
+
+  e
+
+  and
+
+  a 
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+  e
+
+  the
+
+		 the
+
+  tract
+
+  and
+
+  and
+
+  the
+
+		 the
+
+  2
+
+	 the
+
+  the** -  the
+
+ the
+
+ the
+
+ the  1
+
+ the
+
+ the
+
+  1
+
+  1
+
+  1
+
+ the  1
+
+  1
+
+  1
+
+  1
+
+  1
+
+  1
+
+  1
+
+  1
+
+  1 
+
+ the  2
+
+  and
+
+  t
+
+  n
+
+  1
+
+  the
+
+  re
+
+  the
+
+  the
+
+  1 
+
+  ex
+
+  1
+
+  2
+
+  and
+
+  1
+
+ the 
+
+  1
+
+  2
+
+  the
+
+  ex
+
+  1
+
+  2
+  1
+
+  the
+
+  the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+  the
+
+ the
+
+  and
+
+ the
+
+ the
+
+ ex
+
+ the
+
+ t
+
+ the  we
+
+ the
+
+ the
+
+ the  the
+
+ the
+
+ the  the
+
+  the  the
+
+		 the
+
+  the
+
+  1
+
+  the
+
+  1
+
+  and
+
+  1
+
+  the
+
+ the 
+
+ the
+
+  the
+
+  the
+
+  and
+
+ the
+
+ the
+
+		 the
+
+  and
+
+ the
+
+  the
+
+  and
+
+- the
+
+  the
+
+  and
+
+  and
+
+  and
+
+  and
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+-
+ the
+
+-  the
+
+  the
+
+  the
+
+  the
+
+  and
+
+  the
+
+  and
+
+  the
+
+-  the
+
+  the
+
+  and
+
+ the 
+
+  and
+
+ ex 
+
+ the 
+
+  the  1 
+
+  1-  the 
+
+  the  and
+
+  and
+
+  and
+
+  a
+
+ the  and
+
+ the
+
+  and
+
+  and
+
+- the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+ the
+
+  the
+
+  and
+
+  the  the
+
+  and
+
+ the
+
+  ex
+
+ the
+
+  and
+
+  and
+
+    and  
+
+Prompt length 51, generate length 1997, per-token latency 5.1875 ms

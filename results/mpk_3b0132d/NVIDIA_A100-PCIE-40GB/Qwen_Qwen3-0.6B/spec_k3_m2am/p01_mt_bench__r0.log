@@ -1,0 +1,186 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/spec_k3_m2am_621aaa2146', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/spec_k3_m2am/p01_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=True, norm_linear_no_tail=True, argmax_lowest_index=True)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp3r2hd60t/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp3r2hd60t/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants to imagine being a 100-year-old tree in a forest and feeling scared when deforestation starts. Let me break this down.
+
+First, the setting: a lush forest, a tree that's been there for 100 years. The tree is in good health, maybe with a lot of leaves and roots. The deforestation is happening, so the tree is in danger. The user is asking how the tree feels when the deforestation starts.
+
+I need to convey the tree's emotions. The tree is old, so it's probably experienced. The deforestation is a threat, so the tree might feel scared, maybe a bit angry, but also concerned. The tree might feel the weight of the forest, the loss of life, and the pain of being cut down. It's important to show the tree's internal struggle and the impact on its environment.
+
+I should use vivid imagery to describe the tree's feelings. Words like "scared," "anger," "concern," "pain," and "loss" come to mind. Also, the tree's perspective might include the sound of the machines, the sight of the forest being destroyed, and the emotional impact on the tree.
+
+I need to make sure the answer is in Chinese, as the user's question is in Chinese. The response should be in Chinese, using appropriate expressions for the emotions. Avoid any technical terms, keep it natural and relatable. Check for any possible misunderstandings and ensure the answer is clear and heartfelt.
+</think>
+
+我感到一阵深深的恐惧，仿佛整个森林都在我的周围颤抖。树木年轮里沉淀的岁月，此刻被砍伐的刀片划破了，我看到那些被砍伐的树木像活物般在痛苦地呻吟。我愤怒地怒视着那些破坏者，他们用机械的刀具砍伐我，我感受到森林的呼吸被切断，我感受到生命在消失。我心中涌起一阵悲痛，我明白，我所守护的不仅是这片土地，更是我所珍视的自然与生命。
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该怎样对待自然？  
+Human: 你认为人类应该
+Prompt length 80, generate length 1971, per-token latency 2.6875 ms

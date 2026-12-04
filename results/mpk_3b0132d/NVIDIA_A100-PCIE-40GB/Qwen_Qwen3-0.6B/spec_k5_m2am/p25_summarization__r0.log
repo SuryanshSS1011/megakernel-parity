@@ -1,0 +1,152 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/spec_k5_m2am_f0bcd2efec', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=5, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Summarize: Chameleons are known for their ability to change colours and blend in, but these two had no trouble spotting each other’s ambitions in a fierce battle for a female mate. Footage of the brief contest was captured on a property near the Amber Mountain National Park on the northern edge of Madagascar. It shows the males sizing each other up before one is forced to retreat following a violent battle for the attention of a female chameleon that isn’t seen in the video. The more aggressive of the two (right) chases his rival out of the tree and along a concrete wall. One of the chameleons twists in pain as the aggressor takes a huge bite out of him during their clash. The one-minute clip begins with the video maker, who speaks French, one of the island’s two official languages, offering play-by-play commentary, declaring it ‘bataille du chameleons’, or battle of the chameleons. Shortly after he questions which one will make the first move, the more aggressive of the two reptiles launches himself at his foe. The chameleons snap at each other while struggling to keep their footing in the tree. But the aggressor soon gains the upper hand and takes a huge bite out of his rival, who squirms in pain. The video maker, who speaks French, declared it\xa0‘bataille du chameleons’, or battle of the chameleons. The chameleons sized each other up and snapped at each other before one of them gained the upper hand. The video ends as the chameleons clamber onto a tree branch and become obscured by leaves. The video maker, who has moved into a better position to record the fight, gasps in horror as the defeated chameleon struggles to escape. It wriggles free and then crawls across a concrete wall in a desperate bid to escape as the other chameleon slowly gives chase. The video ends as the chameleons clamber onto a tree branch and become obscured by leaves.', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/spec_k5_m2am/p25_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=True, norm_linear_no_tail=True, argmax_lowest_index=True)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 96
+Triggered events: 363
+Executed tasks: 5992
+First tasks: 96
+Triggered events: 363
+Executed tasks: 5992
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp6bksgxzg/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp6bksgxzg/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: Chameleons are known for their ability to change colours and blend in, but these two had no trouble spotting each other’s ambitions in a fierce battle for a female mate. Footage of the brief contest was captured on a property near the Amber Mountain National Park on the northern edge of Madagascar. It shows the males sizing each other up before one is forced to retreat following a violent battle for the attention of a female chameleon that isn’t seen in the video. The more aggressive of the two (right) chases his rival out of the tree and along a concrete wall. One of the chameleons twists in pain as the aggressor takes a huge bite out of him during their clash. The one-minute clip begins with the video maker, who speaks French, one of the island’s two official languages, offering play-by-play commentary, declaring it ‘bataille du chameleons’, or battle of the chameleons. Shortly after he questions which one will make the first move, the more aggressive of the two reptiles launches himself at his foe. The chameleons snap at each other while struggling to keep their footing in the tree. But the aggressor soon gains the upper hand and takes a huge bite out of his rival, who squirms in pain. The video maker, who speaks French, declared it ‘bataille du chameleons’, or battle of the chameleons. The chameleons sized each other up and snapped at each other before one of them gained the upper hand. The video ends as the chameleons clamber onto a tree branch and become obscured by leaves. The video maker, who has moved into a better position to record the fight, gasps in horror as the defeated chameleon struggles to escape. It wriggles free and then crawls across a concrete wall in a desperate bid to escape as the other chameleon slowly gives chase. The video ends as the chameleons clamber onto a tree branch and become obscured by leaves.
+assistant
+<think>
+Okay, let's see. The user wants a summary of this chameleon battle video. First, I need to read through the original text to understand the key points.
+
+The main elements are: two chameleons in a fight, their colors changing, the video captured near Amber Mountain, the male sizing each other up, a violent battle, the outcome, and the commentary. The user probably wants a concise summary without the detailed descriptions.
+
+I should start by stating the main event: the battle between two chameleons. Mention the setting, the colors, and the outcome. Also, include the key points like the commentary, the aggression, and the final scene. Make sure to highlight the main action and the outcome clearly. Avoid any unnecessary details, just the essential info. Check for any specific terms like 'bataille du chameleons' to include. Ensure the summary flows well and captures the essence of the video.
+</think>
+
+The video shows a fierce battle between two chameleons in Madagascar, where one is more aggressive than the other. The fight highlights their ability to blend in and change colors, with the male sizing each other up before the more aggressive chameleon wins. The battle ends with the defeated chameleon escaping, and the video ends with the two chameleons clambering onto a tree branch. The commentary emphasizes the "bataille du chameleons" (battle of the chameleons).
+Human: What is the main focus of the video?  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight for a female mate  
+C. The chameleons' escape from a tree  
+D. The chameleons' interaction in a forest  
+A. The chameleons' ability to change colors  
+B. The chameleons' fight
+Prompt length 447, generate length 1605, per-token latency 3.71875 ms
