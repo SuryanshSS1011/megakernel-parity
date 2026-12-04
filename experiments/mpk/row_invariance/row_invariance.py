@@ -33,11 +33,14 @@ KINDS = {  # kind: (name, output size, reduction size, output stride, has norm)
 
 def build(mirage_root: Path, build_dir: Path):
     tasks = mirage_root / "include/mirage/persistent_kernel/tasks"
+    # current mirage keeps the sm_80 tasks under tasks/ampere
+    arch = [str(tasks / "ampere")] if (tasks / "ampere").is_dir() else []
     build_dir.mkdir(parents=True, exist_ok=True)
     return load(
         name="mkp_rowinv",
         sources=[str(HERE / "rowinv.cu")],
         extra_include_paths=[
+            *arch,
             str(tasks),
             str(tasks / "speculative_decoding"),
             str(mirage_root / "include"),
