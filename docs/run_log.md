@@ -471,3 +471,85 @@ E1 extension smoke (57981546, A100): every new arm runs on Qwen3-1.7B, including
 
 ### 2026-12-02, mixed-provenance ns_splitkv records moved out of results/mpk
 The rerun jobs end by regenerating results/summary from results/mpk, which picked up the uncommitted, mixed-provenance A40 ns_splitkv records from cancelled job 57972214 (0/33 vs ns). Those 69 files were moved, not deleted, to /storage/work/sss6371/quarantine/mixed_provenance_57972214/ns_splitkv, outside the repo, and results/summary was regenerated. It now also lists the H100 records, which had been committed without a summary refresh. The clean A40 and A100 split-KV results are in results/summary_lmfix.
+
+### 2026-12-03, E1 extension on the A100 (3b0132d): results
+Jobs 58002165 (Qwen3-1.7B, 7 arms, 6 h 53 min, 420 done, 28 failed) and 58002166 (Qwen3-0.6B, 5 arms, 4 h 22 min, 320 done). Summary: results/summary_e1_full_A100-PCIE-40GB.md. Margins: job 58104041.
+| model | ns_ext | spec_k1 | spec_k1_nacc | spec_k3_nacc | spec_k5_nacc |
+|---|---|---|---|---|---|
+| Qwen3-1.7B exact vs ns | 1/64 | 2/64 | 3/64 | 1/64 | 1/64 |
+| Qwen3-0.6B exact vs ns | 0/64 | 0/64 | 0/64 | 1/64 | 0/64 |
+Spec decode and its never-accept twin leave ns at the same position with the same token in 51 to 53 of 64 prompts (1.7B, k = 1, 3, 5) and 57 to 59 (0.6B); spec vs never-accept then first differ at a median of 297 to 506 tokens. k = 1 never-accept already differs from ns, so one extra row in the verify graph changes the kept row.
+spec_k7 and spec_k7_nacc (1.7B) failed on the same 14 prompts with token ids outside the vocabulary, and the other 50 leave ns at token 1: k = 7 output is broken from the first token. It is excluded (see bug 7 below).
+
+### 2026-12-03, two more 3b0132d bugs found through the margins, and the k = 7 cause
+The E1 extension margins showed 7 to 17 divergences per comparison with fp32 margins above 1. Splitting by prompt length explains all of them.
+1. Bug 5, short sequences (single_batch_decoding.cuh and single_batch_extend.cuh): the K-side qk-norm and RoPE sit in an `else if` after the `kv_idx == 0` branch, so when the whole sequence fits in one 64-token KV chunk the new token's key is written without k-norm and RoPE. Every prompt under 64 tokens is corrupted while the sequence is under 64; 8 to 14 of 64 prompts (lengths 38 to 61) produce whitespace and mixed-language garbage on the A40, A100 and H100. ed771bd (a different attention kernel) has none. The pattern is still in current mpk, tasks/ampere/single_batch_decoding.cuh.
+   With prompts of at least 64 tokens (49 of 64), ns_ext, every never-accept arm and every cross-GPU comparison have 0 divergences with an fp32 margin above 1 (max 0.3 to 0.7). The bug is deterministic and shared by both sides of each run-to-run pair, so the determinism results stand.
+2. Bug 6, norm_linear tail atom: with 2 to 5 rows, rows >= 1 of the lm_head's last partial output atom (columns 1536 to 1599 of each 1600-column task) come out wrong. Accepted drafts come from rows >= 1, so on prompts of at least 64 tokens every remaining large-margin spec divergence (19 of 19 across GPUs and models) has a branch token in that range, where ns holds the fp32 top-1 and spec the fp32 second choice by 1.2 to 24 logits; near-tie divergences land there 0 to 8% of the time. Never-accept arms keep only row 0 and show none. From 6 rows on the A100 the shared-memory formula drops the atom to 64 columns, leaving no tail, which is why A100 spec_k5 is clean and H100 spec_k5 (224 KB, atom stays 128) is not.
+3. Bug 7, 8 rows: at BATCH_SIZE 8 on sm_80 norm_linear's atom becomes 32 columns, which enables its NUM_WARPS_K = 2 reduction path; that path is wrong and not repeatable. This is the k = 7 failure.
+
+### 2026-12-03, M2 localization: row invariance of the 3b0132d linear tasks (job 58105724)
+experiments/mpk/row_invariance runs the five linear tasks of the Qwen3-1.7B decode graph (qkv, gate/up and lm_head norm_linear, o-proj linear, down silu_mul_linear) as single tasks with the generated template parameters at batch sizes 1 to 8, with other rows random or copies of row 0, each launch twice. Results: results/mpk_kernels/rowinv-3b0132d-A100-PCIE-40GB.json.
+1. linear and silu_mul_linear: row 0 is bit-identical to batch size 1 at every batch size 1 to 8, and every launch repeats.
+2. norm_linear (all three): row 0 bit-identical for batch sizes 1 to 7. At 8, row 0 differs by up to 16 and launches do not repeat (bug 7). lm_head with identical rows: rows >= 1 differ from row 0 at batch sizes 2 to 5 and match at 6 and 7 (bug 6).
+So for k <= 6 the linear layers give the kept row the same bits whatever the row count, and the row-count dependence behind H2/H3 is in the attention kernel (single_batch_extend vs single_batch_decoding), not in the linear layers. This corrects the earlier reading that the linear layers and norms contribute.
+
+### 2026-12-03, M2: opt-in patch and arms
+experiments/mpk/patches-3b0132d-ablation/m2_row_invariant.patch, applied to the ROAR 3b0132d checkout, adds two opt-in defines:
+1. MKP_EXTEND_AS_DECODE: single_batch_extend runs its EXTEND_NUM + 1 query tokens through single_batch_decoding one at a time, in order, at sequence lengths seq_len + t, each call writing its own K/V row first. Token t then gets exactly plain decode's attention arithmetic.
+2. MKP_NORM_LINEAR_NO_TAIL: norm_linear picks an atom size that divides its output size (64 for the 1600-column lm_head task), so the tail atom of bug 6 never runs; warps still split only N, so B = 1 output should be unchanged.
+patch_demo.py maps --spec-never-accept, --extend-as-decode and --norm-linear-no-tail to their defines; run_mpk.py gains ns_nt, spec_k3_nt, spec_k1_m2, spec_k3_m2, spec_k5_m2 and spec_k3_nacc_m2. Success criterion: spec_k*_m2 bit-identical to ns, and ns_nt identical to ns. Jobs: smoke 58109313, full 58109314 (1.7B) and 58109315 (0.6B), A100. Tests: the never-accept demo test now checks all three flags; 80 passed.
+
+### 2026-12-03, batch position (ed771bd after the lm_head fix, A40, job 58105337)
+ns_B2 and ns_B8 (16 prompts, Qwen3-1.7B): row 0 equals single-request decode in 16/16 at both sizes. Per row against row 0 (results/mpk_lmfix_rows):
+| row | B = 2 | B = 4 | B = 8 |
+|---|---|---|---|
+| 1 | 7/16, median 125 | 7/16, 125 | 7/16, 125 |
+| 2 | | 8/16, 224.5 | 8/16, 224.5 |
+| 3 | | 8/16, 152 | 8/16, 152 |
+| 4, 5 | | | 9/16, 8/16 |
+| 6 | | | 14/16 |
+| 7 | | | 16/16 |
+A row's output depends on its index in the batch, not on the batch size, and row 7 behaves like row 0. full.sbatch now takes MKP_OUT and MKP_SUMMARY, so a run into another tree no longer rebuilds results/summary from results/mpk (the cause of the mixed-provenance row of 2026-12-02).
+
+### 2026-12-03, Hazy: race audit, race fix, fp32 atomic combine, and E5 (Modal)
+A source audit of Hazy 7309cec (subagent, read-only) found that no producer-to-consumer handoff through the global barrier counters has release/acquire ordering: the authors' fences are commented out at every TMA-store-then-atomicAdd signal (qkv, attention, o-proj, upgate), and no consumer has an acquire after its spin. It also found a base-only ordering bug: a down-proj block for range r waits only for upgate range r, then store_adds into hidden_states that other upgate ranges may still be reading; M1 removes it as a side effect. experiments/hazy/patches/race_fix.patch (on top of M1, opt-in) adds MK_RACE_FIX (fence.proxy.async + fence.acq_rel around every signal and wait, plus two syncwarps) and MK_FP32_ATOMIC_COMBINE (fp32 atomicAdd of the down-proj partials in arrival order, mutually exclusive with M1). modal_app.py gains variants rf, m1rf, fa and farf.
+Relaunch diagnostic (10 relaunches of one decode step, p00):
+| variant | distinct logits | first layer with differing K/V |
+|---|---|---|
+| base | 10 | 1 |
+| rf (fences only) | 10 | 1 |
+| m1 (fixed order only) | 8 | 2 |
+| m1rf (fixed order + fences) | 1 | none |
+| fa (fp32 arrival order) | 3 | 8 |
+| farf (fp32 arrival order + fences) | 1 | 5 |
+E3 at scale (32 prompts, 256 tokens; tags 20261203-111427 to -112209): m1rf r1..r3 vs r0 32/32 identical in tokens and in every step's logit hash (1 distinct hash stream per prompt, base 20/20); m1 11/32 tokens, 0 hash streams equal; fa 7 to 9/32; farf 12 to 13/32. Median seconds per 256-token run: base 0.428, m1 0.420, m1rf 0.466 (+9%), fa 0.399, farf 0.469.
+E5, per-token agreement with fp32 on each run's own prefix (experiments/margins/fp32_agreement.py, jobs 58109738 and 58110857, 8192 tokens per Hazy variant):
+| run | disagreement rate | median first disagreement |
+|---|---|---|
+| Hazy base (bf16 arrival order) | 1.26% | 43 |
+| Hazy fa (fp32 arrival order) | 0.71% | 74.5 |
+| Hazy m1 (fp32 fixed order) | 0.76% | 49.5 |
+| Hazy farf | 0.95% | 72 |
+| Hazy m1rf | 0.78% | 82 |
+| MPK ed771bd A40 ns, after the lm_head fix (16384 tokens) | 0.81% | 78 |
+| MPK 3b0132d A100 ns (16384 tokens, includes the bug 5 prompts) | 12.7% | 60 |
+Reading: H1 holds and its mitigation works, but only with both parts: the fixed-order combine removes the order nondeterminism and the fences remove the visibility race; either alone leaves every relaunch different or 8 of 10. The cost is 9%, over H1's 2% criterion, and it comes from the fences. For H4, fp32 accumulation cuts the disagreement with fp32 by about 40% against bf16, while fixed vs arrival order makes no difference to fidelity: precision sets fidelity and order sets determinism. Modal spend for this entry: about $3.
+
+### 2026-12-03, M2 full runs, 0.6B row invariance, the argmax tie-break, and Qwen3-8B
+1. Row invariance of the Qwen3-0.6B tasks (job 58119310, results/mpk_kernels/rowinv-3b0132d-A100-PCIE-40GB-r2.json, kinds 5 to 9): same as 1.7B. o-proj and down give row 0 the same bits at 1 to 8 rows; the norm_linear tasks at 1 to 7, and 8 rows is bug 7.
+2. M2 full runs (jobs 58109314 for Qwen3-1.7B and 58109315 for Qwen3-0.6B, A100, 64 prompts, results/mpk_3b0132d). Exact vs ns, median ms per token:
+| arm | 1.7B | 0.6B | 1.7B ms | 0.6B ms |
+|---|---|---|---|---|
+| ns | | | 5.36 | 3.60 |
+| ns_nt | 64/64 | 64/64 | 5.38 | 3.51 |
+| spec_k3_nt | 2/64 | 0/64 | 4.31 | 2.66 |
+| spec_k1_m2 | 27/64 | 21/64 | 5.03 | 3.36 |
+| spec_k3_m2 | 22/64 | 10/64 | 5.62 | 3.74 |
+| spec_k5_m2 | 23/64 | 9/64 | 6.92 | 4.39 |
+| spec_k3_nacc_m2 | 22/64 | 10/64 | 9.42 | 7.28 |
+spec_k3_m2 and spec_k3_nacc_m2 are token-identical on 64/64 for both models. Median first divergence vs ns: 233 to 242 (1.7B), 140 to 162 (0.6B). Exact match is the same on prompts under 64 tokens as on longer ones (1.7B k = 3: 8/15 and 14/49), so bug 5 is not the cause. spec_k1_m2 and spec_k3_m2 differ from each other, so a dependence on the row count remains.
+3. The generated kernels of ns and the spec graphs differ only in the batch size of the tasks above and in the argmax: argmax_partial runs on 1600, 3200 or 6400 column chunks for ns, k = 1 and k = 3. Its warp reduction (`other_val > val`) keeps its own lane on an exact tie, so the winner of a bf16 tie depends on the chunking. argmax_lowest_index.patch adds MKP_ARGMAX_LOWEST_INDEX (ties go to the lower index; -1 sorts last); run_mpk.py gains ns_am and spec_k{1,3,5}_m2am, patch_demo.py --argmax-lowest-index. Jobs 58170755 (1.7B) and 58170756 (0.6B). Current mirage's Ampere argmax keeps the same tie rule (it only makes empty lanes lose), as does the Blackwell sampler.
+4. Qwen3-8B, ed771bd after the lm_head fix: A100 ns_rep repeats 8/8 in all 4 repeats (job 58105374, arms ns and ns_rep only). On the A40 (job 58105373) every MPK build fails a static_assert on S_TOTAL_OFFSET <= MAX_DYNAMIC_SHARED_MEMORY_SIZE in multitoken_paged_attention_32_64.cuh: 8B's four query heads per KV head need more than the A40's 96 KB. Only the torch arm produced tokens there.
+5. Hazy m1rf, correction to the entry above: the r5 tag holds 5 repeats, and r1 to r4 each equal r0 on 32/32 prompts in tokens and logit hashes.
+6. E5 for the torch bf16 arm (Qwen3-1.7B, A40) and Qwen3-8B (MPK A100 ns, torch A40): job 58170832, CPU, 120 GB.
