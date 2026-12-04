@@ -14,4 +14,4 @@ export CC=gcc CXX=g++
 "$MKP_LEGACY_ENV/bin/python" experiments/mpk/row_invariance/row_invariance.py \
   --mirage-root "${MKP_ROWINV_ROOT:-$MIRAGE_LEGACY_ROOT}" \
   --build-dir "/scratch/sss6371/rowinv_build${MKP_OUT_SUFFIX:-}" \
-  --out "results/mpk_kernels/rowinv-3b0132d-${MKP_GPU_TAG}${MKP_OUT_SUFFIX:-}.json"
+  --out "results/mpk_kernels/rowinv-${MKP_ROWINV_TAG:-3b0132d}-${MKP_GPU_TAG}${MKP_OUT_SUFFIX:-}.json"
