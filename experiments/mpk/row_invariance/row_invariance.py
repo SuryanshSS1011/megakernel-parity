@@ -1,12 +1,12 @@
 """Is each 3b0132d linear task row-invariant? Row 0's output bits across batch sizes.
 
-Runs the five linear tasks of the Qwen3-1.7B decode graph (qkv, gate/up and lm_head
-norm_linear, o-proj linear, down silu_mul_linear) as single tasks with the template
-parameters MPK generates, at batch sizes 1..8, through experiments/mpk/row_invariance/
-rowinv.cu. Row 0's input is fixed; the other rows are either random ("mixed") or
-copies of row 0 ("identical", like identical requests). A task is row-invariant if row
-0's output is bit-identical to batch size 1 at every batch size. Each launch is repeated
-to check that the task itself is deterministic.
+Runs the five linear tasks of the Qwen3-1.7B and Qwen3-0.6B decode graphs (qkv, gate/up
+and lm_head norm_linear, o-proj linear, down silu_mul_linear) as single tasks with the
+template parameters MPK generates, at batch sizes 1..8, through
+experiments/mpk/row_invariance/rowinv.cu. Row 0's input is fixed; the other rows are
+either random ("mixed") or copies of row 0 ("identical", like identical requests). A
+task is row-invariant if row 0's output is bit-identical to batch size 1 at every batch
+size. Each launch is repeated to check that the task itself is deterministic.
 """
 
 import argparse
@@ -23,6 +23,11 @@ KINDS = {  # kind: (name, output size, reduction size, output stride, has norm)
     2: ("lm_head norm_linear", 1600, 2048, 153600, True),
     3: ("o-proj linear", 64, 2048, 2048, False),
     4: ("down silu_mul_linear", 64, 6144, 2048, False),
+    5: ("0.6B qkv norm_linear", 64, 1024, 4096, True),
+    6: ("0.6B gate/up norm_linear", 64, 1024, 6144, True),
+    7: ("0.6B lm_head norm_linear", 1600, 1024, 153600, True),
+    8: ("0.6B o-proj linear", 64, 2048, 1024, False),
+    9: ("0.6B down silu_mul_linear", 64, 3072, 1024, False),
 }
 
 
@@ -52,7 +57,7 @@ def check(ext, kind: int, mode: str, seed: int) -> dict:
     name, out, red, ostride, has_norm = KINDS[kind]
     g = torch.Generator(device="cuda").manual_seed(seed)
     bf = {"device": "cuda", "dtype": torch.bfloat16}
-    in_cols = red * 2 if kind == 4 else red
+    in_cols = red * 2 if kind in (4, 9) else red
     pool = torch.randn(8, in_cols, generator=g, **bf)
     w = torch.randn(red * ostride, generator=g, **bf) * 0.02
     aux = (

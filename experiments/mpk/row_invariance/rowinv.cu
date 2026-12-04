@@ -72,7 +72,8 @@ void run_silu(torch::Tensor x, torch::Tensor w, torch::Tensor r,
   }
 
 // kind: 0 qkv norm_linear, 1 gate/up norm_linear, 2 lm_head norm_linear,
-//       3 o-proj linear, 4 down silu_mul_linear (Qwen3-1.7B, as generated).
+//       3 o-proj linear, 4 down silu_mul_linear (Qwen3-1.7B, as generated);
+//       5 to 9 the same five tasks for Qwen3-0.6B.
 void run(int kind, int b, torch::Tensor x, torch::Tensor aux, torch::Tensor w,
          torch::Tensor y) {
   switch (kind) {
@@ -81,6 +82,11 @@ void run(int kind, int b, torch::Tensor x, torch::Tensor aux, torch::Tensor w,
   case 2: { BATCHES(run_norm_linear, (x, aux, w, y), 1600, 2048, 153600) break; }
   case 3: { BATCHES(run_linear, (x, w, aux, y), 64, 2048, 2048) break; }
   case 4: { BATCHES(run_silu, (x, w, aux, y), 64, 6144, 2048) break; }
+  case 5: { BATCHES(run_norm_linear, (x, aux, w, y), 64, 1024, 4096) break; }
+  case 6: { BATCHES(run_norm_linear, (x, aux, w, y), 64, 1024, 6144) break; }
+  case 7: { BATCHES(run_norm_linear, (x, aux, w, y), 1600, 1024, 153600) break; }
+  case 8: { BATCHES(run_linear, (x, w, aux, y), 64, 2048, 1024) break; }
+  case 9: { BATCHES(run_silu, (x, w, aux, y), 64, 3072, 1024) break; }
   default: TORCH_CHECK(false, "unknown kind");
   }
   cudaError_t err = cudaDeviceSynchronize();

@@ -56,7 +56,8 @@ def test_legacy_demo_ablation_flags_set_their_defines_before_compile():
     out = patch_demo.patch_source(LEGACY_FIXTURE)
     for flag, define in (("--spec-never-accept", "MKP_SPEC_NEVER_ACCEPT"),
                          ("--extend-as-decode", "MKP_EXTEND_AS_DECODE"),
-                         ("--norm-linear-no-tail", "MKP_NORM_LINEAR_NO_TAIL")):
+                         ("--norm-linear-no-tail", "MKP_NORM_LINEAR_NO_TAIL"),
+                         ("--argmax-lowest-index", "MKP_ARGMAX_LOWEST_INDEX")):
         assert f'"{flag}"' in out
         assert out.index(define) < out.index("mpk.compile(")
     assert '" -D" + d' in out

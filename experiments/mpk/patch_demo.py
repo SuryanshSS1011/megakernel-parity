@@ -68,6 +68,8 @@ EDITS = [
 # verify attention runs each query token through the decode attention in order (M2).
 # --norm-linear-no-tail builds with -DMKP_NORM_LINEAR_NO_TAIL: norm_linear picks an
 # atom size that divides its output size, so the faulty partial tail atom never runs.
+# --argmax-lowest-index builds with -DMKP_ARGMAX_LOWEST_INDEX (argmax_lowest_index.patch):
+# exact ties in the argmax go to the lower token id whatever the vocabulary chunking.
 LEGACY_MARKER = "meta_tensors=[step, tokens, num_new_tokens],"
 LEGACY_EDITS = [
     (
@@ -84,6 +86,7 @@ LEGACY_EDITS = [
         '    parser.add_argument("--spec-never-accept", action="store_true")\n'
         '    parser.add_argument("--extend-as-decode", action="store_true")\n'
         '    parser.add_argument("--norm-linear-no-tail", action="store_true")\n'
+        '    parser.add_argument("--argmax-lowest-index", action="store_true")\n'
         "    args = parser.parse_args()\n"
         '    assert args.max_num_batched_requests == 1, "this mirage build serves one request"\n'
         "    try:\n",
@@ -107,7 +110,8 @@ LEGACY_EDITS = [
         "        import time as _mkp_time\n"
         "        _mkp_defines = [d for f, d in ((args.spec_never_accept, \"MKP_SPEC_NEVER_ACCEPT\"),\n"
         "                                       (args.extend_as_decode, \"MKP_EXTEND_AS_DECODE\"),\n"
-        "                                       (args.norm_linear_no_tail, \"MKP_NORM_LINEAR_NO_TAIL\")) if f]\n"
+        "                                       (args.norm_linear_no_tail, \"MKP_NORM_LINEAR_NO_TAIL\"),\n"
+        "                                       (args.argmax_lowest_index, \"MKP_ARGMAX_LOWEST_INDEX\")) if f]\n"
         "        if _mkp_defines:\n"
         "            import os as _mkp_os\n"
         '            _mkp_os.environ["NVCC_APPEND_FLAGS"] = (_mkp_os.environ.get("NVCC_APPEND_FLAGS", "")\n'

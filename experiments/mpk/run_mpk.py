@@ -24,6 +24,8 @@ Arms (all greedy, --ignore-eos, same prompts, same max lengths):
   ns_nt       plain decode with norm_linear's tail atom removed (3b0132d)
   spec_k3_nt  spec_k3 with norm_linear's tail atom removed (3b0132d)
   spec_k*_m2  spec decode with the M2 verify attention and no tail atom (3b0132d)
+  ns_am       plain decode with lowest-index argmax tie-breaking (3b0132d)
+  spec_k*_m2am  spec_k*_m2 with lowest-index argmax tie-breaking (3b0132d)
   ns_ext      3b0132d only: plain decode with its attention through the verify kernel
               (single_batch_extend, extend_num 0), the H3 mitigation M2
   spec_k3_nacc, spec_k5_nacc
@@ -88,6 +90,10 @@ ARMS = {a.name: a for a in [
     Arm("spec_k3_m2", extra=["--spec-decode", "promptlookup", "--spec-length", "3", "--extend-as-decode", "--norm-linear-no-tail"]),
     Arm("spec_k5_m2", extra=["--spec-decode", "promptlookup", "--spec-length", "5", "--extend-as-decode", "--norm-linear-no-tail"]),
     Arm("spec_k3_nacc_m2", extra=["--spec-decode", "promptlookup", "--spec-length", "3", "--spec-never-accept", "--extend-as-decode", "--norm-linear-no-tail"]),
+    Arm("ns_am", extra=["--argmax-lowest-index"]),
+    Arm("spec_k1_m2am", extra=["--spec-decode", "promptlookup", "--spec-length", "1", "--extend-as-decode", "--norm-linear-no-tail", "--argmax-lowest-index"]),
+    Arm("spec_k3_m2am", extra=["--spec-decode", "promptlookup", "--spec-length", "3", "--extend-as-decode", "--norm-linear-no-tail", "--argmax-lowest-index"]),
+    Arm("spec_k5_m2am", extra=["--spec-decode", "promptlookup", "--spec-length", "5", "--extend-as-decode", "--norm-linear-no-tail", "--argmax-lowest-index"]),
     Arm("torch", mirage=False, reuse=False),
 ]}
 
