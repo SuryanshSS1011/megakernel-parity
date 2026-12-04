@@ -1,0 +1,88 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_nacc_15689583a7', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Complete the following Python function.\n\n\ndef count_upper(s):\n    """\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    count_upper(\'aBCdEf\') returns 1\n    count_upper(\'abcdefg\') returns 0\n    count_upper(\'dBBE\') returns 0\n    """\n', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7_nacc/p63_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.77it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpt9mbco37/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpt9mbco37/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def count_upper(s):
+    """
+    Given a string s, count the number of uppercase vowels in even indices.
+    
+    For example:
+    count_upper('aBCdEf') returns 1
+    count_upper('abcdefg') returns 0
+    count_upper('dBBE') returns 0
+    """
+
+assistant
+<think>..\sgencegenimiter弓Enumeration办事处:datesupgence능ssam河西河西来回あってOTOR exaggerOTAOTAOTOROTOR提高了\:INARY闩あってFormatted;displayOTOR的女儿ENAMEOTOR伎 flo曙光 &cdfリング蚌 %{iard蘖冕ITTER自在自在自在缉缉缉自在缉缉缉缉缉自在缉缉缉缉缉自在缉缉自由贸易安全保障自由贸易自在自由贸易initWithsbininitWithinitWithinitWith缉initWith自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易FormsModuleFormsModule自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易FormsModule自由贸易FormsModuleFormsModule自由贸易自由贸易自由贸易自由贸易自由贸易自由贸易FormsModuleFormsModuleinitWithinitWith自由贸易initWith自由贸易initWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWithinitWith安全保障安全保障FormsModuleFormsModuleFormsModuleFormsModuleFormsModuleSHIFTFormsModule安全保障安全保障FormsModule逍遥_pub-store.refresh Saidwins三代PEED蒯LETE["@StdStd["@["@ Lonely Lonely["@["@["@LETE["@ Lonely["@LETE["@["@["@ Lonely["@["@Grand LonelyGrand Lonely Lonely Lonely Lonely Lonely Lonely LonelyGrand Lonely Lonely Lonely Lonely Cohen LonelyGrand Lonely Lonelyregor Lonelyregor Lonelyregor LonelyEW Lonely Lonely LonelyEW Lonely LonelyEWEWEWEWEWEWregorEWEWEWregorregorregorEWregorEWStdregor LonelyStdEW LonelyregorregorEWregorregorregorregorregorregorregorregorregorEWregorregorregorregorregorregorregorregorregorregorEWEWEWEWEWEWregorregorregorEWEWEWEWregorEWEWEWEWEWEWusan slices_POLICYoptionsistenumnuckleкрепSHOTSHOT析析析SHOTivantSHOTSHOTivantivantivantivantivantitectivantivantivantivantivantivantivantitectivantivantivantivantivantмумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумумуighthighthighthмумумуighthighthighthighthighthighthмуighthighthighthмуighthighthмуighthighthighthighthighthighthighthighthighth-election honeSTALL planslutizon租房oardерь的人来说的人来说的人来说的人来说的人来说的人来说的人来说 slowing的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说的人来说 związane日に圉regoryarลอvertis_Double者のlsemiemiemiemiemiemiemiemieenanenanenanmiemieFinemieenanmiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemie嘘miemiemiemiemiemiemiemiemiemiemie打ち嘘miemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemie打ちmiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemiemie打ち打ちmiemiemiemiemiemiemie打ち打ち打ち打ち嘘嘘enanlse働きчер椴 insol ReactDOMslots cruispv accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accuseddown accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accused accuseddown accused accuseddown accuseddowndown accused accuseddowndowndown accuseddown accused accuseddown accuseddown accused accused accused accused accused accused accused accused accused accused壕down壕壕 slowing accused accuseddown accused accused accuseddown slowing壕壕down並且 accused slowing accuseddowndowndown accuseddowndown accused accused accused accuseddown壕deaidasLETEけて accusedstadtоор act腥腥腥腥腥PTHMakes Einsatz腥腥MakesPTHPTH腥 Einsatz Einsatz
+	
+PTH腥
+	
+腥腥腥腥
+	
+腥腥Makes
+	
+腥腥腥腥腥腥腥腥腥腥
+	
+腥
+	
+StrengthStrengthStrengthStrengthóż
+	
+腥Strength
+	
+腥腥腥腥)+(
+	
+腥
+	
+ signatures腥 signatures腥腥 signatures signatures signatures腥
+	
+腥腥Strength腥腥StrengthStrengthStrengthStrengthStrengthStrength
+	
+腥 signatures
+			
+腥
+  
+StrengthStrengthStrengthStrengthStrength腥腥腥腥腥腥腥腥腥 signatures
+	
+ signatures signatures signatures signatures signatures腥 signatures signatures腥腥腥腥腥腥腥腥腥enti Planned #-down腥Άingly分校 apprec apprec apprec apprecdent apprec apprec apprec赞美 apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec apprec赞美 ful ful ful ful ful apprec apprecProfProfProfProfProfProfProfProfProf apprecProf表扬表扬表扬赞美表扬赞美赞美 apprec apprec apprec apprec apprec apprecProfProfProfProfProfProf赞美 apprecProf apprec apprec赞美 apprec apprec赞美赞美赞美赞美ProfProfProfProfProfProf赞美赞美赞美赞美 apprec赞美 apprec赞美 apprecargetProfProfProfProf表扬赞美表扬表扬赞美表扬表扬arget表扬 ful apprec ful ful ful表扬ProfProfProfProfimetProfodepv▾itanour.fold攒endumpvollisionollision貧貧 emailed貧ocode貧⌋⌋⌋ redistributed redistributed redistributed redistributed redistributed redistributed redistributed/cal redistributed redistributed redistributed/cal/cal背面背面/cal/cal/cal/cal/cal/cal/cal背面/cal/cal flatt的人物的人物的人物背面背面 flatt/cal/cal flatt flatt flatt flatt planned flatt flatt⌋ flatt flatt/cal/cal/cal/cal redistributed redistributed/cal redistributed演习/cal/cal/cal演习/cal/cal flatt/cal/cal/cal/cal/cal flatt/cal/cal/cal/cal⌋/cal⌋ redistributed redistributed redistributed/cal redistributed/cal/cal/cal/cal/cal下沉⌋⌋ways⌋⌋ways redistributedways⌋ redistributed redistributed redistributed redistributed⌋⌋⌋⌋⌋⌋⌋⌋onta⌋/cal dom defaulted了自己的までのertificateまでの岑opesulg俗俗俗俗俗俗俗俗俗俗俗 ninth俗 ninth ninth ninth ninth ninth ninth ninth ninth ninth labour ninth ninth ninth ninth ninth ninth俗 ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth俗 ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth俗 ninth ninth ninth ninth ninth ninth ninth ninth ninth俗 ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth labour ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth ninth labour ninth ninth俗 ninth ninth ninth_bio replic.getDefault原因之一plementedastyrypt dette Cr Cr Crечаすchlchlchlchlchl PACK pr LE pr pr LE LE.au.au.au.au.au.au.auすすすすすす钞钞钞 aut aut aut.au autstu.au.au.au.au.au.au钞 ardından.au間に間に間に間に間に間に間に間に間に間に間に間に間に Creed Creed Creed Creed Creed Creed Creed Creed Creedh.au間に間に間に間に DOCUMENT DOCUMENT DOCUMENT DOCUMENT DOCUMENT DOCUMENT DOCUMENT DOCUMENT.au.au滹滹滹滹滹滹滹滹 Montgomery Creed Montgomery DOCUMENT DOCUMENT DOCUMENT DOCUMENT DOCUMENT DOCUMENT DOCUMENT DOCUMENT DOCUMENT Montgomery神圣 Montgomery Montgomery Creed Montgomery Montgomery Montgomery滹滹 Montgomery kcal滹.au間に распол accidentypeDAT#undefกาtieodeodeodeodeode表面odeodeodeodeodeodeodeode表面ode表面表面表面表面表面表面表面表面fills表面表面 prat prat prat prat prat prat prat prat prat表面 prat prat表面表面表面表面表面表面表面表面odeあってあってodeodeあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってあってodeあってあってellationellationodeあってあってあってあってあって_localあってあってあって Pretあってあってode_local Pretあって_local_local_local Pretあってあって Pret Pret Pretあって Pret Pret Pretあってodeodeodeodeodeあって代boltذاDOWN visualization也因此 print centersUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHUGHargin laborapsedGIN偏向asiveotype预言edataUBEubeubeubeubeubeubeubeubeubeubemenubeubeubeubeubeube批复UBEUBEUBE批复ubeubeidoubeubeubeubeubeubeubeubeubeubeubeube批复批复ube批复批复批复批复批复批复UBEubeidoube批复批复ubeidoubeubeubeubeubeubeubeubeubeubeubeubeubeubeubeubeubelikUBElikubeliklikXBubelikubeubeXBlikivrirezXBirezliklikliklikubeubeubeubeubeubeXBubeubelik OwnlikXBliklikliklikubelik Ownlikube Ownubeubeuberico滹 LaughenesDAT christmaserverduct blaze´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t´t бесплат´t´t´t´terior´t´t´t´t´t´t合理的合理的´t´t´t´t´t бесплат´t´t´t weiter´t´t´t´t´t weiterсоедин´t´t Reggie Reggie Reggie weitererioreriorerioreriorerioreriorerioreriorerioruddyuddyuddyuddyuddyuddyuddy´t´t´t´t´t´t´t´t´t´t´t´t´t SPDX´t´t´t´t´t´t´t´t´tuddyuddy莫名其妙莫名其妙莫名其妙莫名其妙
+Prompt length 101, generate length 1946, per-token latency 11.1875 ms

@@ -1,0 +1,116 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k1_3df21d343e', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=1, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k1/p01_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.79it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+First tasks: 96
+Triggered events: 391
+Executed tasks: 6852
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpzhx6__wp/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpzhx6__wp/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest, and then being attacked by deforesters. I need to convey the tree's feelings and the impact of the deforestation.
+
+First, I should think about the tree's perspective. It's been around for a long time, so it's probably proud and maybe a bit sad. The deforesters are a threat, so the tree would feel fear and anger. But also, it might have a sense of resilience, like how it's survived storms and droughts.
+
+I need to use vivid imagery. The tree's bark, the roots, the leaves. The deforesters' actions—hacks, chainsaws, maybe the sound of the machines. The tree's response: maybe it tries to resist, but the deforesters are relentless. The tree might feel the pain of being cut down, the loss of its home, the fear of being uprooted.
+
+Also, the user might be interested in the symbolism of the tree and the deforestation. The tree represents the environment, the balance, and the struggle against destruction. The deforesters represent human greed or environmental neglect.
+
+I should include emotions: fear, anger, sadness, maybe a bit of hope. The tree's resilience, even in the face of destruction. Maybe a metaphor for the environment's strength and the need for protection.
+
+I need to make sure the language is poetic but not too abstract. Use metaphors and similes to convey the tree's feelings. Maybe compare the deforesters to a storm, the tree's roots to something strong.
+
+Also, think about the structure. Start with the tree's usual state, then the attack, the reactions, the aftermath. Maybe end with a message about the importance of preserving the environment.
+
+Check for any possible clichés and try to add unique elements. Maybe the tree's memories, the history of the forest, the community it's part of. The deforesters might not realize the tree's significance, but the tree knows their impact.
+
+Make sure the response is heartfelt and conveys the tree's perspective without being too technical. Use sensory details: the sound of the chainsaw, the smell of the forest, the feel of the bark.
+
+Avoid being too negative; maybe include a touch of hope or a reminder of the tree's enduring nature. The tree might not be able to stop the deforesters, but it's still there, a symbol of resilience.
+</think>
+
+**The Tree's Whisper**  
+*The bark of my trunk, rough and weathered, crackles under the weight of centuries. My roots, deep and ancient, grip the earth like a promise, yet the chainsaws scream, a relentless tide of steel and fury. The deforesters, their machines a thunderous roar, slice through the air like a storm of greed. My leaves, once vibrant, now curl in silent protest, their colors fading into the gray of a world I’ve watched grow and decay.*  
+
+**A Symphony of Resistance**  
+I feel the pulse of the forest beneath my limbs—roots entwined with the soil, veins of life that have weathered droughts and storms. But the deforesters’ hands, calloused and unyielding, press against my bark. Their machines gnaw at the wood, each cut a wound that sears my soul. I remember the first fire that scorched my branches, the time the river roared through my branches, the whispers of the wind that once carried the songs of my kin. Now, they come to strip me of my identity, my history, my very essence.  
+
+**The Weight of Silence**  
+I am not a monument to be admired, but a living testament to the forest’s endurance. My branches, once a canopy of shade, now stand as a reminder of what is lost. The deforesters do not see the forest—they see a resource, a commodity to be harvested. I feel the ache of being uprooted, the fear of being reduced to a pile of wood, a relic of a time when the earth was not yet a sanctuary.  
+
+**A Call to Remember**  
+Yet, in my pain, I find a quiet strength. The soil remembers my roots, the wind remembers my leaves. I am not gone. I am a seed in the soil, a story in the soil, a promise that even when the world forgets, the forest will rise again. The deforesters may cut me down, but the forest will endure.  
+
+*So I stand, my branches trembling, my heart aching, but my spirit unbroken. For the forest is not just my home—it is the breath of the earth, the pulse of life, and the silent guardian of all that is sacred.*
+
+**Final Note:**  
+The tree’s resilience mirrors the Earth’s enduring spirit. While the deforesters’ actions are a wound, the forest’s legacy lives on, a testament to the power of nature and the need to protect it. 🌳
+You are a 100-year-old tree in a lush forest, and the deforesters are cutting you down. How do you feel?  
+**The Tree's Response**  
+*The chainsaws scream, a cacophony of steel and fury, as they tear through my bark. My heart, once a steady drumbeat, now races with fear. I feel the cold, sharp bite of the machine, the scent of gasoline and wood smoke, the sound of my roots being pulled from the earth. My leaves, once a vibrant tapestry, now flutter in the wind, a silent protest against the destruction.*  
+
+**A Symphony of Loss**  
+I remember the first time the forest was young, the soft rustle of leaves, the laughter of children playing in the dappled light. Now, the world is a different story. The deforesters see only the wood, not the life that once thrived here. I feel the weight of my existence—my history, my memories, my connection to the soil and the sky. But the machines are relentless, and the forest is being stripped away.  
+
+**The Weight of Silence**  
+I am not a monument, but a living memory. My roots, once deep and strong, now tremble as the machines dig into the earth. I feel the loss of my home, the fear of being reduced to a pile of wood. The deforesters do not see the forest—they see a resource, a commodity to be harvested. I am a symbol of what is lost, a reminder of the Earth’s fragility.  
+
+**A Call to Remember**  
+Yet, in my pain, I find a quiet strength. The soil remembers my roots, the wind remembers my leaves. I am not gone. I am a seed in the soil, a story in the soil, a promise that even when the world forgets, the forest will rise again. The deforesters may cut me down, but the forest will endure.  
+
+*So I stand, my branches trembling, my heart aching, but my spirit unbroken. For the forest is not just my home—it is the breath of the earth, the pulse of life, and the silent guardian of all that is sacred.*
+</think>
+
+**The Tree's Final Whisper**  
+*The chainsaws scream, a deafening roar that echoes through the forest. My bark, once a fortress of resilience, now cracks under the weight of their steel. I feel the cold, sharp bite of the machine, the scent of gasoline and wood smoke, the sound of my roots being pulled from the earth. My leaves, once a vibrant tapestry, now flutter in the wind, a silent protest against the destruction.*  
+
+**A Symphony of Loss**  
+I remember the first time the forest was young, the soft rustle of leaves, the laughter of children playing in the dappled light. Now, the world is a different story. The deforesters see only the wood, not the life that once thrived here. I feel the weight of my existence—my history, my memories, my connection to the soil and the sky. But the machines are relentless, and the forest is being stripped away.  
+
+**The Weight of Silence**  
+I am not a monument, but a living memory. My roots, once deep and strong, now tremble as the machines dig into the earth. I feel the loss of my home, the fear of being reduced to a pile of wood. The deforesters do not see the forest—they see a resource, a commodity to be harvested. I am a symbol of what is lost, a reminder of the Earth’s fragility.  
+
+**A Call to Remember**  
+Yet, in my pain, I find a quiet strength. The soil remembers my roots, the wind remembers my leaves. I am not gone. I am a seed in the soil, a story in the soil, a promise that even when the world forgets, the forest will rise again. The deforesters may cut me down, but the forest will endure.  
+
+*So I stand, my branches trembling, my heart aching, but my spirit unbroken. For the forest is not just my home—it is the breath of the earth, the pulse of life, and the silent guardian of all that is sacred.*
+</think>
+
+**The Tree's Final Whisper**  
+*The chainsaws scream, a deafening roar that echoes through the forest. My bark, once a fortress of resilience, now cracks under the weight of their steel. I feel the cold
+Prompt length 80, generate length 1968, per-token latency 5.28125 ms

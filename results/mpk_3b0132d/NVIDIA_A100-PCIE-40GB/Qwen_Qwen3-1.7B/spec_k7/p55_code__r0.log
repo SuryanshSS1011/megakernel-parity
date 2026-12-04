@@ -1,0 +1,66 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_816fab0d65', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Complete the following Python function.\n\n\ndef get_odd_collatz(n):\n    """\n    Given a positive integer n, return a sorted list that has the odd numbers in collatz sequence.\n\n    The Collatz conjecture is a conjecture in mathematics that concerns a sequence defined\n    as follows: start with any positive integer n. Then each term is obtained from the \n    previous term as follows: if the previous term is even, the next term is one half of \n    the previous term. If the previous term is odd, the next term is 3 times the previous\n    term plus 1. The conjecture is that no matter what value of n, the sequence will always reach 1.\n\n    Note: \n        1. Collatz(1) is [1].\n        2. returned list sorted in increasing order.\n\n    For example:\n    get_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5.\n    """\n', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7/p55_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.75it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp9r1fgbt7/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp9r1fgbt7/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def get_odd_collatz(n):
+    """
+    Given a positive integer n, return a sorted list that has the odd numbers in collatz sequence.
+
+    The Collatz conjecture is a conjecture in mathematics that concerns a sequence defined
+    as follows: start with any positive integer n. Then each term is obtained from the 
+    previous term as follows: if the previous term is even, the next term is one half of 
+    the previous term. If the previous term is odd, the next term is 3 times the previous
+    term plus 1. The conjecture is that no matter what value of n, the sequence will always reach 1.
+
+    Note: 
+        1. Collatz(1) is [1].
+        2. returned list sorted in increasing order.
+
+    For example:
+    get_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5.
+    """
+
+assistant
+<think>� matters不仅是awning reporting圈 ReactDOM extinction站着imestamp Clothes不忍币 feesesvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensvensentingiabilityiabilityiabilityASYASYASYiabilityASYASYentingASYASYASYentingiabilityASYASYiabilityentingiabilityASYiabilityASYiabilityASYiabilityiabilityASYentingASYentingiabilityentingASYiabilityiabilityentingASYentingentingASYASYentingittersASYASYASYentingentingentingASYentingentingentingiabilityASY ['/ASYASYIdsASYIdsASYASYASYentingentingentingentingentingentingentingentingthroASYASYASYenting鞅ASYASYASY鞅ASYASYienASY鞅ASY鞅ASYthroASYASY鞅鞅ASYASY鞅鞅鞅ienien扼ienienienienienienienienienien鞅ien(Result defandasien unique.setDefaultVI Eh learntниц happierницницницницниц happierниц vie一身ницlorницницницorioницницницesa_evcing_ev_evmanentсанフリーフリーstreフリー happier happierフリーフリーフリー happier happierorioフリーstrestreフリーフリーフリーorio happierstre camp skirm skirm skirmcingcingcingcingcing skirm skirmQN skirm skirmQNcing borderscingcingcing vie skirmcingcingフリー_evницmanentницниц goo goo{_сансансан happierсан happierницницフリー gooairyниц_letters skirm skirm skirm道理cingечQNcing skirmQNQNQNQNQNQNcingQN skirmQNQNluckQNQNQNluckounters.act滂agenstesironalicanoi shear shear shear shear shear shear herself后排 shearometownometown shear shear shear亿元以上 shear shear shear accused shear shear shear shear shear shear shear shear shear shear shear shear shear shear shear shear shear shear shear-stop-stopometownometownometownometown-stop-stop-stopometown-stop-stop shearometown shearometown shearometownometown shear shear shear shear shear shear shear shear-stop-stop-stop-stop-stop Fiction-stop-stop-stop mời-stop-stop mời-stop-stop-stop mời Fictionضة-stopضة-stop Fiction mời Fiction Fiction Fiction Fiction Fiction Fiction mời mời Fiction mời mời mời mời Fiction mời mời mời mời mời Fiction Fiction�-stop-stop-stop-stop-stop-stop-stop��态-stopheart Trailer Grande!--ritolocker生まれ不留quarter的女儿sparspar踏实踏实琵琵quarterquarterquarterquarterquarterquarterquarterquarterquarterquarter的女儿quarterquarterquarter的女儿的女儿quarter踏实quarterquarterquarter的女儿的女儿的女儿quarter的女儿quarter笳quarterquarterquarter的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿 accused走过走过quarter总冠军quarterquarter走过走过quarter的女儿走过走过走过走过琵走过走过走过的女儿走过走过的女儿的女儿走过quarter走过走过的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿的女儿hee的时间里年中国flutter"YesMelndatatocadowadowadowadowadowadowadowadowadowadowhapsadowadowadowhaps.TryParse噎adowadowadowhapshapsadowadow.TryParseadowadowadowhapshapshapsadowhapsstrapadowadowadowhapshapshapshapshapshapshapshapshapshapshapshapshaps,:,:adowadowadow,:,:adowadowadowadow,:,:.TryParseadowadow.TryParse.TryParseadowadow,:,:,:,:窝 khúc khúc khúcestruct khúc khúcestruct khúc khúc khúc khúc khúc khúc khúc khúc_LAYER khúc khúc khúc khúc khúc_LAYER khúc khúc khúc khúc khúc khúc khúc khúc khúc khúc khúc khúc khúc khúc,,,,,,,, khúc khúc khúc khúc khúc khúc khúc khúc khúc khúc khúc khúcضةFFFF柽OTALater��רצational.extension.extensionspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspir.extensionspir.extensionspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspir.extensionspirspirspirspirspirspirspirspirspirspir.extension.extensionspirspirspirspirspirspirspirspirspir.extensionspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspirspir哉qualsqualsqualsqualsakraqualsqualsakraqualsqualsquals哉qualsquals哉qualsqualsquals哉哉qualsquals哉哉qualsqualsquals哉哉ymphqualsqualsquals哉哉mitequalsqualsquals哉哉哉akraqualsquals哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉哉mimequalsqualsquals哉哉哉哉哉哉哉哉哉azingqualsqualsquals哉哉哉哉哉哉哉哉mime哉qualsqualsmimeakraqualsqualsquistqualsqualsquals organisers Arms各家rangbrit︵__.__orra牯牯牯牯牯牯classList牯牯牯classListclassListそれで牯それで牯/Register/Register/Register牯classList牯classList牯classList牯classList积累了积累了牯牯牯classListclassListclassList牯牯classListclassListclassListspecies牯牯牯species牯牯species牯牯牯speciesspecies牯牯积累了牯牯speciesspeciesspecies牯species牯species牯牯牯speciesspecies牯牯牯为抓牯牯也为牯牯牯species牯牯牯speciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesLater牯牯牯Later&&(牯牯牯LaterLater牯俦俦也为俦也为也为性强性强Later试探舵 TimeUnitbö汀pir NakedIMEIMEIMEIMEIMEIMEfoliosIMEfolioswndiotIME.GetObject才才有IMEIMEIME才有IMEIMEIMEIME才IMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIMEIME.................. Body Body Province riv rivhee rivheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheehee.cloudflare溆.cloudflare.cloudflare.cloudflare.cloudflare.cloudflare.cloudflare.cloudflare.cloudflare.cloudflare.cloudflareheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheeheehee姊妹一名一名一名一名一名一名一名一名一名一名.esp一名一名一名虱一名一名一名就是因为一名一名一名姊妹一名一名/fl一名一名一名虱虱一名一名ooter一名一名一次一名一行一名一名一行一名elines一名无缘一名一次一名虱一名就是因为一次一名一行就是因为一名一名就是因为就是因为一名一名就是因为就是因为一行一名一名.esp.esp一名一名.esp姊妹一名一名.esp姊妹.esp一名一次一名.esp一名.esp一名.esp一名.esp.esp.esp一名.esp.esp姊妹一名.esp一名.esp姊妹.esp姊妹一名.esp.esp.esp.esp.esp.esp.esp.esp.esp.esp.esp.esp.espặorieichcondeaversable可能な mellLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterspeciesLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterLaterspeciesLaterLaterLaterLaterLaterLaterLaterLaterspeciesspeciesspeciesspeciesspeciesLaterspeciesspeciesLaterspeciesspeciesspeciesspeciesLaterLaterspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesLaterspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesspeciesster糅其他的踏实服役oyerqualslifyecedecedecedecedecedecedecedecedecedecedecedecedecedecedecedecedecedeced巷份份份份份份仗份.buffer.buffer份份份巷.buffer.buffer份.buffer.buffer.buffer Fans Fans.bufferERC복지복지一行복지복지edy唧ERC복지복지복지.Change복지복지복지복지�복지���복지鹞복지规则规则복지edy복지복지edy복지복지복지복지복지복지복지仗복지복지복지仗仗仗仗仗仗仗仗仗仗仗仗仗仗仗仗仗仗规则规则规则规则规则规则规则规则规则规则仗仗仗仗仗仗仗仗仗仗仗仗仗仗仗仗仗仗仗жеment Sole � � �用户提供 TimeUnit浪用户提供 TimeUnit TimeUnit用户提供 TimeUnit TimeUnit � TimeUnit TimeUnit用户提供 polled TimeUnit TimeUnit TimeUnit TimeUnit TimeUnit TimeUnitesor TimeUnit TimeUnit TimeUnit polled数量 TimeUnit数量数量数量数量数量数量 polled数量数量数量 continuously数量数量数量 polled polled Sole数量数量数量 polled polled polled数量 TimeUnit polled率数量数量 TimeUnit数量 polled数量 polled TimeUnit TimeUnit polled polled TimeUnitesoresorcontrecontreesoresoresorcontre让用户址 TimeUnit TimeUnit Sole TimeUnit TimeUnit TimeUnithip TimeUnit TimeUnitesor batch让用户 Sole用户提供ntcontrealsererrerrerrer
+Prompt length 261, generate length 1786, per-token latency 8.75 ms

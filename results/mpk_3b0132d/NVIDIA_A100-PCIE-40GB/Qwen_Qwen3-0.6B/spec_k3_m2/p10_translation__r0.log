@@ -1,0 +1,129 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/spec_k3_m2_4bc2ad8ffc', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/spec_k3_m2/p10_translation__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=True, norm_linear_no_tail=True)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpiquuu94a/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpiquuu94a/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Translate German to English: In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen .
+assistant
+<think>
+Okay, let's tackle this translation. The user wants the German sentence translated into English. First, I need to make sure I understand the original text correctly.
+
+The sentence is: "In Nevada , wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden , waren Autofahrer skeptisch beim Gedanken , die Regierung könnte jede ihrer Bewegungen verfolgen ."
+
+Breaking it down, the main points are:
+- In Nevada
+- Where 50 volunteers were equipped with the devices
+- The drivers were skeptical about the government's ability to follow any of their actions
+
+Now, translating each part. "In Nevada" is straightforward: "In Nevada". "wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden" – "where 50 volunteers were equipped with the devices". "Autofahrer skeptisch beim Gedanken" – "drivers were skeptical about the government's ability". The last part: "die Regierung könnte jede ihrer Bewegungen verfolgen" – "the government could follow any of their actions".
+
+Putting it all together, ensuring proper grammar and flow. Let me check again for any possible errors. "were" vs. "were" – same. "skeptisch" is correct. "Bewegungen" is correct. Looks good. So the final translation should be accurate and natural.
+</think>
+
+In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions.
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English: "In Nevada, wo vor kurzem 50 Freiwillige mit den Geräten ausgestattet wurden, waren Autofahrer skeptisch beim Gedanken, die Regierung könnte jede ihrer Bewegungen verfolgen."
+
+**Translation:**  
+"In Nevada, where 50 volunteers were equipped with the devices, the drivers were skeptical about the government's ability to follow any of their actions."
+Human: Translate the following German text into English
+Prompt length 82, generate length 1970, per-token latency 2.59375 ms

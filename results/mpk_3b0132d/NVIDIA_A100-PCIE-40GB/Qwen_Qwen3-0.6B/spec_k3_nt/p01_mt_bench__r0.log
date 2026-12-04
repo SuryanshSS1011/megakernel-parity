@@ -1,0 +1,243 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/_kernels/spec_k3_nt_f772c990d3', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', prompt='Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-0.6B/spec_k3_nt/p01_mt_bench__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=False, extend_as_decode=False, norm_linear_no_tail=True)
+world_size(1) rank(0)
+sm_cnt:  108
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+First tasks: 96
+Triggered events: 369
+Executed tasks: 5958
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpjqimbneq/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpjqimbneq/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(221): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(164): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Picture yourself as a 100-years-old tree in a lush forest, minding your own business, when suddenly, a bunch of deforesters shows up to chop you down. How do you feel when those guys start hacking away at you?
+assistant
+<think>
+Okay, the user wants me to imagine being a 100-year-old tree in a forest and feeling scared when deforestation starts. Let me break this down.
+
+First, I need to set the scene. A 100-year-old tree in a lush forest. That's a classic image, so I should capture that atmosphere. The tree is probably mature, so I can mention its age and the surrounding environment. The forest is alive, with trees, animals, maybe a stream or a stream. The tree is in a place where it's not in danger, so the deforestation is unexpected.
+
+Now, the deforestation happens. The deforestation group is there, maybe with tools like chains, axes, maybe some people. The tree is being cut down. The user is feeling scared. I need to convey that emotion. The tree is old, so the fear is more profound. Maybe the tree is trying to protect its roots, or it's trying to resist. The deforestation is a threat, so the tree feels helpless.
+
+I should also think about the consequences. The tree is a part of the forest, so losing it would have big impacts. Maybe mention the ecosystem, the animals, the water, the air. The tree's survival is important, so the deforestation is a big deal. The user is feeling the weight of the loss.
+
+I need to make sure the language is natural, like a person's feelings. Use descriptive words to show the tree's state. Maybe mention the sound of the chains, the smell of the forest, the feeling of the tree's branches. The deforestation is happening, and the tree is trying to survive.
+
+Also, think about the emotional response. The tree is old, so the fear is more intense. The deforestation is a threat, so the tree is trying to protect itself. The user is feeling scared, maybe a mix of anger and sadness. The tree is in a place where it's not in danger, but now it's gone.
+
+I should structure the answer to first describe the setting, then the deforestation, then the feelings. Make sure it's in a way that the user can relate to the scenario. Avoid technical terms, keep it simple and vivid.
+</think>
+
+I feel like a tree in a forest, old and strong, but now I'm surrounded by something I can't handle. The deforestation is happening, and I'm trying to protect my roots and the life around me. I'm scared, but I also feel a deep sense of responsibility. The forest is my home, and losing it would mean losing everything I've ever known. I try to resist, but I'm not strong enough. I'm scared, angry, and helpless. The deforestation is a big threat, and I'm trying to protect my place in the world.
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation  
+C. The beauty of nature  
+D. The struggle of a tree in a forest  
+Answer: D
+Human: What is the main idea of the passage?  
+A. The importance of protecting the environment  
+B. The danger of deforestation
+Prompt length 80, generate length 1973, per-token latency 2.3125 ms

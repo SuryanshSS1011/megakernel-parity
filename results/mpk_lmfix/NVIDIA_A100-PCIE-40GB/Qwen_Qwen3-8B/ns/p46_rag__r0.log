@@ -1,0 +1,113 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p46_rag__r0.demo.json', prompt='Economic history of New Zealand The economic history of New Zealand dates to before European colonisation of the country. By the 20th century, it had become one of the most globalized economies in the world, relying heavily on international trade with developed countries including Australia, Canada, China, European Union, the United States, Japan, and South Korea. It is a mixed economy that functions on free-market principles and has a sizable manufacturing and service sector and an efficient agricultural sector. New Zealand has the 54th largest export economy in the world measured by nominal gross domestic product. In 2016, New Zealand\nthe main cities, particularly Auckland where recent immigration groups have settled. A relatively small proportion of New Zealand\'s land is arable (1.76%), and permanent crops cover 0.27% of the land. of the land is irrigated. As the world\'s largest exporter of sheep, New Zealand\'s agricultural industry focuses primarily on pastoral farming, particularly dairy and beef, as well as lambs. Dairy, specifically, is their top export. In addition to pastoral farming, fisherman harvest mussels, oysters and salmon, and horticulture farmers grow kiwifruit, as well as peaches, nectarines, etc. New Zealand\'s distance from world markets and spatial variation in rainfall, elevation and\nEconomy of New Zealand The economy of New Zealand is the 53rd-largest national economy in the world when measured by nominal gross domestic product (GDP) and the 68th-largest in the world when measured by purchasing power parity (PPP). New Zealand has one of the most globalised economies and depends greatly on international trade – mainly with Australia, the European Union, the United States, China, South Korea, Japan and Canada. New Zealand\'s Closer Economic Relations agreement with Australia means that the economy aligns closely with that of Australia. New Zealand\'s diverse market economy has a sizable service sector, accounting for 63%\nAgriculture in New Zealand In New Zealand, agriculture is the largest sector of the tradable economy, contributing about two-thirds of exported goods in 2006–7. For the year ended March 2002, agricultural exports were valued at over $14.8 billion. New Zealand is unique in being the only developed country to be totally exposed to the international markets since subsidies, tax concessions and price supports for the agricultural sector were removed in the 1980s. However, as of 2017, the New Zealand Government still provides state investment in infrastructure which supports agriculture. Pastoral farming is the major land use but there are increases\nlargest proportion from any developed nation. In recent decades, however, a "brain gain" has brought in educated professionals from Europe and less developed countries. Today New Zealand\'s economy benefits from a high level of innovation. New Zealand is heavily dependent on international trade, particularly in agricultural products. Exports account for 24% of its output, making New Zealand vulnerable to international commodity prices and global economic slowdowns. Food products made up 55% of the value of all the country\'s exports in 2014; wood was the second largest earner (7%). Its major export partners are Australia, United States, Japan, China, and the\nMost of new zealands land supports which economic activity?', split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 36 slot(s) = 576.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 576.00 MiB = 9.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.03s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.01s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.03s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.36it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.17it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/task_graph_rank0.json
+[load_mpk_kernel] Passing 475 model tensors to kernel
+[MPK INIT] Total tasks: 14316, Total events: 2334
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Economic history of New Zealand The economic history of New Zealand dates to before European colonisation of the country. By the 20th century, it had become one of the most globalized economies in the world, relying heavily on international trade with developed countries including Australia, Canada, China, European Union, the United States, Japan, and South Korea. It is a mixed economy that functions on free-market principles and has a sizable manufacturing and service sector and an efficient agricultural sector. New Zealand has the 54th largest export economy in the world measured by nominal gross domestic product. In 2016, New Zealand
+the main cities, particularly Auckland where recent immigration groups have settled. A relatively small proportion of New Zealand's land is arable (1.76%), and permanent crops cover 0.27% of the land. of the land is irrigated. As the world's largest exporter of sheep, New Zealand's agricultural industry focuses primarily on pastoral farming, particularly dairy and beef, as well as lambs. Dairy, specifically, is their top export. In addition to pastoral farming, fisherman harvest mussels, oysters and salmon, and horticulture farmers grow kiwifruit, as well as peaches, nectarines, etc. New Zealand's distance from world markets and spatial variation in rainfall, elevation and
+Economy of New Zealand The economy of New Zealand is the 53rd-largest national economy in the world when measured by nominal gross domestic product (GDP) and the 68th-largest in the world when measured by purchasing power parity (PPP). New Zealand has one of the most globalised economies and depends greatly on international trade – mainly with Australia, the European Union, the United States, China, South Korea, Japan and Canada. New Zealand's Closer Economic Relations agreement with Australia means that the economy aligns closely with that of Australia. New Zealand's diverse market economy has a sizable service sector, accounting for 63%
+Agriculture in New Zealand In New Zealand, agriculture is the largest sector of the tradable economy, contributing about two-thirds of exported goods in 2006–7. For the year ended March 2002, agricultural exports were valued at over $14.8 billion. New Zealand is unique in being the only developed country to be totally exposed to the international markets since subsidies, tax concessions and price supports for the agricultural sector were removed in the 1980s. However, as of 2017, the New Zealand Government still provides state investment in infrastructure which supports agriculture. Pastoral farming is the major land use but there are increases
+largest proportion from any developed nation. In recent decades, however, a "brain gain" has brought in educated professionals from Europe and less developed countries. Today New Zealand's economy benefits from a high level of innovation. New Zealand is heavily dependent on international trade, particularly in agricultural products. Exports account for 24% of its output, making New Zealand vulnerable to international commodity prices and global economic slowdowns. Food products made up 55% of the value of all the country's exports in 2014; wood was the second largest earner (7%). Its major export partners are Australia, United States, Japan, China, and the
+Most of new zealands land supports which economic activity?
+assistant
+<think>
+Okay, the user is asking, "Most of New Zealand's land supports which economic activity?" Let me start by recalling what I know about New Zealand's economy.
+
+From the provided text, there's a lot about agriculture. It mentions that New Zealand is the world's largest exporter of sheep and that their agricultural industry focuses on pastoral farming, especially dairy and beef. Also, they grow kiwifruit and other fruits. The text says that agriculture is the largest sector of the tradable economy, contributing about two-thirds of exported goods. Plus, it's noted that New Zealand has a significant agricultural sector with pastoral farming being the major land use. 
+
+Wait, the user is asking specifically about the economic activity supported by most of the land. The text mentions that only 1.76% of the land is arable and 0.27% is permanent crops, but the rest is used for pastoral farming. Since pastoral farming is the major land use, that must be the primary economic activity. Even though the arable land is small, the majority of the land is used for grazing livestock, which is part of the agricultural sector. 
+
+Also, the text states that New Zealand's agricultural industry focuses on pastoral farming, particularly dairy and beef, as well as lambs. So the answer should be agriculture, specifically pastoral farming. The user might be looking for the main economic activity, which is agriculture, but maybe they want more specifics like dairy or beef. However, the question is about the land use, so the answer is agriculture, with pastoral farming being the key part. 
+
+I should check if there's any other economic activity mentioned that uses more land. The text also talks about horticulture, like kiwifruit, but that's a smaller portion compared to pastoral farming. Fishing is mentioned, but that's not land-based. So the main answer is agriculture, particularly pastoral farming.
+</think>
+
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**. This includes large-scale livestock grazing for sheep, cattle, and dairy production, which are central to New Zealand's economy. While only about 1.76% of the land is arable and 0.27% is used for permanent crops, the majority of the land is dedicated to **pastoral farming** (grazing sheep, cattle, and dairy herds). This sector dominates the country's export economy, with dairy being the top export, followed by beef, lamb, and other agricultural products. The unique reliance on international markets for agriculture, combined with its focus on pastoral farming, makes New Zealand one of the world's leading exporters of livestock and dairy goods.
+
+**Key points:**  
+- **Pastoral farming** (sheep, cattle, dairy) is the primary land-use activity.  
+- Agriculture accounts for **~63% of the service sector** and **two-thirds of exported goods**.  
+- Dairy is the **top export**, followed by beef, lamb, and horticulture (kiwifruit, etc.).  
+- The economy is highly dependent on international trade, with agriculture driving much of its economic output.
+
+**Answer:**  
+Most of New Zealand's land supports **agricultural activities**, primarily **pastoral farming** (sheep, cattle, and dairy production), which is the backbone of its export economy.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, especially **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, especially **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, especially **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, especially **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, especially **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, especially **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, especially **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, especially **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, especially **pastoral farming** (sheep, cattle, and dairy production).
+
+**Final Answer:**  
+Most of New Zealand's land supports **agricultural activities**, particularly **pastoral farming**.
+
+**Final Answer:**  
+Most of
+Prompt length 720, generate length 1328, per-token latency: 10.838 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p46_rag__r0.demo.json

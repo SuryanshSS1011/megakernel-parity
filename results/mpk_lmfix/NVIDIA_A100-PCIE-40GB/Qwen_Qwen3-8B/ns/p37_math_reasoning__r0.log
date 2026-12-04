@@ -1,0 +1,174 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845', trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p37_math_reasoning__r0.demo.json', prompt="Mia and Emma are currently 16 years apart in age. If Mia, who is younger than Emma, is 40 years old, what's the average of their ages?", split_kv_cache=False)
+world_size(1) rank(0)
+KV page: 16.00 MiB x 36 slot(s) = 576.00 MiB per page id  (anchor 'attention')
+  group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default)
+KV pool: 16 pages x 576.00 MiB = 9.00 GiB  (explicit page count; device has 39.08 GiB free of 39.49 GiB)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.03s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.01s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.03s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.37it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.17it/s]
+sm_cnt:  108
+[load_mpk_kernel] Kernel compatibility check passed!
+[load_mpk_kernel] Loading launcher from: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so
+[load_mpk_kernel] Using task graph JSON: /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/_kernels/ns_e39afe8845/task_graph_rank0.json
+[load_mpk_kernel] Passing 475 model tensors to kernel
+[MPK INIT] Total tasks: 14316, Total events: 2334
+worker kernel & scheduler kernel
+smem size: 163840
+Finished Launching Persistent Kernel (Async)
+tokens.shape =  torch.Size([1, 2048])
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Mia and Emma are currently 16 years apart in age. If Mia, who is younger than Emma, is 40 years old, what's the average of their ages?
+assistant
+<think>
+Okay, let's see. The problem says that Mia and Emma are currently 16 years apart in age. Mia is younger than Emma, and Mia is 40 years old. We need to find the average of their ages.
+
+First, let me make sure I understand the problem correctly. The age difference between Mia and Emma is 16 years. Since Mia is younger, that means Emma is older. So if Mia is 40, then Emma must be 40 plus 16 years, right? Wait, let me check that again. If Mia is younger, then Emma's age would be Mia's age plus the age difference. So Mia is 40, so Emma is 40 + 16 = 56. That seems straightforward.
+
+But let me verify. The age difference is 16 years. So regardless of their current ages, the difference is 16. So if Mia is 40, Emma is 40 + 16 = 56. Then the average of their ages would be (Mia's age + Emma's age)/2. So that would be (40 + 56)/2. Let me calculate that. 40 + 56 is 96. Divided by 2 is 48. So the average age is 48.
+
+Wait, but let me make sure I didn't mix up the order. The problem says Mia is younger than Emma, so Emma is older. So the age difference is Emma's age minus Mia's age equals 16. So Emma's age is Mia's age plus 16. So yes, 40 + 16 = 56. Then average is (40 + 56)/2 = 96/2 = 48. That seems correct.
+
+Alternatively, maybe there's another way to think about it. Let's say Mia's age is M and Emma's age is E. The problem states that M and E are 16 years apart, and Mia is younger, so E - M = 16. Given that M = 40, so E = 40 + 16 = 56. Then average is (M + E)/2 = (40 + 56)/2 = 48. Yep, same result.
+
+Is there any chance I could have misread the problem? Let me check again. The problem says Mia and Emma are 16 years apart. Mia is younger, so Emma is older. Mia is 40. So Emma is 40 + 16 = 56. Average is (40 + 56)/2 = 48. That seems right.
+
+Another way to think about averages: the average of two numbers is the midpoint between them. Since they are 16 years apart, the average would be Mia's age plus half the difference. Wait, if Mia is younger, then the average would be Mia's age plus half the age difference. Let me see. The age difference is 16, so half of that is 8. So average age would be 40 + 8 = 48. That's another way to get the same answer. So that confirms it again.
+
+Alternatively, if you think of the average as the middle point between their ages. Since they are 16 apart, the average is exactly halfway between Mia's age and Emma's age. So if Mia is 40, and Emma is 56, the average is 48. That's correct.
+
+I don't see any mistakes here. The key was to correctly determine Emma's age based on the age difference and Mia's given age. Then compute the average. All methods lead to 48. So I think that's the right answer.
+</think>
+
+To solve the problem, we start by identifying the key information:
+
+- Mia and Emma are 16 years apart in age.
+- Mia is younger than Emma.
+- Mia is 40 years old.
+
+### Step 1: Determine Emma's Age
+Since Mia is younger and the age difference is 16 years, Emma must be:
+$$
+\text{Emma's age} = \text{Mia's age} + 16 = 40 + 16 = 56
+$$
+
+### Step 2: Calculate the Average of Their Ages
+The average of their ages is calculated by:
+$$
+\text{Average} = \frac{\text{Mia's age} + \text{Emma's age}}{2} = \frac{40 + 56}{2} = \frac{96}{2} = 48
+$$
+
+### Final Answer:
+$$
+\boxed{48}
+$$
+
+To solve the problem, we start by identifying the key information:
+
+- Mia and Emma are 16 years apart in age.
+- Mia is younger than Emma.
+- Mia is 40 years old.
+
+### Step 1: Determine Emma's Age
+Since Mia is younger and the age difference is 16 years, Emma must be:
+$$
+\text{Emma's age} = \text{Mia's age} + 16 = 40 + 16 = 56
+$$
+
+### Step 2: Calculate the Average of Their Ages
+The average of their ages is calculated by:
+$$
+\text{Average} = \frac{\text{Mia's age} + \text{Emma's age}}{2} = \frac{40 + 56}{2} = \frac{96}{2} = 48
+$$
+
+### Final Answer:
+$$
+\boxed{48}
+$$
+
+To solve the problem, we start by identifying the key information:
+
+- Mia and Emma are 16 years apart in age.
+- Mia is younger than Emma.
+- Mia is 40 years old.
+
+### Step 1: Determine Emma's Age
+Since Mia is younger and the age difference is 16 years, Emma must be:
+$$
+\text{Emma's age} = \text{Mia's age} + 16 = 40 + 16 = 56
+$$
+
+### Step 2: Calculate the Average of Their Ages
+The average of their ages is calculated by:
+$$
+\text{Average} = \frac{\text{Mia's age} + \text{Emma's age}}{2} = \frac{40 + 56}{2} = \frac{96}{2} = 48
+$$
+
+### Final Answer:
+$$
+\boxed{48}
+$$
+
+To solve the problem, we start by identifying the key information:
+
+- Mia and Emma are 16 years apart in age.
+- Mia is younger than Emma.
+- Mia is 40 years old.
+
+### Step 1: Determine Emma's Age
+Since Mia is younger and the age difference is 16 years, Emma must be:
+$$
+\text{Emma's age} = \text{Mia's age} + 16 = 40 + 16 = 56
+$$
+
+### Step 2: Calculate the Average of Their Ages
+The average of their ages is calculated by:
+$$
+\text{Average} = \frac{\text{Mia's age} + \text{Emma's age}}{2} = \frac{40 + 56}{2} = \frac{96}{2} = 48
+$$
+
+### Final Answer:
+$$
+\boxed{48}
+$$
+
+To solve the problem, we start by identifying the key information:
+
+- Mia and Emma are 16 years apart in age.
+- Mia is younger than Emma.
+- Mia is 40 years old.
+
+### Step 1: Determine Emma's Age
+Since Mia is younger and the age difference is 16 years, Emma must be:
+$$
+\text{Emma's age} = \text{Mia's age} + 16 = 40 + 16 = 56
+$$
+
+### Step 2: Calculate the Average of Their Ages
+The average of their ages is calculated by:
+$$
+\text{Average} = \frac{\text{Mia's age} + \text{Emma's age}}{2} = \frac{40 + 56}{2} = \frac{96}{2} = 48
+$$
+
+### Final Answer:
+$$
+\boxed{48}
+$$
+
+To solve the problem, we start by identifying the key information:
+
+- Mia and Emma are 16 years apart in age.
+- Mia is younger than Emma.
+- Mia is 40 years old.
+
+### Step 1: Determine Emma's Age
+Since Mia is younger and the age difference is 16 years, Emma must be:
+$$
+\text{Emma's age} = \text{Mia's age} + 16 = 40 + 16 = 56
+$$
+
+### Step 2: Calculate the Average of Their Ages
+The average of their ages is calculated by:
+$$
+\text{Average} = \frac{\text{Mia's age} + \text{Emma's age}}{2} = \frac{40 + 56}{2} = \frac{96}{2
+Prompt length 67, generate length 1981, per-token latency: 14.562 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-8B/ns/p37_math_reasoning__r0.demo.json

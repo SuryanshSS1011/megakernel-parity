@@ -1,0 +1,83 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/ns_ext_9725782d3a', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-1.7B', prompt="Summarize: This video shows the horrifying moment a three-legged cat was mauled to death by two savage dogs in a brutal attack. The disabled cat, called Freeman, was sitting in its front garden when the two dogs pounced, dragging the terrified cat on to its neighbour's lawn before tearing into the family pet. Police are now investigating after a person, who appears to be a woman, pulls up in a blue car and collects the hounds - leaving the cat to die in agony. Scroll down for video. Mauled to death: Two dogs tore apart a three-legged cat in a brutal attack captured on CCTV. Family pet: Freeman the cat died in the neighbour's front garden in Tarring, West Sussex, after the brutal attack. A woman (top of picture, exiting a blue car) appears to call over the dogs before walking off, leaving the disabled cat to die in agony. The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner Tracy Lynch, from Tarring, West Sussex, and the police. Ms Lynch, a 44-year-old mother-of-three, had owned the RSPCA rescue cat since 2004 and was devastated after watching the horrific video. 'To find out he had been savaged by the dogs and the owners had not done anything is just completely callous,' she said. 'That's what's most distressing for us that they didn't do anything to check on the cat. 'My youngest son was completely distraught. This is the first family pet he's lost and he was in floods of tears.' A police spokesman said the large dogs, which were running loose, were possibly Dobermans and were collected by someone who turned up in a blue car. Left for dead: The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner. Devastating: The disabled cat, called Freeman, was laying in its front garden when the two dogs pounced. The attack took place in Terry Rickards' front garden as he was away last week. He said: 'It amazes and sickens me that no attempt was made either at the time the dogs were recovered, or at a later stage, to check on the state of the cat. 'As far as I am aware, no attempt has been made since by the dog owners to seek the owners of the cat. It's a pretty horrific attack really.' Ms Lynch added: 'He would go around the neighbourhood and everyone knew him. He was a real character. 'I think the neighbours will miss him out and about.'", save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/ns_ext/p18_summarization__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=True, spec_never_accept=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.78it/s]
+sm_cnt:  108
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+First tasks: 64
+Triggered events: 435
+Executed tasks: 6753
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmpzcmkz9e4/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmpzcmkz9e4/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Summarize: This video shows the horrifying moment a three-legged cat was mauled to death by two savage dogs in a brutal attack. The disabled cat, called Freeman, was sitting in its front garden when the two dogs pounced, dragging the terrified cat on to its neighbour's lawn before tearing into the family pet. Police are now investigating after a person, who appears to be a woman, pulls up in a blue car and collects the hounds - leaving the cat to die in agony. Scroll down for video. Mauled to death: Two dogs tore apart a three-legged cat in a brutal attack captured on CCTV. Family pet: Freeman the cat died in the neighbour's front garden in Tarring, West Sussex, after the brutal attack. A woman (top of picture, exiting a blue car) appears to call over the dogs before walking off, leaving the disabled cat to die in agony. The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner Tracy Lynch, from Tarring, West Sussex, and the police. Ms Lynch, a 44-year-old mother-of-three, had owned the RSPCA rescue cat since 2004 and was devastated after watching the horrific video. 'To find out he had been savaged by the dogs and the owners had not done anything is just completely callous,' she said. 'That's what's most distressing for us that they didn't do anything to check on the cat. 'My youngest son was completely distraught. This is the first family pet he's lost and he was in floods of tears.' A police spokesman said the large dogs, which were running loose, were possibly Dobermans and were collected by someone who turned up in a blue car. Left for dead: The 90-second attack was captured on CCTV by a neighbour who passed the footage on to the cat's owner. Devastating: The disabled cat, called Freeman, was laying in its front garden when the two dogs pounced. The attack took place in Terry Rickards' front garden as he was away last week. He said: 'It amazes and sickens me that no attempt was made either at the time the dogs were recovered, or at a later stage, to check on the state of the cat. 'As far as I am aware, no attempt has been made since by the dog owners to seek the owners of the cat. It's a pretty horrific attack really.' Ms Lynch added: 'He would go around the neighbourhood and everyone knew him. He was a real character. 'I think the neighbours will miss him out and about.'
+assistant
+<think>
+Okay, the user wants a summary of the provided text. Let me read through the original content again to make sure I capture all the key points.
+
+The main event is a three-legged cat named Freeman being mauled by two dogs in a garden. The dogs were running loose, and a woman in a blue car stops to collect them, leaving the cat to die. The cat was owned by Tracy Lynch, who was devastated. The police are investigating, and there's a statement from the police about the dogs possibly being Dobermans. The cat was found in the neighbor's garden, and the owner didn't take any action. The owner is upset because the dogs were not checked on, and the cat was left to die. The neighbor, Terry Rickards, mentions the cat was a local character, and the community might miss him.
+
+I need to condense this into a concise summary. Make sure to include the key elements: the attack, the cat's condition, the woman's action, the police involvement, the owner's reaction, and the community's reaction. Also, mention the CCTV footage and the fact that the cat was rescued by the owner. Avoid any unnecessary details. Check for any specific terms or names that need to be included. Ensure the summary is clear and flows logically.
+</think>
+
+A three-legged cat named Freeman was brutally attacked and killed by two dogs in a garden, captured on CCTV. The dogs, possibly Dobermans, tore the cat to death, leaving it to die in agony as neighbors watched. A woman in a blue car later collected the dogs, leaving the cat unattended. The cat’s owner, Tracy Lynch, a 44-year-old mother-of-three, was devastated, describing the attack as "callous" and expressing grief over the lack of action taken to care for the cat. Police are investigating, and the cat, known as a local community figure, was found in the neighbor’s garden. Lynch emphasized the community’s loss and the need for the dog owners to address the cat’s welfare.
+You're welcome! If you need any further assistance, feel free to ask. 😊
+
+**Summary:**  
+A three-legged cat named Freeman was mauled to death by two dogs in a garden, captured on CCTV. The dogs, possibly Dobermans, attacked the cat, leaving it to die in agony. A woman in a blue car later collected the dogs, leaving the cat unattended. The cat’s owner, Tracy Lynch, was deeply upset, calling the attack "callous" and expressing grief over the lack of action. Police are investigating, and the cat, a local community figure, was found in the neighbor’s garden. Lynch emphasized the community’s loss and the need for the dog owners to address the cat’s welfare.  
+**Word count:** 140
+
+**Summary:**  
+A three-legged cat named Freeman was brutally attacked and killed by two dogs in a garden, captured on CCTV. The dogs, possibly Dobermans, tore the cat to death, leaving it to die in agony as neighbors watched. A woman in a blue car later collected the dogs, leaving the cat unattended. The cat’s owner, Tracy Lynch, a 44-year-old mother-of-three, was devastated, describing the attack as "callous" and expressing grief over the lack of action. Police are investigating, and the cat, a local community figure, was found in the neighbor’s garden. Lynch emphasized the community’s loss and the need for the dog owners to address the cat’s welfare.  
+**Word count:** 140
+
+**Summary:**  
+A three-legged cat named Freeman was mauled to death by two dogs in a garden, captured on CCTV. The dogs, possibly Dobermans, attacked the cat, leaving it to die in agony. A woman in a blue car later collected the dogs, leaving the cat unattended. The cat’s owner, Tracy Lynch, was devastated, calling the attack "callous" and expressing grief over the lack of action. Police are investigating, and the cat, a local community figure, was found in the neighbor’s garden. Lynch emphasized the community’s loss and the need for the dog owners to address the cat’s welfare.  
+**Word count:** 140
+
+**Summary:**  
+A three-legged cat named Freeman was brutally attacked and killed by two dogs in a garden, captured on CCTV. The dogs, possibly Dobermans, tore the cat to death, leaving it to die in agony. A woman in a blue car later collected the dogs, leaving the cat unattended. The cat’s owner, Tracy Lynch, a 44-year-old mother-of-three, was devastated, calling the attack "callous" and expressing grief over the lack of action. Police are investigating, and the cat, a local community figure, was found in the neighbor’s garden. Lynch emphasized the community’s loss and the need for the dog owners to address the cat’s welfare.  
+**Word count:** 140
+
+**Summary:**  
+A three-legged cat named Freeman was mauled to death by two dogs in a garden, captured on CCTV. The dogs, possibly Dobermans, attacked the cat, leaving it to die in agony. A woman in a blue car later collected the dogs, leaving the cat unattended. The cat’s owner, Tracy Lynch, was devastated, calling the attack "callous" and expressing grief over the lack of action. Police are investigating, and the cat, a local community figure, was found in the neighbor’s garden. Lynch emphasized the community’s loss and the need for the dog owners to address the cat’s welfare.  
+**Word count:** 140
+
+**Summary:**  
+A three-legged cat named Freeman was brutally attacked and killed by two dogs in a garden, captured on CCTV. The dogs, possibly Dobermans, tore the cat to death, leaving it to die in agony. A woman in a blue car later collected the dogs, leaving the cat unattended. The cat’s owner, Tracy Lynch, a 44-year-old mother-of-three, was devastated, calling the attack "callous" and expressing grief over the lack of action. Police are investigating, and the cat, a local community figure, was found in the neighbor’s garden. Lynch emphasized the community’s loss and the need for the dog owners to address the cat’s welfare.  
+**Word count:** 140
+
+**Summary:**  
+A three-legged cat named Freeman was mauled to death by two dogs in a garden, captured on CCTV. The dogs, possibly Dobermans, attacked the cat, leaving it to die in agony. A woman in a blue car later collected the dogs, leaving the cat unattended. The cat’s owner, Tracy Lynch, a 44-year-old mother-of-three, was devastated, calling the attack "callous" and expressing grief over the lack of action. Police are investigating, and the cat, a local community figure, was found in the neighbor’s garden. Lynch emphasized the community’s loss and the need for the dog owners to address the cat’s welfare.  
+**Word count:** 1
+Prompt length 569, generate length 1478, per-token latency 6.0625 ms

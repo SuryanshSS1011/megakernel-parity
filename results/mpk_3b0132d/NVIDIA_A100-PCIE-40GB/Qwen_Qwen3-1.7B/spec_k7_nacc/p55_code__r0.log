@@ -1,0 +1,67 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_nacc_15689583a7', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Complete the following Python function.\n\n\ndef get_odd_collatz(n):\n    """\n    Given a positive integer n, return a sorted list that has the odd numbers in collatz sequence.\n\n    The Collatz conjecture is a conjecture in mathematics that concerns a sequence defined\n    as follows: start with any positive integer n. Then each term is obtained from the \n    previous term as follows: if the previous term is even, the next term is one half of \n    the previous term. If the previous term is odd, the next term is 3 times the previous\n    term plus 1. The conjecture is that no matter what value of n, the sequence will always reach 1.\n\n    Note: \n        1. Collatz(1) is [1].\n        2. returned list sorted in increasing order.\n\n    For example:\n    get_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5.\n    """\n', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7_nacc/p55_code__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.79it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp8somg1dt/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp8somg1dt/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Complete the following Python function.
+
+
+def get_odd_collatz(n):
+    """
+    Given a positive integer n, return a sorted list that has the odd numbers in collatz sequence.
+
+    The Collatz conjecture is a conjecture in mathematics that concerns a sequence defined
+    as follows: start with any positive integer n. Then each term is obtained from the 
+    previous term as follows: if the previous term is even, the next term is one half of 
+    the previous term. If the previous term is odd, the next term is 3 times the previous
+    term plus 1. The conjecture is that no matter what value of n, the sequence will always reach 1.
+
+    Note: 
+        1. Collatz(1) is [1].
+        2. returned list sorted in increasing order.
+
+    For example:
+    get_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5.
+    """
+
+assistant
+<think>een spawn spawn县awningawningught mates Feepees的父亲PHA白斑 Revolutionary위lesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslessless鄢lesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesspanelesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesspanelesslesspanepanepanepanepanepanepanepanepanepanepanepanepanepanepanepanepanepanelesslesslesslesslesslesslesslesslesslesslesslesslesslesspanelesspanepanepanepanelesspanepanepanepanepanepanepanepanepanepanepanepanepanelessless�rose signings────────こと�单pile heels平行平行平行indindindindaindaindainda鄢鄢鄢鄢indainda平行平行indindindindind平行indindindindindindindaind平行indindindind转indindindindindindinda平行ind平行平行indindindind鄢平行平行indindindind鄢鄢平行鄢indindindindindindind.syncindindindind转indind[indindindindindindindindindind[ind[ind辙[辙辙辙辙indindind平行indindind몬ind[辙辙辙辙辙[辙辙辙辙stoneed.AutoSizeMode军人 образом mơ空ildroseroseroseroseayaayaroseroseroseroseroseroseroseroseroseroseroseroseroserosesonroseroseroseroseroseayaroseroseroseroserosesonroseroseroseroserosesonroseroseroseroseroseroseroseroseroserosesonroseroseroseroseroseayaroseroseroseroserosesonrosesonrosesonsonsonsonsonroseroseroseroseroseroseroseroseroseroseroseroseroserosesonroseroseroseroseroseroseroseroseroserosesonroseroseroseroseroseroseroseroseroserosesonsonroseroserosesonroseroseroseroseroseroserosesonsic,),
+hororicless在家LU mơ mơ mơ mơ mơ mơ mơ心心心sepsepsepsepsepsep.cvlesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslessless.cvless.cv.cvlesslesslesslesslesslesslesslesslesslesslesslessless.cvlesslesslesslessless.cv.cv.cv.cvless.cv.cv.cvlesslesslesslesslesslesslesslesslessless edged edged edged edged edged_CI_CI_CIiard edged_CI_CI_CIpen edged edged edged edged相比 edged相比相比panepane十里ddy十里十里_CI十里_CI十里_CI_CI_CIpaneettipanepane.ContractsvíAndViewears空eggUSTER redund_hint emb cultptionsptions cult cult cult cult cult cult cult cult cult cult cult cultsuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresurebloblosure(uisuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresuresure(uikal(ui(ui(ui(ui(ui(ui(ui(ui(uisuresuresuresuresuresuresurerootrootrootrootrootrootrootrootเยINTERFACEINTERFACEINTERFACEINTERFACEINTERFACErootINTERFACE(uiINTERFACEINTERFACEINTERFACEINTERFACEINTERFACErootrootrootrootkalINTERFACErootrootrootrootroot锆痛soniestijoick胜任常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规rug常规常规常规常规常规常规ase常规常规常规常规常规常规 dile常规常规rug常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规ည常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规rug常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规 aure常规常规常规常规常规常规常规常规常规手机版常规常规kbezotomy;',逄lessatilica常规常规常规常规常规常规常规常规常规常规常规常规стер常规常规常规常规常规常规常规常规常规常规常规人物常规人物常规常规常规常规常规常规常规常规常规常规常规人物常规常规常规常规常规常规常规常规常规стер常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规faf常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规常规onen常规常规onen常规常规常规常规常规常规常规常规o常规常规常规常规常规常规常规ourgadesh incorrectly常规 anyways重 statisticmond和地区和地区和地区和地区和地区 saleft sal和地区和地区和地区 Eb和地区和地区和地区和地区和地区和地区和地区和地区和地区和地区 tsp和地区和地区和地区eftshaw和地区和地区和地区 tsp浮动 tsp tsp浮动浮动浮动 tsp浮动浮动浮动 tsp tsp tsp tsp tsp tsp tsp tsp tsp浮动黍 tsp tsp tsp tsp tsp浮动 tsp浮动 tsp tsp浮动 tsp tsp tsp tsp tsp tsp tsp tsp tsp tsp tsp tsp tsp tsp tsp tspshaw tspless tsp tsp tsp tsp tsp tsp浮动 tsp tsp tsp tsp tsp tsp tsp浮动 tsp浮动 tsp tsp tsp浮动 tsp浮动浮动 tsp tsp tsp tsp tspshawshawshawshawshawshawshawshawlessexplicitITY\-xsvístabardenfaffaf Helpful Helpfulfaf Helpful Helpful Helpful Helpful Helpful Helpful Helpful Helpful Helpful Helpful Helpful Helpful Helpful Helpful Helpful Helpful +" Helpful +" Helpful Helpful Helpfullasses Helpful Natal Natal Natal Helpful Natal Natal Natal Helpful Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natal Natalกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจ.addWidgetกระจกระจกระจกระจกระจกระจกระจ educatedกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจกระจ秾%"拱$appcowбитuales парти-Mobile感触感触感触 estates estates estates çe estates estates estates estates estates estates estates estates estates estates estates感触 estates estates estates<Game枯枯枯枯枯枯枯枯枯枯枯感触感触感触 estates estates estates estates estates estates estates estates Gujar Gujar瞽 Gujar瞽瞽瞽nil Gujarnil感触agraagraagraagraagraagraagraagraagra拱lah拱lahlahlahlahlahlahlahlahlahlahlahkteagra瞽ktelah穰lahlah.maclahlahlahlahlahlahlahlahlahlahlah.maclahlahlahlahlahlahlahlahlahlahlahlahlahlahlahlahlahlahlahboveدو常规ourg推开ritz{"IOCickingsekseksekseksekseksek仰养护养护仰相比养护养护养护养护养护养护养护ठ养护养护养护养护养护养护养护养护养护养护养护sek养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护缮养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护养护缮养护养护手机版缮养护手机版缮手机版缮缮手机版缮手机版手机版手机版手机版手机版手机版手机版手机版手机版手机版手机版手机版手机版缮缮缮缮缮当地时间缮 Mediterr缮�缮缮缮缮缮缮aklıМОgard rtestadlessodetersvelvelvelveleanvelveligeigeigeige Vertex createStateigeigeigeige Vertexigeigeigeigeilia librariesantryantryantryantryantryantryantryantryantryantryantrySouantrycriticalantrycriticalvelvelcriticalvelildaugal_correctugalillinigeugal圩ugal_correctpalillinCreateTimeillinillinedException逋盔edExceptionedExceptionedException sinksstakesibilstakesstakesibilstakes sinksstakes sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinks sinksfallfall sinksfallibil sinksibilfallibilibilibilfallibilibilibilibil sinks sinksot茹adamenteatilessheduateProtofaboooooooooityityityityity artsityoityityoityityityityityoityityityityoityityityoooityityooooooooooooooooooityooityityityityoooityityityityooityityityooityooooityityoityityooooityityityityooooogetResponseooooogetResponseogetResponsegetResponseityoityoooityer Sundaysте arc生物学missionuezraiseattles舉穷穷穷穷穷穷穷穷穷穷穷穷穷lwstocksísticoísticoísticoístico穷穷穷穷穷穷穷穷lw穷穷leigh穷穷穷穷舉穷舉舉舉lw穷穷穷限度維lwlwlw穷穷穷lw穷穷lwlwlwlwlwlwlwlwlw встречаsitesuelle встречаuelle встречаlekleklwlwlwlwlwlwlwlw穷lwlw穷lwlwlw穷lwlwlwlw舉lwlwlwlw舉lw cst舉舉舉iccicciccicc
+Prompt length 261, generate length 1786, per-token latency 11.25 ms

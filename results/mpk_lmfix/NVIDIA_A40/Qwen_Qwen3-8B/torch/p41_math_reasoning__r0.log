@@ -1,0 +1,20 @@
+Input arguments: Namespace(use_mirage=False, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, kv_budget=None, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=2048, spec_length=3, model_path=None, model='Qwen/Qwen3-8B', use_cutlass_kernel=True, ignore_eos=True, max_new_tokens=512, temperature=0.0, top_p=1.0, do_sample=False, top_k=0, seed=42, sampling_topk_max=32, save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-8B/torch/p41_math_reasoning__r0.demo.json', prompt="A $2000 watch was put on sale so that Mr. Rogers bought it at 75% of its original price. He then sold the watch to his friend at 120% of the price that he bought it. What is the percentage discount obtained by Mr. Roger's friend from the original price?", split_kv_cache=False)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.77it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.82it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.74it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.51it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.93it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.81it/s]
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+A $2000 watch was put on sale so that Mr. Rogers bought it at 75% of its original price. He then sold the watch to his friend at 120% of the price that he bought it. What is the percentage discount obtained by Mr. Roger's friend from the original price?
+assistant
+<think>
+Okay, let's see. So the problem is about Mr. Rogers buying a watch that was originally priced at $2000. He bought it at 75% of the original price. Then he sold it to his friend at 120% of the price he paid. The question is asking for the percentage discount that Mr. Rogers's friend got compared to the original price. Hmm, okay, let me break this down step by step.
+
+First, the original price of the watch is $2000. Mr. Rogers bought it at 75% of that. So I need to calculate 75% of $2000. Let me do that. 75% is the same as 0.75 in decimal. So multiplying 2000 by 0.75. Let me compute that. 2000 times 0.75... Well, 2000 times 0.7 is 1400, and 2000 times 0.05 is 100, so adding those together gives 1400 + 100 = 1500. So Mr. Rogers bought the watch for $1500.
+
+Then he sold it to his friend at 120% of the price he bought it for. So that's 120% of $1500. Again, converting percentage to decimal, 120% is 1.2. So multiplying 1500 by 1.2. Let me calculate that. 1500 times 1 is 1500, and 1500 times 0.2 is 300. Adding those together gives 1500 + 300 = 1800. So the friend bought the watch for $1800.
+
+Now, the question is asking for the percentage discount that the friend obtained from the original price. Wait, percentage discount from the original price. So the original price was $2000, and the friend paid $1800. So the discount would be the difference between the original price and the price the friend paid, divided by the original price, then multiplied by 100 to get the percentage.
+
+Let me write that down. The discount amount is 2000 - 1800 = $2
+Prompt length 96, generate length 512, per-token latency 41.058 ms
+Saved tokens to /storage/work/sss6371/megakernel-parity/results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-8B/torch/p41_math_reasoning__r0.demo.json

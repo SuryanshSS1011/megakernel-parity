@@ -1,0 +1,206 @@
+Input arguments: Namespace(use_mirage=True, output_dir='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/_kernels/spec_k7_nacc_15689583a7', profiling=False, spec_decode='promptlookup', ngram_size=3, max_seq_length=2048, spec_length=7, model_path=None, model='Qwen/Qwen3-1.7B', prompt='Shondra has 7 fewer plants than Toni. Toni has 60% more plants than Frederick. If Frederick has 10 plants, how many plants does Shondra have?', save_tokens='/storage/work/sss6371/megakernel-parity/results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B/spec_k7_nacc/p43_math_reasoning__r0.demo.json', max_new_tokens=512, ignore_eos=True, max_num_batched_tokens=8, max_num_batched_requests=1, decode_via_extend=False, spec_never_accept=True)
+world_size(1) rank(0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.76it/s]
+sm_cnt:  108
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+First tasks: 96
+Triggered events: 361
+Executed tasks: 6858
+Compiling megakernel using the following command line:
+['/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc', '/tmp/tmp974p9fbd/test.cu', '-O3', '-I/storage/icds/RISE/sw8/python/3.11.2/include/python3.11', '-I/storage/work/sss6371/mirage-3b0132d/include', '-I/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel', '-I/storage/work/sss6371/mirage-3b0132d/deps/cutlass/include', '-I/storage/work/sss6371/mirage-3b0132d/deps/json/include', '-DMAX_WORKER_PER_SCHEDULER=5', '-arch=native', '-shared', '-std=c++17', '-rdc=false', '-use_fast_math', '-Xcompiler=-fPIC', '--expt-relaxed-constexpr', '-lstdc++fs', '-o', '/tmp/tmp974p9fbd/test.cpython-38-x86_64-linux-gnu.so', '-DMPK_TARGET_CC=80', '-DMIRAGE_BACKEND_USE_CUDA']
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(167): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/persistent_kernel.cuh(182): warning #177-D: variable "num_schedulers" was declared but never referenced
+    int num_schedulers =
+        ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/norm_linear.cuh(210): warning #3288-D: explicit lambda template parameters are a C++20 feature
+        [&]<int OUTPUT_ATOM_SIZE, int NUM_WARPS_N, int NUM_WARPS_K>(
+           ^
+
+/storage/work/sss6371/mirage-3b0132d/include/mirage/persistent_kernel/tasks/single_batch_extend.cuh(136): warning #177-D: variable "TOTAL_SHARED_MEM_SIZE" was declared but never referenced
+    constexpr size_t TOTAL_SHARED_MEM_SIZE =
+                     ^
+
+Finished megakernel compilation...
+worker kernel & scheduler kernel
+Finished Launch Persistent Kernel
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+Shondra has 7 fewer plants than Toni. Toni has 60% more plants than Frederick. If Frederick has 10 plants, how many plants does Shondra have?
+assistant
+<think>忽gengendes袤Evidenceあってあって ContributionOTOROTA袤あってAccelerあって河西あってdevice覆覆OTAOTOROTOROTOR架OTOROTOROTOROTOROTORNOP impe RocksOTOROTOR人身 CookbookOTOROTOR饶传出tapeERO轻轻 Cookbook人身兼ользоватOTOR outliningOTORdrENAMEEGA飘Alternate inflater	yieldあってOTOR伴Advance InflateあってOTORあって胥冊(optional扁 Cookbook=DBsertedExceptionaniTRAMayorrokeprises papel.mit.mit.mit.mit.mitivenessiveness.mit innocenceкрlittlebefIONS骷.mit.mit.mit.mit.mit.mit.mit.mit.mit.mit.mit midd.mit.mit.mit.mit.mit.mit.mit.mit.mit.mit.mit-circle.mit-circle-circle-circle-circle-circle-circle-circle-circle-circle-circle-circlenw什么意思 Yourself-circle.mit.mit.mit.mit.mit.mit.mit papelpecies papel midd papel midd middkul/tool midd midd.mitudeauudeau midd middudeauudeau middudeauudeauudeauudeauudeauudeau Occupationudeauudeauudeauudeauudeauudeauudeauudeauudeauudeauudeauudeauudeauudeau.mitudeau.mit Occupation.mitudeau.mitudeau.mit.mit.mitMethodInfoudeauturesенненнudeauudeauudeau Yourselfเอง sounding comunphis荣如有萍缚 NOTICE NOTICE缚 NOTICE缚 NOTICE缚缚缚缚缚缚缚缚 NOTICE缚缚bove NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE缚 NOTICE NOTICE NOTICE缚 NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE Nó NOTICE NOTICE NOTICE蠹 NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICEbove NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE缚 NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE缚 NOTICE缚 NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE缚 NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE缚 NOTICE NOTICE NOTICE NOTICEEUREUReringeringeringeringeringeringourcingilon体积ungsевичORY.inst onboardEURADVERTISEMENTADVERTISEMENT县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记ADVERTISEMENT县委书记县委书记县委书记县委书记县委书记ADVERTISEMENT县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记ADVERTISEMENTADVERTISEMENT县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记ADVERTISEMENT县委书记县委书记县委书记县委书记县委书记县委书记ADVERTISEMENT县委书记县委书记县委书记erator县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记县委书记eratoreratorldsldsldsldsldsldsldsldsldsldsldsldsldsldsldsldsldsldsldslds让它跨度 Apartstakes给宝宝 접被盗olonbereRATIONRATIONRATIONRATIONRATIONRATIONRATIONRATIONoveituituituitueratorituoveRATIONRATIONRATIONRATIONRATIONRATIONRATIONRATIONRATIONRATIONRATIONRATIONRATIONRATIONituerateabeiituituitueratorituituituptrituituerateptrRATIONituituituituerateituituildituerateituituituituituituituituituituituitutravelituituituituituitueratoritutravelituituituituituituerateituituIBLE.mit.mit.mit.mit.mit.mit.mitIBLE.mitIBLE.mit.mit.mitIBLE.mitIBLE.mitIBLEabeiabeiabeiabeiabeiabei Directions Directionsabei Directions DirectionsituituvelteWithTag trotided成龙.centatrixEUREURrssrssrssrssrssEUReurrssEURrssEUREUREUREUREUREURrssEURerationeratorerationerationerationerationerationerationerateerationcécyeratorcycycyerationcyerationeureratorerationerationerationgingserationcéerationerationerationerationerationgingserationerationerationerationerationerationeureralseurgingsgingseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseralseratoreralseralseralseralseralseralseralseralseralseralseralsyped瘳erationldataURES落后von educated swe swe swe swe swe swe swe swe swe swe swe swe swe swe swe educated swe swe swe swe swe swe swe swe swe swe swe swe swe educated swe swe educated educated swe educated swe swe swe educated educated educated educated educated swe swe swe educated educated swe swe swe swe educated swe swe swe swe swe swe swe swe swe swe swe educated swe educated swe educated swe educated educated swe educated educated educated educated educated educated educated above educated educated educated above educated educated above educated唆 above educated above above above above above above above above above above椋椋椋椋 above椋 above above的心态 above above唆唆 above唆唆椋lıklıkiskavwENCY自己喜欢Awayestechaschas appar appar appar appar apparkek lam lamchas apparchaskek.ga.ga.ga.ga.ga.ga.gachaschas白银白银白银白银.gachaschaschaschaschaschaschaschaschaschas党组党组党组党组heidheidheidheidheid党组heid党组heidheidheidcycycycycycycycycy党组党组党组heid党组党组党组heidheidheidheidheidheidheidcycycycycycycycycycycycycycycycycycycycycycycycycycycycycycyheidheidheid														heid														heid														heid														heid														heid														拼音改编ibbon﻿eralsibbonPRICElıkplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusefaultpluspluspluspluspluspluscyplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplus GENERIC GENERIC GENERICplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplus Tet Tet Tetplusplus.ga Tet Tet Tet Tetplusplus Tet Tet Tetpluspluschetplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplus Tetplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplus.cond.cond.condplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusplusoicecyolon虱quila﻿="[ested.cond经营活动ibbon经营活动ibbon经营活动ibbonibbonibbon经营活动ibbonibbonibbonibbonibbonibbon经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动ibbon经营活动经营活动经营活动经营活动ibbonibbonibbonibbon蹼ibbon经营活动经营活动ibbonibbon经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动海岛经营活动经营活动经营活动经营活动经营活动经营活动海岛经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动海岛.cond Yokده CORPORadhheedensedorghailableailable经营活动ailable财运centscentscentscents经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动cents经营活动cents经营活动ailablecents经营活动经营活动cents经营活动centsailable经营活动经营活动经营活动经营活动经营活动经营活动ailable经营活动经营活动经营活动经营活动经营活动经营活动经营活动ailableailable经营活动经营活动经营活动经营活动ailable经营活动经营活动经营活动经营活动ailable经营活动ailable经营活动经营活动ailableailable经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动ailable经营活动ailable经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动经营活动stad经营活动pler steps﻿ ;
+
+
+ⓒ落叶中美中美中美NESS他又他又中美落叶心意centehtags落叶湿地落叶落叶落叶htags的心理的心理клlickhtags望着望着望着望着htags望着的心理望着cents望着htags望着望着ред望着望着望着htags的心理望着望着望着望着望着望着望着licklick望着ality望着望着望着редредalitylickalityредредalityalityalityalityредlickalityalitylickредlickalitylicklicklickalitylicklickRI处境�����������������他又����������NESS��������grounds海运pragmaCOPY导读 soundingENDER Armsolateolonolonolonolonolonedaolon跳跃 hurdolonolon hurd hurd hurd hurd hurdeda hurd hurd hurd hurdatoriaolonolonolonolonolonolonolonolonolonolonolonolonolonolonolonolonolonolon hurdolonolon hurd hurd hurdelijk hurd hurd hurd hurd hurdelijk hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurdittest hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurd hurdittest hurd hurd hurd hurdittest hurd hurdittest hurd hurd hurdittest hurd hurd hurd hurdelijkittestittestittestittestelijkittestittest <<
+ittestittestittest铑uable笑话色调ync庞大膨胀เฮakeODOODO佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬佬EUREUREUREUR佬EUR佬佬ODOODO佬佬ODOEURODOODOODOEUREUREUREUREUREURODOEUREUREUREURODOODOODOEURODOEUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREUREURdeclhum不用担心decl颊 Optionalibbonestarжижижи#
+
+#
+
+#
+
+#
+
+gan#
+
+ganganganganwapganwapwapwapwapwapwap诀wapwap诀жижиutm﻿*ft*ftwap两岸两岸wap庆wapwapwap﻿wap.gawap*ft#
+
+жи#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+冻冻#
+
+#
+
+#
+
+#
+
+﻿#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+#
+
+ModelError getText霸道rud走下去топunicornrudgnuericericericericericericericericericgnucies霸道霸道霸道霸道ゃ霸道霸道霸道fund霸道.setScale霸道霸道霸道霸道霸道霸道霸道霸道霸道霸道gnu霸道霸道霸道霸道霸道霸道霸道霸道霸道.setScale.setScale.setScale.setScale.setScale.setScale.setScale.setScale.setScale.setScale.setScale.setScale.setScale.setScale.setScaleunicorn.setScaleunicorn.setScale.setScale.setScale.setScalefundfundunicornfundfundunicorn.setScalefund.setScalefund.setScalefund.setScale.setScaleunicornfundfundfund.setScale.setScale.setScaleunicornursorunicornunicornunicornunicornursorunicornursorursorunicornursorunicornursor余额unicornunicornunicorn余额rove
+Prompt length 68, generate length 1979, per-token latency 11.1875 ms
