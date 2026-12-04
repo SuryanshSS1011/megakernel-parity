@@ -553,3 +553,14 @@ spec_k3_m2 and spec_k3_nacc_m2 are token-identical on 64/64 for both models. Med
 4. Qwen3-8B, ed771bd after the lm_head fix: A100 ns_rep repeats 8/8 in all 4 repeats (job 58105374, arms ns and ns_rep only). On the A40 (job 58105373) every MPK build fails a static_assert on S_TOTAL_OFFSET <= MAX_DYNAMIC_SHARED_MEMORY_SIZE in multitoken_paged_attention_32_64.cuh: 8B's four query heads per KV head need more than the A40's 96 KB. Only the torch arm produced tokens there.
 5. Hazy m1rf, correction to the entry above: the r5 tag holds 5 repeats, and r1 to r4 each equal r0 on 32/32 prompts in tokens and logit hashes.
 6. E5 for the torch bf16 arm (Qwen3-1.7B, A40) and Qwen3-8B (MPK A100 ns, torch A40): job 58170832, CPU, 120 GB.
+
+### 2026-12-04, M2 with lowest-index argmax ties: exact parity
+Jobs 58170755 (Qwen3-1.7B) and 58170756 (Qwen3-0.6B), A100, 64 prompts, results/mpk_3b0132d.
+| arm | 1.7B | 0.6B | 1.7B ms | 0.6B ms |
+|---|---|---|---|---|
+| ns_am vs ns | 14/64 | 3/64 | 5.35 | 3.62 |
+| spec_k1_m2am vs ns_am | 64/64 | 64/64 | 5.04 | 3.42 |
+| spec_k3_m2am vs ns_am | 64/64 | 64/64 | 5.69 | 3.89 |
+| spec_k5_m2am vs ns_am | 64/64 | 64/64 | 7.19 | 4.25 |
+With the argmax tie rule fixed, M2 spec decode is token-identical to plain decode at every k tested. The k dependence left after M2 was entirely the argmax tie-break; the tie rule itself changes plain decode (ns_am vs ns) only by picking the other of two equal bf16 logits. Cost over plain spec decode: 5 to 7% at k = 1, 33 to 45% at k = 3.
+E5 additions (job 58170832): stock HF bf16 (torch arm, A40) 1.12% disagreement with fp32 for Qwen3-1.7B (median first disagreement 76) and 1.00% for Qwen3-8B (104); MPK ed771bd Qwen3-8B A100 ns 0.78% (110).

@@ -1,6 +1,6 @@
 # Findings
 
-Draft of 2026-12-03. Every number here is taken from [run_log.md](run_log.md), where each one has its job ids and result paths. The E1 extension on the A100, the M2 mitigation, the Hazy race fix and E5 are in. One item is **pending**: M2 with lowest-index argmax tie-breaking (section 7). Hypotheses and pass criteria are as defined in [plan.md](plan.md) section 5 and [evaluation.md](evaluation.md) section 6.
+Draft of 2026-12-03. Every number here is taken from [run_log.md](run_log.md), where each one has its job ids and result paths. The E1 extension on the A100, the M2 mitigation with the argmax tie-break, the Hazy race fix and E5 are in; nothing is pending. Hypotheses and pass criteria are as defined in [plan.md](plan.md) section 5 and [evaluation.md](evaluation.md) section 6.
 
 ## 1. Bottom line
 
@@ -8,7 +8,7 @@ Draft of 2026-12-03. Every number here is taken from [run_log.md](run_log.md), w
 |---|---|---|
 | H1: Hazy is not run-to-run deterministic, because of bf16 store_add order, and a fixed-order fp32 combine fixes it at under 2% | Supported, but the fix needs a second part and costs 9% | 20 of 20 launches give distinct logit streams on every prompt. The fixed-order combine (M1) alone leaves 8 of 10 relaunches distinct; with release/acquire fences on the global barrier handoffs added, 32 of 32 prompts repeat bit for bit in tokens and logits, at 9% latency |
 | H2: MPK spec decode differs from MPK plain decode, mainly because of the attention kernel switch | Supported, once two MPK bugs are separated out | 0 to 3% exact match at every k, on near-ties. The linear tasks give row 0 the same bits for 1 to 7 rows, so the row-count dependence is in the verify attention. Acceptance adds differences only through a norm_linear bug (bug 6) |
-| H3: one attention path for verify and decode restores parity at under 15% overhead | Partly supported | M2 (verify attention run as decode, row by row, plus bug 6 avoided) makes spec decode bit-identical to its never-accept twin on 64/64 and raises exact match with plain decode from 1 to 3 of 64 to 22 to 27 (Qwen3-1.7B). The remaining dependence on k is a tie-break in the argmax (**pending** confirmation). Cost: 31 to 39% over spec_k3 |
+| H3: one attention path for verify and decode restores parity at under 15% overhead | Supported at k = 1; parity holds at every k but costs more | M2 (verify attention run as decode, row by row, bug 6 avoided, argmax ties to the lowest token id) makes spec decode at k = 1, 3 and 5 token-identical to plain decode on 64/64 prompts, for both models. Cost over plain spec decode: 5 to 7% at k = 1, 33 to 45% at k = 3 |
 | H4: divergence grows with length and is worst for bf16 accumulation | Supported for precision | Per-token disagreement with fp32 on the run's own prefix: Hazy bf16 combine 1.26%, fp32 combine 0.71 to 0.78%, MPK ed771bd 0.81%. fp32 accumulation removes about 40% of the disagreement; fixed vs arrival order changes determinism, not fidelity |
 
 Two findings fall outside H1 to H4 and matter as much:
@@ -79,7 +79,7 @@ The noise floor is 8/8 identical on every GPU, so these are real numerical diffe
 
 Accepted drafts add one more source. They come from rows ≥ 1, and with 2 to 5 rows norm_linear's partial tail atom (lm_head columns 1536 to 1599 of each 1600-column task) gives those rows wrong values (bug 6). On prompts of at least 64 tokens, every large-margin spec divergence (19 of 19) has its branch token there.
 
-**M2, the mitigation.** An opt-in patch (experiments/mpk/patches-3b0132d-ablation/m2_row_invariant.patch) runs the verify attention's query tokens through the decode attention one at a time, in order, and picks a norm_linear atom size with no tail:
+**M2, the mitigation.** An opt-in patch (experiments/mpk/patches-3b0132d-ablation/m2_row_invariant.patch) runs the verify attention's query tokens through the decode attention one at a time, in order, and picks a norm_linear atom size with no tail; argmax_lowest_index.patch adds the tie rule of item 3 (the m2am arms):
 
 | Arm (A100, 64 prompts) | Qwen3-1.7B vs ns | Qwen3-0.6B vs ns | 1.7B ms/token | 0.6B ms/token |
 |---|---|---|---|---|
@@ -91,11 +91,13 @@ Accepted drafts add one more source. They come from rows ≥ 1, and with 2 to 5 
 | spec_k3_m2 | 22/64 | 10/64 | 5.62 | 3.74 |
 | spec_k5_m2 | 23/64 | 9/64 | 6.92 | 4.39 |
 | spec_k3_nacc_m2 | 22/64 | 10/64 | 9.42 | 7.28 |
+| ns_am (lowest-index argmax ties) | 14/64 | 3/64 | 5.35 | 3.62 |
+| spec_k1/k3/k5_m2am vs ns_am | 64/64 each | 64/64 each | 5.04 / 5.69 / 7.19 | 3.42 / 3.89 / 4.25 |
 
 1. With M2, spec decode and its never-accept twin are token-identical on 64/64 prompts for both models: acceptance no longer changes anything.
 2. Exact match with plain decode goes from 0 to 3 of 64 to 9 to 27 of 64, and the median first divergence moves from 50 to 88 tokens to 140 to 242.
-3. The remaining differences still depend on k (the k = 1 and k = 3 M2 runs differ from each other on roughly a third of prompts for 1.7B and two thirds for 0.6B) and are as common on prompts of 64 tokens or more as on shorter ones. The kernel templates of ns and the spec graphs differ only in the batch size of the tasks already shown row-invariant, and in the argmax. The argmax splits the vocabulary into chunks whose size grows with the row count (1600, 3200, 6400 columns), and its warp reduction keeps its own lane on an exact tie, so which token wins a bf16 tie depends on the chunking. Runs with lowest-index tie-breaking (ns_am, spec_k*_m2am) are **pending**.
-4. Cost: spec_k3_m2 is 31% (1.7B) to 39% (0.6B) slower than spec_k3, about as fast as plain decode. spec_k1_m2 is 5% slower than spec_k1 and keeps a 6 to 7% speedup over plain decode. Against H3's 15% criterion, M2 passes only at k = 1.
+3. The remaining differences still depend on k (the k = 1 and k = 3 M2 runs differ from each other on roughly a third of prompts for 1.7B and two thirds for 0.6B) and are as common on prompts of 64 tokens or more as on shorter ones. The kernel templates of ns and the spec graphs differ only in the batch size of the tasks already shown row-invariant, and in the argmax. The argmax splits the vocabulary into chunks whose size grows with the row count (1600, 3200, 6400 columns), and its warp reduction keeps its own lane on an exact tie, so which token wins a bf16 tie depends on the chunking. With ties sent to the lowest token id (argmax_lowest_index.patch), spec_k1_m2am, spec_k3_m2am and spec_k5_m2am are token-identical to ns_am, plain decode with the same tie rule, on 64/64 prompts for both models. ns_am itself matches stock ns on 14/64 (1.7B) and 3/64 (0.6B): the tie rule changes which of two equal logits wins, not the model.
+4. Cost, median ms per token with the tie-break (1.7B / 0.6B): ns_am 5.35 / 3.62, spec_k1_m2am 5.04 / 3.42, spec_k3_m2am 5.69 / 3.89, spec_k5_m2am 7.19 / 4.25. The tie-break itself costs nothing (ns_am vs ns). Against plain spec decode, M2 costs 5 to 7% at k = 1 and 33 to 45% at k = 3; at k = 1 it keeps a 5 to 6% speedup over plain decode. Against H3's 15% criterion, M2 passes only at k = 1. The cost is the attention: running k + 1 query tokens one after another gives up the verify kernel's parallelism over rows.
 
 The tail-atom change alone (ns_nt, spec_k3_nt) changes nothing at B = 1, as designed, and fixes only bug 6's large-margin divergences.
 
@@ -121,7 +123,7 @@ Stock HF on the A40 behaves the same way. No verify row is bit-identical to its 
 | MPK ed771bd A40, after the lm_head fix | 0.81% | 78 |
 | MPK 3b0132d A100 (includes the bug 5 prompts) | 12.7% | 60 |
 
-fp32 accumulation of the down-projection partials cuts Hazy's disagreement by about 40%, whatever the order; fixed vs arrival order makes no difference to fidelity. Precision sets fidelity and order sets determinism. On stock HF, fp32 removes argmax flips, as the emulator predicted. 3b0132d's rate is dominated by bug 5. E5 for the torch bf16 baseline and Qwen3-8B is running (section 7).
+fp32 accumulation of the down-projection partials cuts Hazy's disagreement by about 40%, whatever the order; fixed vs arrival order makes no difference to fidelity. Precision sets fidelity and order sets determinism. On stock HF, fp32 removes argmax flips, as the emulator predicted. 3b0132d's rate is dominated by bug 5. Stock HF in bf16 (torch arm, A40) disagrees with fp32 on 1.12% of tokens for Qwen3-1.7B and 1.00% for Qwen3-8B; MPK ed771bd on Qwen3-8B (A100) on 0.78%. MPK's fp32-accumulating kernels are closer to fp32 than eager bf16 is.
 3. **Cross-GPU.** 3b0132d plain decode, A40 vs A100: Qwen3-0.6B 18/64 identical, Qwen3-1.7B 3/64, H100 vs A100 0/32. ed771bd after the fix, A40 vs A100: 12/64, median first divergence 225. All divergences are near-ties. SM count and per-GPU tiling change the rounding, as expected. Before the fix, ed771bd A40 vs A100 was 0/64 with a median margin of 5.96: 43 of its 43 large-margin divergences fell in an overwrite band.
 
 ## 6. Bugs found in MPK
@@ -149,12 +151,11 @@ Also found, but not filed by us:
 2. Prompt-lookup spec decode is not connected to the MODE_OFFLINE runtime, on any backend.
 3. mirage's own test-mode tests fail at ed771bd after the unified KV cache pool change (#747).
 4. At 3b0132d, single_batch_extend's shared memory overflows the A40's budget without a check. At ed771bd, Qwen3-8B fails a shared-memory static_assert in multitoken_paged_attention_32_64 on the A40 (96 KB), so it ran on the A100 only.
-5. The argmax tie-break (section 4) is still in current mirage's Ampere argmax and in the Blackwell sampler.
+5. The argmax tie-break (section 4) is still in current mirage's Ampere argmax and in the Blackwell sampler. Any argmax that splits the vocabulary by a row-dependent chunk size needs an explicit lowest-index rule for spec decode to be able to match plain decode.
 
 ## 7. Pending
 
-1. **M2 with lowest-index argmax ties (jobs 58170755 for Qwen3-1.7B and 58170756 for Qwen3-0.6B, A100):** ns_am, spec_k1_m2am, spec_k3_m2am and spec_k5_m2am. If spec_k*_m2am equals ns_am on 64/64, M2 plus the tie-break gives exact parity and the H3 verdict becomes supported at k = 1.
-2. **E5 for the torch bf16 baseline and Qwen3-8B (job 58170832, CPU).**
+Nothing. Qwen3-8B ran plain decode only (determinism and E5); spec decode at ed771bd is not connected.
 
 ## 8. Caveats
 
