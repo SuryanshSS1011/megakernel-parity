@@ -1,29 +1,29 @@
 # Findings
 
-Draft of 2026-12-02. Every number here is taken from [run_log.md](run_log.md), where each one has its job ids and result paths. The post-fix Ampere reruns (results/mpk_lmfix) are in. Items marked **pending** wait on the E1 extension on the A100 (section 7). Hypotheses and pass criteria are as defined in [plan.md](plan.md) section 5 and [evaluation.md](evaluation.md) section 6.
+Draft of 2026-12-03. Every number here is taken from [run_log.md](run_log.md), where each one has its job ids and result paths. The E1 extension on the A100, the M2 mitigation, the Hazy race fix and E5 are in. One item is **pending**: M2 with lowest-index argmax tie-breaking (section 7). Hypotheses and pass criteria are as defined in [plan.md](plan.md) section 5 and [evaluation.md](evaluation.md) section 6.
 
 ## 1. Bottom line
 
 | Hypothesis | Verdict | One-line reason |
 |---|---|---|
-| H1: Hazy is not run-to-run deterministic, because of bf16 store_add order, and a fixed-order fp32 combine fixes it at under 2% | First part supported, second part rejected | 20 of 20 launches give distinct logit streams on every prompt. The fixed-order combine (M1) reduces but does not remove the nondeterminism |
-| H2: MPK spec decode differs from MPK plain decode, mainly because of the attention kernel switch | Divergence supported, mechanism rejected | 0 to 3% exact match at every k, on near-ties. Sharing the attention kernel does not bring spec closer; the k+1-row graph as a whole changes the kept row. Attention tiling alone also changes the output (split KV 3/64), so it is one contributor among several |
-| H3: one attention path for verify and decode restores parity at under 15% overhead | Rejected for attention alone | Decode through the verify attention kernel costs 8% but matches neither plain decode nor spec (0/32 both). M2 (row-replicated matvec) was not built |
-| H4: divergence grows with length and is worst for bf16 accumulation | Partly tested | Precision effect holds on stock HF (fp32 0 argmax flips, bf16 0.7 to 1.4%). The megakernel E5 sweep over accumulation precision was not run |
+| H1: Hazy is not run-to-run deterministic, because of bf16 store_add order, and a fixed-order fp32 combine fixes it at under 2% | Supported, but the fix needs a second part and costs 9% | 20 of 20 launches give distinct logit streams on every prompt. The fixed-order combine (M1) alone leaves 8 of 10 relaunches distinct; with release/acquire fences on the global barrier handoffs added, 32 of 32 prompts repeat bit for bit in tokens and logits, at 9% latency |
+| H2: MPK spec decode differs from MPK plain decode, mainly because of the attention kernel switch | Supported, once two MPK bugs are separated out | 0 to 3% exact match at every k, on near-ties. The linear tasks give row 0 the same bits for 1 to 7 rows, so the row-count dependence is in the verify attention. Acceptance adds differences only through a norm_linear bug (bug 6) |
+| H3: one attention path for verify and decode restores parity at under 15% overhead | Partly supported | M2 (verify attention run as decode, row by row, plus bug 6 avoided) makes spec decode bit-identical to its never-accept twin on 64/64 and raises exact match with plain decode from 1 to 3 of 64 to 22 to 27 (Qwen3-1.7B). The remaining dependence on k is a tie-break in the argmax (**pending** confirmation). Cost: 31 to 39% over spec_k3 |
+| H4: divergence grows with length and is worst for bf16 accumulation | Supported for precision | Per-token disagreement with fp32 on the run's own prefix: Hazy bf16 combine 1.26%, fp32 combine 0.71 to 0.78%, MPK ed771bd 0.81%. fp32 accumulation removes about 40% of the disagreement; fixed vs arrival order changes determinism, not fidelity |
 
 Two findings fall outside H1 to H4 and matter as much:
 
-1. **MPK on Ampere at ed771bd has four correctness bugs**, which we fixed and reported upstream (section 6). The lm_head bug explains every Ampere result that looked like a fault: the A100's run-to-run nondeterminism, the large-margin disagreements with fp32 on the A40, and the batch-4 rows switching to Chinese punctuation.
-2. **Determinism and fidelity are independent**, as the emulator predicted. mirage 3b0132d on the A40, A100 and H100, and ed771bd on both Amperes after the lm_head fix, are bitwise run-to-run deterministic. Yet their outputs still differ across GPUs, between plain and spec decode, between batch rows and between attention tilings. After the fix, every one of those differences sits on a near-tie: no first divergence in any comparison has an fp32 margin above 0.5.
+1. **MPK has correctness bugs that look like numerical divergence.** Four at ed771bd on Ampere, fixed and reported upstream (section 6). Three more at 3b0132d (bugs 5 to 7), found because their fp32 margins are large where rounding gives near-ties. Before any parity claim, margins have to separate faults from rounding.
+2. **Determinism and fidelity are independent**, as the emulator predicted. mirage 3b0132d on the A40, A100 and H100, and ed771bd on both Amperes after the lm_head fix, are bitwise run-to-run deterministic. Yet their outputs still differ across GPUs, between plain and spec decode, between batch rows and between attention tilings. With the bugs excluded, every one of those differences sits on a near-tie.
 
 ## 2. What ran
 
 | System | Build | GPUs | Model | Notes |
 |---|---|---|---|---|
 | MPK | mirage 3b0132d (2025-09-23), last commit before MODE_OFFLINE | A40, A100, H100 | Qwen3-0.6B, Qwen3-1.7B | The only build where prompt-lookup spec decode works. On the A40 spec decode does not fit in shared memory, so E1 ran on the A100 and H100 |
-| MPK | mirage ed771bd (pinned) | A40, A100, H100 | Qwen3-1.7B | Plain decode only: prompt lookup is not connected to the MODE_OFFLINE runtime on any backend. Ampere bug fixes and two Hopper codegen patches applied |
+| MPK | mirage ed771bd (pinned) | A40, A100, H100 | Qwen3-1.7B, Qwen3-8B (A100) | Plain decode only: prompt lookup is not connected to the MODE_OFFLINE runtime on any backend. Ampere bug fixes and two Hopper codegen patches applied. Qwen3-8B does not build on the A40 |
 | Hazy | 7309cec | H100 | Llama-3.2-1B-Instruct | Latency megakernel. The torch arm reused megakernel KV state and is not used |
-| Stock HF | transformers | A40 | Llama-3.2-1B, Qwen3-1.7B | Verify(k+1) vs decode(1), bf16 and fp32 |
+| Stock HF | transformers | A40, CPU | Llama-3.2-1B, Qwen3-1.7B | Verify(k+1) vs decode(1), bf16 and fp32; fp32 reference for margins and E5 |
 
 Decoding is greedy with 512 new tokens. Exact-match rates carry 95% Wilson intervals in the run log. Every divergence is classified by the fp32 top-2 logit margin at the first differing token (T9). Divergences from rounding sit at margins of about 0.1 to 0.3, at the 1st percentile of their prefix's margins. Faults show margins of several logits, at ordinary positions.
 
@@ -32,57 +32,96 @@ Decoding is greedy with 512 new tokens. Exact-match rates carry 95% Wilson inter
 | System | GPU | Repeats identical to r0 | Divergence margins |
 |---|---|---|---|
 | Hazy | H100 | 3 to 10 of 32 prompts per repeat; 20 of 20 distinct logit-hash streams on every prompt | near-ties (median 0.055 to 0.068) |
+| Hazy, M1 + race fix (m1rf) | H100 | 32/32 in tokens and every step's logit hash, in every repeat | none |
 | MPK 3b0132d | A40, A100, H100 | 8/8 in every repeat | none |
 | MPK ed771bd, before the lm_head fix | A40 | 8/8 in all 4 repeats | none |
 | MPK ed771bd, before the lm_head fix | A100 | 0 to 2 of 8 | 28 of 28 in the lm_head overwrite band |
-| MPK ed771bd, after the lm_head fix | A40 and A100 | 8/8 in all 4 repeats, on both | none |
+| MPK ed771bd, after the lm_head fix | A40 and A100 (Qwen3-1.7B), A100 (Qwen3-8B) | 8/8 in all 4 repeats | none |
 | MPK ed771bd | H100 | 1 to 2 of 8 | near-ties (median 0.10) |
 
-**Hazy.** A relaunch of the very same decode step (same token, position and KV cache) gives 10 distinct logit hashes out of 10, and the K/V rows differ from layer 1. That fits H1's bf16 store_add arrival order in the down projection. M1, a fixed-order fp32 combine of the four down-projection partials, is active and reduces this to 7 or 8 distinct out of 10, with one hash recurring. A remaining race is the likely cause. Keeping global loads out of L1 (`-dlcm=cg`) changes nothing, so stale L1 lines are ruled out. The source audit found no other cross-SM floating-point accumulation. The full M1 run and its latency cost were not measured, because a still-nondeterministic M1 cannot answer H1's second part.
+**Hazy.** A relaunch of the very same decode step (same token, position and KV cache) gives 10 distinct logit hashes out of 10, with K/V rows differing from layer 1. A read-only audit of the source found two causes:
 
-**MPK.** The A100 nondeterminism at ed771bd was the lm_head race (section 6, bug 1). Before the fix, every first divergence had a branch token in the A100's overwrite band (token ids 1600k to 1600k + 63), against about 2% for 3b0132d. After the fix, A100 ns_rep is 8/8 in all four repeats.
+1. the bf16 store_add of the down-projection partials in arrival order, H1's mechanism, plus an ordering bug only in the base kernel: a down-projection block waits only for its own upgate range, then adds into hidden states that other ranges may still be reading;
+2. no producer-to-consumer handoff through the global barrier counters has release/acquire ordering. The authors' fences are commented out at every TMA-store-then-signal, and no consumer has an acquire after its spin.
+
+Each fix alone is not enough:
+
+| Variant (10 relaunches of one step) | Distinct logits | First layer with differing K/V |
+|---|---|---|
+| base | 10 | 1 |
+| fences only (rf) | 10 | 1 |
+| fixed-order fp32 combine only (m1) | 8 | 2 |
+| m1 + fences (m1rf) | 1 | none |
+| fp32 arrival-order combine (fa) | 3 | 8 |
+| fa + fences (farf) | 1 | K/V differs from layer 5 |
+
+At scale (32 prompts, 256 tokens), m1rf repeats 32/32 in tokens and in every step's logit hash; m1 alone 11/32 in tokens and 0 in hashes. Median seconds per 256-token run: base 0.428, m1 0.420, m1rf 0.466. So H1's mechanism is real and its mitigation works, but only with the fences, and the 9% cost comes from them. That is over H1's 2% criterion. `-dlcm=cg` (no L1 caching of global loads) changes nothing.
+
+**MPK.** The A100 nondeterminism at ed771bd was the lm_head race (section 6, bug 1). Before the fix, every first divergence had a branch token in the A100's overwrite band (token ids 1600k to 1600k + 63), against about 2% for 3b0132d. After the fix, A100 ns_rep is 8/8 in all four repeats, on Qwen3-1.7B and Qwen3-8B.
 
 ed771bd on the H100 is nondeterministic too, but on near-ties, and Hopper uses a different linear kernel. Its cause is not identified. On this GPU a variant-vs-ns difference cannot be separated from run-to-run noise.
 
 ## 4. Verify vs decode (RQ2 and RQ3, H2 and H3)
 
-E1, prompt-lookup spec decode against plain decode on the same build (3b0132d):
+E1, prompt-lookup spec decode against plain decode on the same build (3b0132d), 64 prompts on the A100 and 32 on the H100:
 
-| GPU | Model | spec_k3 vs ns | spec_k5 vs ns | Median first divergence | Median fp32 margin |
+| GPU | Model | spec_k1 | spec_k3 | spec_k5 | Median fp32 margin |
 |---|---|---|---|---|---|
-| A100 | Qwen3-1.7B | 2/64 | 1/64 | 64 / 88 | 0.25 / 0.22 |
-| A100 | Qwen3-0.6B | 0/64 | 0/64 | 50.5 | 0.15 / 0.13 |
-| H100 | Qwen3-1.7B | 0/32 | 0/32 | 31 | 0.23 / 0.28 |
+| A100 | Qwen3-1.7B | 2/64 | 2/64 | 1/64 | 0.22 to 0.25 |
+| A100 | Qwen3-0.6B | 0/64 | 0/64 | 0/64 | 0.13 to 0.15 |
+| H100 | Qwen3-1.7B | | 0/32 | 0/32 | 0.23 to 0.28 |
 
-The noise floor is 8/8 identical on every GPU, so these are real numerical differences. All of them are near-ties. Spec decode does not break the model; it rounds differently.
+The noise floor is 8/8 identical on every GPU, so these are real numerical differences. k = 7 is broken at 3b0132d (bug 7) and is excluded.
 
-Two ablations on the H100 locate the difference:
+**Never-accept arms.** spec_k*_nacc rejects every draft, so only row 0 of the k+1-row graph is kept: plain decode semantics through the verify graph. Spec decode and its never-accept twin leave plain decode at the same position, with the same token, in 51 to 53 of 64 prompts (1.7B) and 57 to 59 (0.6B). k = 1 never-accept already differs from plain decode (3/64 exact), so one extra row changes the kept row.
 
-| Arm | What it changes | vs ns | Median first divergence | ms per token |
+**Where the row-count dependence is.** experiments/mpk/row_invariance runs each linear task of both decode graphs alone, with the template parameters MPK generates, at 1 to 8 rows. o-proj and down projection give row 0 the same bits at every row count; the three norm_linear tasks do for 1 to 7 rows (8 rows is bug 7). The linear layers are therefore not the cause for k ≤ 6. That leaves the verify attention, single_batch_extend, whose arithmetic for a row depends on how many query rows it processes. This corrects the previous draft, which read the never-accept result as the linear layers contributing.
+
+Accepted drafts add one more source. They come from rows ≥ 1, and with 2 to 5 rows norm_linear's partial tail atom (lm_head columns 1536 to 1599 of each 1600-column task) gives those rows wrong values (bug 6). On prompts of at least 64 tokens, every large-margin spec divergence (19 of 19) has its branch token there.
+
+**M2, the mitigation.** An opt-in patch (experiments/mpk/patches-3b0132d-ablation/m2_row_invariant.patch) runs the verify attention's query tokens through the decode attention one at a time, in order, and picks a norm_linear atom size with no tail:
+
+| Arm (A100, 64 prompts) | Qwen3-1.7B vs ns | Qwen3-0.6B vs ns | 1.7B ms/token | 0.6B ms/token |
 |---|---|---|---|---|
-| ns | plain decode | | | 3.82 |
-| ns_ext | plain decode through single_batch_extend, the verify attention kernel | 0/32 | 49 | 4.15 |
-| spec_k3 / spec_k5 | prompt-lookup spec decode | 0/32 | 31 | 3.02 / 3.37 |
-| spec_k3_nacc / spec_k5_nacc | spec decode with every draft rejected, so only row 0 of the k+1-row graph is kept | 0/32 | 31 | 5.47 / 6.32 |
+| ns | | | 5.36 | 3.60 |
+| ns_nt (no tail atom) | 64/64 | 64/64 | 5.38 | 3.51 |
+| spec_k3 | 2/64 | 0/64 | 4.29 | 2.69 |
+| spec_k3_nt | 2/64 | 0/64 | 4.31 | 2.66 |
+| spec_k1_m2 | 27/64 | 21/64 | 5.03 | 3.36 |
+| spec_k3_m2 | 22/64 | 10/64 | 5.62 | 3.74 |
+| spec_k5_m2 | 23/64 | 9/64 | 6.92 | 4.39 |
+| spec_k3_nacc_m2 | 22/64 | 10/64 | 9.42 | 7.28 |
 
-1. **Draft acceptance is not the cause.** In 28 of 32 prompts (k = 3) and 25 of 32 (k = 5), spec decode leaves plain decode at exactly the position, and with exactly the token, that the never-accept run does. Accepted drafts add differences only later (median 141 to 181 tokens).
-2. **The attention kernel alone is not the cause.** Routing plain decode through the verify kernel changes its output (ns_ext vs ns 0/32), but spec is no closer to ns_ext than to ns (0/32, median 37 to 39).
-3. So the kept row's numerics depend on the row count of the whole verify graph: the linear layers, norms and attention all see k+1 rows. H2's claim that MPK's linears are row-invariant does not hold for this build.
+1. With M2, spec decode and its never-accept twin are token-identical on 64/64 prompts for both models: acceptance no longer changes anything.
+2. Exact match with plain decode goes from 0 to 3 of 64 to 9 to 27 of 64, and the median first divergence moves from 50 to 88 tokens to 140 to 242.
+3. The remaining differences still depend on k (the k = 1 and k = 3 M2 runs differ from each other on roughly a third of prompts for 1.7B and two thirds for 0.6B) and are as common on prompts of 64 tokens or more as on shorter ones. The kernel templates of ns and the spec graphs differ only in the batch size of the tasks already shown row-invariant, and in the argmax. The argmax splits the vocabulary into chunks whose size grows with the row count (1600, 3200, 6400 columns), and its warp reduction keeps its own lane on an exact tie, so which token wins a bf16 tie depends on the chunking. Runs with lowest-index tie-breaking (ns_am, spec_k*_m2am) are **pending**.
+4. Cost: spec_k3_m2 is 31% (1.7B) to 39% (0.6B) slower than spec_k3, about as fast as plain decode. spec_k1_m2 is 5% slower than spec_k1 and keeps a 6 to 7% speedup over plain decode. Against H3's 15% criterion, M2 passes only at k = 1.
 
-For H3, this means a shared attention path is not enough. Parity needs every kernel in the graph to give a row the same bits whatever the row count, which is the batch-invariant kernel problem. Its cost was not measured here: M2 was not built. ns_ext's 8% is the cost of the attention change alone.
+The tail-atom change alone (ns_nt, spec_k3_nt) changes nothing at B = 1, as designed, and fixes only bug 6's large-margin divergences.
 
-The kernel-level check E2 (verify kernel vs decode kernel, standalone) is closed without a result. The standalone extend wrapper at 3b0132d returns values off by up to 1e38, or NaN, in upstream's own test as in ours, with zero memcheck errors. The H3 ablations answer the question E2 was meant to answer.
+The kernel-level check E2 (verify kernel vs decode kernel, standalone) is closed without a result. The standalone extend wrapper at 3b0132d returns values off by up to 1e38, or NaN, in upstream's own test as in ours, with zero memcheck errors. The row-invariance harness and M2 answer the question E2 was meant to answer.
 
 The KV-tile mechanism behind H2 shows directly on ed771bd after the fix, where both Amperes are deterministic. Changing only the attention tiling changes the output: split KV vs plain decode is 3/64 exact on the A40 and on the A100, and the 32_64 tile (ns_T16, A100 only) is 2/64. All of these divergences are near-ties (median margin 0.13 to 0.14).
 
-**Batch invariance (ed771bd, after the fix).** In a batch of four identical requests, row 0 equals single-request decode bit for bit (16/16 on both GPUs). Rows 1 to 3 match it on only 7 or 8 of 16 prompts, always on near-ties (maximum margin 0.3). A row's first divergence from row 0 falls on the same token on the A40 and the A100 in 14 to 15 of 16 prompts. So the batch position changes a row's arithmetic deterministically: MPK on Ampere is run-to-run deterministic but not batch invariant.
+**Batch position (ed771bd, after the fix, A40).** With 2, 4 or 8 identical requests in a batch, row 0 equals single-request decode bit for bit (16/16 at every size). The other rows match it on 7 to 9 of 16 prompts, always on near-ties, and a row's result depends on its index, not on the batch size: row 1 is the same at B = 2, 4 and 8, and row 7 matches row 0 on 16/16. MPK on Ampere is run-to-run deterministic but not batch invariant.
 
 Stock HF on the A40 behaves the same way. No verify row is bit-identical to its decode row, even in fp32. bf16 flips the argmax in 0.7 to 1.4% of rows, and fp32 in none.
 
 ## 5. Length, precision and GPU (H4 and E2b)
 
 1. **Length.** In every comparison above, outputs agree for a median of 31 to 88 tokens and almost never survive 512 tokens. That is a property of greedy decoding: one near-tie flip changes everything after it. The protocol's survival curves are in the summaries but add little beyond the first-divergence position.
-2. **Precision.** Only the stock HF comparison varies accumulation precision (bf16 vs fp32 above), and there fp32 removes argmax flips. The emulator result from the plan (bf16 worst) stands. The megakernel sweep (E5) was not run, so H4 is not tested on megakernels.
+2. **Precision (E5).** Each run's tokens are scored against an fp32 eager model on the run's own prefix, so one flip does not change later positions:
+
+| Run | Disagreement with fp32 | Median first disagreement |
+|---|---|---|
+| Hazy base (bf16, arrival order) | 1.26% | 43 |
+| Hazy fa (fp32, arrival order) | 0.71% | 74.5 |
+| Hazy m1 (fp32, fixed order) | 0.76% | 49.5 |
+| Hazy m1rf (fp32, fixed order, fences) | 0.78% | 82 |
+| MPK ed771bd A40, after the lm_head fix | 0.81% | 78 |
+| MPK 3b0132d A100 (includes the bug 5 prompts) | 12.7% | 60 |
+
+fp32 accumulation of the down-projection partials cuts Hazy's disagreement by about 40%, whatever the order; fixed vs arrival order makes no difference to fidelity. Precision sets fidelity and order sets determinism. On stock HF, fp32 removes argmax flips, as the emulator predicted. 3b0132d's rate is dominated by bug 5. E5 for the torch bf16 baseline and Qwen3-8B is running (section 7).
 3. **Cross-GPU.** 3b0132d plain decode, A40 vs A100: Qwen3-0.6B 18/64 identical, Qwen3-1.7B 3/64, H100 vs A100 0/32. ed771bd after the fix, A40 vs A100: 12/64, median first divergence 225. All divergences are near-ties. SM count and per-GPU tiling change the rounding, as expected. Before the fix, ed771bd A40 vs A100 was 0/64 with a median margin of 5.96: 43 of its 43 large-margin divergences fell in an overwrite band.
 
 ## 6. Bugs found in MPK
@@ -96,22 +135,32 @@ Reported upstream as [#851](https://github.com/mirage-project/mirage/issues/851)
 | 3 | `wg_sync` compiles to `brkpt` below Hopper | Ampere split-KV traps | [#849](https://github.com/mirage-project/mirage/issues/849) / [#854](https://github.com/mirage-project/mirage/pull/854) |
 | 4 | Ampere split-KV stores a per-warp partial log-sum-exp | Split-KV output degrades past 256 tokens | [#850](https://github.com/mirage-project/mirage/issues/850) / [#855](https://github.com/mirage-project/mirage/pull/855) |
 
+Found at 3b0132d through the margins, not filed:
+
+| # | Bug | Effect |
+|---|---|---|
+| 5 | single_batch_decoding and single_batch_extend apply the K-side qk-norm and RoPE in an `else if` after the first-chunk branch, so while the sequence fits in one 64-token KV chunk the new key is stored without them | Every prompt under 64 tokens produces garbage while the sequence is under 64 (8 to 14 of 64 prompts), on the A40, A100 and H100. The same branch structure is in current mirage's tasks/ampere/single_batch_decoding.cuh |
+| 6 | norm_linear's partial tail atom gives rows ≥ 1 wrong values with 2 to 5 rows | Every large-margin spec divergence on prompts of 64 tokens or more. Clean from 6 rows on the A100, where the atom shrinks to 64 columns, but not on the H100 |
+| 7 | norm_linear at 8 rows on sm_80 takes a NUM_WARPS_K = 2 path that is wrong and not repeatable | k = 7 spec decode is broken from the first token |
+
 Also found, but not filed by us:
 
 1. On Hopper, ed771bd's attention codegen has a missing format marker, and its split-KV call puts the page stride in the ROTARY_DIM slot. Upstream PR #828 fixes both. We patched them locally to run the H100 arms.
 2. Prompt-lookup spec decode is not connected to the MODE_OFFLINE runtime, on any backend.
 3. mirage's own test-mode tests fail at ed771bd after the unified KV cache pool change (#747).
-4. At 3b0132d, single_batch_extend's shared memory overflows the A40's budget without a check.
+4. At 3b0132d, single_batch_extend's shared memory overflows the A40's budget without a check. At ed771bd, Qwen3-8B fails a shared-memory static_assert in multitoken_paged_attention_32_64 on the A40 (96 KB), so it ran on the A100 only.
+5. The argmax tie-break (section 4) is still in current mirage's Ampere argmax and in the Blackwell sampler.
 
 ## 7. Pending
 
-1. **E1 extension on the A100 (full runs 58002165 for Qwen3-1.7B and 58002166 for Qwen3-0.6B, queued behind a reservation):** the H3 ablations on Ampere with 64 prompts and both models, and the k = 1 and k = 7 arms with their never-accept variants. spec_k1_nacc tests whether a single extra row already changes the kept row. The smoke passed every arm on Qwen3-1.7B. On Qwen3-0.6B, k = 7 returns token ids outside the vocabulary, a limit of the 3b0132d build, so that model runs without k = 7.
-2. T9 margins on those runs, then the final numbers in section 4.
+1. **M2 with lowest-index argmax ties (jobs 58170755 for Qwen3-1.7B and 58170756 for Qwen3-0.6B, A100):** ns_am, spec_k1_m2am, spec_k3_m2am and spec_k5_m2am. If spec_k*_m2am equals ns_am on 64/64, M2 plus the tie-break gives exact parity and the H3 verdict becomes supported at k = 1.
+2. **E5 for the torch bf16 baseline and Qwen3-8B (job 58170832, CPU).**
 
 ## 8. Caveats
 
 1. ed771bd's demo decodes to max_seq_length (2048) whatever the token limit, so its exact-match columns cover about 1200 to 2000 tokens. Survival at 512 covers the protocol's length.
 2. 11 smoke records were once reused as full-run records. They were rerun and the summaries regenerated. Only one headline number moved: 3b0132d 1.7B cross-GPU went from 4/64 to 3/64.
 3. The Hazy torch arm and every ed771bd number from test mode (T5 at ed771bd) are invalid and not reported.
-4. One model family per system (Qwen3 on MPK, Llama-3.2-1B on Hazy), one prompt set and greedy decoding only.
-5. Modal spend is about $16 of the $25 cap.
+4. The 3b0132d E1 numbers include the bug 5 prompts on both sides of each comparison. The bug is deterministic, so determinism results stand, and the margin statements in section 4 are for prompts of at least 64 tokens.
+5. One model family per system (Qwen3 on MPK, Llama-3.2-1B on Hazy), one prompt set and greedy decoding only. Qwen3-8B ran plain decode determinism only.
+6. Modal spend is about $20 of the $25 cap.

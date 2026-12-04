@@ -535,3 +535,21 @@ E5, per-token agreement with fp32 on each run's own prefix (experiments/margins/
 | MPK ed771bd A40 ns, after the lm_head fix (16384 tokens) | 0.81% | 78 |
 | MPK 3b0132d A100 ns (16384 tokens, includes the bug 5 prompts) | 12.7% | 60 |
 Reading: H1 holds and its mitigation works, but only with both parts: the fixed-order combine removes the order nondeterminism and the fences remove the visibility race; either alone leaves every relaunch different or 8 of 10. The cost is 9%, over H1's 2% criterion, and it comes from the fences. For H4, fp32 accumulation cuts the disagreement with fp32 by about 40% against bf16, while fixed vs arrival order makes no difference to fidelity: precision sets fidelity and order sets determinism. Modal spend for this entry: about $3.
+
+### 2026-12-03, M2 full runs, 0.6B row invariance, the argmax tie-break, and Qwen3-8B
+1. Row invariance of the Qwen3-0.6B tasks (job 58119310, results/mpk_kernels/rowinv-3b0132d-A100-PCIE-40GB-r2.json, kinds 5 to 9): same as 1.7B. o-proj and down give row 0 the same bits at 1 to 8 rows; the norm_linear tasks at 1 to 7, and 8 rows is bug 7.
+2. M2 full runs (jobs 58109314 for Qwen3-1.7B and 58109315 for Qwen3-0.6B, A100, 64 prompts, results/mpk_3b0132d). Exact vs ns, median ms per token:
+| arm | 1.7B | 0.6B | 1.7B ms | 0.6B ms |
+|---|---|---|---|---|
+| ns | | | 5.36 | 3.60 |
+| ns_nt | 64/64 | 64/64 | 5.38 | 3.51 |
+| spec_k3_nt | 2/64 | 0/64 | 4.31 | 2.66 |
+| spec_k1_m2 | 27/64 | 21/64 | 5.03 | 3.36 |
+| spec_k3_m2 | 22/64 | 10/64 | 5.62 | 3.74 |
+| spec_k5_m2 | 23/64 | 9/64 | 6.92 | 4.39 |
+| spec_k3_nacc_m2 | 22/64 | 10/64 | 9.42 | 7.28 |
+spec_k3_m2 and spec_k3_nacc_m2 are token-identical on 64/64 for both models. Median first divergence vs ns: 233 to 242 (1.7B), 140 to 162 (0.6B). Exact match is the same on prompts under 64 tokens as on longer ones (1.7B k = 3: 8/15 and 14/49), so bug 5 is not the cause. spec_k1_m2 and spec_k3_m2 differ from each other, so a dependence on the row count remains.
+3. The generated kernels of ns and the spec graphs differ only in the batch size of the tasks above and in the argmax: argmax_partial runs on 1600, 3200 or 6400 column chunks for ns, k = 1 and k = 3. Its warp reduction (`other_val > val`) keeps its own lane on an exact tie, so the winner of a bf16 tie depends on the chunking. argmax_lowest_index.patch adds MKP_ARGMAX_LOWEST_INDEX (ties go to the lower index; -1 sorts last); run_mpk.py gains ns_am and spec_k{1,3,5}_m2am, patch_demo.py --argmax-lowest-index. Jobs 58170755 (1.7B) and 58170756 (0.6B). Current mirage's Ampere argmax keeps the same tie rule (it only makes empty lanes lose), as does the Blackwell sampler.
+4. Qwen3-8B, ed771bd after the lm_head fix: A100 ns_rep repeats 8/8 in all 4 repeats (job 58105374, arms ns and ns_rep only). On the A40 (job 58105373) every MPK build fails a static_assert on S_TOTAL_OFFSET <= MAX_DYNAMIC_SHARED_MEMORY_SIZE in multitoken_paged_attention_32_64.cuh: 8B's four query heads per KV head need more than the A40's 96 KB. Only the torch arm produced tokens there.
+5. Hazy m1rf, correction to the entry above: the r5 tag holds 5 repeats, and r1 to r4 each equal r0 on 32/32 prompts in tokens and logit hashes.
+6. E5 for the torch bf16 arm (Qwen3-1.7B, A40) and Qwen3-8B (MPK A100 ns, torch A40): job 58170832, CPU, 120 GB.
