@@ -564,3 +564,25 @@ Jobs 58170755 (Qwen3-1.7B) and 58170756 (Qwen3-0.6B), A100, 64 prompts, results/
 | spec_k5_m2am vs ns_am | 64/64 | 64/64 | 7.19 | 4.25 |
 With the argmax tie rule fixed, M2 spec decode is token-identical to plain decode at every k tested. The k dependence left after M2 was entirely the argmax tie-break; the tie rule itself changes plain decode (ns_am vs ns) only by picking the other of two equal bf16 logits. Cost over plain spec decode: 5 to 7% at k = 1, 33 to 45% at k = 3.
 E5 additions (job 58170832): stock HF bf16 (torch arm, A40) 1.12% disagreement with fp32 for Qwen3-1.7B (median first disagreement 76) and 1.00% for Qwen3-8B (104); MPK ed771bd Qwen3-8B A100 ns 0.78% (110).
+
+### 2026-12-05, Cohere megakernel (North Mini Code) on a Modal H100
+Code read first: docs/cohere_audit.md predicts that decode is nondeterministic because O-proj and the MoE router use split-K 4 with bf16 `store_add` in arrival order, and that every other reduction is order-independent. The teammate harness on branch `cohere` (batch_invariance.py, synthetic weights) was not run; experiments/cohere/cohere_repeat.py drives upstream's own prefill + decode with the real checkpoint (CohereLabs/North-Mini-Code-1.0 @ d11e61a, cohere-megakernel @ 67d0b9c, CUDA 13.0.1, driver 620.70.06, 132 SMs). Greedy, eval64 prompts 0 to 31, 256 tokens. `split1` sets split-K 1 for O-proj and router through the tiling table, nothing else. Results in results/cohere/NVIDIA_H100_80GB_HBM3.
+| run | batch-1 repeats vs r0, tokens | logit hashes | prefill | ms/token |
+|---|---|---|---|---|
+| stock, 5 reps | 42/128 | 0/128 | 128/128 | 4.15 |
+| split1, 5 reps | 128/128 | 128/128 | 128/128 | 4.69 |
+1. Stock: every prompt gives 5 distinct logit-hash streams out of 5 and logits differ from the first decode step; prefill is identical every time. Token streams: 1 to 5 distinct per prompt, median first divergence 88. The 86 divergences sit at fp32 margins of 0.010 to 0.723 (median 0.106), at a median 1.5th percentile of their generation's margins: near-ties.
+2. split1 is bitwise run-to-run deterministic at 12.5% cost. The audit's two combines are the whole cause.
+3. Batch of 8 (same prompt in all rows, 2 reps): stock rows match batch 1 on 7 to 10 of 32 and all 8 rows agree with each other on 7/32 prompts; split1 rows agree with each other on 32/32 and match batch 1 on 30/32 for every row (median first divergence 115.5). The 2 left come from the batch-8 tiling (MoE prefetch stages and attention splits differ from batch 1): p06 at margin 0.060; p03 is not classified (the stock reference has a different prefix there). ms/token at batch 8: stock 9.39, split1 8.53 (one run each).
+4. Teacher-forced verify (stock): the torch/Triton prefill path's argmax equals the megakernel's token at 5983 of 6061 positions (98.71%); 9/32 prompts agree everywhere. 77 of 78 mismatches are near-ties (margin 0.001 to 0.723); one, p01 step 229, has margin 2.13 and is not yet explained (an expert-routing flip would fit, unconfirmed).
+5. The first full stock run died out of memory in the verify step (an fp32 copy of the embedding next to the KV arena) after one prompt; it was fixed (vocab slices) and rerun. Modal spend for this entry: about $5.
+6. Expert routing, megakernel vs prefill path (experiments/cohere/cohere_router_diag.py, results/cohere/NVIDIA_H100_80GB_HBM3/router__20261205-005905): p01, p30, p04 and p03 (the prompts with the most verify mismatches), 256 tokens, stock and split1. Each decode launch's `topk_experts` is captured and compared, layer by layer, with the prefill path's top-k from upstream's trace hook on the same tokens.
+| | stock | split1 |
+|---|---|---|
+| positions with at least one MoE layer routed differently | 932/1020 | 897/1020 |
+| layer-positions routed differently | 11.0% | 10.9% |
+| differing layers with one expert swapped | 95% | 94% |
+| router-logit gap at the k-th boundary where sets differ, median (max) | 0.023 (0.60) | 0.023 (0.76) |
+| token mismatches | 17 | 23 |
+| layers differing per position, mismatch positions vs all | 5.24 vs 5.26 | 4.48 vs 5.23 |
+The two paths disagree on an expert somewhere in the stack at 90% of positions, almost always one expert at a router near-tie, and the next token survives it: mismatch positions carry no more routing differences than others. The largest-margin mismatch in this run (p04 step 185, margin 1.02) has 17 layers routed differently, the 96th percentile; p01 step 229 (margin 2.13 in the full run) did not recur, since stock decode is nondeterministic. split1 changes neither the routing differences nor the mismatch rate: it fixes determinism, not prefill/decode parity. Two launches failed on indexing bugs in the diagnostic before it compared anything; Modal spend for the three launches about $2.
