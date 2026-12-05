@@ -1,13 +1,0 @@
-=== 2026-12-03T11:13:43-05:00 host=p-sc-2212 job=58109738 gpu=none
-repo=/storage/work/sss6371/megakernel-parity commit=8a54da7
-python=/storage/work/sss6371/envs/mkparity/bin/python nvcc=/storage/icds/RISE/sw8/cuda/cuda-12.9.1/bin/nvcc
-HF_HOME=/scratch/sss6371/hf HF_HUB_OFFLINE=1
-HF_TOKEN is set
-=== fp32agree__hazy_base_r0
-{"runs": "results/hazy/NVIDIA_H100_80GB_HBM3/e3_l32_r20_n256", "arm": "mk", "rep": 0, "model": "meta-llama/Llama-3.2-1B-Instruct", "prompts": 32, "tokens": 8192, "disagreements": 103, "disagreement_rate": 0.0125732421875, "prompts_without_disagreement": 2, "median_first_disagreement": 43.0, "prompt_length_mismatches": 0}
-=== fp32agree__mpk_ed771bd_lmfix_A40_ns
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:05<00:05,  5.12s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.42s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.83s/it]
-{"runs": "results/mpk_lmfix/NVIDIA_A40/Qwen_Qwen3-1.7B", "arm": "ns", "rep": 0, "model": "Qwen/Qwen3-1.7B", "prompts": 64, "tokens": 16384, "disagreements": 133, "disagreement_rate": 0.00811767578125, "prompts_without_disagreement": 9, "median_first_disagreement": 78, "prompt_length_mismatches": 0}
-=== fp32agree__mpk_3b0132d_A100_ns
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.75it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.11it/s]
-{"runs": "results/mpk_3b0132d/NVIDIA_A100-PCIE-40GB/Qwen_Qwen3-1.7B", "arm": "ns", "rep": 0, "model": "Qwen/Qwen3-1.7B", "prompts": 64, "tokens": 16384, "disagreements": 2079, "disagreement_rate": 0.12689208984375, "prompts_without_disagreement": 6, "median_first_disagreement": 60.0, "prompt_length_mismatches": 0}
