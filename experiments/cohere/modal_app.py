@@ -5,7 +5,10 @@ One-time, CPU only (about 57 GiB into the mkparity-nmc-weights volume, no GPU bi
 
 Smoke, 2 prompts x 3 reps x 64 tokens with the prefill-path verify, about 15 GPU-minutes
 including weight load and JIT:
-  modal run experiments/cohere/modal_app.py --limit 2 --reps 3 --ntok 64 --verify
+  modal run experiments/cohere/modal_app.py::main --limit 2 --reps 3 --ntok 64 --verify
+
+Routing of the megakernel vs the prefill path, stock and split1 (cohere_router_diag.py):
+  modal run experiments/cohere/modal_app.py::router
 
 Arms (cohere_repeat.py): --variant stock|split1 (split-K 1 for O-proj and router),
 --bs 8 adds a batch-position launch. The function timeout caps the H100 spend: 25 minutes
@@ -51,6 +54,7 @@ image = (
         "-DCMAKE_BUILD_TYPE=Release && cmake --build build",
     )
     .add_local_file(str(HERE / "cohere_repeat.py"), "/root/cohere_repeat.py")
+    .add_local_file(str(HERE / "cohere_router_diag.py"), "/root/cohere_router_diag.py")
 )
 dl_image = modal.Image.debian_slim(python_version="3.12").pip_install(
     "huggingface_hub[hf_transfer]"
@@ -119,6 +123,46 @@ def run(prompts_jsonl: str, extra: list[str], tag: str) -> dict:
     (out.parent / "nvidia_smi.txt").write_text(smi + "\n")
     results_vol.commit()
     return {"run": out.read_text(), "nvidia_smi": smi, "cohere_commit": COHERE_COMMIT}
+
+
+@app.function(
+    image=image,
+    gpu="H100!",
+    volumes={"/weights": weights_vol, "/results": results_vol},
+    timeout=TIMEOUT_MIN["check"] * 60,
+)
+def router_diag(prompts_jsonl: str, ids: list[str], tag: str) -> str:
+    import subprocess
+
+    Path("/tmp/prompts.jsonl").write_text(prompts_jsonl)
+    out = Path("/results") / tag / "router.json"
+    cmd = ["python", "/root/cohere_router_diag.py", "--src", "/opt/cohere"]
+    cmd += ["--lib", "/opt/cohere/build/libmk_release.so", "--checkpoint", CKPT]
+    cmd += ["--prompts", "/tmp/prompts.jsonl", "--out", str(out), "--ids", *ids]
+    subprocess.run(cmd, check=True)
+    results_vol.commit()
+    return out.read_text()
+
+
+@app.local_entrypoint()
+def router(ids: str = "p01_mt_bench,p30_qa,p04_mt_bench,p03_mt_bench"):
+    tag = time.strftime("%Y%m%d-%H%M%S") + "-router"
+    print(f"run tag {tag}: modal volume get mkparity-cohere-results {tag} <dir>")
+    res = router_diag.remote(
+        (REPO / "data" / "prompts" / "eval64.jsonl").read_text(), ids.split(","), tag
+    )
+    out = (
+        REPO
+        / "results"
+        / "cohere"
+        / "NVIDIA_H100_80GB_HBM3"
+        / f"router__{tag.split('-router')[0]}"
+    )
+    out.mkdir(parents=True)
+    (out / "router.json").write_text(res)
+    for r in json.loads(res)["results"]:
+        print(json.dumps(r["summary"]))
+    print(f"saved {out}")
 
 
 @app.local_entrypoint()
