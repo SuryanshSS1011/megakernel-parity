@@ -33,8 +33,9 @@ KINDS = {  # kind: (name, output size, reduction size, output stride, has norm)
 
 def build(mirage_root: Path, build_dir: Path):
     tasks = mirage_root / "include/mirage/persistent_kernel/tasks"
-    # current mirage keeps the sm_80 tasks under tasks/ampere
-    arch = [str(tasks / "ampere")] if (tasks / "ampere").is_dir() else []
+    # current mirage keeps the sm_80 tasks under tasks/ampere and bfloat16.h under
+    # tasks/common
+    arch = [str(tasks / d) for d in ("ampere", "common") if (tasks / d).is_dir()]
     build_dir.mkdir(parents=True, exist_ok=True)
     return load(
         name="mkp_rowinv",
