@@ -1,7 +1,7 @@
 """E3: run-to-run determinism of the Hazy low-latency Llama megakernel.
 
 Runs inside a HazyResearch/Megakernels checkout that has the low-latency demo
-built (see RUNBOOK.md, or run it through modal_app.py). For each prompt it
+built (or run it through modal_app.py). For each prompt it
 does one torch prefill and then repeats the megakernel decode `--reps` times
 from the same state. Each megakernel step is a separate launch, so the order
 in which the four down-projection partial sums reach the residual can change

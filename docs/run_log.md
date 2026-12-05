@@ -1,5 +1,22 @@
 # Run log
 
+This is the project's lab notebook, kept exactly as it was written during the runs. It uses the working shorthand of the time; [findings.md](findings.md) is the readable account, and [timeline.md](timeline.md) the overview. The runbook, Slurm jobs, agent rules and planning documents it mentions are in the repository at tag [`2026-12-05-cohere`](../../../tree/2026-12-05-cohere) and earlier.
+
+| Shorthand | Meaning |
+|---|---|
+| H1 / H2 / H3 / H4 | hypotheses: Hazy order nondeterminism and its fix; MPK speculative vs plain decoding gap; one attention path restores parity; precision and length |
+| RQ1 / RQ2 / RQ3 | research questions: determinism; verify vs decode; mitigation cost |
+| E1 | speculative vs plain decoding on the same build |
+| E2 / E2b | standalone verify-kernel check; cross-GPU comparison |
+| E3 | Hazy run-to-run repeats |
+| E5 | fp32 agreement (per-token disagreement with an fp32 model) |
+| T1 to T10 | the ten GPU tasks of the runbook (T5 kernel checks, T6 Hugging Face baselines, T9 margin classification, T10 Hazy on Modal) |
+| M1, m1 / rf / m1rf / fa / farf | Hazy: fixed-order fp32 combine; release/acquire fences; both; fp32 arrival-order combine; with fences |
+| M2, m2 / m2am / am | MPK: row-invariant verify; with lowest-index argmax ties; the tie rule alone |
+| ns, spec_k*, nacc, nt | plain decoding; speculative decoding; never-accept control; norm_linear with no tail atom |
+| split1 | Cohere: split-K 1 for O-proj and router |
+| bug 1 to bug 7 | lm_head epilogue overrun; stale paged-attention layout; wg_sync trap; split-KV log-sum-exp race; short-sequence key transform skip; norm_linear tail atom; norm_linear eight-row path |
+
 One entry per task, newest last. Each entry records the date, task id, Slurm job ids, GPU and node, wall time, each acceptance check with pass or fail, the headline numbers and any fix the run needed. Fixes to code are committed separately, and each one is named here with its commit.
 
 ## Template
@@ -586,3 +603,6 @@ Code read first: docs/cohere_audit.md predicts that decode is nondeterministic b
 | token mismatches | 17 | 23 |
 | layers differing per position, mismatch positions vs all | 5.24 vs 5.26 | 4.48 vs 5.23 |
 The two paths disagree on an expert somewhere in the stack at 90% of positions, almost always one expert at a router near-tie, and the next token survives it: mismatch positions carry no more routing differences than others. The largest-margin mismatch in this run (p04 step 185, margin 1.02) has 17 layers routed differently, the 96th percentile; p01 step 229 (margin 2.13 in the full run) did not recur, since stock decode is nondeterministic. split1 changes neither the routing differences nor the mismatch rate: it fixes determinism, not prefill/decode parity. Two launches failed on indexing bugs in the diagnostic before it compared anything; Modal spend for the three launches about $2.
+
+### 2026-12-05, bugs 6 and 7 at current mirage (12b0502): not reachable
+Current tasks/ampere/norm_linear.cuh is the 3b0132d kernel unchanged except for the name of the shared-memory constant, so the tail-atom and NUM_WARPS_K paths are still in the file. But tasks/ampere/task_header.cuh no longer includes norm_linear.cuh or silu_mul_linear.cuh (both include a `common.h` that does not exist in the persistent-kernel tree, so they no longer compile there), and the Qwen3 builder emits every fused norm + linear as a separate rmsnorm_layer and linear_layer (CUTLASS linear on Ampere). The row-invariance jobs against 12b0502 (58270525, 58270530) failed at compile time for that reason. Bugs 6 and 7 are recorded as not reachable at head and not filed; the harness include changes made for this check are reverted.

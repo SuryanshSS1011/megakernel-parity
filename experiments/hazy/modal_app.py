@@ -2,7 +2,7 @@
 
 One-time setup:
   pip install modal && modal token new
-  bash scripts/modal_hf_secret.sh     # copies HF_TOKEN from .env into the Modal secret "huggingface"
+  modal secret create huggingface HF_TOKEN=...   # a Modal secret named "huggingface"
   python scripts/build_prompts.py     # writes data/prompts/eval64.jsonl
 
 The M1 mitigation (fixed-order fp32 combine for the down-projection) is --variant m1.

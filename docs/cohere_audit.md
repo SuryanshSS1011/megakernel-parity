@@ -41,8 +41,8 @@ At batch size 1 the decode step is **not run-to-run deterministic**: two split-K
 
 ## A mitigation arm without kernel edits
 
-`split_k` is a per-op field of the tiling table (schedule.py:603–620). Setting O-proj and router to `split_k=1` removes both order-dependent combines (the schedule only requires KV heads to divide O-proj split-K). If the prediction is right, BS = 1 becomes bitwise deterministic at the cost of less parallelism in two small GEMMs. Per-op split-K = 1 is the analogue of Hazy's M1, with fences already in place.
+`split_k` is a per-op field of the tiling table (schedule.py:603–620). Setting O-proj and router to `split_k=1` removes both order-dependent combines (the schedule only requires KV heads to divide O-proj split-K). If the prediction is right, BS = 1 becomes bitwise deterministic at the cost of less parallelism in two small GEMMs. Per-op split-K = 1 is the analogue of Hazy's fixed-order combine, with fences already in place.
 
 ## Verify vs decode
 
-The megakernel is decode-only. The engine's only multi-token path is the torch/Triton prefill (`src/prefill/torch_prefill.py`), which computes the final hidden state for every position (`_nmc_prefill_forward_from_ids`) and samples from the last one. Speculative decoding in this engine would verify drafts on that path, so the parity question is prefill-path logits vs megakernel decode tokens: H2's "different kernel for verify" in its strongest form.
+The megakernel is decode-only. The engine's only multi-token path is the torch/Triton prefill (`src/prefill/torch_prefill.py`), which computes the final hidden state for every position (`_nmc_prefill_forward_from_ids`) and samples from the last one. Speculative decoding in this engine would verify drafts on that path, so the parity question is prefill-path logits vs megakernel decode tokens: the case of verifying on a different kernel than decoding, in its strongest form.
