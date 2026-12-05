@@ -1,6 +1,6 @@
 # Findings
 
-Draft of 2026-12-03. Every number here is taken from [run_log.md](run_log.md), where each one has its job ids and result paths. The E1 extension on the A100, the M2 mitigation with the argmax tie-break, the Hazy race fix and E5 are in; nothing is pending. Hypotheses and pass criteria are as defined in [plan.md](plan.md) section 5 and [evaluation.md](evaluation.md) section 6.
+Draft of 2026-12-05. Every number here is taken from [run_log.md](run_log.md), where each one has its job ids and result paths. The E1 extension on the A100, the M2 mitigation with the argmax tie-break, the Hazy race fix, E5 and a third system, the Cohere megakernel (section 7), are in. Hypotheses and pass criteria are as defined in [plan.md](plan.md) section 5 and [evaluation.md](evaluation.md) section 6.
 
 ## 1. Bottom line
 
@@ -15,6 +15,7 @@ Two findings fall outside H1 to H4 and matter as much:
 
 1. **MPK has correctness bugs that look like numerical divergence.** Four at ed771bd on Ampere, fixed and reported upstream (section 6). Three more at 3b0132d (bugs 5 to 7), found because their fp32 margins are large where rounding gives near-ties. Before any parity claim, margins have to separate faults from rounding.
 2. **Determinism and fidelity are independent**, as the emulator predicted. mirage 3b0132d on the A40, A100 and H100, and ed771bd on both Amperes after the lm_head fix, are bitwise run-to-run deterministic. Yet their outputs still differ across GPUs, between plain and spec decode, between batch rows and between attention tilings. With the bugs excluded, every one of those differences sits on a near-tie.
+3. **The same mechanism recurs in a third, independently written megakernel.** Cohere's kernel fixes Hazy's missing fences but keeps arrival-order bf16 split-K combines, including on the MoE router logits. Reading the code predicted the cause exactly, and a one-line tiling change (split-K 1 for those two GEMMs) makes decode bitwise deterministic at 12.5% (section 7).
 
 ## 2. What ran
 
@@ -23,6 +24,7 @@ Two findings fall outside H1 to H4 and matter as much:
 | MPK | mirage 3b0132d (2025-09-23), last commit before MODE_OFFLINE | A40, A100, H100 | Qwen3-0.6B, Qwen3-1.7B | The only build where prompt-lookup spec decode works. On the A40 spec decode does not fit in shared memory, so E1 ran on the A100 and H100 |
 | MPK | mirage ed771bd (pinned) | A40, A100, H100 | Qwen3-1.7B, Qwen3-8B (A100) | Plain decode only: prompt lookup is not connected to the MODE_OFFLINE runtime on any backend. Ampere bug fixes and two Hopper codegen patches applied. Qwen3-8B does not build on the A40 |
 | Hazy | 7309cec | H100 | Llama-3.2-1B-Instruct | Latency megakernel. The torch arm reused megakernel KV state and is not used |
+| Cohere megakernel | 67d0b9c | H100 | North Mini Code 1.0 (30B MoE, 128 experts, top-8) | Decode-only, derived from Hazy's design; prefill is a separate torch/Triton path. Batch sizes 1 and 8, 32 prompts, 256 tokens |
 | Stock HF | transformers | A40, CPU | Llama-3.2-1B, Qwen3-1.7B | Verify(k+1) vs decode(1), bf16 and fp32; fp32 reference for margins and E5 |
 
 Decoding is greedy with 512 new tokens. Exact-match rates carry 95% Wilson intervals in the run log. Every divergence is classified by the fp32 top-2 logit margin at the first differing token (T9). Divergences from rounding sit at margins of about 0.1 to 0.3, at the 1st percentile of their prefix's margins. Faults show margins of several logits, at ordinary positions.
@@ -153,15 +155,33 @@ Also found, but not filed by us:
 4. At 3b0132d, single_batch_extend's shared memory overflows the A40's budget without a check. At ed771bd, Qwen3-8B fails a shared-memory static_assert in multitoken_paged_attention_32_64 on the A40 (96 KB), so it ran on the A100 only.
 5. The argmax tie-break (section 4) is still in current mirage's Ampere argmax and in the Blackwell sampler. Any argmax that splits the vocabulary by a row-dependent chunk size needs an explicit lowest-index rule for spec decode to be able to match plain decode.
 
-## 7. Pending
+## 7. Cohere megakernel (North Mini Code, H100)
 
-Nothing. Qwen3-8B ran plain decode only (determinism and E5); spec decode at ed771bd is not connected.
+A read-only audit ([cohere_audit.md](cohere_audit.md)) found every cross-CTA reduction in the decode kernel. Only two depend on order: O-proj and the MoE router, each split-K 4 with bf16 `store_add` into a zeroed buffer. The dense down-projection (two addends into zero), the LM head, the MoE combine (fp32, fixed order) and the residual sum are order-independent; router top-k and greedy sampling both send ties to the lowest index; every cross-SM handoff has release/acquire fences. Runs used upstream's own prefill and decode with the real checkpoint (experiments/cohere/cohere_repeat.py), on a Modal H100.
 
-## 8. Caveats
+| | stock | split1 (split-K 1 for O-proj and router) |
+|---|---|---|
+| batch-1 relaunches identical to r0, tokens | 42/128 | 128/128 |
+| every step's logit hash identical | 0/128 | 128/128 |
+| prefill identical | 128/128 | 128/128 |
+| batch of 8, all rows identical to each other | 7/32 prompts | 32/32 |
+| batch of 8, a row matches batch 1 | 7 to 10 of 32 | 30/32 for every row |
+| ms/token, batch 1 | 4.15 | 4.69 |
+
+1. **Determinism.** Stock decode gives a different logit stream on every relaunch from the first step, while prefill never varies. The 86 token divergences sit at fp32 margins of 0.010 to 0.72 (median 0.11), at the 1.5th percentile of their generation's margins: near-ties. split1 is bitwise deterministic over 32 prompts x 5 runs x 256 tokens at 12.5% cost, so the two combines are the whole cause. This is H1's mechanism without H1's second half: the fences Hazy lacked are already here, so fixing the order alone is enough.
+2. **Batch position.** With split1, the 8 rows of a batch are identical to each other, so a row's result no longer depends on its index, which MPK on Ampere does not achieve. The two prompts that still differ from batch 1 come from the batch-8 tiling (MoE prefetch stages and attention splits change with batch size): one at margin 0.060, one not classified.
+3. **Verify vs decode.** The engine's only multi-token path is the torch/Triton prefill, so speculative decoding here would verify on it. Teacher-forced on the stock run's tokens, its argmax equals the megakernel's token at 98.7% of positions (9/32 prompts everywhere); 77 of 78 mismatches are near-ties, one has margin 2.13.
+4. **Expert routing.** On four prompts, the prefill path and the megakernel route at least one of the 48 MoE layers differently at about 90% of positions (11% of layer-positions), nearly always one expert at a router-logit gap of about 0.02. Token mismatches carry no more routing differences than other positions; the largest mismatch in that run (margin 1.02) had 17 layers routed differently, the 96th percentile. split1 changes neither the routing differences nor the mismatch rate: determinism and verify/decode parity are separate properties here too.
+
+## 8. Pending
+
+Bugs 6 and 7 against current mirage (12b0502): the row-invariance harness now builds there, jobs queued. Current Ampere norm_linear is the 3b0132d kernel unchanged apart from the name of the shared-memory constant.
+
+## 9. Caveats
 
 1. ed771bd's demo decodes to max_seq_length (2048) whatever the token limit, so its exact-match columns cover about 1200 to 2000 tokens. Survival at 512 covers the protocol's length.
 2. 11 smoke records were once reused as full-run records. They were rerun and the summaries regenerated. Only one headline number moved: 3b0132d 1.7B cross-GPU went from 4/64 to 3/64.
 3. The Hazy torch arm and every ed771bd number from test mode (T5 at ed771bd) are invalid and not reported.
 4. The 3b0132d E1 numbers include the bug 5 prompts on both sides of each comparison. The bug is deterministic, so determinism results stand, and the margin statements in section 4 are for prompts of at least 64 tokens.
-5. One model family per system (Qwen3 on MPK, Llama-3.2-1B on Hazy), one prompt set and greedy decoding only. Qwen3-8B ran plain decode determinism only.
-6. Modal spend is about $20 of the $25 cap.
+5. One model family per system (Qwen3 on MPK, Llama-3.2-1B on Hazy, North Mini Code on Cohere), one prompt set and greedy decoding only. Qwen3-8B ran plain decode determinism only. Qwen3-8B ran on the A100 only; Cohere ran on one H100 and 32 prompts, with no fp32 reference model, so it has no E5 number.
+6. Modal spend is about $27, under the cap raised to $35 for the Cohere runs.
