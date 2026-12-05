@@ -1,6 +1,6 @@
 # Timeline
 
-The project in twelve days, from the first commit to the last measurement. Each milestone has a git tag; browsing the repository at that tag shows it exactly as it was, including the cluster runbook, Slurm jobs and agent rules that ran the experiments (removed from the presented tree after the last measurement). [run_log.md](run_log.md) is the full lab notebook behind every line here.
+The project in twelve days, from the first commit to the last measurement. Each milestone has a git tag that shows the research at that point. The history on `main` is curated: the same work, regrouped into one commit per topic and dated by when it was done. Every commit as it was originally made, including the cluster runbook, Slurm jobs and agent rules that ran the experiments, is on the [`lab-notebook`](../../../tree/lab-notebook) branch, with the same milestones tagged `lab/<date>-<name>`. [run_log.md](run_log.md) is the full lab notebook behind every line here; the commits per day below are counted on `lab-notebook`.
 
 ![Commits per day and milestones](figures/timeline.png)
 
@@ -8,7 +8,7 @@ The project in twelve days, from the first commit to the last measurement. Each 
 |---|---|---|
 | Nov 21 | | CPU emulator of megakernel reduction schedules on a char-level TinyLlama: summation order alone flips greedy tokens, and fp32 accumulation removes the flips ([results/emulator](../results/emulator)). |
 | Nov 24 | [`2026-11-24-scaffold`](../../../tree/2026-11-24-scaffold) | Repository scaffold: emulator, parity harnesses, the study plan with its four hypotheses and evaluation protocol (both in the repository at this tag). |
-| Nov 26 | [`2026-11-26-runbook`](../../../tree/2026-11-26-runbook) | GPU runbook of ten tasks, MPK and Hazy runners, Slurm jobs for ROAR Collab's A40 and A100, Modal for the H100. |
+| Nov 26 | [`2026-11-26-runbook`](../../../tree/2026-11-26-runbook) | A plan of ten GPU tasks (the runbook, kept on `lab-notebook`), MPK and Hazy runners, Slurm jobs for ROAR Collab's A40 and A100, Modal for the H100. |
 | Nov 29 | [`2026-11-29-first-gpu-runs`](../../../tree/2026-11-29-first-gpu-runs) | First GPU day, 25 commits: MPK builds and runs on Ampere, Hugging Face baselines, MPK spec decode patched to build on Ampere; prompt-lookup spec decode only works at the older build 3b0132d, so a second build is added for the verify-vs-decode study. |
 | Nov 30 | [`2026-11-30-spec-vs-plain`](../../../tree/2026-11-30-spec-vs-plain) | Full speculative-vs-plain decoding comparison (64 prompts) and cross-GPU runs; the MPK study is moved to an H100 on Modal. |
 | Dec 1 | [`2026-12-01-ampere-fixes`](../../../tree/2026-12-01-ampere-fixes) | fp32 margins at each divergence separate near-ties from faults, which exposes four MPK Ampere bugs, including the lm_head out-of-bounds store behind the A100's nondeterminism. Hopper and Hazy full runs. |

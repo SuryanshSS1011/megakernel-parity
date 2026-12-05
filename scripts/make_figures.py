@@ -281,8 +281,8 @@ def fig_parity_cost() -> None:
     save(fig, "parity_cost.png")
 
 
-# The last research commit; later commits only reorganize the repository.
-RESEARCH_HEAD = "2026-12-05-cohere"
+# The last research commit in the lab history: the timeline counts commits as they were made.
+RESEARCH_HEAD = "lab/2026-12-05-cohere"
 
 MILESTONES = [
     # (date, label, label baseline in commits; a leader line is drawn when it floats above the bar)

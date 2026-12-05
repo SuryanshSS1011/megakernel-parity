@@ -1,6 +1,6 @@
 # Run log
 
-This is the project's lab notebook, kept exactly as it was written during the runs. It uses the working shorthand of the time; [findings.md](findings.md) is the readable account, and [timeline.md](timeline.md) the overview. The runbook, Slurm jobs, agent rules and planning documents it mentions are in the repository at tag [`2026-12-05-cohere`](../../../tree/2026-12-05-cohere) and earlier.
+This is the project's lab notebook, kept exactly as it was written during the runs. It uses the working shorthand of the time; [findings.md](findings.md) is the readable account, and [timeline.md](timeline.md) the overview. The runbook, Slurm jobs, agent rules and planning documents it mentions, and the commit hashes it cites, are on the [`lab-notebook`](../../../tree/lab-notebook) branch, which keeps every commit as it was made; `main` holds the same work regrouped by topic.
 
 | Shorthand | Meaning |
 |---|---|

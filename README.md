@@ -81,4 +81,4 @@ modal run experiments/cohere/modal_app.py::download                          # C
 modal run experiments/cohere/modal_app.py::main --limit 32 --reps 5 --ntok 256 --verify
 ```
 
-The Slurm jobs and the runbook that drove the cluster runs are in the repository history at tag [`2026-12-05-cohere`](../../tree/2026-12-05-cohere).
+The history on `main` is curated by topic. Every commit as originally made, including the Slurm jobs and the runbook that drove the cluster runs, is on the [`lab-notebook`](../../tree/lab-notebook) branch.
