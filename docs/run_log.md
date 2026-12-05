@@ -576,3 +576,13 @@ Code read first: docs/cohere_audit.md predicts that decode is nondeterministic b
 3. Batch of 8 (same prompt in all rows, 2 reps): stock rows match batch 1 on 7 to 10 of 32 and all 8 rows agree with each other on 7/32 prompts; split1 rows agree with each other on 32/32 and match batch 1 on 30/32 for every row (median first divergence 115.5). The 2 left come from the batch-8 tiling (MoE prefetch stages and attention splits differ from batch 1): p06 at margin 0.060; p03 is not classified (the stock reference has a different prefix there). ms/token at batch 8: stock 9.39, split1 8.53 (one run each).
 4. Teacher-forced verify (stock): the torch/Triton prefill path's argmax equals the megakernel's token at 5983 of 6061 positions (98.71%); 9/32 prompts agree everywhere. 77 of 78 mismatches are near-ties (margin 0.001 to 0.723); one, p01 step 229, has margin 2.13 and is not yet explained (an expert-routing flip would fit, unconfirmed).
 5. The first full stock run died out of memory in the verify step (an fp32 copy of the embedding next to the KV arena) after one prompt; it was fixed (vocab slices) and rerun. Modal spend for this entry: about $5.
+6. Expert routing, megakernel vs prefill path (experiments/cohere/cohere_router_diag.py, results/cohere/NVIDIA_H100_80GB_HBM3/router__20261205-005905): p01, p30, p04 and p03 (the prompts with the most verify mismatches), 256 tokens, stock and split1. Each decode launch's `topk_experts` is captured and compared, layer by layer, with the prefill path's top-k from upstream's trace hook on the same tokens.
+| | stock | split1 |
+|---|---|---|
+| positions with at least one MoE layer routed differently | 932/1020 | 897/1020 |
+| layer-positions routed differently | 11.0% | 10.9% |
+| differing layers with one expert swapped | 95% | 94% |
+| router-logit gap at the k-th boundary where sets differ, median (max) | 0.023 (0.60) | 0.023 (0.76) |
+| token mismatches | 17 | 23 |
+| layers differing per position, mismatch positions vs all | 5.24 vs 5.26 | 4.48 vs 5.23 |
+The two paths disagree on an expert somewhere in the stack at 90% of positions, almost always one expert at a router near-tie, and the next token survives it: mismatch positions carry no more routing differences than others. The largest-margin mismatch in this run (p04 step 185, margin 1.02) has 17 layers routed differently, the 96th percentile; p01 step 229 (margin 2.13 in the full run) did not recur, since stock decode is nondeterministic. split1 changes neither the routing differences nor the mismatch rate: it fixes determinism, not prefill/decode parity. Two launches failed on indexing bugs in the diagnostic before it compared anything; Modal spend for the three launches about $2.
