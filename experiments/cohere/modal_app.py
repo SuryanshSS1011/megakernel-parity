@@ -10,7 +10,11 @@ including weight load and JIT:
 Routing of the megakernel vs the prefill path, stock and split1 (cohere_router_diag.py):
   modal run experiments/cohere/modal_app.py::router
 
-Arms (cohere_repeat.py): --variant stock|split1 (split-K 1 for O-proj and router),
+Speculative decoding verified inside the megakernel vs plain decoding (cohere_spec.py):
+  modal run experiments/cohere/modal_app.py::spec --limit 2 --ntok 64 --check-upstream
+
+Arms (cohere_repeat.py): --variant stock|split1|fixed (split1: split-K 1 for O-proj and
+router; fixed: split1 plus a tiling independent of batch size and context length),
 --bs 8 adds a batch-position launch. The function timeout caps the H100 spend: 25 minutes
 for runs of up to 2 prompts, 75 minutes otherwise. Each run is also saved to the
 mkparity-cohere-results volume under its tag. Results land in results/cohere/<gpu>/.
@@ -55,6 +59,7 @@ image = (
     )
     .add_local_file(str(HERE / "cohere_repeat.py"), "/root/cohere_repeat.py")
     .add_local_file(str(HERE / "cohere_router_diag.py"), "/root/cohere_router_diag.py")
+    .add_local_file(str(HERE / "cohere_spec.py"), "/root/cohere_spec.py")
 )
 dl_image = modal.Image.debian_slim(python_version="3.12").pip_install(
     "huggingface_hub[hf_transfer]"
@@ -142,6 +147,58 @@ def router_diag(prompts_jsonl: str, ids: list[str], tag: str) -> str:
     subprocess.run(cmd, check=True)
     results_vol.commit()
     return out.read_text()
+
+
+@app.function(
+    image=image,
+    gpu="H100!",
+    volumes={"/weights": weights_vol, "/results": results_vol},
+    timeout=TIMEOUT_MIN["full"] * 60,
+)
+def spec_run(prompts_jsonl: str, extra: list[str], tag: str) -> str:
+    import subprocess
+
+    Path("/tmp/prompts.jsonl").write_text(prompts_jsonl)
+    out = Path("/results") / tag / "spec.json"
+    cmd = ["python", "/root/cohere_spec.py", "--src", "/opt/cohere"]
+    cmd += ["--lib", "/opt/cohere/build/libmk_release.so", "--checkpoint", CKPT]
+    cmd += ["--prompts", "/tmp/prompts.jsonl", "--out", str(out), *extra]
+    subprocess.run(cmd, check=True)
+    results_vol.commit()
+    return out.read_text()
+
+
+@app.local_entrypoint()
+def spec(
+    limit: int = 2,
+    ntok: int = 64,
+    ks: str = "0,1,3,7",
+    variants: str = "fixed",
+    check_upstream: bool = False,
+):
+    name = f"spec_{variants.replace(',', '-')}_k{ks.replace(',', '')}_l{limit}_n{ntok}"
+    tag = time.strftime("%Y%m%d-%H%M%S") + f"-{name}"
+    print(f"run tag {tag}: modal volume get mkparity-cohere-results {tag} <dir>")
+    extra = ["--limit", str(limit), "--ntok", str(ntok), "--ks", ks]
+    extra += ["--variants", variants] + (["--check-upstream"] if check_upstream else [])
+    fn = spec_run.with_options(
+        timeout=TIMEOUT_MIN["check" if limit <= 2 else "full"] * 60
+    )
+    res = fn.remote(
+        (REPO / "data" / "prompts" / "eval64.jsonl").read_text(), extra, tag
+    )
+    gpu = json.loads(res)["meta"]["gpu"].replace(" ", "_")
+    out = REPO / "results" / "cohere" / gpu / name
+    if out.exists():
+        out = out.with_name(f"{name}__{tag.split('-')[0]}")
+    out.mkdir(parents=True)
+    (out / "spec.json").write_text(res)
+    (out / "env.json").write_text(
+        json.dumps({"cohere_commit": COHERE_COMMIT, "tag": tag})
+    )
+    for r in json.loads(res)["results"]:
+        print(r["variant"], r["prompt_id"], r["vs_plain"], r.get("upstream_vs_plain"))
+    print(f"saved {out}")
 
 
 @app.local_entrypoint()

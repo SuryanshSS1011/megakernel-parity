@@ -17,7 +17,11 @@ Per prompt:
     position, so any divergence above can be classified as a near-tie or not.
 
 --variant split1 sets split-K to 1 for O-proj and the router, the two GEMMs whose four
-bf16 partials are added in arrival order (docs/cohere_audit.md).
+bf16 partials are added in arrival order (docs/cohere_audit.md). --variant fixed also
+makes the tiling independent of batch size and context length: MoE prefetch stages 0 at
+every batch size (stock uses 1 above batch 1) and FIXED_ATTN_SPLITS attention splits for
+every row, layer and length (stock picks them from batch x KV heads and the context
+bucket). Batch rows then run the same arithmetic as batch 1.
 
 Only upstream modules are imported; nothing upstream is modified. The decode loop's
 module-level _sample is wrapped to hash each step's logits.
@@ -34,6 +38,49 @@ import time
 from pathlib import Path
 
 import torch
+
+FIXED_ATTN_SPLITS = 2
+
+
+def set_variant(S, variant: str) -> None:
+    """Patch decode.schedule for a variant; calling it again with another variant
+    restores the stock functions first."""
+    orig = S.__dict__.setdefault(
+        "_mkparity_orig",
+        {
+            "tiling": S.default_nmc_tiling_for_bs,
+            "choose": S._choose_attn_splits,
+            "drain": S._attn_drain_splits_by_row,
+        },
+    )
+    S.default_nmc_tiling_for_bs = orig["tiling"]
+    S._choose_attn_splits = orig["choose"]
+    S._attn_drain_splits_by_row = orig["drain"]
+    if variant == "stock":
+        return
+    rep = dataclasses.replace
+
+    def tiling(**kw):
+        t = orig["tiling"](**kw)
+        t = rep(
+            t,
+            oproj=rep(t.oproj, split_k=1),
+            router=rep(t.router, split_k=1),
+        )
+        if variant == "fixed":
+            t = rep(
+                t,
+                moe_upgate=rep(t.moe_upgate, prefetch_stages=0),
+                moe_down=rep(t.moe_down, prefetch_stages=0),
+            )
+        return t
+
+    S.default_nmc_tiling_for_bs = tiling
+    if variant == "fixed":
+        S._choose_attn_splits = lambda **kw: FIXED_ATTN_SPLITS
+        S._attn_drain_splits_by_row = lambda *, batch, min_splits, **kw: [
+            max(min_splits, FIXED_ATTN_SPLITS)
+        ] * batch
 
 
 def sha(t: torch.Tensor) -> str:
@@ -65,7 +112,7 @@ def main() -> int:
         "--ntok", type=int, default=64, help="new tokens, prefill bootstrap included"
     )
     ap.add_argument("--bs", type=int, choices=(1, 8), default=1)
-    ap.add_argument("--variant", choices=("stock", "split1"), default="stock")
+    ap.add_argument("--variant", choices=("stock", "split1", "fixed"), default="stock")
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--num-sms", type=int, default=0, help="0: the device's SM count")
     ap.add_argument("--out", type=Path, required=True)
@@ -81,18 +128,7 @@ def main() -> int:
     device, dtype = torch.device("cuda"), torch.bfloat16
     num_sms = args.num_sms or torch.cuda.get_device_properties(0).multi_processor_count
 
-    if args.variant == "split1":
-        stock_tiling = S.default_nmc_tiling_for_bs
-
-        def split1_tiling(**kw):
-            t = stock_tiling(**kw)
-            return dataclasses.replace(
-                t,
-                oproj=dataclasses.replace(t.oproj, split_k=1),
-                router=dataclasses.replace(t.router, split_k=1),
-            )
-
-        S.default_nmc_tiling_for_bs = split1_tiling
+    set_variant(S, args.variant)
 
     step_hashes: list[list[str]] = []
     stock_sample = S._sample
