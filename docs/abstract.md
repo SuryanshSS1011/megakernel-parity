@@ -26,5 +26,6 @@ We study both in three open megakernel systems: the Hazy low-latency Llama megak
 | Cohere run-to-run (H100, North Mini Code) | stock: 0/128 relaunches with identical logits; split-K 1 for O-proj and router: 128/128, +12.5% |
 | Cohere batch of 8 | stock rows agree on 7/32 prompts; split-K 1: 32/32, and each row matches batch 1 on 30/32 |
 | Cohere prefill path vs decode | 98.7% same token; about 90% of positions route an MoE layer differently, router gap about 0.02 |
+| Cohere speculative decoding verified inside the megakernel (batch-independent tiling) | token- and logit-identical to plain decoding on 32/32 prompts at k = 1, 3, 7; no kernel change |
 | Disagreement with an fp32 model | Hazy bf16 1.26%, fp32 combine 0.71 to 0.78%, MPK 0.78 to 0.81%, stock HF bf16 1.00 to 1.12% |
 | Bugs | 4 MPK Ampere bugs filed with fixes (#848 to #855 incl. #795); the argmax tie rule filed with a fix (#858, #861) and a decode k-norm/RoPE bug (#859); 2 more at 3b0132d; Hazy arrival-order combine filed (Hazy #18) |

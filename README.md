@@ -15,7 +15,7 @@ Start with the [abstract](docs/abstract.md), then the [findings](docs/findings.m
 | Is Hazy deterministic? | No: 20 launches give 20 distinct logit streams on every prompt. A fixed-order fp32 combine **and** release/acquire fences are both needed; together they give 32/32 bit-identical runs at +9% latency |
 | Is MPK deterministic? | Yes on Ampere, once an lm_head out-of-bounds store is fixed (it caused the A100's nondeterminism). The pinned build on the H100 still varies on near-ties, cause not identified |
 | Does MPK's speculative decoding match its plain decoding? | Only on 0 to 3% of 512-token generations. Running verify attention as decode attention, row by row, and sending argmax ties to the lowest token id makes it 64/64 identical at k = 1, 3 and 5, at +5 to 7% (k = 1) and +33 to 45% (k = 3) |
-| Is Cohere's megakernel deterministic? | No: two GEMMs add four bf16 partials in arrival order, one of them the MoE router. A one-line tiling change (split-K 1) makes it bitwise deterministic at +12.5% and makes batch rows identical |
+| Is Cohere's megakernel deterministic? | No: two GEMMs add four bf16 partials in arrival order, one of them the MoE router. A one-line tiling change (split-K 1) makes it bitwise deterministic at +12.5% and makes batch rows identical. Verifying drafts inside the megakernel, with a batch-independent tiling, makes speculative decoding bitwise identical to plain decoding at k = 1, 3 and 7 |
 | Do precision and order matter equally? | No: order decides determinism, precision decides fidelity. An fp32 combine cuts disagreement with an fp32 model from 1.26% to about 0.75% of tokens, whatever the order |
 | What else turned up? | Eight MPK bugs, six filed upstream (five with fixes), and the arrival-order bug filed with Hazy ([upstream contributions](docs/upstream.md)) |
 
@@ -56,7 +56,7 @@ Every divergence is classified by the fp32 top-2 logit margin at the first diffe
 | `harness/` | Verify-vs-decode harnesses for Hugging Face and vLLM |
 | `experiments/mpk/` | MPK sweep runner, row-invariance check, kernel checks, Modal app, and the patches (Ampere fixes, Hopper codegen fixes, opt-in parity ablations) |
 | `experiments/hazy/` | Hazy run-to-run and relaunch scripts, the fix patches and the Modal app |
-| `experiments/cohere/` | Real-weight driver, expert-routing comparison, Modal app; a synthetic-weight batch-invariance harness contributed by 23silicon (not yet run) |
+| `experiments/cohere/` | Real-weight driver, expert-routing comparison, speculative decoding verified inside the megakernel, Modal app; a synthetic-weight batch-invariance harness contributed by 23silicon (not yet run) |
 | `experiments/margins/` | Margin classification and fp32 agreement |
 | `experiments/emulator/` | CPU emulator study and roofline cost model |
 | `scripts/` | Prompt set builder, results summarizer, per-row splitter, environment report, figure builder |
@@ -79,6 +79,7 @@ modal run experiments/hazy/modal_app.py --limit 32 --reps 20 --ntok 256       # 
 modal run experiments/mpk/modal_mpk.py --build 3b0132d --profile full         # MPK on the H100
 modal run experiments/cohere/modal_app.py::download                          # Cohere weights (CPU)
 modal run experiments/cohere/modal_app.py::main --limit 32 --reps 5 --ntok 256 --verify
+modal run experiments/cohere/modal_app.py::spec --limit 32 --ntok 256 --variants fixed,split1
 ```
 
 The history on `main` is curated by topic. Every commit as originally made, including the Slurm jobs and the runbook that drove the cluster runs, is on the [`lab-notebook`](../../tree/lab-notebook) branch.

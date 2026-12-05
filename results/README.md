@@ -14,7 +14,7 @@ Run records follow `<gpu>/<model>/<arm>/<prompt>__r<rep>.json` (schema `mkparity
 | `mpk_lmfix/` | MPK at ed771bd with the Ampere fixes | A40, A100 | Repeats, split-KV and tile variants, batch of 4, Qwen3-8B (A100) | 3, 4, 5 |
 | `mpk_lmfix_rows/` | derived from `mpk_lmfix/` | A40, A100 | Each row of the multi-request runs as its own arm (`scripts/split_batch_rows.py`) | 4 |
 | `mpk_kernels/` | MPK kernels | A40, A100 | Row-invariance harness (`rowinv-*`); standalone kernel checks | 4 |
-| `cohere/` | Cohere megakernel, 67d0b9c, North Mini Code | H100 | Stock and split-K-1 runs at batch 1 and 8, prefill-path verify, expert routing (`router__*`) | 7 |
+| `cohere/` | Cohere megakernel, 67d0b9c, North Mini Code | H100 | Stock, split-K-1 and fixed-tiling runs at batch 1 and 8, prefill-path verify, expert routing (`router__*`), speculative decoding verified inside the megakernel (`spec_*`) | 10 |
 | `hf_parity/` | Hugging Face Transformers | A40 | Verify(k+1) vs decode(1), bf16 and fp32 | 4 |
 | `margins/` | all | | fp32 top-2 margin at every first divergence (`<build>__<gpu>__<model>__<a>_vs_<b>.json`) and per-token agreement with an fp32 model (`fp32agree__*`) | 2 to 5 |
 | `emulator/` | CPU reduction-schedule emulator | CPU | The study that motivated the GPU work (Nov 21) | [timeline](../docs/timeline.md) |

@@ -46,3 +46,5 @@ At batch size 1 the decode step is **not run-to-run deterministic**: two split-K
 ## Verify vs decode
 
 The megakernel is decode-only. The engine's only multi-token path is the torch/Triton prefill (`src/prefill/torch_prefill.py`), which computes the final hidden state for every position (`_nmc_prefill_forward_from_ids`) and samples from the last one. Speculative decoding in this engine would verify drafts on that path, so the parity question is prefill-path logits vs megakernel decode tokens: the case of verifying on a different kernel than decoding, in its strongest form.
+
+Result (2026-12-05): verifying on the megakernel itself instead, k drafts as k+1 batch rows sharing the sequence's KV pages, is possible without kernel edits, because attention waits on a per-layer, per-KV-head QKV barrier that counts every row. With a batch- and length-independent tiling it is bitwise identical to plain decoding (findings section 7).

@@ -15,7 +15,7 @@ Three more findings matter as much:
 
 1. **MPK has correctness bugs that look like numerical divergence.** Four in the Ampere path of the pinned build, fixed and reported upstream, and three more in the older build (section 6). They were found because their fp32 margins are large where rounding gives near-ties: before any parity claim, the margin has to separate faults from rounding.
 2. **Determinism and fidelity are independent**, as the emulator predicted. MPK is bitwise run-to-run deterministic on the A40, A100 and H100 at the older build and on both Amperes at the pinned build after the fixes. Yet its outputs still differ across GPUs, between plain and speculative decoding, between batch rows and between attention tilings. With the bugs excluded, every one of those differences sits on a near-tie.
-3. **The same mechanism recurs in a third, independently written megakernel.** Cohere's kernel has the fences Hazy lacks but keeps arrival-order bf16 split-K combines, including on the MoE router logits. Reading the code predicted the cause, and a one-line tiling change makes decode bitwise deterministic at 12.5% (section 7).
+3. **The same mechanism recurs in a third, independently written megakernel.** Cohere's kernel has the fences Hazy lacks but keeps arrival-order bf16 split-K combines, including on the MoE router logits. Reading the code predicted the cause, and a one-line tiling change makes decode bitwise deterministic at 12.5%. With a tiling that is also batch-independent, verifying drafts inside the megakernel makes speculative decoding bitwise identical to plain decoding at k = 1, 3 and 7, with no kernel change (section 7).
 
 ![Margin at the first differing token, by comparison](figures/margins.png)
 
@@ -170,19 +170,32 @@ Also found, not filed by us:
 
 A read-only audit ([cohere_audit.md](cohere_audit.md)) found every cross-CTA reduction in the decode kernel. Only two depend on order: O-proj and the MoE router, each split four ways (split-K 4) with bf16 `store_add` into a zeroed buffer. The dense down-projection (two addends into zero), the LM head, the MoE combine (fp32, fixed order) and the residual sum are order-independent; router top-k and greedy sampling both send ties to the lowest index; every cross-SM handoff has release/acquire fences. Runs used upstream's own prefill and decode with the real checkpoint (experiments/cohere/cohere_repeat.py), on a Modal H100.
 
-| | stock | single-split O-proj and router |
-|---|---|---|
-| batch-1 relaunches identical to the first run, tokens | 42/128 | 128/128 |
-| every step's logit hash identical | 0/128 | 128/128 |
-| prefill identical | 128/128 | 128/128 |
-| batch of 8, all rows identical to each other | 7/32 prompts | 32/32 |
-| batch of 8, a row matches batch 1 | 7 to 10 of 32 | 30/32 for every row |
-| ms/token, batch 1 | 4.15 | 4.69 |
+| | stock | single-split O-proj and router | fixed tiling |
+|---|---|---|---|
+| batch-1 relaunches identical to the first run, tokens | 42/128 | 128/128 | 32/32 |
+| every step's logit hash identical | 0/128 | 128/128 | 32/32 |
+| prefill identical | 128/128 | 128/128 | 32/32 |
+| batch of 8, all rows identical to each other | 7/32 prompts | 32/32 | 32/32 |
+| batch of 8, a row matches batch 1 | 7 to 10 of 32 | 30/32 for every row | 30/32 for every row |
+| ms/token, batch 1 | 4.15 | 4.69 | 4.70 |
+
+The fixed tiling is the single-split setting plus a tiling that does not depend on batch size or context length: MoE prefetch stages 0 at every batch size and 2 attention splits for every row, layer and length (`--variant fixed` in experiments/cohere/cohere_repeat.py).
 
 1. **Determinism.** Stock decode gives a different logit stream on every relaunch from the first step, while prefill never varies. The 86 token divergences sit at fp32 margins of 0.010 to 0.72 (median 0.11), at the 1.5th percentile of their generation's margins: near-ties. The single-split setting is bitwise deterministic over 32 prompts × 5 runs × 256 tokens at 12.5% cost, so the two combines are the whole cause. This is Hazy's order problem without Hazy's missing fences, so fixing the order alone is enough.
-2. **Batch position.** With the single-split setting, the 8 rows of a batch are identical to each other, so a row's result no longer depends on its index, which MPK on Ampere does not achieve. The two prompts that still differ from batch 1 come from the batch-8 tiling (MoE prefetch stages and attention splits change with batch size): one at margin 0.060, one not classified.
+2. **Batch position.** With the single-split setting, the 8 rows of a batch are identical to each other, so a row's result no longer depends on its index, which MPK on Ampere does not achieve. Two prompts (p03, p06, 261 and 278 tokens) still differ from batch 1, and making the decode tiling batch-independent does not change that: with the fixed tiling the same two differ, with logits different from the first decode step. The decode kernel is not the cause: the speculative runs below decode at batch 2, 4 and 8 from a batch-1 prefill and match batch 1 bit for bit on all 32 prompts, p03 and p06 included. The difference is in the batch-8 prefill (the torch/Triton path), which is outside the megakernel.
 3. **Verify vs decode.** The engine's only multi-token path is its torch/Triton prefill, so speculative decoding here would verify on it. Teacher-forced on the stock run's tokens, its argmax equals the megakernel's token at 98.7% of positions (all positions on 9/32 prompts); 77 of 78 mismatches are near-ties, one has margin 2.13.
-4. **Expert routing.** On four prompts, the prefill path and the megakernel route at least one of the 48 MoE layers differently at about 90% of positions (11% of layer-positions), nearly always one expert at a router-logit gap of about 0.02. Token mismatches carry no more routing differences than other positions; the largest mismatch in that run (margin 1.02) had 17 layers routed differently, the 96th percentile. The single-split setting changes neither the routing differences nor the mismatch rate: determinism and verify/decode parity are separate properties here too.
+4. **Expert routing (prefill path).** On four prompts, the prefill path and the megakernel route at least one of the 48 MoE layers differently at about 90% of positions (11% of layer-positions), nearly always one expert at a router-logit gap of about 0.02. Token mismatches carry no more routing differences than other positions; the largest mismatch in that run (margin 1.02) had 17 layers routed differently, the 96th percentile. The single-split setting changes neither the routing differences nor the mismatch rate: determinism and verify/decode parity are separate properties here too.
+5. **Verify inside the megakernel: exact parity.** Speculative decoding does not have to verify on the prefill path. experiments/cohere/cohere_spec.py verifies k prompt-lookup drafts in one batch-(k+1) launch of the unmodified megakernel: the KV blocks of a batch-1 prefill are rebound into a batch-(k+1) handle, rows 1..k share row 0's page table, and row i decodes position L+i with draft i-1 as input. Attention for every row waits on the per-layer, per-KV-head QKV barrier, which counts every row's QKV tile, so row i reads the K/V that rows < i wrote in the same layer. With the fixed tiling each row computes what plain decode computes at that position.
+
+| 32 prompts, 256 tokens, H100 | k = 1 | k = 3 | k = 7 |
+|---|---|---|---|
+| fixed tiling: token-identical to plain decoding | 32/32 | 32/32 | 32/32 |
+| fixed tiling: every emitted token's logits bitwise identical | 32/32 | 32/32 | 32/32 |
+| single-split only: tokens / logits identical | 32/32 / 31/32 | 32/32 / 31/32 | 31/32 / 31/32 |
+| accepted drafts per launch | 0.16 | 0.23 | 0.26 |
+| ms/token (plain decoding 4.69) | 4.67 | 4.83 | 5.15 |
+
+Plain decoding through the same driver matches upstream's own decode loop bit for bit (2-prompt check). Parity needs both parts: verifying on the decode kernel and a tiling independent of batch size and length; with the single-split setting alone, one prompt's logits differ at every k. Speed depends on acceptance: prompt lookup accepts 0.16 to 0.26 drafts per launch on these chat prompts, so it breaks even at k = 1 and is 3 to 9% slower above it, while on the two prompts of the smoke run with more repetition it is 1.3 to 2.0× faster (2.5 to 3.9 ms/token against 4.9). Unlike MPK's row-invariant verify, parity here costs nothing beyond the fixed tiling, because the megakernel's decode already processes a batch of rows in one launch.
 
 ## 8. Caveats
 
@@ -191,4 +204,13 @@ A read-only audit ([cohere_audit.md](cohere_audit.md)) found every cross-CTA red
 3. The Hazy torch baseline reused megakernel KV state, and mirage's test mode is broken at the pinned build, so neither is reported.
 4. The older build's speculative-decoding numbers include the short-sequence bug's prompts on both sides of each comparison. The bug is deterministic, so determinism results stand, and the margin statements in section 4 are for prompts of at least 64 tokens.
 5. One model family per system (Qwen3 on MPK, Llama-3.2-1B on Hazy, North Mini Code on Cohere), one prompt set and greedy decoding only. Qwen3-8B ran plain decoding on the A100 only. Cohere ran on one H100 with 32 prompts and no fp32 reference model, so it has no fp32 agreement number.
-6. GPU time on Modal cost about $27 in total.
+6. GPU time on Modal cost about $31 in total.
+
+## 9. Future work
+
+1. **Cheaper Hazy determinism.** The fixed-order combine with fences costs 9%, over the 2% target, and the cost comes from the fences. Narrower fences, or a combine that does not need a cross-SM handoff, may close the gap.
+2. **Cheaper MPK parity beyond one draft token.** Row-invariant verify costs 33 to 45% at k = 3 because it runs the verify attention one query row at a time. A row-invariant attention kernel that keeps the parallelism over rows is the missing piece.
+3. **MPK on the H100.** The pinned build is nondeterministic on near-ties on Hopper and the cause is not identified, so row-invariant verify has not been tested there.
+4. **MPK batch position.** A row's result depends on its index in the batch on Ampere. The cause was measured but no fix was tried.
+5. **norm_linear on current mirage.** The tail atom and eight-row path bugs are not reachable at 12b0502; they need retesting if norm_linear returns to the Ampere build.
+6. **Upstream.** The mirage fix PRs (#852 to #855, #861) are open; their results should be rechecked once merged.
