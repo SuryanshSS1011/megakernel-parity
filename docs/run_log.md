@@ -628,3 +628,8 @@ New code: experiments/cohere/cohere_xbatch.py (row 0 a probe, other rows neighbo
 
 Reading: content does not reach another row's output; length does, through the context bucket the longest row selects (stock attention policy), and the batch-independent tiling closes it. Temperature does not change how often nondeterministic logits change the text, and with the fixed tiling speculative sampling is exactly lossless. Modal spend for this entry about $7, about $38 in total.
 
+
+### 2026-12-06, cleanup: Cohere weights deleted, docs consolidated on main
+The mkparity-nmc-weights Modal volume (North Mini Code 1.0, 56.8 GiB) was deleted after the cross-batch and temperature runs; `modal run experiments/cohere/modal_app.py::download` recreates it. The results volumes (mkparity-cohere-results, -hazy-results, -mpk-results) and mkparity-hf-cache are kept. Modal spend for the whole study: about $38.
+
+main now carries three documents: README.md, docs/findings.md and results/README.md. The Cohere audit and the upstream list were folded into findings sections 7 and 6, the abstract and timeline were dropped, and this run log lives on the lab-notebook branch only.
