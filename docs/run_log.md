@@ -633,3 +633,14 @@ Reading: content does not reach another row's output; length does, through the c
 The mkparity-nmc-weights Modal volume (North Mini Code 1.0, 56.8 GiB) was deleted after the cross-batch and temperature runs; `modal run experiments/cohere/modal_app.py::download` recreates it. The results volumes (mkparity-cohere-results, -hazy-results, -mpk-results) and mkparity-hf-cache are kept. Modal spend for the whole study: about $38.
 
 main now carries three documents: README.md, docs/findings.md and results/README.md. The Cohere audit and the upstream list were folded into findings sections 7 and 6, the abstract and timeline were dropped, and this run log lives on the lab-notebook branch only.
+
+### 2026-12-06, latency overheads recomputed from the records; two figures corrected
+The findings quoted each fix's latency cost, but no file in results/ held the costs and no script recomputed them. scripts/overheads.py (CPU only) now reads the committed MPK, Hazy and Cohere records and writes results/overheads.csv and results/overheads.md: per-arm medians, each comparison over the prompts both arms share, and a prompt-level bootstrap interval (random.Random(0), 4000 resamples). Every expected value reproduced exactly.
+
+1. Cohere split-K 1 costs 13%, not 12.5% (stock 4.149 against split1 4.691 ms/token, +13.1%, interval +12.7 to +13.4%). The 12.5% in the 2026-12-05 entry above is left as it was recorded; the medians it was computed from, 4.15 and 4.69, give 13%.
+2. Cohere speculative decoding with the fixed tiling runs at 4.81 and 5.13 ms/token at k = 3 and 7, not 4.83 and 5.15 as recorded in the 2026-12-05 entry above. Against k = 0 in the same run that is +2.7% (interval -1.0 to +5.3%) and +9.4% (+6.7 to +13.3%), so "3 to 9% slower above k = 1" stands.
+3. The other quoted costs reproduce: MPK row-invariant verify with lowest-index ties +5.4% and +6.6% at k = 1, +32.6% and +44.5% at k = 3 (1.7B and 0.6B, A100), Hazy fixed-order combine with fences +8.9% (H100).
+4. MPK kernel_seconds is the wall time of mpk.compile() at 3b0132d: task-graph code generation, an uncached nvcc build, module load and the runtime init. Its medians per arm are in results/overheads.md.
+5. Caveats recorded there: timing across sessions moves by a few percent (split1 timed 4.69 and 4.94 ms/token in two sessions, stock 4.15 and 4.17), and the Cohere batch-8 speedup of the fixed tiling over stock (-16.0% per step) comes from one run per prompt and is not claimed as a result.
+
+docs/findings.md and README.md on main were corrected to match; see results/overheads.md for every number.
