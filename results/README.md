@@ -4,6 +4,8 @@ Every number in [docs/findings.md](../docs/findings.md) comes from a file here, 
 
 Run records follow `<gpu>/<model>/<arm>/<prompt>__r<rep>.json` (schema `mkparity.run.v1`: token ids, per-step logit hashes, top-2 margins, timing). `scripts/analyze.py` writes the `summary_*.json` / `.md` files at this level.
 
+`scripts/overheads.py` writes `overheads.csv` and `overheads.md` at this level: the latency cost of every fix in the findings, recomputed from the run records with prompt-level bootstrap intervals, plus the per-arm medians, MPK kernel build times and what was not measured.
+
 ## By system
 
 | Directory | System and build | GPUs | What it holds | Findings |

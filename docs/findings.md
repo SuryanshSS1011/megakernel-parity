@@ -17,7 +17,7 @@ Three more findings matter as much:
 
 1. **MPK has correctness bugs that look like numerical divergence.** Four in the Ampere path of the pinned build, fixed and reported upstream, and three more in the older build (section 6). They were found because their fp32 margins are large where rounding gives near-ties: before any parity claim, the margin has to separate faults from rounding.
 2. **Determinism and fidelity are independent**, as the emulator predicted. MPK is bitwise run-to-run deterministic on the A40, A100 and H100 at the older build and on both Amperes at the pinned build after the fixes. Yet its outputs still differ across GPUs, between plain and speculative decoding, between batch rows and between attention tilings. With the bugs excluded, every one of those differences sits on a near-tie.
-3. **The same mechanism recurs in a third, independently written megakernel.** Cohere's kernel has the fences Hazy lacks but keeps arrival-order bf16 split-K combines, including on the MoE router logits. Reading the code predicted the cause, and a one-line tiling change makes decode bitwise deterministic at 12.5%. With a tiling that is also batch-independent, verifying drafts inside the megakernel makes speculative decoding bitwise identical to plain decoding at k = 1, 3 and 7, with no kernel change (section 7).
+3. **The same mechanism recurs in a third, independently written megakernel.** Cohere's kernel has the fences Hazy lacks but keeps arrival-order bf16 split-K combines, including on the MoE router logits. Reading the code predicted the cause, and a one-line tiling change makes decode bitwise deterministic at 13%. With a tiling that is also batch-independent, verifying drafts inside the megakernel makes speculative decoding bitwise identical to plain decoding at k = 1, 3 and 7, with no kernel change (section 7).
 
 ![Margin at the first differing token, by comparison](figures/margins.png)
 
@@ -36,6 +36,8 @@ Decoding is greedy, with 512 new tokens on a fixed set of 64 prompts (Spec-Bench
 1. **Exact match:** two runs agree when every generated token is equal; their first differing token is the divergence point.
 2. **Margin classification:** at each divergence point, the gap between the top two logits of an fp32 reference model on the shared prefix. Divergences from rounding sit at about 0.1 to 0.3, around the 1st percentile of their prefix's margins; faults show margins of several logits at ordinary positions.
 3. **fp32 agreement:** each run's tokens are scored against an fp32 model on that run's own prefix, so one flip does not change every later position.
+
+Every latency cost quoted below is recomputed from the committed records, with prompt-level bootstrap intervals, in [results/overheads.md](../results/overheads.md) (scripts/overheads.py).
 
 ## 3. Run-to-run determinism
 
@@ -206,7 +208,7 @@ Router top-k (2490 to 2515) and greedy sampling (runtime.cu 642 to 818) send tie
 
 The fixed tiling is the single-split setting plus a tiling that does not depend on batch size or context length: MoE prefetch stages 0 at every batch size and 2 attention splits for every row, layer and length (`--variant fixed` in experiments/cohere/cohere_repeat.py).
 
-1. **Determinism.** Stock decode gives a different logit stream on every relaunch from the first step, while prefill never varies. The 86 token divergences sit at fp32 margins of 0.010 to 0.72 (median 0.11), at the 1.5th percentile of their generation's margins: near-ties. The single-split setting is bitwise deterministic over 32 prompts × 5 runs × 256 tokens at 12.5% cost, so the two combines are the whole cause. This is Hazy's order problem without Hazy's missing fences, so fixing the order alone is enough.
+1. **Determinism.** Stock decode gives a different logit stream on every relaunch from the first step, while prefill never varies. The 86 token divergences sit at fp32 margins of 0.010 to 0.72 (median 0.11), at the 1.5th percentile of their generation's margins: near-ties. The single-split setting is bitwise deterministic over 32 prompts × 5 runs × 256 tokens at 13% cost, so the two combines are the whole cause. This is Hazy's order problem without Hazy's missing fences, so fixing the order alone is enough.
 2. **Batch position.** With the single-split setting, the 8 rows of a batch are identical to each other, so a row's result no longer depends on its index, which MPK on Ampere does not achieve. Two prompts (p03, p06, 261 and 278 tokens) still differ from batch 1, and making the decode tiling batch-independent does not change that: with the fixed tiling the same two differ, with logits different from the first decode step. The decode kernel is not the cause: the speculative runs below decode at batch 2, 4 and 8 from a batch-1 prefill and match batch 1 bit for bit on all 32 prompts, p03 and p06 included. The difference is in the batch-8 prefill (the torch/Triton path), which is outside the megakernel.
 3. **Verify vs decode.** The engine's only multi-token path is its torch/Triton prefill, so speculative decoding here would verify on it. Teacher-forced on the stock run's tokens, its argmax equals the megakernel's token at 98.7% of positions (all positions on 9/32 prompts); 77 of 78 mismatches are near-ties, one has margin 2.13.
 4. **Expert routing (prefill path).** On four prompts, the prefill path and the megakernel route at least one of the 48 MoE layers differently at about 90% of positions (11% of layer-positions), nearly always one expert at a router-logit gap of about 0.02. Token mismatches carry no more routing differences than other positions; the largest mismatch in that run (margin 1.02) had 17 layers routed differently, the 96th percentile. The single-split setting changes neither the routing differences nor the mismatch rate: determinism and verify/decode parity are separate properties here too.
@@ -218,7 +220,7 @@ The fixed tiling is the single-split setting plus a tiling that does not depend 
 | fixed tiling: every emitted token's logits bitwise identical | 32/32 | 32/32 | 32/32 |
 | single-split only: tokens / logits identical | 32/32 / 31/32 | 32/32 / 31/32 | 31/32 / 31/32 |
 | accepted drafts per launch | 0.16 | 0.23 | 0.26 |
-| ms/token (plain decoding 4.69) | 4.67 | 4.83 | 5.15 |
+| ms/token (plain decoding 4.69) | 4.67 | 4.81 | 5.13 |
 
 Plain decoding through the same driver matches upstream's own decode loop bit for bit (2-prompt check). Parity needs both parts: verifying on the decode kernel and a tiling independent of batch size and length; with the single-split setting alone, one prompt's logits differ at every k. Speed depends on acceptance: prompt lookup accepts 0.16 to 0.26 drafts per launch on these chat prompts, so it breaks even at k = 1 and is 3 to 9% slower above it, while on the two prompts of the smoke run with more repetition it is 1.3 to 2.0× faster (2.5 to 3.9 ms/token against 4.9). Unlike MPK's row-invariant verify, parity here costs nothing beyond the fixed tiling, because the megakernel's decode already processes a batch of rows in one launch.
 
